@@ -28,6 +28,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://trajectdata.com/ecommerce/countdown-api/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "trajectdata.com",
+   "countdownapi.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://trajectdata.com/privacy-policy/",
+  "terms_url": "https://trajectdata.com/traject-data-terms-of-service/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

@@ -48,6 +48,15 @@
    "pricing_url": "https://ticktick.com/upgrade"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ticktick.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://ticktick.com/privacy",
+  "terms_url": "https://ticktick.com/tos"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

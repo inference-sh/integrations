@@ -57,6 +57,15 @@
    "pricing_url": "https://recruitee.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "recruitee.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://recruitee.com/privacy-policy",
+  "terms_url": "https://recruitee.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

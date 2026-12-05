@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://dynapictures.com/image-generation-api"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "dynapictures.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://dynapictures.com/p/privacy-policy",
+  "terms_url": "https://dynapictures.com/p/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

@@ -41,6 +41,15 @@
    "pricing_url": "https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/it-administrator-resources/limitations-and-availability/dan1370797408285.html"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "workday.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.workday.com/en-us/privacy.html",
+  "terms_url": "https://www.workday.com/en-us/legal/site-terms.html"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "oauth",

@@ -29,6 +29,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.docuseal.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "docuseal.com",
+   "docuseal.eu"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.docuseal.com/privacy",
+  "terms_url": "https://www.docuseal.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

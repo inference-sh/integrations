@@ -52,6 +52,15 @@
    "pricing_url": "https://docs.mailshake.com/article/260-api-limits"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "mailshake.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://mailshake.com/privacy/",
+  "terms_url": "https://mailshake.com/terms/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

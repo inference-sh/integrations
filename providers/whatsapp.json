@@ -36,6 +36,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "whatsapp.com",
+   "facebook.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.whatsapp.com/privacy",
+  "terms_url": "https://www.whatsapp.com/legal/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

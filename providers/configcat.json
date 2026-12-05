@@ -35,6 +35,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://configcat.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "configcat.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://configcat.com/policies/privacy/",
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

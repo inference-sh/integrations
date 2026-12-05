@@ -36,6 +36,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.getgrist.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "getgrist.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.getgrist.com/privacy/",
+  "terms_url": "https://www.getgrist.com/terms/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "oauth",

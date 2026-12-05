@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://bettercontact.rocks/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bettercontact.rocks"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://bettercontact.rocks/privacy/",
+  "terms_url": "https://bettercontact.rocks/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

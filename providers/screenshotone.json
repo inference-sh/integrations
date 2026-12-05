@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://screenshotone.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "screenshotone.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://screenshotone.com/privacy-policy/",
+  "terms_url": "https://screenshotone.com/terms-of-service/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

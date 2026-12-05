@@ -39,6 +39,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.adyen.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "adyen.com",
+   "adyenpayments.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.adyen.com/privacy-policy",
+  "terms_url": "https://www.adyen.com/legal/adyen-terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

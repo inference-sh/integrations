@@ -20,6 +20,16 @@
   "pricing_model": "free",
   "pricing_url": "https://www.mongodb.com/docs/atlas/api/api-rate-limit"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "mongodb.com",
+   "mongodbgov.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.mongodb.com/legal/privacy/privacy-policy",
+  "terms_url": "https://www.mongodb.com/legal"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "client_credentials",

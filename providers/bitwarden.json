@@ -40,6 +40,16 @@
    "pricing_url": "https://bitwarden.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bitwarden.com",
+   "bitwarden.eu"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://bitwarden.com/privacy/",
+  "terms_url": "https://bitwarden.com/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "client_credentials",

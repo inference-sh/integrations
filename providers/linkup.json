@@ -28,6 +28,15 @@
   "pricing_model": "per_request",
   "pricing_url": "https://www.linkup.so/blog/perplexity-sonar-api-alternative-for-rag"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "linkup.so"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.linkup.so/privacy-policy",
+  "terms_url": "https://www.linkup.so/terms-of-use"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

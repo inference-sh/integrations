@@ -29,6 +29,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://agenty.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "agenty.com",
+   "agenty.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://agenty.com/privacy",
+  "terms_url": "https://agenty.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

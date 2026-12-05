@@ -42,6 +42,16 @@
    "pricing_url": "https://helpx.adobe.com/legal/product-descriptions/adobe-commerce-cloud-service.html"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "adobe.com",
+   "adobelogin.com"
+  ],
+  "found_by": "search",
+  "privacy_url": "https://www.adobe.com/privacy/privacy-notice.html",
+  "terms_url": "https://commercemarketplace.adobe.com/static/version1796386773/frontend/Aheadworks/marketplace/en_US/pdf/legal/development-terms.pdf"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "client_credentials",

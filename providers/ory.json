@@ -36,6 +36,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.ory.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ory.com",
+   "oryapis.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.ory.com/legal/privacy",
+  "terms_url": "https://www.ory.com/legal/tos"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

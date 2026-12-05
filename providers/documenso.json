@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://docs.documenso.com/docs/developers/getting-started/authentication"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "documenso.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://documenso.com/privacy",
+  "terms_url": "https://documenso.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

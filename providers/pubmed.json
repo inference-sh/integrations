@@ -47,6 +47,15 @@
    "unverified": "api_access=free billed_party=none"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "nih.gov"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

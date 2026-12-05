@@ -34,6 +34,15 @@
   "pricing_model": "unknown",
   "pricing_url": "https://onesignal.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "onesignal.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://onesignal.com/privacy_policy",
+  "terms_url": "https://onesignal.com/tos"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

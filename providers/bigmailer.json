@@ -28,6 +28,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://docs.bigmailer.io/docs/5-plans-pricing-and-billing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bigmailer.io"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.bigmailer.io/privacy-policy/",
+  "terms_url": "https://www.bigmailer.io/terms-of-service/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

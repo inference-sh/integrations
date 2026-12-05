@@ -51,6 +51,16 @@
    "pricing_url": "https://helpx.adobe.com/sign/web/system-level-resources/transaction-limits.html"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "adobe.com",
+   "adobesign.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.adobe.com/privacy/policies-business/esign.html",
+  "terms_url": "https://www.adobe.com/legal/licenses-terms.html"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

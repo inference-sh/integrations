@@ -29,6 +29,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.benchmarkemail.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "benchmarkemail.com",
+   "benchmarkemail.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.benchmarkemail.com/privacy-policy/",
+  "terms_url": "https://www.benchmarkemail.com/terms-of-use/"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://claid.ai/business"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "claid.ai"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://claid.ai/privacy-policy",
+  "terms_url": "https://claid.ai/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

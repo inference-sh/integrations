@@ -51,6 +51,15 @@
    "pricing_url": "https://help.plain.com/article/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "plain.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.plain.com/legal/privacy-policy",
+  "terms_url": "https://www.plain.com/legal/website-terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

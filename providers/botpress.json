@@ -28,6 +28,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://botpress.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "botpress.com",
+   "botpress.cloud"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://botpress.com/legal/privacy-statement",
+  "terms_url": "https://botpress.com/legal"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

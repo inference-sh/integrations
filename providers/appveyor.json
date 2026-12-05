@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.appveyor.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "appveyor.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://appveyor.com/privacy-policy/",
+  "terms_url": "https://appveyor.com/terms-of-service/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

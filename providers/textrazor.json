@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.textrazor.com/plans"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "textrazor.com"
+  ],
+  "found_by": "search",
+  "privacy_url": "https://www.textrazor.com/privacy",
+  "terms_url": "https://www.textrazor.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

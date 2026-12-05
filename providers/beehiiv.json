@@ -29,6 +29,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.beehiiv.com/pricing.md"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "beehiiv.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.beehiiv.com/privacy",
+  "terms_url": "https://www.beehiiv.com/community-terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

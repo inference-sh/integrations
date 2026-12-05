@@ -35,6 +35,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://centralstationcrm.com/plans"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "centralstationcrm.com",
+   "centralstationcrm.net"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://centralstationcrm.com/privacy",
+  "terms_url": "https://centralstationcrm.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

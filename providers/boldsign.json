@@ -51,6 +51,15 @@
    "pricing_url": "https://boldsign.com/blogs/boldsign-plans-billing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "boldsign.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://boldsign.com/privacy-policy/",
+  "terms_url": "https://boldsign.com/terms-of-use/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

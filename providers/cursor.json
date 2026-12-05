@@ -52,6 +52,15 @@
    "pricing_url": "https://cursor.com/docs/models-and-pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "cursor.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://cursor.com/en-US/privacy",
+  "terms_url": "https://cursor.com/en-US/legal"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

@@ -51,6 +51,16 @@
    "pricing_url": "https://support.rechargepayments.com/hc/en-us/articles/360008682914-Recharge-billing-and-pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "rechargepayments.com",
+   "rechargeapps.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": "https://rechargeapps.com/terms-of-service/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

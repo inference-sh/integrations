@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://gender-api.com/en/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "gender-api.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://gender-api.com/en/privacy-policy/overview",
+  "terms_url": "https://gender-api.com/en/terms-of-use"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.greynoise.io/plans"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "greynoise.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.greynoise.io/privacy",
+  "terms_url": "https://www.greynoise.io/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

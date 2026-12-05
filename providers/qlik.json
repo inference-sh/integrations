@@ -59,6 +59,17 @@
    "pricing_url": "https://www.qlik.com/us/da/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "qlik.com",
+   "qlikcloud.com",
+   "qlik.dev"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.qlik.com/us/company/trust/privacy",
+  "terms_url": "https://www.qlik.com/us/legal/terms-of-use"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",

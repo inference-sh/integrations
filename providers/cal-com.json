@@ -53,6 +53,15 @@
    "pricing_url": "https://cal.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "cal.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://cal.com/privacy",
+  "terms_url": "https://cal.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

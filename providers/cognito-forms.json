@@ -47,6 +47,15 @@
    "pricing_url": "https://www.cognitoforms.com/support/478/data-integration/managing-integrations"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "cognitoforms.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.cognitoforms.com/legal/privacy",
+  "terms_url": "https://www.cognitoforms.com/legal/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

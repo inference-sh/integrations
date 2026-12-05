@@ -48,6 +48,15 @@
    "pricing_url": "https://www.clay.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "clay.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://app.clay.com/privacy/request",
+  "terms_url": "https://www.clay.com/legal/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

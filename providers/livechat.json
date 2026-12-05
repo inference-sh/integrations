@@ -61,6 +61,16 @@
    "unverified": "api_access=free_tier billed_party=key_or_app_owner"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "livechat.com",
+   "livechatinc.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.livechat.com/legal/privacy-policy/",
+  "terms_url": "https://www.livechat.com/legal/"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

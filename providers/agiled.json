@@ -50,6 +50,16 @@
    "pricing_url": "https://agiled.app/blog/all-in-one-software-for-small-business"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "agiled.app",
+   "agiled.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://agiled.app/legal/privacy-policy",
+  "terms_url": "https://agiled.app/legal/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

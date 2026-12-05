@@ -51,6 +51,15 @@
    "pricing_url": "https://customgpt.ai/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "customgpt.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://customgpt.ai/privacy-policy/",
+  "terms_url": "https://customgpt.ai/terms-and-conditions/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

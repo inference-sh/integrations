@@ -29,6 +29,16 @@
   "pricing_model": "free",
   "pricing_url": "https://www.facebook.com/business/help/716180208457684"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "meta.com",
+   "facebook.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.facebook.com/privacy/policy",
+  "terms_url": "https://www.facebook.com/legal/leadgen/tos"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

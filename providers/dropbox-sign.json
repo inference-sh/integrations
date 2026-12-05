@@ -51,6 +51,16 @@
    "pricing_url": "https://sign.dropbox.com/products/dropbox-sign-api/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "dropbox.com",
+   "hellosign.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://sign.dropbox.com/about/privacy",
+  "terms_url": "https://sign.dropbox.com/about/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

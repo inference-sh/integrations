@@ -51,6 +51,16 @@
    "pricing_url": "https://www.activetrail.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "activetrail.com",
+   "co.il"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.activetrail.com/privacy_policy/",
+  "terms_url": "https://www.activetrail.com/terms-and-conditions/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

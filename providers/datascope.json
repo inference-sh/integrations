@@ -50,6 +50,15 @@
    "pricing_url": "http://help.mydatascope.com/en/articles/3344907-how-much-does-a-datascope-subscription-costs-what-are-the-available-plans"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "mydatascope.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

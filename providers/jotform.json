@@ -30,6 +30,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.jotform.com/help/406-daily-api-call-limits"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "jotform.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.jotform.com/privacy/",
+  "terms_url": "https://www.jotform.com/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

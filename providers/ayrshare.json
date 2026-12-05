@@ -55,6 +55,15 @@
    "pricing_url": "https://www.ayrshare.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ayrshare.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.ayrshare.com/privacy/",
+  "terms_url": "https://www.ayrshare.com/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

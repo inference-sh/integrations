@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.dropcontact.com/help/how-subscription-works"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "dropcontact.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.dropcontact.com/help/data-privacy-and-security-overview",
+  "terms_url": "https://www.dropcontact.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

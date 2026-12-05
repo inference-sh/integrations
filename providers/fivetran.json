@@ -58,6 +58,15 @@
    "pricing_url": "https://www.fivetran.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "fivetran.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.fivetran.com/legal/privacy",
+  "terms_url": "https://www.fivetran.com/legal/terms-of-use"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

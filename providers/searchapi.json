@@ -28,6 +28,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.searchapi.io/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "searchapi.io"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.searchapi.io/legal/privacy",
+  "terms_url": "https://www.searchapi.io/legal/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

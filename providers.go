@@ -22,6 +22,14 @@ import (
 //go:embed providers/*.json
 var files embed.FS
 
+// Catalogue is catalogue.yaml: the ready records as inference.sh catalogue
+// entries (the credentials: entries of an inf.yml, by slug), written by
+// pipeline/catalogue.py. inference.sh seeds a platform provider from an
+// entry whose slug it has no row for.
+//
+//go:embed catalogue.yaml
+var Catalogue []byte
+
 // Statuses a record may have.
 const (
 	StatusReady    = "ready"
@@ -47,6 +55,7 @@ type Provider struct {
 	OAuth        *OAuth      `json:"oauth,omitempty"`
 	APIKey       *APIKey     `json:"api_key,omitempty"`
 	Commercial   *Commercial `json:"commercial,omitempty"`
+	Company      *Company    `json:"company,omitempty"`
 	CoveredBy    string      `json:"covered_by,omitempty"`
 	Problems     []string    `json:"problems,omitempty"`
 	ResearchedAt string      `json:"researched_at,omitempty"`
@@ -84,6 +93,16 @@ type Commercial struct {
 	PriceNote    string `json:"price_note,omitempty"`
 	PricingURL   string `json:"pricing_url,omitempty"`
 	Confidence   string `json:"confidence,omitempty"`
+}
+
+// Company is the vendor as a company: its domains, and the terms and
+// privacy pages a person accepts by connecting (pipeline/company.py: links
+// on the vendor's own domain that answered 200).
+type Company struct {
+	Domains    []string `json:"domains,omitempty"`
+	TermsURL   string   `json:"terms_url,omitempty"`
+	PrivacyURL string   `json:"privacy_url,omitempty"`
+	CheckedAt  string   `json:"checked_at,omitempty"`
 }
 
 // ID is the record's slug, or its key when it has none.

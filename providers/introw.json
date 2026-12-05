@@ -28,6 +28,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://docs.introw.io/general/api-credits"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "introw.io",
+   "introw.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://app.introw.io/privacy-statement",
+  "terms_url": "https://app.introw.io/terms-and-conditions"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

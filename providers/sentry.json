@@ -29,6 +29,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://docs.sentry.io/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "sentry.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://sentry.io/privacy/",
+  "terms_url": "https://sentry.io/terms/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "oauth",

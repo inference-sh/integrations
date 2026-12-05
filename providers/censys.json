@@ -36,6 +36,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://censys.com/blog/introducing-censys-starter-subscriptions"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "censys.com",
+   "censys.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://censys.com/privacy-policy/",
+  "terms_url": "https://censys.com/terms-and-conditions/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

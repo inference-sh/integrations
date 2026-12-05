@@ -51,6 +51,15 @@
    "pricing_url": "https://www.surveymonkey.com/pricing/individual/details"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "surveymonkey.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.surveymonkey.com/mp/legal/privacy/",
+  "terms_url": "https://www.surveymonkey.com/mp/legal/terms-of-use/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",

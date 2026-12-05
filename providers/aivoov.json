@@ -47,6 +47,16 @@
    "pricing_url": "https://aivoov.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "aivoov.com",
+   "github.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://aivoov.com/privacy-policy",
+  "terms_url": "https://aivoov.com/terms-conditions"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

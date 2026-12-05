@@ -30,6 +30,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://kickbox.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "kickbox.com",
+   "kickbox.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://docs.kickbox.com/docs/privacy-policy",
+  "terms_url": "https://docs.kickbox.com/docs/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

@@ -52,6 +52,15 @@
    "pricing_url": "https://www.zigpoll.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "zigpoll.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.zigpoll.com/privacy-policy",
+  "terms_url": "https://www.zigpoll.com/terms-and-policies"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

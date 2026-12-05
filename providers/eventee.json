@@ -45,6 +45,15 @@
    "pricing_url": "https://eventee.com/blog/best-conference-and-mobile-event-apps"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "eventee.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://eventee.com/legal"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

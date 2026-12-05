@@ -47,6 +47,15 @@
    "pricing_url": "https://incident.io/blog/incident-io-pricing-breakdown"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "incident.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://incident.io/legal/privacy",
+  "terms_url": "https://incident.io/legal/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

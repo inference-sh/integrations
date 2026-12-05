@@ -28,6 +28,15 @@
   "pricing_model": "tiered_placeholder",
   "pricing_url": "https://support.certifier.io/en/articles/12557447-pricing-billing-faq-s"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "certifier.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://certifier.io/privacy",
+  "terms_url": "https://certifier.io/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

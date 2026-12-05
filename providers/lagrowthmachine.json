@@ -47,6 +47,15 @@
    "pricing_url": "https://lagrowthmachine.com/integrations/api"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "lagrowthmachine.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://lagrowthmachine.com/privacy-policy/",
+  "terms_url": "https://lagrowthmachine.com/terms-of-service/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

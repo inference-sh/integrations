@@ -52,6 +52,15 @@
    "pricing_url": "https://a-leads.co/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "a-leads.co"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://a-leads.co/legal/terms-of-service/"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

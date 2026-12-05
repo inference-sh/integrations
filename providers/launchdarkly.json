@@ -29,6 +29,15 @@
   "pricing_model": "usage",
   "pricing_url": "https://launchdarkly.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "launchdarkly.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://launchdarkly.com/policies/privacy/",
+  "terms_url": "https://launchdarkly.com/terms-of-service/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

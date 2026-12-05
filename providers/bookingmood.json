@@ -51,6 +51,15 @@
    "pricing_url": "https://www.bookingmood.com/en-US/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bookingmood.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.bookingmood.com/en-US/privacy",
+  "terms_url": null
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

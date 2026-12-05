@@ -29,6 +29,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.laposta.nl/en/pricing/subscription"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "laposta.nl",
+   "laposta.org"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.laposta.nl/en/privacy-statement",
+  "terms_url": "https://www.laposta.nl/en/terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

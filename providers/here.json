@@ -28,6 +28,16 @@
   "pricing_model": "per_request",
   "pricing_url": "https://docs.here.com/here-kb/docs/how-is-billing-for-a-developer-here-platform-account"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "here.com",
+   "hereapi.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.here.com:443/en-gb/privacy",
+  "terms_url": "https://www.here.com:443/en-gb/terms/here-end-user-terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

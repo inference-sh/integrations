@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://docs.short.io/articles/pricing/shortio-pricing-plans-limits-how-to-keep-costs-down"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "short.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://short.io/privacy",
+  "terms_url": "https://short.io/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

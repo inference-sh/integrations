@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://help.aimlapi.com/article/22-managing-your-subscription"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "aimlapi.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://aimlapi.com/privacy-policy",
+  "terms_url": "https://aimlapi.com/terms-and-conditions"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

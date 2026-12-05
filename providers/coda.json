@@ -28,6 +28,15 @@
   "pricing_model": "seat",
   "pricing_url": "https://help.coda.io/hc/en-us/articles/39555725230989-Billing-and-pricing-basics"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "coda.io"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": "https://coda.io/trust/defaulteula"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

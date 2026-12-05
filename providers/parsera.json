@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://parsera.org"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "parsera.org"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://parsera.org/privacy-policy",
+  "terms_url": "https://parsera.org/terms-of-use"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

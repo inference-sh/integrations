@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://care.api.bible/article/378-comparing-api-bible-plans"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "api.bible"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://api.bible/terms-and-conditions"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

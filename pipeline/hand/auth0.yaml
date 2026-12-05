@@ -1,0 +1,16 @@
+# auth0: hand-written auth: block (pipeline/hand/auth0.go.txt is the same row as Go). See the record's notes.
+kind: oauth2
+flow: client_credentials
+hosts:
+- .auth0.com
+omit_scope_param: true
+token_endpoint: https://{{domain}}/oauth/token
+client_auth: body
+token_params:
+  client_credentials:
+    audience: https://{{domain}}/api/v2/
+app_keys:
+- name: domain
+  label: Tenant domain
+  placeholder: acme.us.auth0.com
+vars_hook: app_fields

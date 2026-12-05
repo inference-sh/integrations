@@ -55,6 +55,15 @@
    "pricing_url": "https://developers.trustpilot.com/api-module-overview"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "trustpilot.com"
+  ],
+  "found_by": "search",
+  "privacy_url": "https://corporate.trustpilot.com/legal/for-businesses/privacy-policy/jun-2026",
+  "terms_url": "https://partners.trustpilot.com/Home/Terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

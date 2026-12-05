@@ -29,6 +29,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://arcmira.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "arcmira.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://arcmira.com/privacy",
+  "terms_url": "https://arcmira.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

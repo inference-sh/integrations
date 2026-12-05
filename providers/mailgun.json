@@ -29,6 +29,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.mailgun.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "mailgun.com",
+   "mailgun.net"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.mailgun.com/legal/privacy-policy/",
+  "terms_url": "https://www.mailgun.com/legal/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

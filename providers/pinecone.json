@@ -29,6 +29,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.pinecone.io/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "pinecone.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.pinecone.io/privacy/",
+  "terms_url": "https://www.pinecone.io/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

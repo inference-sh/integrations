@@ -48,6 +48,16 @@
    "pricing_url": "https://segment.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "segment.com",
+   "segmentapis.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

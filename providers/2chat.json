@@ -52,6 +52,16 @@
    "unverified": "api_access=plan_gated billed_party=connected_account"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "2chat.io",
+   "2chat.co"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://2chat.co/legal/privacy-policy",
+  "terms_url": "https://2chat.co/legal/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

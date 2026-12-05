@@ -54,6 +54,16 @@
    "pricing_url": "https://www.apilio.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "apilio.com",
+   "getpostman.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.apilio.com/privacy",
+  "terms_url": "https://www.apilio.com/terms"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

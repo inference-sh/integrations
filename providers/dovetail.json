@@ -48,6 +48,15 @@
    "pricing_url": "https://dovetail.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "dovetail.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://dovetail.com/privacy/event-release/",
+  "terms_url": "https://dovetail.com/legal/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

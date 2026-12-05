@@ -28,6 +28,15 @@
   "pricing_model": "free",
   "pricing_url": "https://www.census.gov/data/developers/guidance/api-user-guide.API_Key.html"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "census.gov"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.census.gov/about/policies/privacy.html",
+  "terms_url": "https://www.census.gov/data/developers/about/terms-of-service.html"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

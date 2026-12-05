@@ -47,6 +47,15 @@
    "pricing_url": "https://usebasin.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "usebasin.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://usebasin.com/privacy",
+  "terms_url": "https://usebasin.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

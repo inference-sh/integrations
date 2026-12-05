@@ -29,6 +29,15 @@
   "pricing_model": "seat",
   "pricing_url": "https://everhour.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "everhour.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://everhour.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

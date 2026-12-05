@@ -47,6 +47,15 @@
    "pricing_url": "https://corp.evenium.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "evenium.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://evenium.com/legal/privacy-policy-en.html",
+  "terms_url": "https://static.evenium.com/evenium-net/tos/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

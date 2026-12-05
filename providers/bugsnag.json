@@ -28,6 +28,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://docs.bugsnag.com/product/plans-and-billing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bugsnag.com",
+   "smartbear.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://smartbear.com/privacy/",
+  "terms_url": "https://smartbear.com/terms-of-use/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

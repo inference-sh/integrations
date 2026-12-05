@@ -40,6 +40,15 @@
    "pricing_url": "https://developer.ebay.com/signin?tab=register"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ebay.com"
+  ],
+  "found_by": "search",
+  "privacy_url": "https://playbook.ebay.com/privacy-policy",
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",

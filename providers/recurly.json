@@ -51,6 +51,15 @@
    "pricing_url": "https://recurly.com/faqs"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "recurly.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://recurly.com/legal/privacy/",
+  "terms_url": "https://recurly.com/legal/terms/rsm/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

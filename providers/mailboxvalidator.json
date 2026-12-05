@@ -28,6 +28,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.mailboxvalidator.com/plans"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "mailboxvalidator.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.mailboxvalidator.com/privacy-policy",
+  "terms_url": "https://www.mailboxvalidator.com/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

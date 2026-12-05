@@ -30,6 +30,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.hookdeck.com/outpost/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "hookdeck.com",
+   "hkdk.events"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://hookdeck.com/privacy",
+  "terms_url": "https://hookdeck.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

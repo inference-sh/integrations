@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.lusha.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "lusha.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.lusha.com/privacy/community/",
+  "terms_url": "https://www.lusha.com/legal/terms_and_conditions-2/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

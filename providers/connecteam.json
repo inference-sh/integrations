@@ -49,6 +49,15 @@
    "pricing_url": "https://connecteam.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "connecteam.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://connecteam.com/privacy/",
+  "terms_url": "https://connecteam.com/ai-terms/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

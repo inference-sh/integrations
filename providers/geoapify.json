@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.geoapify.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "geoapify.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.geoapify.com/privacy-policy/",
+  "terms_url": "https://www.geoapify.com/terms-and-conditions/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

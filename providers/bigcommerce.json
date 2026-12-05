@@ -59,6 +59,15 @@
    "pricing_url": "https://www.bigcommerce.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bigcommerce.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

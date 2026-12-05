@@ -49,6 +49,16 @@
    "pricing_url": "https://www.boxhero.io/resources/integration"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "boxhero.io",
+   "boxhero-app.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.boxhero.io/privacy",
+  "terms_url": "https://www.boxhero.io/tos"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

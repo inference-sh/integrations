@@ -48,6 +48,15 @@
    "pricing_url": "https://breezy.hr/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "breezy.hr"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://breezy.hr/privacy",
+  "terms_url": "https://breezy.hr/policies/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

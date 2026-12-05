@@ -57,6 +57,15 @@
    "pricing_url": "https://help.demio.com/en/articles/4544025-api-limitations"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "demio.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": "https://www.demio.com/terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

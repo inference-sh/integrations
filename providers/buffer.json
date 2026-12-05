@@ -29,6 +29,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "buffer.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://buffer.com/social-media-terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

@@ -26,6 +26,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://adrapid.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "adrapid.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": "https://adrapid.com/terms"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

@@ -36,6 +36,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.docupilot.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "docupilot.com",
+   "docupilot.app"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.docupilot.com/privacy-policy",
+  "terms_url": "https://www.docupilot.com/terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

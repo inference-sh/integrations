@@ -1,0 +1,73 @@
+# meta: hand-written auth: block (pipeline/hand/meta.go.txt is the same row as Go). See the record's notes.
+kind: oauth2
+flow: authorization_code
+hosts:
+- graph.facebook.com
+- graph.instagram.com
+authorization_endpoint: https://www.facebook.com/v26.0/dialog/oauth
+scopes:
+- public_profile
+- email
+scope_separator: ','
+required_scopes:
+- public_profile
+token_endpoint: https://graph.facebook.com/v26.0/oauth/access_token
+client_auth: body
+token_params:
+  fb_exchange_token:
+    fb_exchange_token: '{{token.access_token}}'
+exchange_grant: fb_exchange_token
+userinfo_url: https://graph.facebook.com/v26.0/me?fields=id,name,email
+identifier: '{{user.email|user.name}}'
+name: '{{user.name}}'
+account_id: '{{user.id}}'
+capabilities:
+- key: meta.pages
+  scopes:
+  - pages_show_list
+  - pages_read_engagement
+  - pages_read_user_content
+  display_name: Read Pages
+  description: List the Pages you manage and read their posts, comments and engagement.
+- key: meta.pages.publish
+  scopes:
+  - pages_show_list
+  - pages_manage_posts
+  - pages_manage_engagement
+  satisfies:
+  - meta.pages
+  display_name: Publish to Pages
+  description: Create, edit and delete Page posts; reply to and moderate comments.
+- key: meta.instagram
+  scopes:
+  - pages_show_list
+  - instagram_basic
+  - instagram_manage_insights
+  display_name: Read Instagram
+  description: Read your Instagram professional accounts' media, profile and insights.
+- key: meta.instagram.publish
+  scopes:
+  - instagram_content_publish
+  - instagram_manage_comments
+  satisfies:
+  - meta.instagram
+  display_name: Publish to Instagram
+  description: Publish media and manage comments on your Instagram professional accounts.
+- key: meta.ads
+  scopes:
+  - ads_read
+  display_name: Read Ads
+  description: Read ad accounts, campaigns and their insights.
+- key: meta.ads.manage
+  scopes:
+  - ads_management
+  satisfies:
+  - meta.ads
+  display_name: Manage Ads
+  description: Create and change campaigns, ad sets and ads.
+- key: meta.whatsapp
+  scopes:
+  - whatsapp_business_management
+  - whatsapp_business_messaging
+  display_name: WhatsApp Business
+  description: Manage WhatsApp Business accounts and send messages.

@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://wiza.co/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "wiza.co"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://wiza.co/privacy",
+  "terms_url": "https://wiza.co/tos"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

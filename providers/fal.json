@@ -29,6 +29,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://fal.ai/docs/documentation/model-apis/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "fal.ai",
+   "fal.run"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://fal.ai/legal/privacy-policy",
+  "terms_url": "https://fal.ai/legal/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

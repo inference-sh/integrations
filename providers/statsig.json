@@ -48,6 +48,16 @@
    "pricing_url": "https://www.statsig.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "statsig.com",
+   "statsigapi.net"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://statsig.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

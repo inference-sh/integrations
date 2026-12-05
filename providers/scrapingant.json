@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://scrapingant.com/scraperapi-alternative"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "scrapingant.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://scrapingant.com/legal/privacy-policy",
+  "terms_url": "https://scrapingant.com/legal/terms-of-use"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

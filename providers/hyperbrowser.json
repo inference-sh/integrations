@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://tech.hyperbrowser.ai/hyperbrowser-vs-browserbase-2026"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "hyperbrowser.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.hyperbrowser.ai/privacy-policy",
+  "terms_url": "https://www.hyperbrowser.ai/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

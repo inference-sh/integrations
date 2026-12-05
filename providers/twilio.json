@@ -47,6 +47,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.twilio.com/en-us/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "twilio.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.twilio.com/en-us/legal/privacy",
+  "terms_url": "https://www.twilio.com/en-us/legal/tos"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

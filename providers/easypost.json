@@ -29,6 +29,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://support.easypost.com/hc/en-us/articles/360042414212-Billing-Payments"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "easypost.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

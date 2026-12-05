@@ -50,6 +50,15 @@
    "pricing_url": "https://www.gitbook.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "gitbook.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://gitbook.com/docs/policies/privacy-and-security/statement",
+  "terms_url": "https://gitbook.com/docs/policies/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

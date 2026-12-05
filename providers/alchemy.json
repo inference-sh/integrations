@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.alchemy.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "alchemy.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": "https://www.alchemy.com/terms-conditions/arc-credit-program-terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

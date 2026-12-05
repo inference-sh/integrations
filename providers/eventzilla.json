@@ -49,6 +49,16 @@
    "pricing_url": "https://www.eventzilla.net/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "eventzilla.net",
+   "eventzillaapi.net"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.eventzilla.net/privacy/",
+  "terms_url": "https://www.eventzilla.net/terms-conditions/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

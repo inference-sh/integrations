@@ -13,9 +13,18 @@
   "pricing_model": "subscription",
   "pricing_url": "https://auth0.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "auth0.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://auth0.com/your-privacy-choices",
+  "terms_url": "https://auth0.com/legal"
+ },
  "confidence": "high",
  "decision": "client_credentials",
- "hand_row": "pipeline/hand/auth0.go.txt",
+ "hand_row": "pipeline/hand/auth0.yaml",
  "key": "auth0",
  "name": "Auth0",
  "notes": "Hand row 2026-12-04: client credentials with audience https://{domain}/api/v2/.",

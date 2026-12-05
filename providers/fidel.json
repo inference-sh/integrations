@@ -51,6 +51,16 @@
    "pricing_url": "https://www.fidelapi.com/faq"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "fidelapi.com",
+   "fidel.uk"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://fidelapi.com/legal/privacy",
+  "terms_url": "https://fidelapi.com/legal/merchant-terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

@@ -30,6 +30,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://newrelic.com/info/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "newrelic.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://newrelic.com/termsandconditions/privacy",
+  "terms_url": "https://newrelic.com/termsandconditions/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
