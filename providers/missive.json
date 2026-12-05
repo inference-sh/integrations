@@ -47,6 +47,15 @@
    "pricing_url": "https://missiveapp.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "missiveapp.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://missiveapp.com/privacy",
+  "terms_url": "https://missiveapp.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

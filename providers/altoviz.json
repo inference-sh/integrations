@@ -48,6 +48,15 @@
    "pricing_url": "https://developer.altoviz.com"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "altoviz.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

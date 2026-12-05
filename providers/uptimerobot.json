@@ -30,6 +30,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://uptimerobot.com/api"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "uptimerobot.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://uptimerobot.com/privacy/",
+  "terms_url": "https://uptimerobot.com/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

@@ -41,6 +41,19 @@
    "pricing_url": "https://www.bluebeam.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bluebeam.com",
+   "bluebeamstudio.de",
+   "bluebeamstudio.com.au",
+   "bluebeamstudio.co.uk",
+   "bluebeamstudio.se"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.bluebeam.com/legal/privacy-policy/",
+  "terms_url": "https://www.bluebeam.com/legal/terms-of-use/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",

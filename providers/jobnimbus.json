@@ -51,6 +51,16 @@
    "pricing_url": "https://www.jobnimbus.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "jobnimbus.com",
+   "getpostman.com"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

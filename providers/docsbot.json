@@ -29,6 +29,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://docsbot.ai/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "docsbot.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://docsbot.ai/legal/privacy-policy",
+  "terms_url": "https://docsbot.ai/ai-terms-glossary"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

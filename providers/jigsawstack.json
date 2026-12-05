@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://jigsawstack.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "jigsawstack.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://jigsawstack.com/legal/privacy",
+  "terms_url": "https://jigsawstack.com/legal/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

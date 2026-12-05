@@ -49,6 +49,15 @@
    "pricing_url": "https://flodesk.com/ai-information"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "flodesk.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://flodesk.com/legal/privacy-policy",
+  "terms_url": "https://flodesk.com/legal/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

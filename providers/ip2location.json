@@ -30,6 +30,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.ip2location.io/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ip2location.io",
+   "ip2whois.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.ip2location.io/privacy-policy",
+  "terms_url": "https://www.ip2location.io/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

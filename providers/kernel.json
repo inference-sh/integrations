@@ -51,6 +51,16 @@
    "pricing_url": "https://kernel.sh/docs/info/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "kernel.sh",
+   "onkernel.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.kernel.sh/docs/privacy",
+  "terms_url": "https://www.kernel.sh/docs/tos"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

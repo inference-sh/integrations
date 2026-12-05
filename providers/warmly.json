@@ -35,6 +35,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://help.warmly.ai/articles/4646691220-warmly-technical-documentation-mcp-server"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "warmly.ai",
+   "getwarmly.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.warmly.ai/p/privacy-policy",
+  "terms_url": "https://www.warmly.ai/p/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

@@ -55,6 +55,15 @@
    "pricing_url": "https://www.thinkific.com/ai-info-page"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "thinkific.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.thinkific.com/privacy-policy/",
+  "terms_url": "https://www.thinkific.com/terms-of-service/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

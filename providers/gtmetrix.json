@@ -29,6 +29,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://gtmetrix.com/blog/important-changes-to-gtmetrix"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "gtmetrix.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://gtmetrix.com/privacy-policy.html",
+  "terms_url": "https://gtmetrix.com/terms-of-service.html"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

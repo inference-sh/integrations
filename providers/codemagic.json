@@ -28,6 +28,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://docs.codemagic.io/billing/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "codemagic.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://codemagic.io/privacy-policy/",
+  "terms_url": "https://codemagic.io/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

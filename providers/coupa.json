@@ -42,6 +42,16 @@
    "pricing_url": null
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "coupa.com",
+   "coupahost.com"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "client_credentials",

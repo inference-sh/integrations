@@ -50,6 +50,15 @@
    "pricing_url": "https://gumroad.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "gumroad.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://gumroad.com/privacy",
+  "terms_url": "https://gumroad.com/terms"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

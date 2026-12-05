@@ -28,6 +28,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://datagma.com/en/api"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "datagma.com",
+   "datagma.net"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://datagma.com/en/privacy-policy",
+  "terms_url": "https://datagma.com/en/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

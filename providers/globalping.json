@@ -29,6 +29,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://blog.globalping.io/globalping-dashboard-adopt-probes-earn-credits"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "globalping.io"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://globalping.io/terms/privacy-policy",
+  "terms_url": "https://globalping.io/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

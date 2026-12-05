@@ -51,6 +51,15 @@
    "pricing_url": "https://refiner.io/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "refiner.io"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://refiner.io/legal/privacy-policy/",
+  "terms_url": "https://refiner.io/legal/terms-of-service/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

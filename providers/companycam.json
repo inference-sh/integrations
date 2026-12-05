@@ -29,6 +29,15 @@
   "pricing_model": "seat",
   "pricing_url": "https://help.companycam.com/en/articles/14477655-companycam-plans-explained"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "companycam.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://companycam.com/privacy-notice",
+  "terms_url": "https://companycam.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

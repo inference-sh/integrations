@@ -35,6 +35,15 @@
   "pricing_model": "seat",
   "pricing_url": "https://nocodb.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "nocodb.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://nocodb.com/docs/legal/privacy",
+  "terms_url": "https://nocodb.com/docs/legal/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

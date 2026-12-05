@@ -49,6 +49,15 @@
    "pricing_url": "https://manychat.com/blog/manychat-pricing-explained"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "manychat.com"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

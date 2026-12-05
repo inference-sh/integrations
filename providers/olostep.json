@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.olostep.com"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "olostep.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.olostep.com/privacy-policy",
+  "terms_url": "https://www.olostep.com/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

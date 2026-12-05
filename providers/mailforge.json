@@ -28,6 +28,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.mailforge.ai/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "mailforge.ai",
+   "salesforge.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.mailforge.ai/privacy",
+  "terms_url": "https://www.mailforge.ai/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

@@ -57,6 +57,16 @@
    "pricing_url": "https://www.algolia.com/pricing?ref=ghost.mskog.com"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "algolia.com",
+   "algolia.net"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.algolia.com/policies/privacy",
+  "terms_url": "https://www.algolia.com/policies/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

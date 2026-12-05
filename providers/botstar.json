@@ -50,6 +50,15 @@
    "pricing_url": "https://botstar.com"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "botstar.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://botstar.com/privacy-policy/index.html",
+  "terms_url": "https://botstar.com/terms-of-service/index.html"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

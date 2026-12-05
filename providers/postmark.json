@@ -35,6 +35,15 @@
   "pricing_model": "tiered_placeholder",
   "pricing_url": "https://postmarkapp.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "postmarkapp.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://postmarkapp.com/eu-privacy",
+  "terms_url": "https://postmarkapp.com/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

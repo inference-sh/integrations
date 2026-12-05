@@ -31,6 +31,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://scrape.do/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "scrape.do"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://scrape.do/privacy-policy/",
+  "terms_url": "https://scrape.do/terms-of-use/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

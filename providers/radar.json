@@ -47,6 +47,16 @@
    "pricing_url": "https://www.radar.io/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "radar.com",
+   "radar.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://radar.com/privacy",
+  "terms_url": "https://radar.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

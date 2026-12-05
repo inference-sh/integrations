@@ -50,6 +50,16 @@
    "pricing_url": "https://docs.helpscout.com/article/1140-mailbox-api"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "helpscout.com",
+   "helpscout.net"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.helpscout.com/company/legal/privacy/",
+  "terms_url": "https://www.helpscout.com/company/legal/terms-of-service/"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

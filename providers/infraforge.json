@@ -28,6 +28,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.infraforge.ai/comparison/mailscale-vs-infraforge"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "infraforge.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.infraforge.ai/privacy",
+  "terms_url": "https://www.infraforge.ai/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

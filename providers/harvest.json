@@ -37,6 +37,16 @@
   "pricing_model": "seat",
   "pricing_url": "https://www.getharvest.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "getharvest.com",
+   "harvestapp.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.getharvest.com/privacy-policy",
+  "terms_url": "https://www.getharvest.com/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "oauth",

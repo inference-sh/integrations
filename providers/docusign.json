@@ -20,6 +20,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.docusign.com/blog/docusign-plans-and-pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "docusign.com",
+   "docusign.net"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.docusign.com/privacy",
+  "terms_url": "https://www.docusign.com/legal/terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",

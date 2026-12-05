@@ -28,6 +28,15 @@
   "pricing_model": "free",
   "pricing_url": "https://help.pexels.com/hc/en-us/articles/47677890260761-Is-the-Pexels-API-free-to-use"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "pexels.com"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

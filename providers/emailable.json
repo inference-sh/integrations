@@ -29,6 +29,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://emailable.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "emailable.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://emailable.com/privacy-policy/",
+  "terms_url": "https://emailable.com/terms-of-service/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

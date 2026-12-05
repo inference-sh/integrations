@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://emailoctopus.com/the-facts"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "emailoctopus.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://emailoctopus.com/legal/privacy",
+  "terms_url": "https://emailoctopus.com/legal/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

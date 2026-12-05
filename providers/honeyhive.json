@@ -30,6 +30,15 @@
   "pricing_model": "unknown",
   "pricing_url": "https://www.honeyhive.ai/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "honeyhive.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.honeyhive.ai/legal/privacy-policy",
+  "terms_url": "https://www.honeyhive.ai/legal/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

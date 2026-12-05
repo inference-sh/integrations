@@ -49,6 +49,16 @@
    "pricing_url": "https://e2b.dev/pricing.md"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "e2b.dev",
+   "e2b.app"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://e2b.dev/privacy",
+  "terms_url": "https://e2b.dev/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

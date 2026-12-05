@@ -26,3 +26,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m py_compile pipeline/*.py
+      - run: pip install pyyaml
+      # catalogue.yaml is what pipeline/catalogue.py writes from providers/.
+      - run: |
+          python3 pipeline/catalogue.py providers /tmp/catalogue.yaml > /dev/null
+          diff -u catalogue.yaml /tmp/catalogue.yaml

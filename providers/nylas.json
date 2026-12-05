@@ -49,6 +49,15 @@
    "pricing_url": "https://www.nylas.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "nylas.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.nylas.com/privacy-policy/",
+  "terms_url": "https://www.nylas.com/legal/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

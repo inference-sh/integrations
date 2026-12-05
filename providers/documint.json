@@ -49,6 +49,15 @@
    "pricing_url": "https://documint.me/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "documint.me"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://documint.me/privacy-policy",
+  "terms_url": "https://documint.me/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

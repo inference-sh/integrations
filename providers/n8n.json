@@ -49,6 +49,16 @@
    "pricing_url": "https://n8n.io/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "n8n.io",
+   "n8n.cloud"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://n8n.io/legal/privacy/",
+  "terms_url": "https://n8n.io/legal/"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

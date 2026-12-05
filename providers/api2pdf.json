@@ -29,6 +29,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.api2pdf.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "api2pdf.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.api2pdf.com/privacy-policy",
+  "terms_url": "https://www.api2pdf.com/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

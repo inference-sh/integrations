@@ -47,6 +47,15 @@
    "pricing_url": "https://www.retellai.com"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "retellai.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.retellai.com/legal/privacy-policy",
+  "terms_url": "https://www.retellai.com/legal/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

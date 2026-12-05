@@ -28,6 +28,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://dev.hume.ai/audio-decisions/docs/billing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "hume.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.hume.ai/privacy-policy",
+  "terms_url": "https://www.hume.ai/terms-of-use"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

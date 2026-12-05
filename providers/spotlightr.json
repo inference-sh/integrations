@@ -48,6 +48,15 @@
    "pricing_url": "https://spotlightr.com/best-white-label-video-hosting-platform"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "spotlightr.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://spotlightr.com/privacy/",
+  "terms_url": "https://spotlightr.com/terms/"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

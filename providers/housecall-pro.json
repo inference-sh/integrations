@@ -48,6 +48,15 @@
    "pricing_url": "https://www.housecallpro.com/llm-info"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "housecallpro.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.housecallpro.com/privacy/",
+  "terms_url": "https://www.housecallpro.com/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

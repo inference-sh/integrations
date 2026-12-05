@@ -29,6 +29,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://bitly.com/blog/bitly-vs-the-qr-code-generator"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bitly.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://bitly.com/pages/privacy/",
+  "terms_url": "https://bitly.com/pages/terms-of-service/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",

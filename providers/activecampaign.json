@@ -35,6 +35,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.activecampaign.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "activecampaign.com",
+   "api-us1.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.activecampaign.com/legal/privacy-policy",
+  "terms_url": "https://www.activecampaign.com/legal"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

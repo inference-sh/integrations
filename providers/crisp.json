@@ -46,6 +46,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://crisp.chat/en/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "crisp.chat"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://crisp.chat/en/privacy/",
+  "terms_url": "https://crisp.chat/en/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

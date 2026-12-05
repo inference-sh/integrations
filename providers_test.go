@@ -104,3 +104,10 @@ func TestCommercial_values(t *testing.T) {
 		}
 	}
 }
+
+// catalogue.yaml is there and names entries.
+func TestCatalogue_present(t *testing.T) {
+	if !strings.Contains(string(Catalogue), "\n  auth:\n") {
+		t.Fatal("catalogue.yaml has no entries")
+	}
+}

@@ -36,6 +36,16 @@
   "pricing_model": "unknown",
   "pricing_url": "https://clickhouse.com/pricing.md"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "clickhouse.com",
+   "clickhouse.cloud"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://clickhouse.com/legal/privacy-policy",
+  "terms_url": "https://clickhouse.com/legal/clickhouse-general-terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

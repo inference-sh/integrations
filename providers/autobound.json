@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.autobound.ai/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "autobound.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.autobound.ai/privacy-policy",
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

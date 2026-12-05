@@ -54,6 +54,15 @@
    "pricing_url": "https://learn.hex.tech/docs/api-integrations/api/overview"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "hex.tech"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://learn.hex.tech/docs/legal/privacy",
+  "terms_url": "https://learn.hex.tech/docs/legal/terms-and-conditions"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

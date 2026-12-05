@@ -52,6 +52,15 @@
    "pricing_url": "https://www.dialmycalls.com/tutorials/pricing-options-video"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "dialmycalls.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.dialmycalls.com/privacypolicy",
+  "terms_url": "https://www.dialmycalls.com/termsofservice"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

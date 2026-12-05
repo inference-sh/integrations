@@ -31,6 +31,15 @@
   "pricing_model": "unknown",
   "pricing_url": "https://www.lever.co/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "lever.co"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://www.lever.co/legal/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

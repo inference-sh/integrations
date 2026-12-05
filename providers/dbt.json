@@ -60,6 +60,16 @@
    "pricing_url": "https://www.getdbt.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "getdbt.com",
+   "dbt.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://www.getdbt.com/terms-of-use"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

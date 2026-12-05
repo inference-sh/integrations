@@ -28,6 +28,16 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.cardly.net/business/signup"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "cardly.net",
+   "card.ly"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.cardly.net:443/privacy-policy",
+  "terms_url": "https://www.cardly.net:443/terms-conditions"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

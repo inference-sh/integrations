@@ -29,6 +29,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://goshippo.com/pricing/api"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "goshippo.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": "https://privacy.goshippo.com/policies?name=terms-of-use"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

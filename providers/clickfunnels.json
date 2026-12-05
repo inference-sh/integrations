@@ -55,6 +55,16 @@
    "pricing_url": "https://www.clickfunnels.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "clickfunnels.com",
+   "myclickfunnels.com"
+  ],
+  "found_by": "search",
+  "privacy_url": "https://www.clickfunnels.com/privacy-policy",
+  "terms_url": "https://www.clickfunnels.com/terms-5"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "oauth",

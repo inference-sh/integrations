@@ -6,7 +6,8 @@ on, whose data it holds and who pays for its calls.
 
 ```
 providers/<slug>.json   one record per vendor (618 on 2026-12-05)
-providers.go            Go package: embeds providers/, All(), Ready()
+catalogue.yaml          the ready records as inference.sh catalogue entries (pipeline/catalogue.py)
+providers.go            Go package: embeds providers/ (All(), Ready()) and catalogue.yaml (Catalogue)
 providers_test.go       the records' rules, run in CI and by the nightly
 pipeline/               research, validate, detect, discover, commercial, export
 state/detect.jsonl      last machine-check results, for drift
@@ -23,6 +24,7 @@ state/detect.jsonl      last machine-check results, for drift
 | `sources` | The vendor pages the facts come from; only the vendor's own domains |
 | `confidence` | `high` when live OAuth metadata matched; `low` when a fact could not be checked |
 | `commercial` | Whose data and who pays (below) |
+| `company` | The vendor's domains, and its terms and privacy pages |
 | `history`, `commercial_history` | Earlier values, kept when research changes a record |
 
 The full schema and the sourcing rules are `pipeline/BRIEF.md`; the
@@ -71,13 +73,19 @@ It needs the repo secret `INFERENCE_API_KEY`.
 
 ## Using the records
 
-Go: `import "github.com/inference-sh/integrations"`, then `integrations.Ready()`.
-Anything else: read `providers/*.json`.
+Go: `import "github.com/inference-sh/integrations"`, then `integrations.Ready()`,
+or `integrations.Catalogue` for the catalogue. Anything else: read
+`providers/*.json` or `catalogue.yaml`.
 
-`pipeline/export.py` writes ready records into inference.sh's API as provider
-rows and key bindings. Rows the generator can't express (Meta's token
-exchange, Auth0's audience) are hand-written in `pipeline/hand/` and named by
-the record's `hand_row`.
+`catalogue.yaml` holds each ready record as the `credentials:` entry of an
+inference.sh `inf.yml`, keyed by slug: the keys a person pastes (`secrets`),
+the company (`provider`: name, website, terms, privacy) and how the
+credential is used (`auth`: an api_key method with its hosts, or an oauth2
+method). inference.sh's API imports this module and seeds a platform
+provider from each entry whose slug it doesn't define, once; it never
+rewrites a provider from here. Rows the generator can't express (Meta's token
+exchange, Auth0's audience) are hand-written in `pipeline/hand/<slug>.yaml`
+and named by the record's `hand_row`.
 
 ## Attribution
 

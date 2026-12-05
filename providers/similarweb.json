@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://docs.similarweb.com/api-v5/guides/data-credits-calculations"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "similarweb.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://ir.similarweb.com/privacy-policy",
+  "terms_url": "https://www.similarweb.com/corp/legal/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

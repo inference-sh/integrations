@@ -59,6 +59,16 @@
    "pricing_url": "https://www.datadoghq.com/pricing/list"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "datadoghq.com",
+   "datadoghq.eu"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.datadoghq.com/privacy/",
+  "terms_url": "https://www.datadoghq.com/legal/terms/"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

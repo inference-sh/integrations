@@ -28,6 +28,15 @@
   "pricing_model": "tiered_placeholder",
   "pricing_url": "https://www.callrail.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "callrail.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.callrail.com/privacy",
+  "terms_url": "https://www.callrail.com/lp/voice-assist-giveaway-terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

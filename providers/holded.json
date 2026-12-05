@@ -47,6 +47,15 @@
    "pricing_url": "https://www.holded.com/en-us/developers/rate-limiting"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "holded.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.holded.com/privacy",
+  "terms_url": "https://www.holded.com/legal"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

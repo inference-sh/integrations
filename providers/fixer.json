@@ -28,6 +28,16 @@
   "pricing_model": "subscription",
   "pricing_url": "https://fixer.io/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "fixer.io",
+   "apilayer.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://fixer.io/privacy",
+  "terms_url": "https://fixer.io/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

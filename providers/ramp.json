@@ -42,6 +42,15 @@
    "pricing_url": "https://ramp.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ramp.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://ramp.com/data-privacy-opt-out",
+  "terms_url": "https://ramp.com/legal/customer-terms/platform-agreement/platform-agreement"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "client_credentials",

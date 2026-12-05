@@ -56,6 +56,15 @@
    "pricing_url": "https://woocommerce.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "woocommerce.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://woocommerce.com/document/marketplace-privacy/",
+  "terms_url": "https://woocommerce.com/document/additional-terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

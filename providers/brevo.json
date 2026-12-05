@@ -30,6 +30,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://www.brevo.com/products/transactional-email"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "brevo.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.brevo.com/legal/privacypolicy/",
+  "terms_url": "https://www.brevo.com/legal/termsofuse/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

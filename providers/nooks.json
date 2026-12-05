@@ -48,6 +48,16 @@
    "pricing_url": "https://www.nooks.in/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "nooks.ai",
+   "nooks.in"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.nooks.ai/privacy-policy",
+  "terms_url": "https://www.nooks.ai/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

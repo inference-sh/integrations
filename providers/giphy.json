@@ -28,6 +28,15 @@
   "pricing_model": "unknown",
   "pricing_url": "https://support.giphy.com/hc/en-us/articles/10389869671322-Is-there-a-fee-for-using-GIPHY-s-API"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "giphy.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://giphy.com/explore/legal"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

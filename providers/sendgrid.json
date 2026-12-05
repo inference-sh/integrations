@@ -29,6 +29,16 @@
   "pricing_model": "tier",
   "pricing_url": "https://sendgrid.com/en-us/solutions/add-ons/additional-dedicated-ip-address"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "sendgrid.com",
+   "twilio.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.twilio.com/en-us/legal/privacy",
+  "terms_url": "https://www.twilio.com/en-us/legal/tos"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

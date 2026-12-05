@@ -30,6 +30,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.firecrawl.dev/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "firecrawl.dev"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.firecrawl.dev/privacy-policy",
+  "terms_url": "https://www.firecrawl.dev/terms-of-service"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

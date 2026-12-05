@@ -28,6 +28,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.eagle-doc.com/en/products/document-ai"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "eagle-doc.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.eagle-doc.com/en/dataprivacy-web/",
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

@@ -50,6 +50,15 @@
    "pricing_url": "https://www.shipday.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "shipday.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.shipday.com:443/privacy",
+  "terms_url": "https://www.shipday.com:443/terms"
+ },
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",

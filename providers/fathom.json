@@ -53,6 +53,16 @@
    "pricing_url": "https://fathom.ai/pricing?plan=individuals"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "fathom.video",
+   "fathom.ai"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.fathom.ai/privacy",
+  "terms_url": "https://www.fathom.ai/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

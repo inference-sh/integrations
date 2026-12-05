@@ -36,6 +36,16 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.snowflake.com/en/pricing-options"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "snowflake.com",
+   "snowflakecomputing.com"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

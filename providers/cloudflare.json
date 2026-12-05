@@ -29,6 +29,15 @@
   "pricing_model": "free",
   "pricing_url": "https://www.cloudflare.com/plans"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "cloudflare.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.cloudflare.com/privacypolicy/",
+  "terms_url": "https://www.cloudflare.com/website-terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

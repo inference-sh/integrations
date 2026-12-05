@@ -52,6 +52,15 @@
    "unverified": "api_access=plan_gated billed_party=connected_account"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "dixa.io"
+  ],
+  "found_by": null,
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

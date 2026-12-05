@@ -37,6 +37,16 @@
    "pricing_url": "https://tastytrade.com"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "tastytrade.com",
+   "tastyworks.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://tastytrade.com/privacy-policy",
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",

@@ -28,6 +28,15 @@
   "pricing_model": "free",
   "pricing_url": "https://www.bart.gov/about/developers"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "bart.gov"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.bart.gov/siteinfo/privacy",
+  "terms_url": "https://suppliers.bart.gov/psc/BRFPV91/?cmd=login&errorPg=ckreq&languageCd=ENG"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

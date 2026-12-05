@@ -29,6 +29,15 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.runpod.io/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "runpod.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.runpod.io/legal/privacy-policy",
+  "terms_url": "https://www.runpod.io/legal/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

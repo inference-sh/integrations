@@ -29,6 +29,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://lokalise.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "lokalise.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://lokalise.com/privacy-policy/",
+  "terms_url": "https://lokalise.com/dev-hub-terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

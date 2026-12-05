@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://collegefootballdata.com/api-tiers"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "collegefootballdata.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": null,
+  "terms_url": "https://collegefootballdata.com/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

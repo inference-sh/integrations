@@ -68,6 +68,13 @@ jobs:
         run: |
           python3 pipeline/commercial.py providers commercial.jsonl --workers 8 --only "$(jq -r '[.[].key] | join(",")' queue.json)"
           python3 pipeline/commercial.py --merge commercial.jsonl providers
+      - name: Company facts for new and changed records
+        # Domains, terms and privacy pages on the vendor's own domain (no model).
+        run: python3 pipeline/company.py providers --only "$(jq -r '[.[].key] | join(",")' queue.json)"
+      - name: Catalogue
+        run: |
+          pip install pyyaml
+          python3 pipeline/catalogue.py providers catalogue.yaml
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version-file: go.mod
@@ -76,10 +83,10 @@ jobs:
       - name: Propose
         run: |
           cat report.md >> "$GITHUB_STEP_SUMMARY"
-          git diff --quiet -- providers state && { echo "nothing changed"; exit 0; }
+          git diff --quiet -- providers state catalogue.yaml && { echo "nothing changed"; exit 0; }
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          git add providers state
+          git add providers state catalogue.yaml
           git commit -q -m "nightly ${{ github.run_id }}: $(git diff --cached --name-only -- providers | wc -l) records" -F report.md
           git push -f origin HEAD:refs/heads/nightly/${{ github.run_id }}
           echo "branch: nightly/${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"

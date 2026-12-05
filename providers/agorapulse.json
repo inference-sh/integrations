@@ -47,6 +47,15 @@
    "pricing_url": "https://www.agorapulse.com/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "agorapulse.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.agorapulse.com/privacy-policy/",
+  "terms_url": "https://www.agorapulse.com/terms-of-service/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

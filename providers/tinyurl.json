@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://tinyurl.com/blog/finding-the-best-url-shortener-for-podcasts"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "tinyurl.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

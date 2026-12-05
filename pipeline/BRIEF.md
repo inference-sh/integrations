@@ -87,3 +87,8 @@ Some batch items carry "hints": pointers from integrations.sh (MIT-licensed open
 - api_access: free | free_tier | paid_only | plan_gated | unknown (what calling it costs)
 - billed_party: key_or_app_owner | connected_account | none | unknown (whom the charges land on)
 - pricing_model, free_tier, price_note, pricing_url (vendor's own page), confidence
+
+## Company facts (record.company, filled by company.py; no model)
+- domains: registrable domains of the website, API hosts and docs (shared hosting suffixes left out)
+- terms_url, privacy_url: links on the vendor's own domain, read off its home page (or /legal, or a
+  search restricted to its domain), kept only if they answer 200 there; help-centre articles are not policies

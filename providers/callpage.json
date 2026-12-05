@@ -50,6 +50,15 @@
    "pricing_url": "https://www.callpage.io/pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "callpage.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.callpage.io/privacy-policy",
+  "terms_url": "https://www.callpage.io/terms-of-service"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

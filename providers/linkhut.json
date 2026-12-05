@@ -48,6 +48,16 @@
    "pricing_url": null
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ln.ht",
+   "linkhut.org"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://ln.ht/privacy",
+  "terms_url": "https://ln.ht/legal"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

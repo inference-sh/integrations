@@ -49,6 +49,15 @@
    "pricing_url": "https://reply.io/agency-pricing"
   }
  ],
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "reply.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://reply.io/privacy-policy/",
+  "terms_url": "https://reply.io/terms-of-service/"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

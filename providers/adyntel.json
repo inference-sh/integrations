@@ -35,6 +35,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://www.adyntel.com/advertiser-database"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "adyntel.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.adyntel.com/privacy/",
+  "terms_url": "https://www.adyntel.com/terms/"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

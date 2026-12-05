@@ -44,6 +44,17 @@
   "pricing_model": "per_unit",
   "pricing_url": "https://www.braintreepayments.com/braintree-pricing?locale=us"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "braintreepayments.com",
+   "braintree-api.com",
+   "paypal.com"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

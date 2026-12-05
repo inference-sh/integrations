@@ -36,6 +36,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://linklyhq.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "linklyhq.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://linklyhq.com/support/privacy",
+  "terms_url": "https://linklyhq.com/support/terms"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

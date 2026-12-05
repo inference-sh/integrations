@@ -29,6 +29,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://developers.gamma.app/get-started/access-and-pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "gamma.app"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": null
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",

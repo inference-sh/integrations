@@ -28,6 +28,15 @@
   "pricing_model": "credits",
   "pricing_url": "https://ngrok.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "ngrok.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://ngrok.com/privacy-preferences",
+  "terms_url": "https://ngrok.com/tos"
+ },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",

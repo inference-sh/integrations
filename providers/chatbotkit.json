@@ -28,6 +28,15 @@
   "pricing_model": "subscription",
   "pricing_url": "https://chatbotkit.com/pricing"
  },
+ "company": {
+  "checked_at": "2026-12-05",
+  "domains": [
+   "chatbotkit.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://chatbotkit.com/legal/privacy",
+  "terms_url": "https://chatbotkit.com/legal/terms"
+ },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
