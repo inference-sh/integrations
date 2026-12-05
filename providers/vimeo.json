@@ -1,0 +1,169 @@
+{
+ "api_hosts": [
+  "api.vimeo.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "VIMEO_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developer.vimeo.com/apps (app > Authentication > Generate Access Token)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "The Vimeo API is available to all Vimeo plans and users and does not require payment to access. However, some features require a paid account.",
+  "api_access_url": "https://help.vimeo.com/hc/en-us/articles/12427702473105-API-technical-and-developer-prerequisites",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Your end user's Vimeo membership level determines how many API requests they can make from your app per minute.",
+  "billed_party_url": "https://developer.vimeo.com/guidelines/rate-limiting",
+  "changed": [
+   "api_access: plan_gated -> free because the help page says the API is available to all Vimeo plans and does not require payment; only some features and higher rate limits depend on the plan",
+   "pricing_model: subscription -> free because API calls themselves carry no charge; the seat plans are Vimeo product plans, not API pricing",
+   "price_note: rewritten because the old note cited seat prices that are not API pricing, and this note now reflects the free API with tiered quotas"
+  ],
+  "confidence": "high",
+  "data_scope": "personal",
+  "free_tier": "The Vimeo API is available to all Vimeo plans and users and does not require payment to access (Vimeo Free gets 25 requests/min per user).",
+  "price_note": "API calls are not charged; rate limits scale with the user's membership (Free 25/min up to Enterprise 2500/min). Some features (e.g. AI API, Enterprise only, drawing on AI credits) need a paid plan.",
+  "pricing_model": "free",
+  "pricing_url": "https://help.vimeo.com/hc/en-us/articles/12427702473105-API-technical-and-developer-prerequisites",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "The API reads and acts on the signed-in Vimeo user's own videos, folders, showcases and channels, with rate limits applied per end user's token and membership level.",
+   "free_tier": "The Vimeo Free plan is \"unpaid\" and stays free forever for active accounts. The rate-limit page gives Free-membership users 25 API requests per minute.",
+   "price_note": "Per-seat plans on the upgrade page: Starter $12, Standard $25, Advanced $75 per seat/month. API quotas rise with the user's membership (Free 25/min up to Enterprise 2500/min).",
+   "pricing_model": "subscription",
+   "pricing_url": "https://developer.vimeo.com/guidelines/rate-limiting"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "videos, folders, showcases, channels, comments",
+ "docs_url": "https://developer.vimeo.com/api/authentication",
+ "drift": [],
+ "key": "vimeo",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Vimeo",
+ "notes": "Authorization/token endpoint URLs were not shown on the fetched pages (the client-credentials endpoint is /oauth/authorize/client, public data only), so they are left null. Send the Accept header application/vnd.vimeo.*+json;version=3.4. Personal access tokens are an alternative. The identifier is null because the /me response fields were not shown. An official MCP server is in beta; its URL was not given.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "public",
+   "private",
+   "video_files",
+   "stats"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "not stated in the fetched pages",
+  "required_scopes": [
+   "public"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "json",
+  "userinfo_url": "https://api.vimeo.com/me",
+  "write_capabilities": [
+   {
+    "description": "edit existing videos and resources",
+    "key": "vimeo.edit",
+    "name": "Edit videos",
+    "scopes": [
+     "edit"
+    ]
+   },
+   {
+    "description": "upload videos and create resources",
+    "key": "vimeo.upload",
+    "name": "Upload and create",
+    "scopes": [
+     "upload",
+     "create"
+    ]
+   },
+   {
+    "description": "delete videos and resources",
+    "key": "vimeo.delete",
+    "name": "Delete",
+    "scopes": [
+     "delete"
+    ]
+   },
+   {
+    "description": "like videos and follow members",
+    "key": "vimeo.interact",
+    "name": "Interact",
+    "scopes": [
+     "interact"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "per app; X-RateLimit-* headers; 429 on excess; AI endpoints 10 req/min per endpoint",
+ "registration": "self_serve",
+ "registration_note": "Create an app at developer.vimeo.com/apps and add callback URLs; upload access is manually reviewed for free accounts.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/vimeo-videos-api",
+   "https://developer.vimeo.com/api/authentication",
+   "https://www.scalekit.com/blog/vimeo-mcp-vs-api",
+   "https://www.rapidevelopers.com/bubble-integrations/vimeo",
+   "https://help.vimeo.com/hc/en-us/articles/12427789081745-How-to-generate-a-personal-access-token",
+   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/vimeo",
+   "https://apis.io/scopes/vimeo/vimeo-scopes",
+   "https://docs.nexla.com/user-guides/connectors/vimeo_api",
+   "https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21753
+ },
+ "slug": "vimeo",
+ "sources": [
+  "https://developer.vimeo.com/api/authentication",
+  "https://help.vimeo.com/hc/en-us/articles/12427789081745-How-to-generate-a-personal-access-token"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.vimeo.com/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "vimeo.com"
+}

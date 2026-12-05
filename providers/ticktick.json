@@ -1,0 +1,107 @@
+{
+ "api_hosts": [
+  "mcp.ticktick.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TICKTICK_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "TickTick web app: avatar > Settings > Account & Security > API Token",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": null,
+  "price_note": "Pages price only the consumer app: Free US$0, Premium US$49.99/Year. The developer page describes the Open API but states no API pricing or plan requirement. MCP Servers appears in the Premium comparison, but that is not the REST API.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://ticktick.com/upgrade",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "personal",
+   "data_scope_why": "The API reads and acts on one person's own TickTick tasks, lists, habits and focus records; signing in means signing in as that user.",
+   "free_tier": null,
+   "price_note": "The pages price only the consumer app: Free US$0, Premium US$49.99/Year. They say nothing on API pricing or API access. MCP Servers appears in the Premium feature comparison, but the pages never say whether the API is gated.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://ticktick.com/upgrade"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "tasks, lists, habits, focus records",
+ "docs_url": "https://help.ticktick.com/articles/7438129581631995904",
+ "drift": [],
+ "key": "ticktick",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.ticktick.com"
+ },
+ "name": "TickTick",
+ "notes": "The pages show the API token works as a Bearer token on the MCP server at mcp.ticktick.com; the MCP server also supports OAuth. The REST Open API host is not stated on the fetched pages (the developer.ticktick.com page was truncated), so it is not listed in api_hosts. The OAuth endpoints are also not stated. The CLI docs say the token is set manually when no browser is available. The Open API docs are at developer.ticktick.com/docs#/openapi.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "The fetched pages do not describe how to register an OAuth app. The API token is created in the TickTick web app settings. The developer portal page was truncated.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.ticktick.com",
+   "https://help.ticktick.com/articles/7438129581631995904",
+   "https://help.ticktick.com/articles/7465251130025443328",
+   "https://help.ticktick.com/articles/7055781495671095296",
+   "https://help.ticktick.com/articles/7263009660070789120",
+   "https://help.ticktick.com/articles/7055781515422072832",
+   "https://blog.ticktick.com/2018/07/16/ticktick-ios-url-scheme",
+   "https://help.ticktick.com/articles/7438129581631995904#faq",
+   "https://ticktick.com/tos",
+   "https://blog.ticktick.com/2020/06/03/handle-inbox-with-ticktick-for-gmail",
+   "https://deepwiki.com/jacepark12/ticktick-mcp/5-ticktick-open-api-reference",
+   "https://docs.arcade.dev/en/references/auth-providers/ticktick",
+   "https://docs.nexla.com/user-guides/connectors/ticktick_api",
+   "https://docs.airbyte.com/integrations/sources/ticktick",
+   "https://pyticktick.pretzer.io/reference/settings"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22443
+ },
+ "slug": "ticktick",
+ "sources": [
+  "https://help.ticktick.com/articles/7438129581631995904",
+  "https://help.ticktick.com/articles/7465251130025443328",
+  "https://help.ticktick.com/articles/7055781495671095296",
+  "https://developer.ticktick.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ticktick.com"
+}

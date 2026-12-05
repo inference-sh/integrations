@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "app.pipelinecrm.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PIPELINECRM_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://help.pipelinecrm.com/article/create-and-manage-api-tokens",
+  "key_prefix": "pcrm_live_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Pipeline CRM: Start plan at $25/month for one user. Includes email tracking, unlimited contacts, and API access. No forced seats.",
+  "api_access_url": "https://pipelinecrm.com/comparison/monday-vs-pipeline-crm",
+  "billed_party": "connected_account",
+  "billed_party_quote": "| API access | All plans | All plans (Pro Suite+) |",
+  "billed_party_url": "https://pipelinecrm.com/comparison/salesforce-vs-pipeline-crm",
+  "changed": [
+   "api_access: plan_gated -> free because the pages say API access is included on all plans, including the entry Start plan, so no particular paid tier is required and API calls carry no separate charge. Every plan is paid, but plan_gated means API access needs a higher plan. The 'Business+ only' API row on the Coevera page describes Coevera, not Pipeline CRM."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote ties API access to the Start plan at $25/month, a paid plan, and mentions no free plan with API access.",
+  "price_note": "Start $25/user/mo billed annually ($29 monthly), Develop $33, Grow $49; Enterprise custom. API access on all plans; 14-day free trial, no permanent free plan.",
+  "pricing_model": "seat",
+  "pricing_url": "https://pipelinecrm.com/comparison/salesforce-vs-pipeline-crm",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "Pipeline CRM holds a company's sales workspace (deals, people, companies, activities) shared across its users, so the data belongs to the org.",
+   "free_tier": null,
+   "price_note": "Start $25/user/mo billed annually ($29 monthly), Develop $33, Grow $49; Enterprise custom. 14-day free trial, no permanent free tier.",
+   "pricing_model": "seat",
+   "pricing_url": "https://pipelinecrm.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "deals, people, companies, activities",
+ "docs_url": "https://help.pipelinecrm.com/article/create-and-manage-api-tokens",
+ "drift": [],
+ "key": "pipelinecrm",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Pipeline CRM",
+ "notes": "The pages show the API path /api/v3/ and the reference at app.pipelinecrm.com, but no page states the API host explicitly, so app.pipelinecrm.com is inferred. Legacy API key (with an App Key) and JWT also exist. Tokens are read-only or read-write, with no finer scopes and an optional expiry.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "10 requests per second per user, shared across tokens; 429 when exceeded",
+ "registration": "none",
+ "registration_note": "No OAuth app; users create API tokens under My Profile > API tokens. An admin must enable API access under Settings > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.pipelinecrm.com/article/pipelinedeals-api",
+   "https://help.pipelinecrm.com/article/filter-api-results",
+   "https://help.pipelinecrm.com?cat=api-developers",
+   "https://pipelinecrm.com/developers",
+   "https://app.pipelinecrm.com/api/docs",
+   "https://help.pipelinecrm.com/article/184-pipelinedeals-api",
+   "https://help.pipelinecrm.com/article/create-and-manage-api-tokens",
+   "https://help.pipelinecrm.com/article/manage-your-profile-settings",
+   "https://help.pipelinecrm.com/article/understand-user-roles-and-permissions",
+   "https://docs.fastn.ai/connectors/catalog/crm-sales/pipeline-crm",
+   "https://www.zoho.com/crm/developer/docs/api/v8/create-pipeline.html",
+   "https://help.paintscout.com/support/integrations/crm-and-automation/pipeline-crm-integration",
+   "https://pipeline.zoominfo.com/sales/pipedrive-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20697
+ },
+ "slug": "pipelinecrm",
+ "sources": [
+  "https://help.pipelinecrm.com/article/pipelinedeals-api",
+  "https://help.pipelinecrm.com/article/create-and-manage-api-tokens",
+  "https://help.pipelinecrm.com/article/filter-api-results",
+  "https://app.pipelinecrm.com/api/docs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "pipelinecrm.com"
+}

@@ -1,0 +1,165 @@
+{
+ "api_hosts": [
+  "services.leadconnectorhq.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HIGHLEVEL_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "HIGHLEVEL_LOCATION_ID",
+    "label": "Location ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Settings > Private Integrations (agency or sub-account) in HighLevel",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "HighLevel provides API access across Starter ($97/month), Unlimited ($297/month), and Founder ($497/month) plans. OAuth 2.0 and Private Integration Tokens (PIT) are available across all plans.",
+  "api_access_url": "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API access is available across HighLevel subscription plans. However, certain endpoints and capabilities may require a higher-tier plan.",
+  "billed_party_url": "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the help page says API access, OAuth and PITs are available on all plans, including Starter, and only a few endpoints (Create Sub-Account, Enable SaaS) need Founder. Strictly, every plan is paid, but plan_gated means no API access without a particular paid plan, and that does not hold here. Free-tier fits poorly, but the page does not describe it as paid_only either, so this is the closest match.",
+   "price_note: removed the claim that Basic API access needs Unlimited ($297) and the unsupported wallet/usage-billing sentence, because the current help page says Starter includes API access; the wallet statement is not on the supplied pages."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free API tier as such; 14-day free trial with full access ('Full access now, $0 for 14 days'). Standard API endpoints are available on every paid plan including Starter; only some endpoints (Create Sub-Account, Enable SaaS for Sub-Account) require the Founder plan.",
+  "judged": "The quote lists API access only on paid plans (Starter $97, Unlimited $297, Founder $497/month) and mentions no free plan with API access.",
+  "price_note": "Starter $97/month, Unlimited $297/month, Founder $497/month; API access is included in the subscription, with no separate per-call charge stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on an agency's or sub-account's (location's) CRM data: contacts, opportunities, calendars, conversations and payments.",
+   "free_tier": "No free API tier is stated. The pricing page lists \"Basic API access\" under the $297/mo Unlimited plan and \"API Access\" among core features, with a 14-day free trial on any plan. Rate limits default to 100 requests per 10 seconds and 200,000 requests per day.",
+   "price_note": "Starter is $97/month, Unlimited (includes Basic API access) is $297/month, and Founder is $497/month. Usage-based services such as phone, email and AI are charged through the agency wallet.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.gohighlevel.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, opportunities, calendars, conversations, payments",
+ "docs_url": "https://marketplace.gohighlevel.com/docs/",
+ "drift": [],
+ "key": "gohighlevel",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "HighLevel (GoHighLevel)",
+ "notes": "All calls need a Version: 2021-07-28 header. Authorize URL and scopes come from the vendor's marketplace docs as quoted by third-party pages. Legacy v1 API keys at rest.gohighlevel.com ended support 31 Dec 2025. Rate limit figures conflict across sources; the 100/10s and 200k/day figures are the more recent. No userinfo endpoint was confirmed, so identifier is null. Only one vendor-owned page was fetched, so other sources are third-party.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://marketplace.gohighlevel.com/oauth/chooselocation",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "contacts.readonly",
+   "opportunities.readonly",
+   "calendars.readonly",
+   "conversations.readonly"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "access tokens last about 24 hours; refresh token issued, reported to last a year",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://services.leadconnectorhq.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update contacts",
+    "key": "highlevel.contacts",
+    "name": "Contacts",
+    "scopes": [
+     "contacts.write"
+    ]
+   },
+   {
+    "description": "manage pipeline deals",
+    "key": "highlevel.opportunities",
+    "name": "Opportunities",
+    "scopes": [
+     "opportunities.write"
+    ]
+   },
+   {
+    "description": "manage appointments",
+    "key": "highlevel.calendars",
+    "name": "Calendars",
+    "scopes": [
+     "calendars.write"
+    ]
+   },
+   {
+    "description": "send messages",
+    "key": "highlevel.conversations",
+    "name": "Conversations",
+    "scopes": [
+     "conversations.write"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "100 requests per 10 seconds and 200,000 per day per app per location or company",
+ "registration": "self_serve",
+ "registration_note": "create an app in the HighLevel Developer Marketplace (marketplace.gohighlevel.com) to get a client id and secret; private integration tokens are created in Settings > Private Integrations",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://ghldesk.com/gohighlevel-api",
+   "https://ecosire.com/blog/gohighlevel-webhooks-api-integration",
+   "https://www.linkedin.com/pulse/comprehensive-guide-gohighlevel-api-2025-unlocking-power-louis-okoh-qvj5f",
+   "https://automatetogrow.com/blog/gohighlevel-api",
+   "https://github.com/GoHighLevel/highlevel-api-docs/blob/main/docs/oauth/ExternalAuthentication.md",
+   "https://rocketlauncher.ai/api/oauth-2-marketplace-app-setup",
+   "https://rocketlauncher.ai/api-recipes/oauth-2-marketplace-app-setup",
+   "https://rocketlauncher.ai/glossary/oauth-scope",
+   "https://help.gohighlevel.com/support/solutions/articles/155000000136-how-to-get-started-with-the-developer-s-marketplace",
+   "https://www.youtube.com/watch?v=9AuODwRuPSs",
+   "https://services.leadconnectorhq.com/mcp/"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21414
+ },
+ "slug": "highlevel",
+ "sources": [
+  "https://github.com/GoHighLevel/highlevel-api-docs/blob/main/docs/oauth/ExternalAuthentication.md"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "gohighlevel.com"
+}

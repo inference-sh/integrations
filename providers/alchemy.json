@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "eth-mainnet.g.alchemy.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ALCHEMY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.alchemy.com/",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Blockchain RPC, token, NFT and price data is public on-chain data; any API key gets the same answers, with no personal or org account data being read.",
+  "free_tier": "Free 30M CU per month (15 requests per second, 5 apps & 5 webhooks, all mainnets & testnets)",
+  "price_note": "Pay as You Go: $0.50 per 1M CUs for the first 300M CUs per month, then $0.45 (pricing page); the older docs and support pages cite $0.45 and $0.40, and the page's own 'As low as $0.45/1M CUs' matches the newer tiers.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.alchemy.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "blockchain rpc, nft, token balances",
+ "docs_url": "https://www.alchemy.com/docs/create-an-api-key",
+ "drift": [],
+ "key": "alchemy",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Alchemy",
+ "notes": "The key goes in the URL path (https://eth-mainnet.g.alchemy.com/v2/{apiKey}); a Bearer Authorization header is also accepted per a dltHub page, which is not a vendor page. Each chain has its own host (e.g. eth-mainnet.g.alchemy.com), so the full host list is unconfirmed and only the Ethereum mainnet host is listed. Other APIs (Notify webhooks, app management) use separate tokens or access keys, not confirmed from vendor pages. alchemy.run is an unrelated product.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; create an app in the Alchemy Dashboard (Apps tab) and copy its API key.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/alchemy-ethereum",
+   "https://apis.io/providers/alchemy",
+   "https://www.alchemy.com/docs/create-an-api-key",
+   "https://dev.singularitynet.io/docs/products/DecentralizedAIPlatform/Daemon/alchemy-api",
+   "https://alchemy.run/getting-started",
+   "https://alchemytechgroup.com/blog/an-overview-of-modern-authentication-using-oauth-2-0-and-oidc",
+   "https://www.alchemy.com/docs/reference/token-api-quickstart",
+   "https://alchemy.run/better-auth/sign-in-providers/custom-oauth",
+   "https://documentation.sailpoint.com/entro/help/supported-secrets/specific-secrets/alchemy-api-key.html",
+   "https://www.agenticfabriq.com/integrations/alchemy"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23562
+ },
+ "slug": "alchemy",
+ "sources": [
+  "https://www.alchemy.com/docs/create-an-api-key",
+  "https://www.alchemy.com/docs/reference/token-api-quickstart"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "alchemy.com"
+}

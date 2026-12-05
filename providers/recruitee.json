@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  "api.recruitee.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RECRUITEE_API_TOKEN",
+   "RECRUITEE_COMPANY_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "RECRUITEE_COMPANY_ID",
+    "label": "Company ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://app.tellent.com/ats/settings/api_tokens/personal",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "recruiting",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Tellent Recruitee includes API access in all plans so you can connect your tech stack without upgrading or waiting for vendor partnerships.",
+  "api_access_url": "https://recruitee.com/compare/smartrecruiters-alternative",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Tellent Recruitee includes API access in all plans so you can connect your tech stack without upgrading or waiting for vendor partnerships.",
+  "billed_party_url": "https://recruitee.com/compare/smartrecruiters-alternative",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the vendor says API access is included in all plans, so it is not gated behind a particular paid plan. Some extras (API support, BI integration, higher tiers) vary by plan, but the API itself is not restricted. Note there is no standalone free plan, so the label is a best fit for 'API exists on every plan'. The product is subscription-only, and a free trial exists ('Try for free')."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote says API access is included in all plans but does not state that a free plan exists, so it doesn't show a free plan with API access.",
+  "price_note": "Blog: Tellent Recruitee starts at \u20ac301/mo (flat-rate by plan tier). No API-specific pricing; API access is included in the customer's subscription. Pricing page lists some API items (API support, BI integration) as tier-dependent or add-on.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://recruitee.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "Recruitee's API reads and writes a company's own ATS data (candidates, offers, departments, pipeline), which belongs to the hiring organization.",
+   "free_tier": null,
+   "price_note": "The blog states Tellent Recruitee starts at \u20ac301/mo. The pricing page says tiers (Start, Advance, Optimize) depend on plan, employee count and billing period, with a one-year minimum commitment. A comparison page claims API access in all plans, but no API-specific pricing is given.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://recruitee.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "candidates, offers, departments, hiring pipeline",
+ "docs_url": "https://docs.recruitee.com/reference/getting-started",
+ "drift": [],
+ "key": "recruitee",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Recruitee",
+ "notes": "Tokens are per user and per company and inherit the user's permissions. The company ID is a path segment (/c/{company_id}/...). Separate Careers Site API tokens exist (Settings > Apps and plugins > API tokens > Careers API token). One third-party page claims OAuth 2.0, but vendor docs only document bearer tokens, so it was ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "1000 requests per minute per API token",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration found in vendor docs; personal API tokens are generated in Settings > Apps and plugins > API tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.lonti.com/integrations/recruitee",
+   "https://getknit.dev/blog/recruitee-api-directory",
+   "https://support.recruitee.com/en/articles/1066282-api-documentation",
+   "https://mindcloud.co/docs/universal/rest/recruitee-ats/latest",
+   "https://docs.recruitee.com/reference/getting-started",
+   "https://github.com/api-evangelist/recruitee",
+   "https://advancedformintegration.com/registrationmagic-to-recruitee",
+   "https://truto.one/integrations/detail/recruitee"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19454
+ },
+ "slug": "recruitee",
+ "sources": [
+  "https://docs.recruitee.com/reference/getting-started",
+  "https://support.recruitee.com/en/articles/1066282-api-documentation"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.recruitee.com/c/{company_id}/admin"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "recruitee.com"
+}

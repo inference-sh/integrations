@@ -1,0 +1,74 @@
+{
+ "api_hosts": [
+  "push.techulus.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PUSH_TECHULUS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://push.techulus.com/console/integrations",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "The API key belongs to one person's Push account and sends notifications to that account's own devices (or to a team's devices via a team key).",
+  "free_tier": "Free plan: 30 notifications per month, up to 5 devices, API, CLI, and no-code integrations, email support",
+  "price_note": "Pro plan includes 5,000 notifications per month and up to 10 devices; the page does not state a price in the text given.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://push.techulus.com"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send push notifications to devices",
+ "docs_url": "https://docs.push.techulus.com/api-documentation",
+ "drift": [],
+ "key": "push-by-techulus",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Push by Techulus",
+ "notes": "Account key notifies all account devices; team key notifies all team members' devices. Webhook endpoints also accept key in URL path (treat as secret). Async endpoint /notify-async recommended for more than 10 devices. OpenAPI spec at docs.push.techulus.com/openapi.yaml. Base path /api/v1 seen in the homepage curl example.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Free plan 30 notifications/month; Pro 5,000/month",
+ "registration": "none",
+ "registration_note": "No OAuth; API key from console integrations page or mobile app Account tab; team API keys on team details screen.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://claw-link.dev/hermes/push-by-techulus",
+   "https://flowrunner.ai/integrations/techulus-push",
+   "https://docs.push.techulus.com/no-code-integration/zapier-integration",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://push.techulus.com",
+   "https://ubby-ef561e28.mintlify.app/en/connectors/push_by_techulus",
+   "https://docs.push.techulus.com/api-documentation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12233
+ },
+ "slug": "push-by-techulus",
+ "sources": [
+  "https://push.techulus.com",
+  "https://docs.push.techulus.com/api-documentation",
+  "https://docs.push.techulus.com/no-code-integration/zapier-integration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "push.techulus.com"
+}

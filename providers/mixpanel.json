@@ -1,0 +1,114 @@
+{
+ "api_hosts": [
+  "mixpanel.com",
+  "eu.mixpanel.com",
+  "in.mixpanel.com",
+  "data.mixpanel.com",
+  "data-eu.mixpanel.com",
+  "data-in.mixpanel.com",
+  "api.mixpanel.com",
+  "api-eu.mixpanel.com",
+  "api-in.mixpanel.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MIXPANEL_SERVICE_ACCOUNT_USERNAME",
+   "MIXPANEL_SERVICE_ACCOUNT_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "MIXPANEL_SERVICE_ACCOUNT_SECRET",
+    "label": "Service account secret",
+    "sensitive": true
+   },
+   {
+    "key": "MIXPANEL_PROJECT_ID",
+    "label": "Project ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://mixpanel.com/settings/org#serviceaccounts",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic",
+  "oauth_user"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API ingests and queries a company's own product analytics events and user profiles in its Mixpanel project, which belongs to the organization's account.",
+  "free_tier": "Free plan: $0/month, free forever. Includes unlimited seats and up to 1M events/month, with no credit card required.",
+  "price_note": "Growth plan: first 1M events/month free, 1.5M events/month is $100/month on yearly billing ($140 on monthly billing), up to 20M events/month. Enterprise is custom pricing.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://mixpanel.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "events, funnels, retention, user profiles",
+ "docs_url": "https://docs.mixpanel.com/reference/overview",
+ "drift": [],
+ "key": "mixpanel",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.mixpanel.com/mcp"
+ },
+ "name": "Mixpanel",
+ "notes": "Query API uses HTTP Basic with a service account username:secret and a project_id parameter. Regional hosts: US, EU, IN. OAuth (authorization code with PKCE) applies only to the MCP server: authorization at https://{mixpanel_domain}/oauth/authorize, token at https://{mixpanel_domain}/oauth/token/, regional MCP URLs mcp.mixpanel.com, eu.mixpanel.com/mcp, in.mixpanel.com/mcp. No userinfo endpoint was found, so the oauth block is left null. Two credentials (username and secret) are sent as Basic auth, which is a single header. Both the secret and the project ID are needed for API calls.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Query API: 60 queries per hour, max 5 concurrent",
+ "registration": "self_serve",
+ "registration_note": "Service accounts are created in Mixpanel org or project settings (Owner/Admin needed). The OAuth flow documented is only for the MCP server and uses dynamic client registration, not a general REST API app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://community.mixpanel.com/x/ask-ai/msg_L4YRYf4b0Gjm/give-me-api-to-get-users-data-from-mixpanel",
+   "https://docs.mixpanel.com/reference/engage-query",
+   "https://docs.mixpanel.com/docs/data-structure/user-profiles",
+   "https://docs.mixpanel.com/reference/query-api",
+   "https://docs.mixpanel.com/reference/overview",
+   "https://community.mixpanel.com/x/ask-ai/msg_7EdcDWhglEO8/how-can-i-integrate-mixpanel-mcp-in-a-kubernetes-s",
+   "https://docs.mixpanel.com/docs/mcp",
+   "https://community.mixpanel.com/x/ask-ai/msg_j7IzhZXHE2sO/how-do-i-export-my-mixpanel-raw-data",
+   "https://docs.mixpanel.com/reference/project-token",
+   "https://docs.mixpanel.com/reference/ingestion-api-authentication",
+   "https://docs.mixpanel.com/docs/mcp/claude-enterprise-managed-auth",
+   "https://docs.mixpanel.com/docs/privacy",
+   "https://community.mixpanel.com/x/ask-ai/msg_eUYWUfpsXXtY/how-can-i-export-data-via-api",
+   "https://developer.mixpanel.com/docs/privacy-security",
+   "https://docs.mixpanel.com/reference/project-secret",
+   "https://mixpanel.com/docs/privacy",
+   "https://docs.mixpanel.com/reference/authentication",
+   "https://docs.mixpanel.com/llms.txt",
+   "https://apis.apievangelist.com/store/mixpanel-identity-api",
+   "https://www.youtube.com/watch?v=QpDpdN88Lus",
+   "https://apis.io/providers/mixpanel"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23237
+ },
+ "slug": "mixpanel",
+ "sources": [
+  "https://docs.mixpanel.com/reference/overview",
+  "https://docs.mixpanel.com/reference/engage-query",
+  "https://docs.mixpanel.com/docs/mcp",
+  "https://docs.mixpanel.com/reference/query-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mixpanel.com"
+}

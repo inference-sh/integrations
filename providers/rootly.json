@@ -1,0 +1,107 @@
+{
+ "api_hosts": [
+  "api.rootly.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ROOTLY_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.rootly.com/api-reference/overview (Organization Settings > API Keys > Generate New API Key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Integrations, the Terraform provider, the API and the MCP server are included on every plan.",
+  "api_access_url": "https://rootly.com/incident-response/software-pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Integrations, the Terraform provider, the API and the MCP server are included on every plan.",
+  "billed_party_url": "https://rootly.com/incident-response/software-pricing",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the page says the API is included on every plan, so there is no plan gate. But the only no-cost use is a trial and a pay-what-you-can tier starting at $1, so there is no clearly free plan; the label is the closest fit to the page.",
+   "billed_party: unchanged (connected_account) because API calls carry no separate charge and ride the customer's seat subscription."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free trial typically lasts two weeks and can be extended; companies under 25 employees pay what they can, starting at $1; eligible startups save up to 50%.",
+  "judged": "The quote says the API is included on every plan, but it never names a free plan, so it doesn't show that a free plan exists or includes API access.",
+  "price_note": "Incident Response is $20 and On-Call is $20 per user per month; AI SRE priced on request; Enterprise custom. API included on every plan, no separate API pricing.",
+  "pricing_model": "seat",
+  "pricing_url": "https://rootly.com/incident-response/software-pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on an organization's incidents, alerts and on-call schedules. Keys are generated under Organization Settings.",
+   "free_tier": null,
+   "price_note": "Incident Response is $20 and On-Call is $20 per user per month. AI SRE is priced on request and Enterprise pricing is custom. The pages do not state API-specific pricing.",
+   "pricing_model": "seat",
+   "pricing_url": "https://rootly.com/alternatives/rootly-vs-pagerduty"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "incidents, alerts, on-call schedules",
+ "docs_url": "https://docs.rootly.com/api-reference/overview",
+ "drift": [],
+ "key": "rootly",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.rootly.com/mcp"
+ },
+ "name": "Rootly",
+ "notes": "The API key is a bearer token. Key types are Global (organization), Team and Personal, and every key requires an expiry of at most 5 years. OAuth 2.0 with OpenID Connect is supported, with scopes such as ir.incidents:read, ai.chat:read and ai.chat:write, but the authorize and token endpoints were not on the fetched pages, so the oauth block is null. The API uses JSON:API (application/vnd.api+json). The MCP server also has a Code Mode endpoint at /mcp-codemode.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "50 requests/min per key for each of three budgets; 10,000 per 5 min per IP",
+ "registration": "self_serve",
+ "registration_note": "OAuth applications are created under OAuth Applications settings in Rootly. The docs name authorization code (with PKCE and optional HTTP Basic) and client credentials grants. Endpoint URLs are on the docs.rootly.com OAuth 2.0 page, which was not fetched.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/rootly/rootly-authentication",
+   "https://docs.rootly.com/api-reference/overview?__hstc=17958374.fe8506dfacde2a9a96a56df9e85472c0.1753946035601.1767086859199.1767774895750.118&__hssc=17958374.14.1767774895750&__hsfp=408882406#/",
+   "https://docs.rootly.com/api-reference/overview?__hstc=17958374.fe8506dfacde2a9a96a56df9e85472c0.1753946035601.1767086859199.1767774895750.118&amp%3B__hssc=17958374.14.1767774895750&amp%3B__hsfp=408882406",
+   "https://docs.rootly.com/api-reference/overview",
+   "https://docs.rootly.com/integrations/api",
+   "https://docs.rootly.com/integrations/mcp-server",
+   "https://rootly.com/changelog/oauth-2-0-for-mcp",
+   "https://docs.rootly.com/integrations/mattermost",
+   "https://docs.fastn.ai/connectors/catalog/it-service/rootly",
+   "https://mcp.rootly.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20398
+ },
+ "slug": "rootly",
+ "sources": [
+  "https://docs.rootly.com/api-reference/overview",
+  "https://docs.rootly.com/integrations/api",
+  "https://docs.rootly.com/integrations/mcp-server",
+  "https://rootly.com/changelog/oauth-2-0-for-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "rootly.com"
+}

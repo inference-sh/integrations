@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "app.appointo.me"
+ ],
+ "api_key": {
+  "env_names": [
+   "APPOINTO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Appointo app: Plans & Settings -> API access",
+  "key_prefix": null,
+  "param_name": "APPOINTO-TOKEN",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "It\u2019s currently available in all paid plans.",
+  "api_access_url": "https://help.appointo.me/en/changelog/appointo-v1-api-is-now-live-26810",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Appointo V1 API is live now to fetch products, appointments, bookings and calendar availabilities etc. It\u2019s currently available in all paid plans.",
+  "billed_party_url": "https://help.appointo.me/en/changelog/appointo-v1-api-is-now-live-26810",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free plan on Shopify: unlimited bookings for one product, with variants unlimited. API is stated as available only in paid plans. A 2-week free trial of Pro is also offered.",
+  "price_note": "Pro plan $12/month, additional team members $6/month, 2-week free trial (appointo.me). A free plan exists but the API is for paid plans only.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.appointo.me/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a merchant's own products, appointments, bookings and calendar availability in their Appointo/Shopify store account.",
+   "free_tier": "Appointo has a free plan with basic functionality, but the changelog says the V1 API is available only in paid plans.",
+   "price_note": "Pro plan listed at $12/month, with additional team members at $6/month and a 2-week free trial. The Shopify listing shows Pro at \u20ac12.91/month, with usage charges for text/WhatsApp and a 2% charge on subscriptions/bundles.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://appointo.me/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "bookings, products, appointment scheduling",
+ "docs_url": "https://api-docs.appointo.me/quick-start",
+ "drift": [],
+ "key": "appointo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Appointo",
+ "notes": "Quick start example lists products with APPOINTO-TOKEN header.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth documented; API key generated in Appointo app under Plans & Settings -> API access.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api-docs.appointo.me/quick-start",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/appointo",
+   "https://docs.ubby.ai/en/connectors/appointo",
+   "https://openconnector.dev/integrations/appointo",
+   "https://getknit.dev/ipaas-connectors/appointo",
+   "https://shogo.ai/integrations/composio-appointo",
+   "https://corsair.dev/integrations/appointo",
+   "https://claw-link.dev/openclaw/appointo",
+   "https://api-docs.appointo.me"
+  ],
+  "pipeline": "research.py",
+  "tokens": 4514
+ },
+ "slug": "appointo",
+ "sources": [
+  "https://api-docs.appointo.me/quick-start",
+  "https://api-docs.appointo.me"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.appointo.me/api/products"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "appointo.me"
+}

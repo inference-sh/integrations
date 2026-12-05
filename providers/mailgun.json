@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.mailgun.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILGUN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Mailgun Dashboard > Account Settings > API Keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages a customer's own sending domains, webhooks, suppressions and logs under their Mailgun account. It is an account-level email infrastructure, not one person's mailbox and not public data.",
+  "free_tier": "Free plan, $0/mo: 100 emails per day, 1 custom sending domain, 1 day log retention, 1 inbound route, 2 API keys (help center says 2, pricing page says 1), ticket support, no credit card required",
+  "price_note": "Basic from $15/mo for 10,000 emails; Foundation $35/mo for 50,000; Scale $90/mo for 100,000; overage from $1.10-$1.80 per 1,000 emails.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.mailgun.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send email, domains, webhooks, suppressions",
+ "docs_url": "https://documentation.mailgun.com/docs/mailgun/api-reference/mg-auth",
+ "drift": [],
+ "key": "mailgun",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mailgun",
+ "notes": "HTTP Basic auth with username 'api' and the API key as password. Primary account key has full access; domain sending keys are limited to sending. The EU region uses a separate host (api.eu.mailgun.net), but that host is not stated on the fetched vendor pages, so it is not listed in api_hosts. api.mailgun.net appears only in a third-party page (docs.redhuntlabs.com), so the host is medium confidence. The omnivery.com page describes a different, Mailgun-compatible product and was not used for these facts.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API keys are created in the Mailgun dashboard (Account Settings > API Keys, or per-domain Sending API keys).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://omnivery.com/docs/api-ref/mailgun-api",
+   "https://documentation.mailgun.com/docs/mailgun/api-reference/mg-auth",
+   "https://apis.io/security/mailgun/mailgun-authentication",
+   "https://www.scalekit.com/blog/mailgun-mcp-vs-api",
+   "https://docs.redhuntlabs.com/docs/exposure-risks/credentials/mailgun_api_key",
+   "https://www.mailgun.com/blog/email/guide-to-api-endpoints",
+   "https://docs.btx.banqup.com/docs/communication/conn-email/receive-inbound-email",
+   "https://www.mailgun.com/blog/it-and-engineering/what-is-sso",
+   "https://documentation.mailgun.com/docs/mailgun/user-manual/api-key-mgmt/rbac-mgmt",
+   "https://cli.nylas.com/guides/mailgun-vs-nylas"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20885
+ },
+ "slug": "mailgun",
+ "sources": [
+  "https://documentation.mailgun.com/docs/mailgun/api-reference/mg-auth",
+  "https://www.mailgun.com/blog/email/guide-to-api-endpoints"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mailgun.net/v3/domains"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "mailgun.com"
+}

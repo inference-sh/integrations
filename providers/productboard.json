@@ -1,0 +1,163 @@
+{
+ "api_hosts": [
+  "api.productboard.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PRODUCTBOARD_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.productboard.com (Settings \u2192 Integrations \u2192 Public APIs \u2192 Access Token)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "signed_jwt"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API tokens are available on the Pro plan and higher.",
+  "api_access_url": "https://developer.productboard.com/reference/api-token",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Productboard has subscription-based pricing, which is largely dependent on the number of makers that will be given full edit rights to your boards.",
+  "billed_party_url": "https://support.productboard.com/hc/en-us/articles/360058212833-Pricing-and-billing-for-subscription-based-accounts",
+  "changed": [
+   "api_access: unknown -> plan_gated because the API token page says tokens need the Pro plan or higher, and the authentication page says access to tokens requires at least a Pro plan. There is no API access on lower plans, and no per-call charge.",
+   "price_note: dropped the Plus $19 / Business $59 figures because none of the supplied pages state them. Kept the verifiable seat and credit facts.",
+   "data_scope, billed_party, pricing_model: unchanged. The API reads a company workspace, the customer's maker-seat subscription pays, and API calls themselves carry no charge."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Pricing is per maker (seat); the pages do not state plan prices. Spark AI credits are separate: Business includes 500 credits per maker each month, with top-ups of 50 credits for $5 on monthly plans. The earlier Plus/Business dollar figures in the claim are not on these pages.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.productboard.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's Productboard workspace (features, notes, companies, releases), which belongs to the org even though individual makers sign in.",
+   "free_tier": "Free plan at $0 with no credit card required (50 shared AI credits per month); the pages do not say whether API access is included on it.",
+   "price_note": "Plus $19/maker/month billed annually ($25 monthly); Business $59/maker/month annually ($75 monthly); Enterprise custom.",
+   "pricing_model": "seat",
+   "pricing_url": "https://support.productboard.com/hc/en-us/articles/48438638045459-Spark-pricing-and-billing-FAQ"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "features, notes, companies, releases",
+ "docs_url": "https://developer.productboard.com/reference/authentication",
+ "drift": [],
+ "key": "productboard",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.productboard.com"
+ },
+ "name": "Productboard",
+ "notes": "REST API v2 base /v2 (Accept: application/json required). Token endpoint on app.productboard.com is per the MCP docs; the authorization-code page itself was not fetched, so the OAuth endpoints and the body client auth are unconfirmed. Scopes come from a Frontegg page for API v1 and may differ for v2. Server-to-server JWT flow uploads an RSA public key and issues 5-minute tokens. MCP clients use dynamic client registration with PKCE. No userinfo endpoint was found.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.productboard.com/oauth2/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "product_hierarchy_data:read",
+   "notes:read",
+   "companies:read",
+   "users:read",
+   "releases:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "refresh tokens supported for authorization_code grant; expiry not stated in fetched pages",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, edit and delete notes",
+    "key": "productboard.notes",
+    "name": "Notes",
+    "scopes": [
+     "notes:create",
+     "notes:manage"
+    ]
+   },
+   {
+    "description": "create, edit and delete features",
+    "key": "productboard.features",
+    "name": "Features",
+    "scopes": [
+     "product_hierarchy_data:create",
+     "product_hierarchy_data:manage"
+    ]
+   },
+   {
+    "description": "create, edit and delete releases",
+    "key": "productboard.releases",
+    "name": "Releases",
+    "scopes": [
+     "releases:create",
+     "releases:manage"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "per token; 429 with Retry-After",
+ "registration": "self_serve",
+ "registration_note": "OAuth apps are created at app.productboard.com/oauth2/applications by a workspace admin; API tokens need Pro plan or higher.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.stitchflow.com/user-management/productboard/api",
+   "https://developer.productboard.com/reference/authentication",
+   "https://apis.io/apis/productboard/productboard-entity-relationships-api",
+   "https://developer.productboard.com/reference/api-token",
+   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/productboard",
+   "https://developer.productboard.com/reference/oauth-server-to-server",
+   "https://developer.productboard.com/reference/oauth-public-client",
+   "https://github.com/miguelarios/productboard-mcp-server",
+   "https://learn.microsoft.com/en-ca/answers/questions/6076363/copilot-studio-mcp-connector-keeps-returning-401-o",
+   "https://mcp.productboard.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21829
+ },
+ "slug": "productboard",
+ "sources": [
+  "https://developer.productboard.com/reference/authentication",
+  "https://developer.productboard.com/reference/api-token",
+  "https://developer.productboard.com/reference/oauth-server-to-server",
+  "https://developer.productboard.com/reference/oauth-public-client"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [
+  "oauth.token_endpoint=https://app.productboard.com/oauth2/token"
+ ],
+ "website": "productboard.com"
+}

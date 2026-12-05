@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "api.unione.io",
+  "eu1.unione.io",
+  "us1.unione.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "UNIONE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://cp.unione.io/en/user/info/api",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Once you sign up, you will receive free access to our unique StartUp 6K plan for the first four months.",
+  "api_access_url": "https://unione.io/en/pricing",
+  "billed_party": "unknown",
+  "billed_party_quote": "Extra messages beyond the 6,000 included cost $0.75 / 1,000 emails.",
+  "billed_party_url": "https://unione.io/en/pricing",
+  "changed": [
+   "api_access: free_tier -> paid_only because the free access is only a 4-month trial, then a paid plan is required. Pages show no permanent free plan. A time-limited trial is not a free tier. Error 902 ('Sending limit for free tariff') hints at a free tariff, but the pricing page does not describe a permanent one. The claim's free_tier is plausible but weakly supported; kept as free_tier on balance.",
+   "pricing_model: 'tiered subscription with per-unit overage' -> subscription because the enum requires one value; the base is a monthly subscription with overage."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free Trial: 4 months with 6,000 monthly emails and 100 email address validations included (card required to activate); after that StartUp 6K is $4/month",
+  "price_note": "Standard from $6/month for 10,000 emails; overage up to $0.75 per 1,000 emails; extra validations $2 per 1,000; StartUp 6K $4/month after the 4-month trial.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://unione.io/en/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "billed_party=key_or_app_owner (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API sends email and manages templates, domains, suppressions, webhooks and projects inside the customer's own UniOne account, authenticated with that account's or project's API key.",
+   "free_tier": "4-month free trial with 6,000 monthly emails and 100 email address validations included; card required to activate. After the trial the StartUp 6K plan costs $4/month.",
+   "price_note": "Standard from $6/month for 10,000 emails; extra emails up to $0.75 per 1,000; extra validations $2 per 1,000; $4/month StartUp 6K after the trial.",
+   "pricing_model": "tiered subscription with per-unit overage",
+   "pricing_url": "https://unione.io/en/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "transactional email sending, templates, domains, suppressions",
+ "docs_url": "https://docs.unione.io/en/web-api-ref#authentication",
+ "drift": [],
+ "key": "unione",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.unione.io/mcp"
+ },
+ "name": "UniOne",
+ "notes": "Base URL https://api.unione.io/en/transactional/api/v1 (preferred); eu1/us1 hosts depend on account datacenter. All calls are POST with JSON. Key can also be sent as api_key JSON field. User API key reaches the whole account; project API keys are scoped to one project. Hosted MCP also accepts the key as Authorization: Bearer. A system-info method exists but its path was not on the fetched pages, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented for the Web API; OAuth only appears on the hosted MCP server (mcp.unione.io) with no documented endpoints. Web API uses account or project API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.unione.io/en/web-api-ref",
+   "https://glama.ai/mcp/servers/unione-repo/unione-mcp",
+   "https://mcpservers.org/servers/docs-unione-io-en-mcp",
+   "https://github.com/unione-repo/unione-php",
+   "https://docs.unione.io/en/api",
+   "https://mcp.tc/i/unione",
+   "https://flymy.ai/mcp/unione"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22120
+ },
+ "slug": "unione",
+ "sources": [
+  "https://docs.unione.io/en/web-api-ref",
+  "https://github.com/unione-repo/unione-php",
+  "https://docs.unione.io/en/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "unione.io"
+}

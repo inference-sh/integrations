@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.opencagedata.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "OPENCAGE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://opencagedata.com/users/sign_up (key shown in the Geocoding tab of the account dashboard)",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Geocoding of addresses and coordinates from open data; no account data is read, and any valid key gets the same answers.",
+  "free_tier": "Free trial: 2,500 requests/day, 1 request/sec, no credit card required. The vendor says it is 'a free TRIAL for testing, not a free tier for ongoing use.'",
+  "price_note": "Subscriptions from $50/mo (X-Small, 10,000 requests/day, about $0.17 per 1,000); also one-time plans.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://opencagedata.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forward and reverse geocoding",
+ "docs_url": "https://opencagedata.com/api",
+ "drift": [],
+ "key": "opencage",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "OpenCage",
+ "notes": "Key is a 32-character alphanumeric string passed as the query parameter 'key'; header auth is not supported. The key does not work for the separate geosearch/autosuggest service. The docs mention an MCP server tutorial but give no URL, so mcp is null. Official test keys exist, e.g. 6d0e711d72d74daeb2b0bfd2a5cdfdba returns 200.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free trial 2,500 requests/day; paid plans have no hard limits",
+ "registration": "none",
+ "registration_note": "no OAuth; sign up for an account and copy the key from the Geocoding tab of the account dashboard",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://opencagedata.com/api",
+   "https://opencagedata.com/faq",
+   "https://opencagedata.com/guides/how-to-protect-your-api-key",
+   "https://opencagedata.com/guides/how-to-create-a-new-api-key",
+   "https://opencagedata.com/tutorials/geocode-in-javascript",
+   "https://opencagedata.com/guides/how-to-write-an-sdk-for-the-opencage-api",
+   "https://opencagedata.com/tutorials/geocode-in-python",
+   "https://opencagedata.com/guides",
+   "https://docs.ropensci.org/opencage/articles/opencage.html",
+   "https://mindcloud.co/docs/universal/rest/opencage/0.0.2",
+   "https://ropensci.r-universe.dev/articles/opencage/opencage.html",
+   "https://freeapihub.com/apis/opencage-geocoding-api",
+   "https://docs.ropensci.org/opencage"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19165
+ },
+ "slug": "opencage",
+ "sources": [
+  "https://opencagedata.com/api",
+  "https://opencagedata.com/faq",
+  "https://opencagedata.com/guides/how-to-protect-your-api-key",
+  "https://opencagedata.com/guides/how-to-create-a-new-api-key"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.opencagedata.com/geocode/v1/json?q=NOWHERE-INTERESTING"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "opencagedata.com"
+}

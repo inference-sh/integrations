@@ -1,0 +1,125 @@
+{
+ "api_hosts": [
+  "api.clay.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLAY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.clay.com/workspaces/~/api-and-cli?tab=api-keys",
+  "key_prefix": null,
+  "param_name": "clay-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Clay API access, data warehouse syncs, SSO, RBAC permissions management, additional Ads audiences, and a dedicated Growth Strategist.",
+  "api_access_url": "https://www.clay.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Each enrichment or execution task consumes 1 action. Each action costs a few tenths of a penny.",
+  "billed_party_url": "https://university.clay.com/docs/plans-and-billing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free plan: \"Start building in Clay for free. No strings attached.\" It includes 500 actions/mo and 100 data credits/mo, with unlimited seats and tables and up to 200 rows per table.",
+  "price_note": "Launch starts at $185/mo (15,000 actions, 2,500 data credits) and Growth at $495/mo (40,000 actions, 6,000 data credits) per the plans-and-billing docs. The blog shows $167 and $446 per month billed annually. Enterprise is custom.",
+  "pricing_model": "credits",
+  "pricing_url": "https://university.clay.com/docs/plans-and-billing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API acts on a Clay workspace's tables, workflows and enrichment runs. Rate limits are per workspace and shared across the workspace's API keys and OAuth credentials.",
+   "free_tier": "Free plan: 500 actions/mo and 100 data credits/mo, unlimited seats and tables, up to 200 rows per table.",
+   "price_note": "Launch starts at $185/mo (15,000 actions, 2,500 data credits); Growth at $495/mo per the pricing memo, which lists Webhooks & HTTP API as a Growth feature. The pricing page itself shows different figures ($167/mo Launch, $446/mo Growth).",
+   "pricing_model": "credits",
+   "pricing_url": "https://www.clay.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "enrichment, find contacts, run functions",
+ "docs_url": "https://developers.clay.com/public-api/authentication",
+ "drift": [],
+ "key": "clay",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.clay.com/v3/mcp"
+ },
+ "name": "Clay",
+ "notes": "The API key goes in the clay-api-key header. The Public API base URL (api.clay.com/public/v0) comes only from a third-party blog, so it is not confirmed on the vendor pages and the api_hosts entry rests on it plus the MCP host. The OAuth flow is for the MCP server only. Some docs say API access is Enterprise-only.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.clay.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "mcp"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token lasts 1 hour. Refresh tokens rotate on every refresh, so persist the new one each time.",
+  "required_scopes": [
+   "mcp"
+  ],
+  "revocation_endpoint": "https://api.clay.com/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.clay.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth is open Dynamic Client Registration at https://api.clay.com/oauth/register, but it only issues the 'mcp' scope for the MCP server. No approval step, though workspace admins must allow the client.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pipeline.zoominfo.com/sales/clay-api",
+   "https://developers.clay.com/public-api/authentication",
+   "https://university.clay.com/docs/http-api-integration-overview",
+   "https://www.scalekit.com/blog/clay-mcp-vs-api",
+   "https://frontal.so/gtm-apis/enrichment-apis/clay-api-review",
+   "https://university.clay.com/docs/connect-to-clay-mcp",
+   "https://saastr.ai/apireport/clay",
+   "https://github.com/api-evangelist/clay-com/blob/main/apis.yml",
+   "https://www.octavehq.com/post/clay-http-api-integration-connecting-data-sources-5e770",
+   "https://api.clay.com/v3/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20789
+ },
+ "slug": "clay",
+ "sources": [
+  "https://developers.clay.com/public-api/authentication",
+  "https://university.clay.com/docs/connect-to-clay-mcp",
+  "https://university.clay.com/docs/http-api-integration-overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "clay.com"
+}

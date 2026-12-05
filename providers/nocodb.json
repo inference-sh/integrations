@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "app.nocodb.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "NOCODB_API_TOKEN",
+   "NOCODB_BASE_URL"
+  ],
+  "extra_fields": [
+   {
+    "key": "NOCODB_BASE_URL",
+    "label": "NocoDB instance URL",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://nocodb.com/docs/product/account-settings/api-tokens",
+  "key_prefix": "nc_pat_",
+  "param_name": "xc-token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a workspace's bases, tables, fields and records, which belong to the workspace's team and are reached with an API token or key.",
+  "free_tier": "Free plan: $0, up to 3 users, 1,000 records, 1 GB storage, and 1,000 APIs/month. The self-hosted Community Edition is free forever with API token support.",
+  "price_note": "Plus is $12 per editor seat/month billed annually, capped at $108/month (pay for 9 editors); Business is $24 per seat, capped at $216/month.",
+  "pricing_model": "seat",
+  "pricing_url": "https://nocodb.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "bases, tables, fields, records",
+ "docs_url": "https://nocodb.com/docs/apis/authentication",
+ "drift": [],
+ "key": "nocodb",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "NocoDB",
+ "notes": "Token also accepted as Authorization Bearer; xc-token wins if both sent. Self-hosted instances use their own host (api_hosts must be set per instance). Cloud host app.nocodb.com comes from a third-party page, not the vendor docs. Fine-grained tokens are scoped per project and expire (default 1 year) on paid plans. A CVE note mentions OAuth tokens for MCP in newer versions, but no OAuth endpoints are documented in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented for the API; users create API tokens in Account Settings > API Tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://nocodb.com/docs/apis/authentication",
+   "https://nocodb.com/docs/product/sync/app-sync/on-premise-oauth/linear",
+   "https://mindcloud.co/docs/universal/rest/nocodb/latest",
+   "https://nocodb.com/docs/product/account-settings/authentication/google-oauth",
+   "https://docs.leena.ai/docs/nocodb",
+   "https://www.sentinelone.com/vulnerability-database/cve-2026-46549",
+   "https://nocodb.com/docs/product/account-settings/api-tokens",
+   "https://nocodb.com/docs/product/account-settings/authentication/oidc-sso/auth0",
+   "https://github.com/nocodb/nocodb/issues/517"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19440
+ },
+ "slug": "nocodb",
+ "sources": [
+  "https://nocodb.com/docs/apis/authentication",
+  "https://nocodb.com/docs/product/account-settings/api-tokens"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "nocodb.com"
+}

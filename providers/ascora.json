@@ -1,0 +1,100 @@
+{
+ "api_hosts": [
+  "api.ascora.com.au"
+ ],
+ "api_key": {
+  "env_names": [
+   "ASCORA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Administration > Integrations & API > API Settings (Integration Keys > New Key)",
+  "key_prefix": "ascora_",
+  "param_name": "Auth",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "The API can be enabled or disabled under Administration \u2192 API Settings.",
+  "api_access_url": "https://ascora.com.au/kb/ascora-enquiry-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "You will need to retrieve your Auth Key from the Administration menu within Ascora. This needs to be included in the Header for any request sent.",
+  "billed_party_url": "https://ascora.com.au/Assets/Guides/AscoraApiGuide.pdf",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Essentials $45/user, Elite $59/user, Enterprise custom with a one-time implementation fee. The pricing page does not list the API in its feature table or say whether API access depends on the plan. Free trial only; no free API tier is stated.",
+  "pricing_model": "seat",
+  "pricing_url": "https://ascora.com.au/price",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a trade business's own Ascora account (quotes, jobs, customers, inventory), and keys are issued by that account's Administrator.",
+   "free_tier": null,
+   "price_note": "Ascora plans are priced per user: Essentials $45/user, Elite $59/user, Enterprise custom. The pages don't say whether API access is included or limited to certain plans.",
+   "pricing_model": "seat",
+   "pricing_url": "https://ascora.com.au/price"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "quotes, jobs, customers, inventory",
+ "docs_url": "https://ascora.io/kb/ascora-api-keys-the-auth-header-errors-and-ra",
+ "drift": [],
+ "key": "ascora",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Ascora",
+ "notes": "Header is named Auth with the raw key, no Bearer prefix. Integration Keys start with ascora_ (50 chars) and carry per-area Read/Write access and an expiry. The older single Company Key still works. The API never returns 401; bad keys give 400 or 403.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per account defaults: writes 300/min and 6,000/hr; reads 2,000/min and 60,000/hr; 429 with Retry-After",
+ "registration": "none",
+ "registration_note": "No OAuth; an Administrator creates an Integration Key under Administration > Integrations & API > API Settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://ascora.com.au/Assets/Guides/AscoraApiGuide.pdf",
+   "https://ascora.com.au/kb/ascora-api-keys-the-auth-header-errors-and-ra",
+   "https://www.ascora.com.au/kb/api-endpoints",
+   "https://support.ascora.com.au/display/AS/API+Endpoints",
+   "https://www.ascora.com.au/kb/ascora-enquiry-api",
+   "https://ascora.com.au/integrations/xero",
+   "https://ascora.com.au/integrations/quickbooks",
+   "https://ascora.com.au/integrations/stripe",
+   "https://ascora.com.au/kb/category/settings",
+   "https://ascora.com.au/kb/api-endpoints",
+   "https://ascora.io/kb/ascora-api-keys-the-auth-header-errors-and-ra",
+   "https://mindcloud.co/docs/universal/rest/ascora/latest",
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/a/ascora/universal-api/actions/create-enquiry.md"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17309
+ },
+ "slug": "ascora",
+ "sources": [
+  "https://ascora.io/kb/ascora-api-keys-the-auth-header-errors-and-ra",
+  "https://www.ascora.com.au/kb/ascora-enquiry-api",
+  "https://ascora.com.au/kb/api-endpoints",
+  "https://ascora.com.au/Assets/Guides/AscoraApiGuide.pdf"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ascora.com.au"
+}

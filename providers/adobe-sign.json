@@ -1,0 +1,138 @@
+{
+ "api_hosts": [
+  "secure.na1.adobesign.com",
+  ".adobesign.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ADOBE_SIGN_INTEGRATION_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://secure.adobesign.com/public/login (Acrobat Sign API > API Information > Integration Key; may need Support to enable)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is reserved exclusively for enterprise and developer tier accounts.",
+  "api_access_url": "https://helpx.adobe.com/sign/web/developers/rest-apis/api.html",
+  "billed_party": "connected_account",
+  "billed_party_quote": "You will require the Acrobat Sign Enterprise service plan to access the Acrobat Sign API or the integration.",
+  "billed_party_url": "https://community.adobe.com/questions-35/inquiry-about-adobe-acrobat-sign-api-access-pricing-and-mobile-integration-20848",
+  "changed": [
+   "price_note: removed the 150 transactions per user per year detail -> none of the supplied pages state it; the pages only say to contact Adobe for pricing"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "A free developer account is offered to access the API, test document exchange and execution, and test the emailing feature (the tutorial's words: \"create a free developer account\").",
+  "price_note": "No API price is stated; the Acrobat Sign Solutions pricing page says \"Call or contact us for more information about enterprise-grade e-sign solutions.\" The claim's 150 transactions per user per year figure does not appear in the supplied pages.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.adobe.com/acrobat/business/pricing-plans.html",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API acts on agreements, templates, workflows and webforms in an Acrobat Sign account. The OAuth scopes are account-level (e.g. agreement_read:account), and plans are sold per user license to businesses.",
+   "free_tier": null,
+   "price_note": "Plans sold as user licenses include 150 transactions per user per year unless the contract says otherwise; the pages give no separate API price.",
+   "pricing_model": "seat",
+   "pricing_url": "https://helpx.adobe.com/sign/web/system-level-resources/transaction-limits.html"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "agreements, e-signatures, workflows, templates",
+ "docs_url": "https://helpx.adobe.com/sign/web/developers/rest-apis/api.html",
+ "drift": [],
+ "key": "adobe-sign",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Adobe Acrobat Sign",
+ "notes": "Endpoints are regional shards (na1, na3, etc.); API base path and userinfo not stated on fetched pages, so left null. Sign Gov uses secure.adobesign.us with different token endpoints and OAuth only, with apps created by Adobe. Legacy integration keys are commercial only.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://secure.na1.adobesign.com/public/oauth/v2",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "user_read:account",
+   "agreement_read:account"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Account shard",
+   "placeholder": "na1",
+   "var": "shard",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "refresh via POST /oauth/v2/refresh with refresh_token; expiry not stated in pages",
+  "required_scopes": [],
+  "revocation_endpoint": "https://secure.na1.adobesign.com/oauth/v2/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://secure.na1.adobesign.com/oauth/v2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and send agreements for signature",
+    "key": "adobe-sign.agreements",
+    "name": "Agreements",
+    "scopes": [
+     "agreement_send:account",
+     "agreement_write:account"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Account admin creates an API Application (domain CUSTOMER) under Acrobat Sign API > API Applications, then Configure OAuth for Application; API access needs enterprise or developer tier account; PARTNER apps for other accounts need certification.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://helpx.adobe.com/sign/web/developers/rest-apis/api.html",
+   "https://certinal.com/blog/pros-and-cons-of-adobe-esign-api",
+   "https://developer.adobe.com/acrobat-sign/docs/overview/signgov/diffs",
+   "https://www.youtube.com/watch?v=sCnXk9oWKz4",
+   "https://getknit.dev/blog/adobe-acrobat-sign-api-integration-in-depth",
+   "https://prismatic.io/docs/components/adobe-acrobat-sign",
+   "https://flowbuilder-lansweeper.document360.io/docs/adobe-acrobat-sign-connector",
+   "https://support.freshservice.com/support/solutions/articles/50000011172-installation-guide-for-adobe-orch-app-using-oauth-authentication",
+   "https://developer.adobe.com/acrobat-sign/docs/overview/embedpartner/gstarted",
+   "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/gstarted"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21915
+ },
+ "slug": "adobe-sign",
+ "sources": [
+  "https://helpx.adobe.com/sign/web/developers/rest-apis/api.html",
+  "https://developer.adobe.com/acrobat-sign/docs/overview/signgov/diffs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "adobe.com"
+}

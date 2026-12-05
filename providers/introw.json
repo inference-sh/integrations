@@ -1,0 +1,91 @@
+{
+ "api_hosts": [
+  "api.introw.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "INTROW_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.introw.io/settings/developers/api-keys",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "API keys are tied to an Introw organisation and read and act on that company's partner program data (partners, commissions, payouts, forms).",
+  "free_tier": "Every plan includes API access with a free monthly allowance of API credits; one successful request spends one credit, and the allowance resets on the first day of each calendar month, UTC.",
+  "price_note": "No API price published; once the allowance runs out requests return 402 until reset, or the allowance can be raised for the organisation. Starter plan is free, paid plans are quote-only.",
+  "pricing_model": "credits",
+  "pricing_url": "https://docs.introw.io/general/api-credits"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "partners, commissions, payouts, forms, comments",
+ "docs_url": "https://docs.introw.com/features/developer/api/technical",
+ "drift": [],
+ "key": "introw",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Introw",
+ "notes": "Scopes like partners:read, forms:write, affiliate:write. Keys act on all partners. Secret shown once. MCP exists (OAuth-protected) but URL not stated in pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "monthly API credit allowance; HTTP 402 when spent",
+ "registration": "none",
+ "registration_note": "API keys created in Introw app under Settings > Developers > API keys; scoped, with expiry",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.introw.com/features/developer/api",
+   "https://docs.introw.com/features/developer",
+   "https://docs.introw.com/features/developer/api/technical",
+   "https://docs.introw.com/features/integrations/api",
+   "https://support.introw.io/en/articles/15386268-the-introw-api-connect-your-partner-program-to-the-rest-of-your-stack",
+   "https://docs.introw.com/features/commissions/payouts/guides/export-commission-data-to-your-finance-stack",
+   "https://docs.introw.com/api-reference/payouts/create-a-payout",
+   "https://docs.introw.com/general/forms-overview",
+   "https://docs.introw.com/api-reference/forms/submit-a-form",
+   "https://docs.introw.com/api-reference/collaboration/create-a-comment",
+   "https://docs.introw.com/general/authentication",
+   "https://docs.introw.com/general/introduction",
+   "https://support.introw.io/en/articles/11122927-embed-introw-in-your-product",
+   "https://support.introw.io/en/articles/10740664-enable-single-sign-on-for-partners",
+   "https://datamind.com/connectors/introw",
+   "https://support.introw.io/en/articles/12034448-link-introw-to-power-bi",
+   "https://docs.introw.io/home",
+   "https://docs.introw.io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21448
+ },
+ "slug": "introw",
+ "sources": [
+  "https://docs.introw.com/features/developer/api",
+  "https://docs.introw.com/features/developer/api/technical",
+  "https://docs.introw.com/api-reference/forms/submit-a-form",
+  "https://docs.introw.com/api-reference/collaboration/create-a-comment",
+  "https://support.introw.io/en/articles/15386268-the-introw-api-connect-your-partner-program-to-the-rest-of-your-stack"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "introw.io"
+}

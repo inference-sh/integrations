@@ -1,0 +1,51 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "signed_jwt",
+  "api_key"
+ ],
+ "category": "productivity",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "posts, pages, members, newsletters, tags",
+ "docs_url": "https://docs.ghost.org/admin-api",
+ "key": "ghost",
+ "leave_out_reason": "Admin API key is an id:secret pair that must be used to sign a short-lived HS256 JWT (max 5 min) for each request, so it is key_exchange rather than a fixed key sent per call. No OAuth flow exists for third parties. Content API uses a public read-only key, but the Admin API is the main one.",
+ "mcp": null,
+ "name": "Ghost",
+ "notes": "Per-site host: https://{admin_domain}/ghost/api/admin/ (Ghost(Pro) uses *.ghost.io; self-hosted domains vary). Authorization header is 'Ghost {jwt}' with Accept-Version header. JWT header kid=key id, aud '/admin/', signed with hex-decoded secret. Content API key is passed as ?key= query param (per the Ghost GitHub issue). Ghost docs also list a docs MCP at docs.ghost.org/mcp per a third-party listing, unverified. ghost.build is an unrelated Timescale Postgres CLI product that uses GHOST_API_KEY; not the Ghost publishing platform.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "No OAuth. Admin API key created per site under Settings > Integrations > Add custom integration; staff access tokens are on user profiles.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.ghost.org/admin-api",
+   "https://ghost.build/docs",
+   "https://apis.io/providers/ghost-org",
+   "https://github.com/TryGhost/Ghost/issues/9865",
+   "https://www.stitchflow.com/user-management/ghost/api",
+   "https://github.com/TryGhost/Ghost/blob/main/docs/plans/better-auth-migration.md",
+   "https://www.miniorange.com/iam/integrations/ghost-single-sign-on-sso",
+   "https://help.sap.com/doc/saphelp_em92/9.2/en-US/5c/8371a2370647f5a03ea6f81f6a27cb/content.htm"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22364
+ },
+ "slug": "ghost",
+ "sources": [
+  "https://docs.ghost.org/admin-api",
+  "https://github.com/TryGhost/Ghost/blob/main/docs/plans/better-auth-migration.md"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ghost.org"
+}

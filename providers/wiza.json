@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "wiza.co"
+ ],
+ "api_key": {
+  "env_names": [
+   "WIZA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://wiza.co/auth/signup (then Settings \u2192 API \u2192 New API Key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Enrichment API looks up contact, LinkedIn profile and company data about third parties from Wiza's database; it does not read the signed-in account's own data, and any key gets the same answers for the same inputs.",
+  "free_tier": null,
+  "price_note": "API credits are bought in advance: 2 credits per valid email, 5 per phone number, 1 per LinkedIn profile match; no data returned means no charge. Credits are valid for 12 months. The pricing page gives no per-credit price.",
+  "pricing_model": "credits",
+  "pricing_url": "https://wiza.co/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contact email, phone, company enrichment",
+ "docs_url": "https://help.wiza.co/en/articles/14115896-wiza-api-everything-you-need-to-know",
+ "drift": [],
+ "key": "wiza",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.wiza.co/mcp"
+ },
+ "name": "Wiza",
+ "notes": "Max 3 active keys per account. The API host is wiza.co (paths under /api/, e.g. POST /api/individual_reveals), inferred from the docs' endpoint URLs. Credits are purchased separately; no free-tier test endpoint was documented. The MCP server also accepts the API key as a bearer token.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Concurrency: Starter 5, Enterprise 15+; queue limit 200x concurrency; 429 on exceeding limits",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; users generate API keys in Settings \u2192 API. The MCP server uses OAuth for MCP clients only.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.wiza.co/en/articles/14115896-wiza-api-everything-you-need-to-know",
+   "https://mcp.wiza.co/usage.html",
+   "https://help.wiza.co/en/articles/8392662-wiza-s-api-everything-you-need-to-know",
+   "https://help.wiza.co/en/collections/10455404-api",
+   "https://help.wiza.co/en/articles/13551713-how-to-purchase-api-credits",
+   "https://help.wiza.co/en/articles/3956642-how-to-integrate-wiza-with-salesforce",
+   "https://help.wiza.co/en/articles/14844577-how-to-integrate-wiza-with-attio",
+   "https://help.wiza.co/en/articles/13623126-how-to-troubleshoot-oauth-salesforce-error",
+   "https://dlthub.com/context/source/wiza-api",
+   "https://frontal.so/gtm-apis/enrichment-apis/wiza-api-review",
+   "https://mindcloud.co/docs/universal/rest/wiza/latest",
+   "https://mcpservers.org/servers/mcp-wiza-co-usage-html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25013
+ },
+ "slug": "wiza",
+ "sources": [
+  "https://help.wiza.co/en/articles/14115896-wiza-api-everything-you-need-to-know",
+  "https://mcp.wiza.co/usage.html",
+  "https://help.wiza.co/en/articles/8392662-wiza-s-api-everything-you-need-to-know",
+  "https://help.wiza.co/en/articles/13551713-how-to-purchase-api-credits"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "wiza.co"
+}

@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "us1.platform.bird.com",
+  "eu1.platform.bird.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BIRD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Bird dashboard > Platform tools > API keys",
+  "key_prefix": "bk_us1_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Billing, plans, wallet and workspace API keys belong to the organization; the API sends messages and manages resources on the org's account.",
+  "free_tier": "Email Free plan: 1,000 emails per month, capped at 50 per day, no card required, no overage. Free Realtime plan at $0/month.",
+  "price_note": "Pay as you go: email starts at $1.50 per 1,000; WhatsApp from $0.005 per msg plus passthrough; paid Email plans (e.g. Startup) add a monthly deposit to the wallet, with usage charged per 1,000 emails.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://bird.com/docs/knowledge-base/billing/plans-and-pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email, sms, whatsapp, voice messaging",
+ "docs_url": "https://bird.com/docs/guides/authentication",
+ "drift": [],
+ "key": "bird",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Bird",
+ "notes": "Formerly MessageBird. Keys are region-prefixed (bk_us1_, bk_eu1_) and must be sent to the matching regional host, otherwise the API returns 421. The full key is shown once. Scopes are per-key {scope, level} pairs. The legacy MessageBird API (rest.messagebird.com) is mentioned elsewhere but not confirmed on the fetched vendor pages. The eBird and BirdSend pages in the fetch set are different vendors and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Workspace API keys are created in the dashboard under Platform tools > API keys; the pages describe delegated CLI/MCP grants but give no OAuth endpoints for custom apps.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://bird.com/docs/guides/authentication",
+   "https://apis.io/providers/bird",
+   "https://bird.com/docs/cli/reference/api-keys",
+   "https://www.birds.cornell.edu/home/ebird-api-terms-of-use",
+   "https://documenter.getpostman.com/view/664302/S1ENwy59",
+   "https://developer.birdsend.co/api-documentation.html",
+   "https://github.com/brettdavies/bird/blob/main/docs/CLI_DESIGN.md",
+   "https://packagist.org/packages/coderjerk/bird-elephant",
+   "https://developer.parkwhiz.com/v4"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20249
+ },
+ "slug": "bird",
+ "sources": [
+  "https://bird.com/docs/guides/authentication",
+  "https://bird.com/docs/cli/reference/api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "bird.com"
+}

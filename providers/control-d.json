@@ -1,0 +1,107 @@
+{
+ "api_hosts": [
+  "api.controld.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CONTROLD_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://controld.com/dashboard/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "API access for automating rules and pulling data into your own tooling.",
+  "api_access_url": "https://controld.com/blog/control-d-pricing-guide",
+  "billed_party": "unknown",
+  "billed_party_quote": "Every paid plan includes core DNS filtering features and access to the dashboard for managing rules, analytics, and profiles.",
+  "billed_party_url": "https://controld.com/blog/control-d-pricing-guide",
+  "changed": [
+   "data_scope: mixed -> organization because the API manages profiles, devices and rules on an account or organization (pricing page: 'generate and invalidate own API tokens', 'per-Organization' settings). Personal plans exist, but the API acts on the customer's own account either way, so organization fits better than mixed.",
+   "api_access: plan_gated -> free_tier because API access is included on every plan ('All core capabilities are available across all organization types', 'API access on every plan') and a 14-day free trial exists. It is not gated to a particular plan. The only stated limit is that custom API development is Enterprise-only. One third-party-style table says 'Pro+ only' for the REST API, but that conflicts with Control D's own pages, so I give it less weight. 'free_tier' is the closest label, though it is really a trial plus API included in paid plans.",
+   "pricing_model: subscription -> per_unit because the headline business pricing is per endpoint per month ($2/endpoint/mo). Personal plans are flat subscriptions.",
+   "billed_party: connected_account kept. The API calls are not metered, and the customer's own subscription pays."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Every plan comes with a 14-day free trial, and no credit card is required to start one.",
+  "price_note": "SMB: $2 per endpoint per month, self-serve; Personal: Some Control $3/mo or $30/yr, Full Control $6/mo or $60/yr; Schools/Non-profits discounted (apply); MSP and Enterprise quoted.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://controld.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "billed_party=connected_account (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "mixed",
+   "data_scope_why": "The API manages DNS profiles, devices and rules for an account, which may be an individual's personal plan (Some Control/Full Control) or an organization's (SMB, MSP, Enterprise) account.",
+   "free_tier": "No free plan; every plan comes with a 14-day free trial, no credit card required. API access is listed among the features included in paid plans.",
+   "price_note": "Personal: $3/mo (Some Control) or $6/mo (Full Control); SMB: $2 per endpoint per month; Schools/Non-profits, MSPs and Enterprise are quoted.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://controld.com/blog/control-d-pricing-guide"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "dns profiles, devices, filtering rules",
+ "docs_url": "https://docs.controld.com/reference/authentication",
+ "drift": [],
+ "key": "control-d",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Control D",
+ "notes": "Tokens have Read or Write permission level and can be restricted by allowed IPs. Only org admins and owners can create tokens. The SSO pages describe Control D as an OIDC relying party, not an OAuth provider for third-party apps. The previous leave_out decision was based on pages from other vendors.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; API tokens are created in the dashboard (Read or Write, optional allowed IPs).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.controld.com/docs/sso-oidc-with-entraid",
+   "https://docs.controld.com/reference/authentication",
+   "https://docs.controld.com/reference/get-started",
+   "https://controld.com/multi-device",
+   "https://docs.controld.com/docs/org-api",
+   "https://controld.com/blog/simplicity-of-setting-up-control-d-for-businesses",
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/c/controlD/universal-api/authentication.md",
+   "https://www.getoutline.com/developers",
+   "https://docs.cloud.google.com/docs/authentication/api-keys",
+   "https://developers.zoom.us/docs/integrations/byok",
+   "https://scalar.com/products/api-references/configuration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19071
+ },
+ "slug": "control-d",
+ "sources": [
+  "https://docs.controld.com/reference/authentication",
+  "https://docs.controld.com/docs/org-api",
+  "https://docs.controld.com/reference/get-started"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.controld.com/users"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "controld.com"
+}

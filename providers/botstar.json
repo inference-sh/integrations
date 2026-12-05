@@ -1,0 +1,94 @@
+{
+ "api_hosts": [
+  "apis.botstar.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BOTSTAR_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.botstar.com/account/profile",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Our Starter Plan is free but comes with some limitations on the numbers of Tags, CMS Items, Total Subscribers and unremovable BotStar Brand.",
+  "api_access_url": "https://templates.botstar.com/chatbot-template/weather-chatbot",
+  "billed_party": "connected_account",
+  "billed_party_quote": "BotStar currently offers both a free version of the Services and a paid subscription version of the Services. If you are using the paid subscription version of the Services, you agree to pay all applicable fees for such Services.",
+  "billed_party_url": "https://botstar.com/terms-of-service",
+  "changed": [
+   "api_access: unknown -> free_tier because the vendor says the Starter Plan is free, and the API token is obtained from the account profile page with no mention of a paid plan requirement. The quote decides the free plan's existence, not API access specifically, so this is a moderate inference.",
+   "price_note: removed the third-party $15 to $29/month figures because the vendor pages in hand do not state them."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "subscription",
+  "pricing_url": null,
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API token is issued at account level and reaches the account's bots, CMS content and subscribers, which belong to the customer's workspace.",
+   "free_tier": "Free Basic/Starter plan, limited on Tags, CMS Items, Total Subscribers and with unremovable BotStar branding (a third-party page cites 1 active bot and 100 monthly sessions).",
+   "price_note": "Pro plan is a paid subscription (third-party pages cite $15 to $29/month); the vendor pages in hand give no API-specific pricing.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://botstar.com"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "chatbots, cms content, subscribers",
+ "docs_url": "https://apis.botstar.com/docs",
+ "drift": [],
+ "key": "botstar",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BotStar",
+ "notes": "Bearer placement and the /v1 base path come from a third-party page, not the vendor docs fetched here. The vendor page only says to paste the token into the Authorize button. The docs name no test endpoint, so none is set. A separate Livechat API exists but wasn't fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; account-level API token copied from app.botstar.com/account/profile",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.botstar.com/docs",
+   "https://www.agenticfabriq.com/integrations/botstar",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://www.reinforcedx.com/integrations/botstar",
+   "https://mindcloud.co/docs/universal/rest/botstar/0.0.4",
+   "https://www.verslay.com/connection-guides/botstar",
+   "https://www.scalekit.com/connectors/botstar"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10937
+ },
+ "slug": "botstar",
+ "sources": [
+  "https://apis.botstar.com/docs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "botstar.com"
+}

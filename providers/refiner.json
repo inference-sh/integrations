@@ -1,0 +1,107 @@
+{
+ "api_hosts": [
+  "api.refiner.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "REFINER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Refiner dashboard: Environment Settings > API Keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Growth ... Everything from Essentials ... Multilingual Surveys ... CDP integrations ... CRM integrations ... REST API and Webhooks",
+  "api_access_url": "https://refiner.io/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "In exchange, the Company agrees to pay the contractual fee and to comply with all requirements set out in the Agreement, including the Terms of Service.",
+  "billed_party_url": "https://refiner.io/legal/terms-of-service",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "The free plan includes all Essentials plan features, with one limitation: survey responses are capped at 25 per month. (The Essentials feature list does not include the REST API.)",
+  "judged": "The quote lists REST API and Webhooks as part of the paid Growth plan, with no mention of a free plan including API access.",
+  "price_note": "MAU-based pricing starting at $79/month, with unlimited survey responses on every paid plan. Annual billing saves roughly 17%.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://refiner.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=plan_gated (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a Refiner environment (a company's workspace) and reads that org's survey responses, contacts, segments and user traits.",
+   "free_tier": "Free plan with all Essentials features, but survey responses capped at 25 per month. A 30-day trial allows up to 100 responses and 5,000 MAUs.",
+   "price_note": "MAU-based pricing starting at $79/month, with unlimited survey responses on every paid plan. Annual billing saves roughly 17%.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://refiner.io/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "survey responses, contacts, segments, user traits",
+ "docs_url": "https://refiner.io/docs/api",
+ "drift": [],
+ "key": "refiner",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://app.refiner.io/v001/mcp"
+ },
+ "name": "Refiner",
+ "notes": "The key can also be sent as an api_key request parameter or as the HTTP Basic username with a blank password. Each key is scoped to one environment (project). The MCP server uses OAuth 2.0 authorization code with PKCE and read-only scopes (mcp:projects-read, mcp:forms-read, mcp:responses-read, mcp:reporting-read), with discovery at app.refiner.io/.well-known/oauth-authorization-server. The REST API has no documented OAuth.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per API key: 4,000 requests/min and 1,000 per 15 seconds; per contact/user ID: 100 requests/min",
+ "registration": "none",
+ "registration_note": "API keys created in the Refiner dashboard under Environment Settings > API Keys; OAuth is documented only for the MCP server, with no documented self-serve app registration for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/refiner/latest",
+   "https://refiner.io/docs/kb/integrations/api",
+   "https://refiner.io/docs/api",
+   "https://www.refine.ink/developers",
+   "https://fastn.ai/integrations/refiner",
+   "https://refiner.io/docs/kb/integrations/mcp-server",
+   "https://mcp.ai/refiner",
+   "https://corsair.dev/integrations/refiner",
+   "https://www.scalekit.com/connectors/refiner",
+   "https://app.refiner.io/v001/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17237
+ },
+ "slug": "refiner",
+ "sources": [
+  "https://refiner.io/docs/api",
+  "https://refiner.io/docs/kb/integrations/api",
+  "https://refiner.io/docs/kb/integrations/mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.refiner.io/v1/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "refiner.io"
+}

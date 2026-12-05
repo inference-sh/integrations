@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.everhour.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "EVERHOUR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.everhour.com/#/account/profile",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a user in a team workspace and reads the organization's projects, tasks, time entries and reports.",
+  "free_tier": "Free plan: \"Absolutely free for up to 5 seats\" with time tracking, projects and tasks, reports and export. The pages do not say whether the API is available on the Free plan.",
+  "price_note": "Team plan is $8.50/seat/month billed yearly ($10/user/month billed monthly), minimum 5 seats. Custom plan starts at 50 seats.",
+  "pricing_model": "seat",
+  "pricing_url": "https://everhour.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "time tracking, projects, tasks, timesheets",
+ "docs_url": "https://developers.everhour.com/authentication",
+ "drift": [],
+ "key": "everhour",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.everhour.com/mcp"
+ },
+ "name": "Everhour",
+ "notes": "Key can also be passed as api_key query param, but the header is recommended. Each key is tied to one user and inherits that user's permissions. The MCP server accepts OAuth 2.1 or an X-Api-Key header. The API host api.everhour.com comes from the MCP endpoint URL; the REST base URL was not shown on the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key is per user from profile page. OAuth 2.1 exists for apps acting on behalf of users, but its endpoints are not on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.everhour.com/authentication",
+   "https://mindcloud.co/docs/universal/rest/everhour/0.0.6",
+   "https://mindcloud.co/docs/universal/rest/everhour/latest",
+   "https://tray.ai/documentation/connectors/service/everhour",
+   "https://developers.linkapi.solutions/docs/everhour",
+   "https://developers.everhour.com/mcp-overview",
+   "https://github.com/refactco/refact-everhour-time-off-script",
+   "https://help.withpersona.com/articles/h87hqtGsP2J0BcO5kQ7ixH",
+   "https://docs.cyberark.com/manage/latest/en/identity/applications/certified-apps/everhour"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12002
+ },
+ "slug": "everhour",
+ "sources": [
+  "https://developers.everhour.com/authentication",
+  "https://developers.everhour.com/mcp-overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "everhour.com"
+}

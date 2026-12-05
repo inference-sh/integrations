@@ -1,0 +1,90 @@
+{
+ "api_hosts": [
+  "serpapi.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SERPAPI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://serpapi.com/dashboard",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Returns public search engine and marketplace results; any account's key gets the same answers, with no personal or organizational account data.",
+  "free_tier": "Free plan: $0/month, 250 searches per month, 50 throughput per hour",
+  "price_note": "Paid plans start at Starter $25/month for 1,000 searches; Developer $75 for 5,000; Production $150 for 15,000; Big Data $275 for 30,000; Enterprise from $3,750/month (per the vendor's blog).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://serpapi.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "search engine results scraping, google, bing, amazon",
+ "docs_url": "https://serpapi.com/blog/getting-started-with-serpapi-the-web-search-api",
+ "drift": [],
+ "key": "serpapi",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.serpapi.com/mcp"
+ },
+ "name": "SerpApi",
+ "notes": "The api_key is passed as a query parameter, per the account API example. The MCP server also accepts an Authorization: Bearer key. The MCP URL path /mcp is inferred from the path-based auth example (/YOUR_API_KEY/mcp); the page's URLs were stripped. The account endpoint is free and does not count toward quota.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "hourly throughput limit per plan (account_rate_limit_per_hour); 429 when exceeded or out of searches",
+ "registration": "none",
+ "registration_note": "No OAuth; API key from the SerpApi dashboard after free sign-up",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://serpapi.com/blog/getting-started-with-serpapi-the-web-search-api",
+   "https://serpapi.com/blog/demystify-a-serpapi-request",
+   "https://serpapi.com/integrations/javascript",
+   "https://serpapi.com/integrations/python",
+   "https://serpapi.com/account-api",
+   "https://serpapi.com/integrations/mcp",
+   "http://serpapi.com/google-trends-news",
+   "http://serpapi.com/integrations/dotnet",
+   "https://serpapi.com/integrations/dotnet",
+   "https://dlthub.com/context/source/serpapi",
+   "https://apis.io/providers/serpapi",
+   "https://docs.extract.to/sources/serpapi",
+   "https://dataforseo.com/help-center/how-to-authenticate-with-dataforseo-google-search-serp-api-api-key-setup-and-code-examples"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25229
+ },
+ "slug": "serpapi",
+ "sources": [
+  "https://serpapi.com/blog/getting-started-with-serpapi-the-web-search-api",
+  "https://serpapi.com/blog/demystify-a-serpapi-request",
+  "https://serpapi.com/integrations/python",
+  "https://serpapi.com/integrations/javascript",
+  "https://serpapi.com/account-api",
+  "https://serpapi.com/integrations/mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://serpapi.com/account.json"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "serpapi.com"
+}

@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  "api.agentmail.to"
+ ],
+ "api_key": {
+  "env_names": [
+   "AGENTMAIL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.agentmail.to/",
+  "key_prefix": "am_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "| Free | 3 | 10 | 150 | Up to unlimited |",
+  "api_access_url": "https://www.agentmail.to/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "paid tiers also include monthly send allowances rather than charging per API call.",
+  "billed_party_url": "https://www.agentmail.to/blog/agentmail-vs-gmail-api",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free plan, $0/month: 3 inboxes, 3,000 emails/month, 100 emails/day, 3 GB storage, 1 custom domain",
+  "price_note": "Developer $20/month (10 inboxes, 1,000/day, 10,000/month); Startup $200/month (150 inboxes, 15,000/day, 150,000/month); Enterprise custom; add-ons from $2/month per inbox",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.agentmail.to/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=free_tier (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "API key belongs to an AgentMail organization; it manages the org's own agent inboxes, pods and domains, not a person's existing mailbox.",
+   "free_tier": "Free plan: 3 inboxes, 100 emails/day, no credit card required (custom domains: 1 per one page, 0 per others)",
+   "price_note": "Developer $20/month (10 inboxes, 1,000/day, 10,000/month); Startup $200/month (150 inboxes, 15,000/day, 150,000/month); Enterprise custom",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.agentmail.to/blog/agentmail-vs-postmark"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "agent inboxes, send and receive email",
+ "docs_url": "https://docs.agentmail.to/agent-onboarding",
+ "drift": [],
+ "key": "agentmail",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "AgentMail",
+ "notes": "Host from docs curl example and AgentID page (https://api.agentmail.to, US API). Keys for US-region inboxes start with am_us_, so regional hosts may exist but none are documented. MCP exists (OAuth, or x-api-key header) but its URL was not visible in the fetched pages, so mcp is null. Scoped keys per pod or inbox are available.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Free plan: 100 emails per day, 3 inboxes",
+ "registration": "none",
+ "registration_note": "No OAuth app registration; API keys are created in console.agentmail.to or via agent sign-up API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.agentmail.to/agent-onboarding",
+   "https://docs.agentmail.to/api-reference/api-keys/create",
+   "https://docs.agentmail.to/knowledge-base/getting-api-key",
+   "https://docs.agentmail.to/api-reference/api-keys/update",
+   "https://docs.agentmail.to/agentid-sign-in",
+   "https://www.agentmail.to/blog/agentmail-vs-gmail-api",
+   "https://www.agentmail.to/blog/connect-openclaw-to-gmail",
+   "https://www.agentmail.to/blog/can-ai-agents-safely-use-a-normal-inbox",
+   "https://www.agentmail.to/blog/is-oauth-enough-to-verify-an-ai-agent",
+   "https://www.agentmail.to/blog/oidc-ai-agents",
+   "https://apis.io/security/agentmail/agentmail-authentication",
+   "https://www.agentmail.to/blog/5-best-email-api-for-developers-compared-2026",
+   "https://github.com/agentmail-to/agentmail-docs/blob/main/fern/pages/get-started/introduction.mdx?plain=1",
+   "https://mailtrap.io/blog/best-email-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20702
+ },
+ "slug": "agentmail",
+ "sources": [
+  "https://docs.agentmail.to/agent-onboarding",
+  "https://docs.agentmail.to/knowledge-base/getting-api-key",
+  "https://docs.agentmail.to/api-reference/api-keys/create",
+  "https://docs.agentmail.to/agentid-sign-in"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.agentmail.to/v0/inboxes"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "agentmail.to"
+}

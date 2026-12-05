@@ -1,0 +1,122 @@
+{
+ "api_hosts": [
+  "api.wakatime.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WAKATIME_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://wakatime.com/settings/account",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "mixed",
+  "data_scope_why": "OAuth access reads a signed-in user's own coding activity (heartbeats, stats, summaries), and the API also has org endpoints (Orgs, Org Dashboards, member summaries) for company team data.",
+  "free_tier": "Free plan: $0, with 1 week of dashboard history, unlimited projects, weekly coding reports, 1 programming goal and a public leaderboard. The docs do not charge separately for API calls.",
+  "price_note": "Individual plans: Basic $9/mo ($8.25/mo billed yearly), Premium $14/mo ($12.83/mo billed yearly). Team is $21/dev/mo and Business $24/dev/mo. No separate API pricing is stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://wakatime.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "coding activity, summaries, stats, heartbeats",
+ "docs_url": "https://wakatime.com/developers#authentication",
+ "drift": [],
+ "identity_pass": "https://api.wakatime.com/api/v1/users/current",
+ "key": "wakatime",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "WakaTime",
+ "notes": "API keys are write-only (send heartbeats); reading data needs an OAuth token. The docs list the userinfo/current user endpoint under Users but the page was truncated, so userinfo_url and identifier are null. The docs say scopes may be space or comma separated. Token endpoint accepts JSON or form bodies and returns JSON by default.",
+ "oauth": {
+  "account_id": "{{user.data.id}}",
+  "authorization_endpoint": "https://wakatime.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "email",
+   "read_summaries",
+   "read_stats",
+   "read_goals",
+   "read_heartbeats",
+   "read_orgs"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.data.email}}",
+  "name_template": "{{user.data.email}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "refresh_token returned by the token endpoint; grant_type refresh_token requires client_id, client_secret and redirect_uri",
+  "required_scopes": [
+   "email"
+  ],
+  "revocation_endpoint": "https://wakatime.com/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://wakatime.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.wakatime.com/api/v1/users/current",
+  "write_capabilities": [
+   {
+    "description": "send coding activity heartbeats",
+    "key": "wakatime.heartbeats",
+    "name": "Send heartbeats",
+    "scopes": [
+     "write_heartbeats"
+    ]
+   },
+   {
+    "description": "modify organization data",
+    "key": "wakatime.orgs",
+    "name": "Modify organizations",
+    "scopes": [
+     "write_orgs"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "under 10 requests per second on average over any 5 minute period",
+ "registration": "self_serve",
+ "registration_note": "create an app at wakatime.com/apps to get a client id and secret; no approval stated",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://wakatime.com/developers",
+   "https://apis.apievangelist.com/store/wakatime-durations-api",
+   "https://hth.is/wakatime-client",
+   "https://docs.rs/crate/waka/latest",
+   "https://github.com/muety/wakapi/blob/master/README.md",
+   "https://apis.io/scopes/wakatime/wakatime-scopes",
+   "https://publicapi.dev/waka-time-api",
+   "https://corsair.dev/oss/wakatime"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13903
+ },
+ "slug": "wakatime",
+ "sources": [
+  "https://wakatime.com/developers",
+  "https://wakatime.com/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "wakatime.com"
+}

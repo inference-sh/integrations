@@ -1,0 +1,100 @@
+{
+ "api_hosts": [
+  "api.shorten.rest"
+ ],
+ "api_key": {
+  "env_names": [
+   "SHORTEN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dash.shorten.rest/",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Business $295 / month ... 500,000 included API calls / month ... $0.01 / API call after included",
+  "api_access_url": "https://shorten.rest/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Billing on the 1st of each month, or once your account reaches a $500 balance \u2014 whichever comes first.",
+  "billed_party_url": "https://shorten.rest",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Only a 7-day free trial; no permanent free tier. \"The 7-day free trial is enough to ship a real pilot.\"",
+  "price_note": "Business $295/month with 500,000 included API calls, then $0.01 per call; Scale $995/month (2M calls, $0.005 overage); Enterprise $4,995/month (10M calls, $0.0001 overage).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://shorten.rest",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=paid_only (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "paid_only",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API creates and manages short links on the customer's own branded domains and reads click analytics for the customer's account, so the data belongs to the customer's organization rather than a person.",
+   "free_tier": "No free tier. Only a 7-day free trial is offered, and there is no ongoing free usage.",
+   "price_note": "Business $295/month with 500,000 included API calls, then $0.01 per call; Scale $995/month; Enterprise $4,995/month.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://shorten.rest/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "branded short links, click analytics",
+ "docs_url": "https://docs.shorten.rest",
+ "drift": [],
+ "key": "shorten",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Shorten.REST",
+ "notes": "Host api.shorten.rest comes from the curl example on the features page (POST https://api.shorten.rest/v1/links). The homepage shows /api/v1/links, so the path is inconsistent. The docs site's base URL and spec failed to load. No safe test endpoint was identified.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per plan: 100/s Business, 300/s Scale, 1,000/s Enterprise",
+ "registration": "none",
+ "registration_note": "No OAuth; API key created in the dashboard at dash.shorten.rest (up to two keys per account, 7-day trial).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.shorten.rest",
+   "https://shorten.rest/apps",
+   "https://shorten.rest/features",
+   "https://shorten.rest",
+   "https://shorten.rest/pricing",
+   "https://shorten.rest/shorten-rest-vs-rebrandly",
+   "https://shorten.rest/integrations/uberall",
+   "https://shorten.rest/changelog",
+   "https://developer.shortcut.com/api/rest/v3",
+   "https://restfulapi.net/rest-api-documentation",
+   "https://registry.lap.sh/apis/shorten-rest"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20059
+ },
+ "slug": "shorten",
+ "sources": [
+  "https://docs.shorten.rest",
+  "https://shorten.rest/features",
+  "https://shorten.rest/apps",
+  "https://shorten.rest/pricing"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "shorten.rest"
+}

@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  ".app.n8n.cloud"
+ ],
+ "api_key": {
+  "env_names": [
+   "N8N_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Settings > n8n API > Create an API key (in the user's n8n instance)",
+  "key_prefix": null,
+  "param_name": "X-N8N-API-KEY",
+  "placement": "header",
+  "self_hosted": true,
+  "url_field": "N8N_BASE_URL",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "n8n Cloud: Starter, Pro, Enterprise Self-hosted: All editions It isn't available on the free trial.",
+  "api_access_url": "https://docs.n8n.io/connect/n8n-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "n8n won\u2019t charge for using these APIs, they\u2019re just HTTP requests.",
+  "billed_party_url": "https://community.n8n.io/t/additional-cost/173822",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Self-hosted Community Edition is free (all editions have API access); the Cloud free trial does not include the public API.",
+  "price_note": "Starter 20\u20ac/mo billed annually for 2.5K workflow executions; Pro 50\u20ac/mo billed annually; Business 667\u20ac/mo billed annually (self-hosted only). Pricing is based on monthly workflow executions.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://n8n.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The n8n public API acts on an instance's workflows, executions, credentials and data tables, which belong to the customer's workspace or organization.",
+   "free_tier": "The 14-day Cloud free trial (no credit card required) does not include the n8n public API. The Community Edition is self-hosted and free on GitHub.",
+   "price_note": "Starter 20\u20ac/mo billed annually for 2.5K executions; Pro 50\u20ac/mo billed annually; Business 667\u20ac/mo billed annually (self-hosted only). Pricing is based on monthly workflow executions.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://n8n.io/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "workflows, executions, credentials, data tables",
+ "docs_url": "https://docs.n8n.io/connect/n8n-api/authentication",
+ "drift": [
+  "host {subdomain}.app.n8n.cloud unreachable"
+ ],
+ "key": "n8n",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "n8n",
+ "notes": "API root is https://<subdomain>.app.n8n.cloud/api/v1 on Cloud, or https://<host>/api/v1 when self-hosted. Keys have an expiration; Enterprise plans can scope keys, other plans get full access. Endpoint example: /api/v1/workflows. No documented identity endpoint, so test_endpoint is left null.",
+ "oauth": null,
+ "problems": [
+  "no vendor sources"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; user creates an API key in Settings > n8n API (not available during free trial)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.n8n.io/connect/n8n-api/authentication",
+   "https://blog.n8n.io/api-authentication-methods",
+   "https://docs.n8n.io/integrations/builtin/credentials/httprequest",
+   "https://community.n8n.io/t/evolution-api-and-n8n-using-authentication/227447",
+   "https://community.n8n.io/t/how-to-authenticate-for-rest-api-with-users-management-activated/12245",
+   "https://community.n8n.io/t/etsy-open-api-v3-combine-oauth2-with-x-api-key-in-http-request-n8n-2-42-4/322025",
+   "https://docs.n8n.io/integrations/builtin/credentials/grist",
+   "https://community.n8n.io/t/one-credential-in-n8n-for-4-apis-oauth-headers-path-auth-all-transparent/288006",
+   "https://docs.n8n.io/integrations/builtin/credentials/atlassian",
+   "https://docs.n8n.io/integrations/builtin/credentials/google/oauth-generic",
+   "https://community.n8n.io/t/oauth2-api/240168",
+   "https://community.n8n.io/t/google-workspace-admin-oauth2-api-4-scopes/44985",
+   "https://community.n8n.io/t/best-practices-for-oauth-2-0-apis-with-login-access-tokens-and-refresh-tokens-in-n8n/321096",
+   "https://n8npro.in/advanced-topics-best-practices/setting-up-api-authentication-for-your-n8n-instance-and-workflows",
+   "https://pipeline.zoominfo.com/sales/n8n-api-review",
+   "https://dlthub.com/context/source/n8n",
+   "https://n8npro.in/advanced-topics-best-practices/implementing-api-authentication-in-your-n8n-workflows-and-exposed-apis",
+   "https://n8ntutorial.in/n8n-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23674
+ },
+ "slug": "n8n",
+ "sources": [],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "n8n.io"
+}

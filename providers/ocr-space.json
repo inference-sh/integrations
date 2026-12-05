@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.ocr.space"
+ ],
+ "api_key": {
+  "env_names": [
+   "OCR_SPACE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://ocr.space/ocrapi/freekey",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "OCR runs on whatever image or PDF is submitted; it reads no account's data, and any key gets the same results.",
+  "free_tier": "Free OCR API plan: 25,000 requests/month, 500 requests per day per IP address, 1 MB file size limit, 3-page PDF limit (a forum answer also cites 180 conversions/hour)",
+  "price_note": "PRO $30/month (300,000 requests/month), PRO PDF $60/month, Enterprise from $999+/month; yearly prepaid plans get a 20% discount",
+  "pricing_model": "subscription",
+  "pricing_url": "https://ocr.space/ocrapi"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "extract text from images and pdfs",
+ "docs_url": "https://ocr.space/ocrapi",
+ "drift": [],
+ "key": "ocr-space",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "OCR.space",
+ "notes": "PRO plans use separate endpoint URLs sent by email (US, EU, Asia regions), so those hosts are not listed. The key can also be passed as a query parameter or in the payload, but the header is the recommended placement. The GET endpoint is /parse/imageurl and accepts URL input only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free: 25,000 requests/month, 500/day per IP; PRO: 300,000/month",
+ "registration": "self_serve",
+ "registration_note": "free API key via ocr.space/ocrapi/freekey; PRO keys arrive by email at signup",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/ocr-space",
+   "https://anythingmcp.com/guides/connect-ocr-space-to-chatgpt",
+   "https://www.npmjs.com/package/ocr-space-api-wrapper",
+   "https://apis.io/providers/space-ocr-com",
+   "https://www.youtube.com/watch?v=fswR5cbmq-c",
+   "https://github.com/dennnisk/ocr-space-api",
+   "https://ocr.space/ocrapi",
+   "https://apidog.com/blog/what-are-oauth-2-scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21372
+ },
+ "slug": "ocr-space",
+ "sources": [
+  "https://ocr.space/ocrapi"
+ ],
+ "sources_dropped": [
+  "https://www.npmjs.com/package/ocr-space-api-wrapper"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ocr.space"
+}

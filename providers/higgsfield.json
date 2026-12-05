@@ -1,0 +1,57 @@
+{
+ "api_hosts": [
+  "api.higgsfield.ai"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "ai",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "image, video, audio generation models",
+ "docs_url": "https://docs.higgsfield.ai/docs/authentication",
+ "key": "higgsfield",
+ "leave_out_reason": "API auth needs two credentials per call (key id and key secret joined in one Authorization: Key id:secret header). The only OAuth is on the hosted MCP server via dynamic client registration, with no customer-registrable OAuth app.",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.higgsfield.ai/mcp"
+ },
+ "name": "Higgsfield",
+ "notes": "The vendor auth page fetched here is garbled and mentions hf-api-key and hf-secret headers, while third-party pages describe Authorization: Key {id}:{secret}. Either way it is a two-part credential. MCP endpoints per a third-party doc: authorize https://mcp.higgsfield.ai/oauth2/authorize, token https://mcp.higgsfield.ai/oauth2/token, scopes openid email offline_access. Treat these as unconfirmed against vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key pairs are created in the Higgsfield Console; the MCP OAuth uses dynamic client registration, so no app is pre-created.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apidog.com/blog/higgsfield-api",
+   "https://www.scalekit.com/blog/higgsfield-mcp-vs-api",
+   "https://docs.higgsfield.ai/docs/authentication",
+   "https://www.layer3labs.io/guides/higgsfield-api",
+   "https://www.tryclout.ai/blog/higgsfield-api-guide",
+   "https://docs.synaplan.com/mcp-oauth",
+   "https://chatcut.io/blog/higgsfield-mcp",
+   "https://www.scalekit.com/connectors/higgsfieldmcp",
+   "https://github.com/higgsfield-ai/cli/issues/75"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18811
+ },
+ "slug": "higgsfield",
+ "sources": [
+  "https://docs.higgsfield.ai/docs/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "higgsfield.ai"
+}

@@ -1,0 +1,123 @@
+{
+ "api_hosts": [
+  "graph.facebook.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "META_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developers.facebook.com/docs/marketing-api/system-users",
+  "key_prefix": null,
+  "param_name": "access_token",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Marketing API reads and manages a business's ad accounts (campaigns, ad sets, ads, insights), and rate limits are applied per ad account.",
+  "free_tier": null,
+  "price_note": "The pages show no charge for API calls. Only the ad spend is billed, to the payment method on the ad account. Access tiers (Development/Limited vs Full) change rate-limit quota, not price.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.facebook.com/business/help/716180208457684"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "campaigns, ad sets, ads, insights",
+ "docs_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authentication",
+ "drift": [],
+ "history": [
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
+ "key": "meta-ads",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Meta Ads",
+ "notes": "The system user access token never expires and is the server-to-server option. The API version in the docs is v27.0. Identity lookup endpoint (me) is not stated on the fetched pages, so userinfo_url, identifier and account_id are null. The API host graph.facebook.com is inferred from the token URL. The scope separator is not stated on the pages; comma is the Facebook convention. Meta also hosts an ads MCP server (open beta), but its URL was not on the fetched pages.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://www.facebook.com/v27.0/dialog/oauth",
+  "callback_params": [
+   "code"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "ads_read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "No refresh token. Short-lived user token (1-2 hours) is exchanged for a long-lived token (about 60 days) via the fb_exchange_token grant; the server-side code flow returns a persistent token. Password change or permission revocation invalidates tokens.",
+  "required_scopes": [
+   "ads_read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": "https://graph.facebook.com/v27.0/oauth/access_token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and edit campaigns, ad sets and ads",
+    "key": "meta-ads.manage",
+    "name": "Manage ads",
+    "scopes": [
+     "ads_management"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "Per ad account scoring: Limited tier is heavily rate-limited (dev only); Full tier is lightly limited. Requires 500 calls in 15 days with under 15% errors for Full.",
+ "registration": "self_serve",
+ "registration_note": "Create a Meta business app in the developers.facebook.com App Dashboard and add the Marketing API product (Limited access by default); managing other people's ad accounts needs App Review for advanced access to ads_read/ads_management.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authentication",
+   "https://windsor.ai/guide-to-facebook-meta-ads-api",
+   "https://www.scalekit.com/blog/meta-ads-mcp-vs-api",
+   "https://www.scribd.com/document/795075106/Basic-Meta-Ad-Campaign-Management",
+   "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization",
+   "https://context7.com/byadsco/meta-ads-mcp",
+   "https://zernio.com/blog/social-media-ads-api",
+   "https://man.sr.ht/meta.sr.ht/oauth.md",
+   "https://adadvisor.ai/blog/mcp-facebook-com-ads-official-meta-setup",
+   "https://developers.facebook.com/documentation/instagram-platform/reference/oauth-authorize"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21513
+ },
+ "slug": "meta-ads",
+ "sources": [
+  "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authentication",
+  "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "meta.com"
+}

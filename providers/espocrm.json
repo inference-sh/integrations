@@ -1,0 +1,115 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "ESPOCRM_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "ESPOCRM_URL",
+    "label": "Site URL",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Administration > API Users > API user detail view in your EspoCRM instance",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "self_hosted": true,
+  "url_field": "ESPOCRM_URL",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "EspoCRM offers a well-documented, open API that is freely accessible to developers.",
+  "api_access_url": "https://www.espocrm.com/blog/crm-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "No per-user fees\u00b7No vendor lock-in\u00b7Full control over your data",
+  "billed_party_url": "https://www.espocrm.com/download",
+  "changed": [
+   "api_access: plan_gated -> free because the API is described as freely accessible and open, and the self-hosted open-source download includes the REST API at no cost. Cloud plans all include the API, so it is not gated by a plan tier. The seat price pays for hosting the CRM, not for API calls.",
+   "billed_party: connected_account kept; API calls cost nothing, and whoever runs the instance (self-hosted or Cloud subscriber) bears the cost, never the key or app owner."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "The software is free and open source (AGPLv3) for self-hosting with the REST API included; Cloud has a 30-day free trial, no credit card required.",
+  "judged": "The quote says the API is open and freely accessible to developers, but it doesn't mention a free plan or tier. It doesn't establish whether a free plan includes API access, as opposed to open-source or paid-plan access.",
+  "price_note": "Cloud Basic $15 per user/month (min 3 users), Enterprise $25 per user/month (min 5), Ultimate $69 per user/month (min 10); every plan lists External access API. Self-hosted is free.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.espocrm.com/cloud",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "EspoCRM holds a company's CRM records (contacts, accounts, leads, opportunities) in the customer's own instance; the API key acts on that instance's data.",
+   "free_tier": "Free 30-day trial (no credit card required) on the cloud plans; the self-hosted version is described as having no licensing fees.",
+   "price_note": "Cloud Basic $15 per user/month (min 3 users), Enterprise $25 per user/month (min 5), Ultimate $69 per user/month (min 10); every plan lists External access API.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.espocrm.com/cloud-registration"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, accounts, leads, opportunities, custom entities",
+ "docs_url": "https://docs.espocrm.com/development/api",
+ "drift": [],
+ "key": "espocrm",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "EspoCRM",
+ "notes": "Self-hosted; the API root is {site_url}/api/v1/ and each customer has their own instance URL, so there are no fixed api_hosts. HMAC (X-Hmac-Authorization, needs a secret key) is an alternative. OAuth 2.0 was added in v10.1, but its endpoints are not in the fetched pages (they are in a separate admin article), so the oauth block is null. The OpenAPI spec is served at /api/v1/OpenApi.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Self-hosted: an admin creates an API User (Administration > API Users) with the API Key method and assigns a role. OAuth 2.0 server exists as of v10.1, but its endpoints are not on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.espocrm.com/development/api",
+   "https://docs.espocrm.com/api",
+   "https://docs.espocrm.com/development/api-client-go",
+   "https://docs.espocrm.com/development/api-client-js",
+   "https://forum.espocrm.com/forum/developer-help/110936-api-authorization-for-end-users",
+   "https://docs.espocrm.com/development/metadata/app-acl",
+   "https://www.espocrm.com/blog/espocrm-v10-1-released",
+   "https://docs.espocrm.com/development/metadata/scopes",
+   "https://forum.espocrm.com/forum/extensions/82765-new-free-extension-oauth",
+   "https://dlthub.com/context/source/espo-crm",
+   "https://www.espocrm.com/espocrm-api",
+   "https://dlthub.com/context/pipeline/espo-crm-to-duckdb",
+   "https://docs.espocrm.com/development/api-tutorial"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23001
+ },
+ "slug": "espocrm",
+ "sources": [
+  "https://docs.espocrm.com/development/api",
+  "https://docs.espocrm.com/api",
+  "https://docs.espocrm.com/development/api-client-js",
+  "https://www.espocrm.com/blog/espocrm-v10-1-released"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "{ESPOCRM_URL}/api/v1/App/user"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "espocrm.com"
+}

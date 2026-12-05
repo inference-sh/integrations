@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  "api.agiled.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "AGILED_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "Agiled Settings > API (https://docs.agiled.app/docs/developers/api-keys)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "| API access | Pro and above (API, webhooks, Zapier) | Full REST API on all plans |",
+  "api_access_url": "https://agiled.app/compare/agiled-vs-airtable",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Starter includes 1 seat, Pro includes 3, Business includes 7, and Scale includes 15. Extra team seats are available on Pro, Business, and Scale for $20 per seat per month.",
+  "billed_party_url": "https://agiled.app/pricing",
+  "changed": [
+   "api_access: unknown -> plan_gated because the Airtable comparison says API access is 'Pro and above' and the pricing page lists 'Workflows, API, email, tickets, and reports' under Pro, with no free plan (only a 14-day trial) and no API access on Starter",
+   "billed_party: unknown -> connected_account because API calls carry no separate charge. The API is bundled into the customer's own subscription (Pro and above), so the customer's workspace plan pays and our cost is zero"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free plan; new workspaces get a 14-day free trial (Business features).",
+  "price_note": "Starter $24/mo billed annually (1 seat), Pro $59 (3 seats, includes API), Business $99 (7 seats), Scale $199 (15 seats); extra seats $20/mo. No separate API charge listed.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://agiled.app/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "Agiled is a client-operations workspace (contacts, deals, invoices, projects, tasks); an API key reads and acts on the business's own workspace data.",
+   "free_tier": null,
+   "price_note": "Agiled's own blog says there is no free plan (14-day trial); Starter $24/mo annual (1 seat), Pro $59 (3 seats), Business $99 (7 seats), Scale $199 (15 seats). The pages say nothing on API access, API pricing or plan gating.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://agiled.app/blog/all-in-one-software-for-small-business"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, deals, invoices, projects, tasks",
+ "docs_url": "https://docs.agiled.app/docs/developers/authentication",
+ "drift": [],
+ "key": "agiled",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Agiled",
+ "notes": "Server URL api.agiled.ai appears on the createProduct reference page. The base-URL docs say the origin depends on environment and workspace deployment (copy API base URL from Settings > API), so other hosts may exist. Keys expire after 90 days. Presets: full access or read only. The docs mention OAuth-derived abilities, but no OAuth endpoints are documented.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "fair-use limits; details in API reference",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for customers; API keys are created in Settings > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.agiled.app/docs/api/products/createProduct",
+   "https://agiled.app/apps/api",
+   "https://docs.agiled.app/docs/developers",
+   "https://agiled.app/apps",
+   "https://docs.agiled.app/docs/developers/webhook-endpoints",
+   "https://docs.agiled.app/docs/developers/pagination-filtering",
+   "https://docs.agiled.app/docs/developers/idempotency",
+   "https://docs.agiled.app/docs/developers/authentication",
+   "https://docs.agiled.app/docs/developers/base-urls",
+   "https://docs.agiled.app/docs/developers/api-keys",
+   "https://help.agiled.app/storage/97-how-to-set-up-google-drive-storage",
+   "https://agiled.app/blog/best-crm-for-software-development-agencies",
+   "https://docs.fastn.ai/connectors/catalog/crm-sales/agiled"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22695
+ },
+ "slug": "agiled",
+ "sources": [
+  "https://docs.agiled.app/docs/developers/authentication",
+  "https://docs.agiled.app/docs/developers/api-keys",
+  "https://docs.agiled.app/docs/developers",
+  "https://docs.agiled.app/docs/developers/base-urls",
+  "https://docs.agiled.app/docs/api/products/createProduct",
+  "https://agiled.app/apps/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.agiled.ai/public/v1/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "agiled.app"
+}

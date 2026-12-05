@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.segmentapis.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SEGMENT_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "Segment Workspace settings > Access Management (API token)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "signed_jwt"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "The Public API is available to Team and Business Tier customers.",
+  "api_access_url": "https://segment.com/docs/api/public-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "You can use the API to perform CRUD (create, read, update, and delete) operations at no extra charge.",
+  "billed_party_url": "https://segment.com/docs/api/public-api",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Pricing is by monthly tracked users (MTUs) with custom volume, billed by invoice. The Customer Data Platform is a custom quote via sales, and the Customer Data Pipeline (Business) plan is listed on a separate pricing page. API CRUD calls carry no extra charge.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://segment.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's Segment workspace (sources, destinations, tracking plans, audiences) and ingests event data for that workspace.",
+   "free_tier": null,
+   "price_note": "Pricing is by monthly tracked users with custom volume, billed by invoice. The CDP plan is a custom quote via sales, and the Business pipeline plan is listed on a separate pricing page. Public API is listed as a product feature, and some endpoints need features like Protocols or Audiences enabled on the workspace.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://segment.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sources, destinations, warehouses, audiences, tracking plans",
+ "docs_url": "https://docs.segmentapis.com/tag/Authentication",
+ "drift": [],
+ "key": "segment",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Segment",
+ "notes": "The Public API uses a per-workspace Bearer API token. A separate OAuth 2.0 option exists (client_credentials with a signed JWT assertion) at regional servers oauth2.segment.io (Oregon) and oauth2.eu1.segmentapis.com (Dublin), with scopes such as public_api:read_write; it is mainly for server-side tracking sources. The api.segmentapis.com host comes from the apis.io page, which is not a vendor page, so it is lower confidence. The EU API host was not confirmed. The Config API is deprecated.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Public API tokens are created in Workspace settings by Workspace Admins/Owners; no OAuth authorization-code app flow exists for the Public API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://github.com/attio/segment-action-destinations/blob/main/docs/authentication.md",
+   "https://docs.segmentapis.com/tag/Authentication",
+   "https://docs.segmentapis.com/tag/Getting-Started",
+   "https://www.twilio.com/docs/segment/connections/oauth",
+   "https://apis.io/providers/segment",
+   "https://developer.emporix.io/api-documentation/quickstart/authentication-and-authorization/tokens-and-scopes",
+   "https://connect2id.com/blog/implementing-oauth-2-0-access-tokens",
+   "https://docs.secureauth.com/iam/build-an-android-app-using-oauth-2-0-and-pkce",
+   "https://github.com/segment-boneyard/ory-hydra"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21823
+ },
+ "slug": "segment",
+ "sources": [
+  "https://docs.segmentapis.com/tag/Authentication",
+  "https://docs.segmentapis.com/tag/Getting-Started",
+  "https://www.twilio.com/docs/segment/connections/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "segment.com"
+}

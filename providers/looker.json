@@ -1,0 +1,58 @@
+{
+ "api_hosts": [
+  ".looker.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange",
+  "oauth_user"
+ ],
+ "category": "analytics",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "dashboards, looks, queries, users",
+ "docs_url": "https://docs.cloud.google.com/looker/docs/api-auth",
+ "key": "looker",
+ "leave_out_reason": "API auth is key exchange: a client id and secret are traded at the login endpoint for a short-lived token. The OAuth flow is CORS/browser-only, with clients registered per instance by an admin, and the pages give no userinfo endpoint.",
+ "mcp": null,
+ "name": "Looker",
+ "notes": "Per-instance host (e.g. instance_name.looker.com, API sometimes on port 19999). Token calls use 'Authorization: token <access_token>'. The OAuth /auth endpoint is on the UI host and /token on the API host, with PKCE and scope cors_api. Self-hosted and Google Cloud core variants exist. The previous oauth attempt was wrong: no fixed endpoints and no identity lookup are documented.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "API credentials (client id/secret) are created per user on the instance Admin > Users page. OAuth clients are registered by an instance admin in Admin > Authentication > Manage OAuth clients, or via the register_oauth_client_app API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.looker.com/reference/api-and-integration/api-auth",
+   "https://docs.looker.com/reference/api-and-integration/api-getting-started",
+   "https://docs.looker.com/setup-and-management/database-config/google-bigquery",
+   "https://docs.looker.com/admin-options",
+   "https://docs.looker.com/admin-options/settings/users",
+   "https://docs.looker.com/reference/api-and-integration/api-cors",
+   "https://docs.looker.com/setup-and-management/database-config/prestodb",
+   "https://docs.cloud.google.com/looker/docs/api-auth",
+   "https://medium.com/@likkilaxminarayana/38-authenticating-querying-looker-data-via-api-in-looker-9f8a5fd9f7b5",
+   "https://www.scalekit.com/blog/looker-mcp-vs-api",
+   "https://docs.langdock.com/en/admin/manage-integrations/integration-setup-guides/looker",
+   "https://discuss.google.dev/t/how-do-i-troubleshoot-401-errors-on-looker-api-calls-troubleshooting-api-authentication/154338"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20891
+ },
+ "slug": "looker",
+ "sources": [
+  "https://docs.looker.com/reference/api-and-integration/api-auth",
+  "https://docs.cloud.google.com/looker/docs/api-auth",
+  "https://docs.looker.com/reference/api-and-integration/api-cors"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "looker.com"
+}

@@ -1,0 +1,53 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [],
+ "category": "analytics",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "social video creator and video analytics",
+ "docs_url": "https://tubularlabs.com/integrations",
+ "key": "tubular-labs",
+ "leave_out_reason": "API is sold under an order form (demo request, paid packages) and the documentation portal is a JS app. The fetched pages do not state the auth scheme, API host or key format, so no connection record can be built without guessing.",
+ "mcp": null,
+ "name": "Tubular Labs",
+ "notes": "The previous api_key attempt had no api hosts because none appear on any vendor page. The docs portal at tubularlabs.com/integrations/#/ did not render its content. It offers Dashboard API and Intelligence API, plus Tableau and Domo connectors and CSV reports. Revisit if the docs show a key scheme and host.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "quota set per API package in the order form",
+ "registration": "partner",
+ "registration_note": "API access is ordered via an Order Form after requesting a demo; no self-serve app or key creation is documented in the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://tubularlabs.com/tubular-labs-online-api-terms-of-service",
+   "https://tubularlabs.com/integrations",
+   "https://tubularlabs.com/resources/tubular-api",
+   "https://tubularlabs.com/products/tubular-intelligence",
+   "https://tubularlabs.com/developer/tubular-labs-api-br-terms-of-service-test",
+   "https://tubularlabs.com/products",
+   "https://tubularlabs.com/app/signin",
+   "https://thesilab.com/tool/tubular-labs",
+   "https://tubularlabs.com/resources/tubular-labs-pricing-plans",
+   "https://www.thesilab.com/tool/tubular-labs",
+   "https://www.linkedin.com/company/tubular-labs"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20564
+ },
+ "slug": "tubular-labs",
+ "sources": [
+  "https://tubularlabs.com/tubular-labs-online-api-terms-of-service",
+  "https://tubularlabs.com/integrations",
+  "https://tubularlabs.com/resources/tubular-api",
+  "https://tubularlabs.com/products"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "tubularlabs.com"
+}

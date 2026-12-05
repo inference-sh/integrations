@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.piloterr.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PILOTERR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.piloterr.com",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Scrapes and enriches publicly available web, company and profile data; any account's key gets the same answers, with no personal or org account data read.",
+  "free_tier": "Start free (+500 credits), no credit card required, all endpoints included",
+  "price_note": "Premium $49/mo for 18,000 credits (about $2.72/1K standard requests); scraper APIs start from $1.88/1K results; pay only for successful requests.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.piloterr.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping, company and profile enrichment",
+ "docs_url": "https://docs.piloterr.com/introduction",
+ "drift": [],
+ "key": "piloterr",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Piloterr",
+ "notes": "Key can also be sent as x_api_key query string. Secret shown once at creation. Docs mention an MCP option for AI assistants but no URL was in the pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per-key sliding-window quotas (24h/7d/30d) and plan rate limits; exceeding returns 401.",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key created in dashboard under API Keys (New API Key).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.piloterr.com/introduction",
+   "https://docs.piloterr.com/keys/create-and-manage",
+   "https://mindcloud.co/docs/universal/rest/piloterr/latest",
+   "https://docs.piloterr.com/getting-started/quick-start",
+   "https://docs.piloterr.com",
+   "https://mindcloud.co/apps/hubspot/integrations/piloterr",
+   "https://publicapi.dev/piloterr-api",
+   "https://corsair.dev/integrations/piloterr"
+  ],
+  "pipeline": "research.py",
+  "tokens": 8515
+ },
+ "slug": "piloterr",
+ "sources": [
+  "https://docs.piloterr.com/introduction",
+  "https://docs.piloterr.com/keys/create-and-manage",
+  "https://docs.piloterr.com/getting-started/quick-start",
+  "https://docs.piloterr.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.piloterr.com/v2/usage"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "piloterr.com"
+}

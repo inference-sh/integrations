@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "v1.zigpoll.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ZIGPOLL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.zigpoll.com/integrations/api-key",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access requires a **Premium** plan or higher.",
+  "api_access_url": "https://docs.zigpoll.com/web-api",
+  "billed_party": "unknown",
+  "billed_party_quote": "A request for an account whose plan doesn't include API access returns HTTP `403` with: This account's plan does not include API access. Please upgrade to the Premium plan or higher.",
+  "billed_party_url": "https://docs.zigpoll.com/web-api",
+  "changed": [
+   "price_note: replaced -> corrected because the official plans page says API and MCP access start at Premium at $79/mo ($59/mo annual), not at an unspecified higher tier. The $39/mo figure is the Standard plan, which has no API access. Third-party articles listing Advanced at $97 for API access and Lite at 100 responses are outdated."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Lite: Free. 50 responses per month, 100 emails, 5 SMS messages. No API access on Lite.",
+  "price_note": "Premium (first plan with API and MCP access) is $79/mo ($59/mo billed annually); Standard is $39/mo ($29/mo annually). API calls themselves carry no separate charge; the limit is 420 requests/min per IP.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.zigpoll.com/subscription-plans",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "billed_party=connected_account (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads a merchant's own surveys, questions, responses and participants, which belong to the business's Zigpoll account rather than an individual person.",
+   "free_tier": "Lite plan: Free /mo, up to 50 responses/month, unlimited surveys. The page lists \"API & MCP access\" only in the higher-tier feature list, not under Lite.",
+   "price_note": "The official pricing page shows Lite as free with 50 responses/month and API & MCP access among the higher-tier features. A Zigpoll comparison article cites paid plans from $39/month billed monthly, and the pricing page offers 25% off annual billing. Third-party summaries of tier prices are inconsistent.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.zigpoll.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "surveys, questions, responses, participants, webhooks",
+ "docs_url": "https://docs.zigpoll.com/web-api",
+ "drift": [],
+ "key": "zigpoll",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.zigpoll.com/mcp"
+ },
+ "name": "Zigpoll",
+ "notes": "The Authorization header accepts the raw key or Bearer. The key carries the user's team role, and webhook endpoints need an Owner, Admin or Billing Admin key. The base URL is v1.zigpoll.com, not api.zigpoll.com. The OAuth app endpoints were not stated in the fetched pages, so the oauth block is null. The MCP server uses OAuth.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "420 requests per minute per IP; HTTP 429 with RateLimit headers",
+ "registration": "self_serve",
+ "registration_note": "An OAuth apps page exists for products reading Zigpoll data for other brands, but its endpoints are not in the fetched pages. API keys are created in the dashboard under Integrations. API access needs a Premium plan or higher.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.zigpoll.com/web-api",
+   "https://docs.zigpoll.com/integrations/mcp",
+   "https://apidocs.zigpoll.com/reference/authentication-1",
+   "https://docs.zigpoll.com/integrations/mcp/mcp-codex",
+   "https://docs.zigpoll.com/integrations/api-key",
+   "https://docs.zigpoll.com/integrations/oauth-apps",
+   "https://mcp.ai/zigpoll"
+  ],
+  "pipeline": "research.py",
+  "tokens": 8943
+ },
+ "slug": "zigpoll",
+ "sources": [
+  "https://docs.zigpoll.com/web-api",
+  "https://docs.zigpoll.com/integrations/mcp",
+  "https://apidocs.zigpoll.com/reference/authentication-1",
+  "https://docs.zigpoll.com/integrations/mcp/mcp-codex",
+  "https://docs.zigpoll.com/integrations/api-key",
+  "https://docs.zigpoll.com/integrations/oauth-apps"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "zigpoll.com"
+}

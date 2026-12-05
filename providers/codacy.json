@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api.codacy.com",
+  "app.codacy.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CODACY_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.codacy.com/codacy-api/api-tokens/#account-api-tokens",
+  "key_prefix": null,
+  "param_name": "api-token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": null,
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": null,
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because no page says whether the API needs a paid plan. The pages show an account API token and a free open-source tier, but none states API access is gated or free, so no quote decides it.",
+   "billed_party: connected_account -> unknown because no page says who pays for API calls. The pricing is per-seat on the customer's subscription and nothing says API calls are metered or charged to a key owner, but no quote settles it."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Developer plan is free forever (IDE plugin, CLI, local scans); Codacy is also free forever for open-source projects; 14-day free trial of the platform, no credit card.",
+  "price_note": "Team starts at $18 per dev/mth billed yearly ($21 billed monthly) for up to 30 devs and 100 private repos; Business is custom; a seat is required for every Git contributor to a private repo.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.codacy.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and manages an organization's repositories, issues, analysis, people and quality settings via an account API token tied to the Git-provider organization; public repo GETs need no auth.",
+   "free_tier": "Developer plan is 'Free forever'; Team is 'Free forever for open-source projects'; 14-day free trial of the full platform, no credit card required.",
+   "price_note": "Team starts at $18 per dev/mth billed yearly ($21 billed monthly); Business is custom; a seat is required for every Git contributor to a private repo.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.codacy.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "code quality issues, repositories, analysis",
+ "docs_url": "https://docs.codacy.com/codacy-api/using-the-codacy-api",
+ "drift": [],
+ "key": "codacy",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Codacy",
+ "notes": "Account API token sent in the api-token header. Repository tokens use the project-token header and are accepted only by a limited set of v3 operations (all v2 operations). Tokens expire (max 1 year). Self-hosted installs use their own host. The OAuth in the docs is Codacy's own login via Git providers, not a public API OAuth.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "2500 requests per 5 minutes per source IP on Codacy Cloud; 503/504 when limited",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration for the Codacy API; users create account API tokens in Account > Access management.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.codacy.com/api/api-docs",
+   "https://docs.codacy.com/codacy-api/using-the-codacy-api",
+   "https://docs.codacy.com/v14.0/codacy-api/using-the-codacy-api",
+   "https://docs.codacy.com/v2.0/related-tools/api-tokens",
+   "https://docs.codacy.com/codacy-api/api-tokens",
+   "https://packages.nuget.org/packages/Codacy.Api/4.0.42",
+   "https://docs.codacy.com/getting-started/which-permissions-does-codacy-need-from-my-account"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20702
+ },
+ "slug": "codacy",
+ "sources": [
+  "https://api.codacy.com/api/api-docs",
+  "https://docs.codacy.com/codacy-api/using-the-codacy-api",
+  "https://docs.codacy.com/codacy-api/api-tokens",
+  "https://docs.codacy.com/getting-started/which-permissions-does-codacy-need-from-my-account"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.codacy.com/api/v3/user/organizations/gh"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "codacy.com"
+}

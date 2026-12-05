@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "api.heyreach.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "HEYREACH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.heyreach.io/hey-reach-api",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Integrations (Zapier, Clay, Make, webhooks, and more) - API and Webhooks - Workspaces and permissions",
+  "api_access_url": "https://help.heyreach.io/en/articles/14741630-heyreach-plans-and-pricing-what-s-included-and-how-to-choose",
+  "billed_party": "connected_account",
+  "billed_party_quote": "HeyReach charges only per LinkedIn senders, not per users. Feel free to onboard your whole organization on HeyReach and manage everything together, completely free of charge.",
+  "billed_party_url": "https://www.heyreach.io/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "14-day trial of the Growth plan with 3 LinkedIn accounts, no credit card required (a trial, not a free tier); 30-day trial available on request for Agency/Unlimited",
+  "price_note": "Growth: $79 per sender/month for 1-9 senders, $59 from 10 senders. Agency: $999/month for 25 senders. Unlimited: $2,999/month. Yearly billing saves 20%.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.heyreach.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API acts on a HeyReach workspace's LinkedIn outreach campaigns, leads and conversations, run from the organization's connected LinkedIn sender accounts and shared among its team members.",
+   "free_tier": "No free API tier. The Growth plan offers a 14-day test with 3 LinkedIn accounts (no credit card required), and a 30-day free trial can be requested.",
+   "price_note": "Growth: $79 per sender/month for 1-9 senders, $59 from 10 senders. Agency: $999/month for 25 senders. Unlimited: $2,999/month. Yearly billing saves 20%.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.heyreach.io/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "linkedin outreach campaigns, leads, conversations",
+ "docs_url": "https://docs.heyreach.io/hey-reach-api",
+ "drift": [],
+ "key": "heyreach",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "HeyReach",
+ "notes": "Keys never expire but can be deleted/deactivated. Organization API uses a separate organization-level key (same X-API-KEY header) with its own 300/min limit. Base path /api/public is from the CheckApiKey example URL; the host was only confirmed in that example. Most endpoints are POST, including reads.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "300 requests per minute, shared across all requests; 429 when exceeded",
+ "registration": "none",
+ "registration_note": "No OAuth; API key generated in HeyReach Settings > Integrations > HeyReach API > Get API key.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.swarmhit.com/blog/heyreach-api",
+   "https://docs.heyreach.io/hey-reach-api",
+   "https://docs.alysio.ai/integration-guides/heyreach",
+   "https://docs.ubby.ai/en/connectors/heyreach",
+   "https://docs.heyreach.io/hey-reach-api/organization",
+   "https://www.scalekit.com/connectors/heyreach",
+   "https://www.swarmhit.com/blog/linkedin-connections-api",
+   "https://github.com/bcharleson/heyreach-cli/blob/main/HEYREACH_API_AUDIT.md",
+   "https://documenter.getpostman.com/view/23808049/2sA2xb5F75"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20267
+ },
+ "slug": "heyreach",
+ "sources": [
+  "https://docs.heyreach.io/hey-reach-api",
+  "https://docs.heyreach.io/hey-reach-api/organization"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.heyreach.io/api/public/auth/CheckApiKey"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "heyreach.io"
+}

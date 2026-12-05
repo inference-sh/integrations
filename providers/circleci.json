@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  "circleci.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CIRCLE_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.circleci.com/settings/user/tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on an organization's pipelines, projects, workflows and contexts; credits, users and plans are all tied to the organization.",
+  "free_tier": "Free plan: 30,000 credits/month, 5 active users included, 1 GB network and 2 GB storage. Free-plan organizations can also use up to 400,000 credits/month for Linux open source builds.",
+  "price_note": "Performance plan: additional credits at $15 for every 25,000 credits; users cost 25,000 credits/user/month. Compute is billed in credits per minute (e.g. Linux VM Medium 10 credits/min).",
+  "pricing_model": "credits",
+  "pricing_url": "https://circleci.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "pipelines, projects, workflows, contexts",
+ "docs_url": "https://circleci.com/docs/api-intro",
+ "drift": [],
+ "key": "circleci",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CircleCI",
+ "notes": "OAuth only via dynamic client registration with loopback redirects (not suitable for a hosted callback), so personal API token preferred. Authorization endpoint not stated in fetched pages (discovery at https://app.circleci.com/.well-known/oauth-authorization-server). Token also accepted via Circle-Token header on v2. API v3 is current (Bearer only) and v2 is legacy. CircleCI Server uses its own hostname.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": "{{user.login}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "No refresh token; token is a 90-day personal API token; re-run the authorization flow to rotate (revokes the previous token).",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": "https://circleci.com/api/v2/me",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "429 with Retry-After; RateLimit-Limit/Remaining headers; limits vary by endpoint",
+ "registration": "self_serve",
+ "registration_note": "OAuth clients self-register via unauthenticated POST https://app.circleci.com/oauth/register; loopback redirect URIs only, no approval; result is a 90-day personal API token.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://circleci.com/docs/guides/toolkit/oauth-dynamic-client-registration",
+   "https://circleci.com/docs/api-intro",
+   "https://circleci.com/docs/guides/toolkit/api-developers-guide",
+   "https://circleci.com/docs/guides/toolkit/api-v3-developers-guide",
+   "https://circleci.com/docs/api/v2",
+   "https://circleci.com/changelog/oauth-2-0-api-access-with-dynamic-client-registration",
+   "https://hoop.dev/blog/the-simplest-way-to-make-circleci-and-oauth-work-like-they-should",
+   "https://livebook.manning.com/concept/system-administration/circleci",
+   "https://www.agenticfabriq.com/integrations/circleci",
+   "https://api.apis.guru/v2/specs/circleci.com/v1/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20967
+ },
+ "slug": "circleci",
+ "sources": [
+  "https://circleci.com/docs/guides/toolkit/oauth-dynamic-client-registration",
+  "https://circleci.com/docs/api-intro",
+  "https://circleci.com/docs/guides/toolkit/api-developers-guide",
+  "https://circleci.com/docs/guides/toolkit/api-v3-developers-guide",
+  "https://circleci.com/docs/api/v2",
+  "https://circleci.com/changelog/oauth-2-0-api-access-with-dynamic-client-registration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://circleci.com/api/v2/me"
+ },
+ "tier": 1,
+ "unverified": [
+  "oauth.token_endpoint=https://app.circleci.com/oauth/token"
+ ],
+ "website": "circleci.com"
+}

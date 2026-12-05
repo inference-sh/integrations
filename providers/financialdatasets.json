@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.financialdatasets.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "FINANCIAL_DATASETS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://financialdatasets.ai",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Stock prices, financial statements, SEC filings and insider trades are market data; any API key gets the same answers and no personal or org account data is read.",
+  "free_tier": null,
+  "price_note": "Credits: $20 one-time for 1,000 requests; Personal $200/mo for 100,000 requests ($2 per 1K); Professional from $1,000/mo for 1M requests ($1 per 1K); overage $10 or $5 per 1K.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://www.financialdatasets.ai/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "stock prices, financials, sec filings, insider trades",
+ "docs_url": "https://docs.financialdatasets.ai/quickstart",
+ "drift": [],
+ "key": "financialdatasets",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.financialdatasets.ai/"
+ },
+ "name": "Financial Datasets",
+ "notes": "MCP auth type is not stated in the pages, so 'api_key' is an assumption. Docs also mention x402 pay-per-request in USDC with no key, and agent self-signup (docs.financialdatasets.ai/agents.md). The OpenAPI spec is at financialdatasets.ai/openapi.json.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Request-based plans: Credits 1K requests, Personal 100K/month, Professional 1M/month; premium endpoints count as multiple requests.",
+ "registration": "none",
+ "registration_note": "No OAuth; API key created from the dashboard at financialdatasets.ai after sign-up.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.financialdatasets.ai/quickstart",
+   "https://docs.financialdatasets.ai/introduction",
+   "https://docs.agno.com/tools/toolkits/others/financial-datasets",
+   "https://www.financialdatasets.ai/pricing",
+   "https://docs.commbank.com.au/learners/security-and-getting-access/authentication",
+   "https://apis.io/scopes/bloomberg-data-sets/bloomberg-data-sets-scopes",
+   "https://getknit.dev/blog/wave-financial-api-integration-guide-in-depth",
+   "https://github.com/factset/oauth2-guidelines",
+   "https://medium.com/@shoaib.alam/what-is-oauth-2-0-and-how-it-works-90a3ee752de1",
+   "https://www.loginradius.com/blog/engineering/what-is-oauth2-0"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20259
+ },
+ "slug": "financialdatasets",
+ "sources": [
+  "https://docs.financialdatasets.ai/quickstart",
+  "https://docs.financialdatasets.ai/introduction",
+  "https://www.financialdatasets.ai/pricing"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.financialdatasets.ai/company/facts?ticker=AAPL"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "financialdatasets.ai"
+}

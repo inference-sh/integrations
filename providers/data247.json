@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.data247.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DATA247_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.data247.com/login (Account menu > API Key)",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Lookups (carrier, reverse phone, email verify, IP geolocation, DNC) query Data247's own databases about arbitrary numbers, emails and addresses; any funded account's key gets the same answers, and no account data is read apart from free balance and usage tools.",
+  "free_tier": "Sign-up adds $0.15 to the prepaid balance for testing; account and rate-card tools in the connector are free.",
+  "price_note": "$12/month membership plus per-lookup fees, e.g. $0.005 per carrier type lookup, $0.015 per successful reverse phone lookup, drawn from a prepaid balance.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://www.data247.com/knowledgebase_cat/3"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "phone, email, address lookups",
+ "docs_url": "https://www.data247.com/api_user_manual",
+ "drift": [],
+ "key": "data247",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Data247",
+ "notes": "The vendor's own page shows the example call https://api.data247.com/v3.0?key=XXXXX&api=VP&phone=..., so the key goes in the query string as 'key'. A third-party page (dlthub) claims api.data24-7.com with a Bearer header, which contradicts the vendor page and was ignored. API v1/v2 use username and password instead of a key. Sub-users need separate keys. The vendor's MCP connector (data247.com/connectors) uses OAuth with Data247 login, but no MCP URL appears in the fetched pages, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "No request-rate limit documented; prepaid per-lookup billing; up to 99 phone numbers per call on some services",
+ "registration": "none",
+ "registration_note": "API key generated in Data247 account (Account > API Key); no OAuth app registration for the API. OAuth exists only for the vendor's MCP connector.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.data247.com/connectors",
+   "https://www.data247.com/knowledgebase_cat/7",
+   "https://www.data247.com/privacy",
+   "https://support.data247.com/knowledgebase.php?article=43",
+   "https://www.data247.com/api_user_manual",
+   "https://support.data247.com/knowledgebase.php?category=7",
+   "https://www.data247.com/services/data-verify",
+   "https://www.data247.com/login",
+   "https://dlthub.com/context/source/data247",
+   "https://www.agenticfabriq.com/integrations/data247",
+   "https://mcp.ai/data247",
+   "https://flymy.ai/mcp/data247",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/data247"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21604
+ },
+ "slug": "data247",
+ "sources": [
+  "https://www.data247.com/api_user_manual",
+  "https://www.data247.com/services/data-verify",
+  "https://www.data247.com/knowledgebase_cat/7",
+  "https://www.data247.com/connectors"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "data247.com"
+}

@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api-us.zerobounce.net",
+  "api-eu.zerobounce.net",
+  "api.zerobounce.net",
+  "bulkapi.zerobounce.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "ZEROBOUNCE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.zerobounce.net/docs/api-dashboard",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API validates and scores arbitrary email addresses submitted by the caller. It does not read any account's mailbox or workspace data, and the results do not depend on who owns the key.",
+  "free_tier": "Get 100 free monthly email verifications when you sign up with a business/premium domain.",
+  "price_note": "Pay as You Go starts at $39 USD for 2,000 email credits (minimum purchase); ZeroBounce ONE subscription is $99 per month for 10,000 credits.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.zerobounce.net/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email validation, scoring, credits, finder",
+ "docs_url": "https://www.zerobounce.net/docs/api-dashboard/api-endpoints",
+ "drift": [],
+ "key": "zerobounce",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ZeroBounce",
+ "notes": "Key is sent as api_key query parameter on GET and in JSON body or form field on POST. Region-split hosts for US and EU; separate bulk host. External use in third-party products needs prior approval. Facts about the key placement come from a third-party profile (apis.io) rather than vendor docs, so confidence is medium. Vendor docs fetched only confirmed the hosts.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; account-level API key created in the ZeroBounce member dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/zerobounce/zerobounce-authentication",
+   "https://mindcloud.co/docs/universal/rest/zerobounce/latest/introduction/authentication",
+   "https://apis.io/apis/zerobounce/bulk-api",
+   "https://github.com/api-evangelist/zerobounce",
+   "https://cdn.cdata.com/help/FAN/api/zerobounce/pg_connectionprofile.htm",
+   "https://www.zerobounce.net/docs/api-integrations/constant-contact-integration",
+   "https://www.zenoauth.com/pages/docs.html",
+   "https://www.zerobounce.net/docs/your-zerobounce-account/configure-openId-sso",
+   "https://www.zerobounce.net/docs/api-dashboard/api-endpoints"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17978
+ },
+ "slug": "zerobounce",
+ "sources": [
+  "https://www.zerobounce.net/docs/api-dashboard/api-endpoints"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "zerobounce.net"
+}

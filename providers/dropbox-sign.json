@@ -1,0 +1,166 @@
+{
+ "api_hosts": [
+  "api.hellosign.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DROPBOX_SIGN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.hellosign.com/home/myAccount#api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Sending production (legally-binding) signature requests requires a paid API plan. The API will return a status code of `402` if such requests are made without a proper plan.",
+  "api_access_url": "https://developers.hellosign.com/docs/overview",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Sending production (legally-binding) signature requests requires a paid API plan.",
+  "billed_party_url": "https://developers.hellosign.com/docs/overview",
+  "changed": [
+   "pricing_model: tiered subscription -> subscription because the allowed enum value is subscription"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Test mode: build with all endpoints using test_mode (free); requests are not legally binding and are watermarked",
+  "price_note": "Essentials $75 USD/mo for 50+ signature requests/mo; Standard $250 USD/mo (or $3,000 billed yearly) for 100+; Premium custom quote",
+  "pricing_model": "subscription",
+  "pricing_url": "https://sign.dropbox.com/products/dropbox-sign-api/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API sends and manages signature requests, templates and embedded signing under the API account owner's own Dropbox Sign account, so the data belongs to that account (typically a company's), not to the signers.",
+   "free_tier": "Test mode is free: \"Build and test the API\" with test_mode set to true. Production (legally binding) signature requests need a paid API plan, and the API returns 402 without one.",
+   "price_note": "Essentials is $75 USD/mo for 50 signature requests/mo; Standard starts at 100 requests/mo ($250/mo shown monthly); Premium is a custom quote.",
+   "pricing_model": "tiered subscription",
+   "pricing_url": "https://sign.dropbox.com/products/dropbox-sign-api/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "signature requests, templates, embedded signing",
+ "docs_url": "https://developers.hellosign.com/api/api-reference-authentication",
+ "drift": [],
+ "key": "dropbox-sign",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Dropbox Sign",
+ "notes": "API key is sent as the Basic auth username with an empty password; keys do not expire, max 4 per account, no scoping. Token endpoint host (app.hellosign.com/oauth/token) is inferred from the authorize URL and is not stated on the fetched pages. The token request carries state, code, grant_type, client_id and client_secret in the body. The test endpoint /v3/account is not on the fetched pages and is unconfirmed. Not verified on the fetched pages: the userinfo endpoint. Own-account OAuth testing works before approval.",
+ "oauth": {
+  "account_id": "{{token.account_id}}",
+  "authorization_endpoint": "https://app.hellosign.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "account_access"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "access token expires in about 1 hour; refresh_token used via POST /oauth/token?refresh; scopes fixed in the API app settings; changing scopes revokes user authorizations",
+  "required_scopes": [
+   "account_access"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "send, view and update signature requests and download files",
+    "key": "dropbox-sign.signature_requests",
+    "name": "Signature requests",
+    "scopes": [
+     "signature_request_access"
+    ]
+   },
+   {
+    "description": "view, create and modify templates",
+    "key": "dropbox-sign.templates",
+    "name": "Templates",
+    "scopes": [
+     "template_access"
+    ]
+   },
+   {
+    "description": "view and modify team settings and members",
+    "key": "dropbox-sign.team",
+    "name": "Team",
+    "scopes": [
+     "team_access"
+    ]
+   },
+   {
+    "description": "view, create and modify embedded API apps",
+    "key": "dropbox-sign.api_apps",
+    "name": "API apps",
+    "scopes": [
+     "api_app_access"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "about 100 req/min standard, ~25/min for heavier document endpoints, ~10/min in test mode; X-RateLimit headers",
+ "registration": "review",
+ "registration_note": "Create API app at app.hellosign.com/oauth/createAppForm; production approval required before other users can authorize, but own-account testing works.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.hellosign.com/api/api-reference-authentication",
+   "https://developers.hellosign.com/api/api-app/create",
+   "https://getknit.dev/blog/dropbox-sign-api-integration-in-depth",
+   "https://learn.dropbox.com/self-guided-learning/dropbox-sign-api-course/manage-api-apps",
+   "https://cyclr.com/integrate/dropbox-sign",
+   "https://developers.hellosign.com/docs/guides/o-auth/overview",
+   "https://developers.hellosign.com/docs/guides/o-auth/walkthrough",
+   "https://developers.hellosign.com/docs/oauth/walkthrough#account-creation-flow",
+   "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21407
+ },
+ "slug": "dropbox-sign",
+ "sources": [
+  "https://developers.hellosign.com/api/api-reference-authentication",
+  "https://developers.hellosign.com/api/api-app/create",
+  "https://developers.hellosign.com/docs/guides/o-auth/overview",
+  "https://developers.hellosign.com/docs/guides/o-auth/walkthrough",
+  "https://developers.hellosign.com/docs/oauth/walkthrough#account-creation-flow"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.hellosign.com/v3/account"
+ },
+ "tier": 1,
+ "unverified": [
+  "oauth.token_endpoint=https://app.hellosign.com/oauth/token"
+ ],
+ "website": "sign.dropbox.com"
+}

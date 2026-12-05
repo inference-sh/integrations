@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.chmeetings.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CHMEETINGS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Settings > Integrations > Manage API Keys (API Integration section) in ChMeetings",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_note": null,
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key is created by a church's admin and reads and writes that church's workspace data: people, groups, events, contributions and accounting.",
+  "free_tier": "Free Forever plan for up to 50 people. The pages do not say whether API access is included on the free plan.",
+  "price_note": "Paid plans start at $12/month for up to 100 people; Small is $25/month for up to 250 people; annual billing is the price of 10 months.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.chmeetings.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "church people, groups, events, contributions",
+ "docs_url": "https://help.chmeetings.com/hc/en-us/articles/4407466673937-Developer-API-Guide",
+ "drift": [],
+ "key": "chmeetings",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ChMeetings",
+ "notes": "API host api.chmeetings.com taken from the API reference page, which says to send the key in the 'apikey' header. Scoped keys per module (read/write/delete) with optional expiry; the Master Key gives full access. An MCP Resources server serves API docs, but its URL was not stated, so mcp is null. The test endpoint is an inference from the listed paths (the countries lookup).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests per 20 seconds per API key per IP; HTTP 429 with Retry-After",
+ "registration": "none",
+ "registration_note": "No OAuth; owner/admin generates a Master or scoped API key in Settings > Integrations > API Integration",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.chmeetings.com/hc/en-us/articles/4407466673937-Developer-API-Guide",
+   "https://www.chmeetings.com/release-notes",
+   "https://www.chmeetings.com/developers",
+   "https://help.chmeetings.com/hc/en-us/articles/19965639556252-Connect-ChMeetings-API-with-Power-BI",
+   "https://www.chmeetings.com/integrations/developer-api-integration",
+   "https://help.chmeetings.com/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCBFHfDECBDoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCJx9e8FWEjoLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSI5L2hjL2VuLXVzL2FydGljbGVzLzQ0MDc0NjY2NzM5MzctRGV2ZWxvcGVyLUFQSS1HdWlkZQY7CFQ6CXJhbmtpCQ%3D%3D--63731852ef050d2930730865a009bacad8f4b0f5",
+   "https://help.chmeetings.com/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCBFHfDECBDoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCJFVtn4BBDoLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSI5L2hjL2VuLXVzL2FydGljbGVzLzQ0MDc0NjY2NzM5MzctRGV2ZWxvcGVyLUFQSS1HdWlkZQY7CFQ6CXJhbmtpBw%3D%3D--de2a276cb4961d222fc2ad3a0b14db9e2f953ace",
+   "https://help.chmeetings.com/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCBFHfDECBDoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCBxO7PlhEzoLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSI5L2hjL2VuLXVzL2FydGljbGVzLzQ0MDc0NjY2NzM5MzctRGV2ZWxvcGVyLUFQSS1HdWlkZQY7CFQ6CXJhbmtpBw%3D%3D--6aa5c9ac6d3b3987a06a7d3331d4845198453f92",
+   "https://api.chmeetings.com/scalar"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15730
+ },
+ "slug": "chmeetings",
+ "sources": [
+  "https://help.chmeetings.com/hc/en-us/articles/4407466673937-Developer-API-Guide",
+  "https://www.chmeetings.com/developers",
+  "https://api.chmeetings.com/scalar",
+  "https://www.chmeetings.com/integrations/developer-api-integration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.chmeetings.com/api/v1/address/countries"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "chmeetings.com"
+}

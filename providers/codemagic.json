@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "codemagic.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "CM_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://codemagic.io (Account settings > API token)",
+  "key_prefix": null,
+  "param_name": "x-auth-token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API triggers and reads builds, apps and workflows for a user's or team's Codemagic account, so the data is the account's CI/CD projects rather than public data.",
+  "free_tier": "Individuals get 500 free build minutes per month on macOS M2 machines (reset on the 1st of each month); free minutes are not available on a Team.",
+  "price_note": "Pay as you go: macOS M2 $0.095/min, M4 $0.114/min, Linux X2 and Windows $0.045/min; extra concurrency $49/month; fixed annual plan from $3,990/year.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docs.codemagic.io/billing/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ci/cd builds, apps, workflows",
+ "docs_url": "https://docs.codemagic.io/rest-api/codemagic-rest-api",
+ "drift": [],
+ "key": "codemagic",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Codemagic",
+ "notes": "API v3 base is https://codemagic.io/api/v3 (e.g. /apps/{app_id}/builds, /builds/{build_id}). Token is personal per user; permissions follow the user's team role. Old API being transitioned to v3. Separate Codemagic Patch product uses cm_pat_ tokens on self-hosted servers, not covered here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; personal API token from Account settings > API token",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.codemagic.io/rest-api/codemagic-rest-api",
+   "https://docs.codemagic.io/integrations/jenkins-integration",
+   "https://docs.codemagic.io/yaml-code-signing/signing-macos",
+   "https://docs.codemagic.io/yaml-publishing/app-store-connect",
+   "https://docs.codemagic.io/partials/app-store-connect-api-key",
+   "https://docs.codemagic.io/knowledge-git/add-a-git-tag-with-app-version",
+   "https://patch.codemagic.io/docs/using-patch/security",
+   "https://codemagic.io/security-statement",
+   "https://blog.codemagic.io/dynamic-workflows-with-codemagic-api",
+   "https://mindcloud.co/docs/universal/rest/codemagic/latest",
+   "https://flymy.ai/mcp/codemagic"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20389
+ },
+ "slug": "codemagic",
+ "sources": [
+  "https://docs.codemagic.io/rest-api/codemagic-rest-api",
+  "https://docs.codemagic.io/integrations/jenkins-integration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "codemagic.io"
+}

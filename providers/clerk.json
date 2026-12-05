@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.clerk.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLERK_SECRET_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.clerk.com/~/api-keys",
+  "key_prefix": "sk_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Applications on the Hobby plan are limited to free tier usage. To use beyond the free tier limits, you must upgrade to the Pro plan.",
+  "api_access_url": "https://clerk.com/docs/guides/development/machine-auth/api-keys",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "$0.001 per key creation. The first 1000 creations per month are free. $0.00001 per key verification. The first 100,000 verifications per month are free.",
+  "billed_party_url": "https://clerk.com/docs/guides/development/machine-auth/api-keys",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Hobby plan is $0 with 50,000 MRUs per app and no credit card required; API keys feature includes first 1000 creations and first 100,000 verifications per month free.",
+  "price_note": "Pro $25/mo ($20/mo billed annually) includes 50,000 MRU per app, then $0.02/mo per MRU (50,001-100,000), with tiered volume discounts; Business $300/mo ($250 annual).",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://clerk.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "Clerk's Backend API manages the developer's own application instance (its users, sessions, organizations), which is the customer's org data, not a single person's account or public data.",
+   "free_tier": "Hobby plan is $0 and includes 50,000 MRU (monthly retained users) per app, no credit card required; API keys/M2M: first 1,000 key creations and 100,000 verifications per month free.",
+   "price_note": "Pro $25/mo ($20/mo billed annually) includes 50,000 MRU, then $0.02 per MRU/mo with volume discounts; Business $300/mo ($250 annual).",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://clerk.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "users, sessions, organizations, auth management",
+ "docs_url": "https://clerk.com/docs/guides/development/machine-auth/api-keys",
+ "drift": [],
+ "key": "clerk",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Clerk",
+ "notes": "Backend API base https://api.clerk.com/v1, bearer auth with the instance secret key (sk_...), per the OpenAPI listing on a third-party catalogue, which also gives the Dashboard 'API Keys' location. The Clerk OAuth endpoints (/oauth/authorize, /oauth/token, /oauth/userinfo) live on each instance's own Frontend API domain, so they are per-instance and not a fixed provider OAuth row. The 'API keys' feature in Clerk docs is for customers' own users and is unrelated to the Backend API secret key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Clerk acts as the OAuth provider for end users of each customer's own instance; OAuth apps are created in the Clerk Dashboard (OAuth applications) or via Backend API. Not an OAuth sign-in for access to Clerk's management API, which uses the secret key.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/clerk-com-oauth-access-tokens-api",
+   "https://public-api.org/api/1445/clerk",
+   "https://alexduggleby.com/blog/using-clerk-as-an-oauth-provider-for-asp-net-core",
+   "https://clerk.com/docs/guides/development/machine-auth/api-keys",
+   "https://www.youtube.com/watch?v=jFJTbLIVOzA",
+   "https://clerk.com/docs/guides/configure/auth-strategies/oauth/single-sign-on",
+   "https://clerk.com/docs/guides/configure/auth-strategies/oauth/how-clerk-implements-oauth",
+   "https://scriptable.com/posts/python/clerk-fastmcp-server-macos",
+   "https://authomnibus.com/authorization/oauth/scopes",
+   "https://mcp.clerk.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19844
+ },
+ "slug": "clerk",
+ "sources": [
+  "https://clerk.com/docs/guides/development/machine-auth/api-keys",
+  "https://clerk.com/docs/guides/configure/auth-strategies/oauth/single-sign-on"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "clerk.com"
+}

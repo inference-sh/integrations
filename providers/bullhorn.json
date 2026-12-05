@@ -1,0 +1,55 @@
+{
+ "api_hosts": [
+  "auth.bullhornstaffing.com",
+  "rest.bullhornstaffing.com",
+  "rest-emea.bullhornstaffing.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "key_exchange"
+ ],
+ "category": "recruiting",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "candidates, job orders, client contacts",
+ "docs_url": "https://bullhorn.github.io/docs/oauth",
+ "key": "bullhorn",
+ "leave_out_reason": "Partner registration is required to get a client id, and the OAuth flow needs an extra step: the access token is traded for a short-lived BhRestToken and a per-account restUrl on every session. The REST host is dynamic and the token lasts about 10 minutes. The authorize step in the docs also takes username and password.",
+ "mcp": null,
+ "name": "Bullhorn",
+ "notes": "Two-step auth: the OAuth code flow gives an access token, then GET /rest-services/login?version=*&access_token=... returns BhRestToken and restUrl. REST tokens last about 10 minutes by default. Refresh tokens are single-use and rotate. Datacenter-specific hosts exist, and the full list was not on the fetched pages. The slideshare deck is not a vendor-owned source and is excluded from sources.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "429 Too Many Requests when the per-minute request bucket is exceeded; wait 1 second and retry. Limits are per API key.",
+ "registration": "partner",
+ "registration_note": "Partners must register with Bullhorn to get a client id and secret; there is no self-serve app creation in the docs.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.slideshare.net/slideshow/api-developer-training-insights-for-integrations/157585750",
+   "https://github.com/api-bureau/bullhorn-api",
+   "https://bullhorn.github.io/docs/oauth",
+   "https://www.stitchflow.com/user-management/bullhorn/api",
+   "https://getknit.dev/blog/bullhorn-api-directory-dlpbve",
+   "https://www.mark-dovgalyuk.com/blog/posts/bullhorn-oauth-part-1",
+   "https://medium.com/bullhorn-dev/exploring-the-bullhorn-api-with-postman-819c4ed63a2a",
+   "https://appconnect.labs.ringcentral.com/developers/auth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20483
+ },
+ "slug": "bullhorn",
+ "sources": [
+  "https://bullhorn.github.io/docs/oauth",
+  "https://github.com/api-bureau/bullhorn-api"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "bullhorn.com"
+}

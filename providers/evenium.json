@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "evenium.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "EVENIUM_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Evenium profile: My account \u2192 API key",
+  "key_prefix": null,
+  "param_name": "X-Evenium-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No API price is stated. Product pricing only: Event Platform is $1 per ticket sold; ConnexMe Pro is $1,499 for a single event or $7,200 per year.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://corp.evenium.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages an organizer's events, guests, contacts and registrations, which is the organizer's account data, not one person's private data or public data.",
+   "free_tier": null,
+   "price_note": "The pages give no API price. Evenium's product pricing is $1 per ticket sold for the Event Platform, and ConnexMe starts at $1,499 for a single event or $7,200 per year.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://corp.evenium.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "events, guests, contacts, registrations",
+ "docs_url": "https://static.evenium.com/api-docs/organizer/index-json.html",
+ "drift": [],
+ "key": "evenium",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Evenium",
+ "notes": "The docs say the token is sent in the X-Evenium-Token header and also mention an accessToken parameter. Only HTTPS is allowed. The docs also describe a login/logout endpoint, so the key may be exchanged for a session token. The evenium.net platform may use a different host, which the pages do not state.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; the user copies an access token from their Evenium profile (My account \u2192 API key).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://static.evenium.com/api-docs/organizer/index-json.html",
+   "https://www.skillsdirectory.com/skills/membranedev-evenium",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/evenium",
+   "https://happycapy.ai/skills/evenium-automation",
+   "https://usefulapi.io/evenium",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://www.1password.dev/users-api/authorization",
+   "https://developer.eventwoaccess.com",
+   "https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/o-auth-2-authorize"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14438
+ },
+ "slug": "evenium",
+ "sources": [
+  "https://static.evenium.com/api-docs/organizer/index-json.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://evenium.com/api/1/events"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "evenium.com"
+}

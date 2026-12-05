@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.getbeamer.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BEAMER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.getbeamer.com/settings#api",
+  "key_prefix": null,
+  "param_name": "Beamer-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a company's Beamer account and manages that org's changelog posts, unread counts and feature requests for its own end users.",
+  "free_tier": "Free plan, no credit card required, for fewer than 1,000 monthly active users; Changelog, Feedback and NPS each have a completely free plan option.",
+  "price_note": "Paid plans start at $49/month billed annually ($59 monthly) for Starter with 5,000 MAU; Pro $99/$119, Scale $249/$299; Feedback and NPS add-ons are $99/month each.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.getbeamer.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "changelog posts, unread counts, feature requests",
+ "docs_url": "https://www.getbeamer.com/help/how-to-install-beamer-using-our-api",
+ "drift": [],
+ "key": "beamer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Beamer",
+ "notes": "Base URL https://api.getbeamer.com/v0/ and the Beamer-Api-Key header come from third-party pages (dlthub, apis.io), not the vendor pages, so confidence is medium. The vendor help page confirms API keys in Settings > API and says read-only keys can be created. Multiple keys are supported. OAuth is only used for the Zapier integration, not as a public flow. test_endpoint is null because a /ping path was only seen on a third-party page; /unread/count is a vendor-documented endpoint but its full URL was not confirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration; API keys are created in the dashboard under Settings > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.getbeamer.com/blog/beamer-and-zapier",
+   "https://getbeamer.com/help/how-to-install-beamer-using-our-api",
+   "https://www.getbeamer.com/help/how-to-install-beamer-using-our-api",
+   "https://www.getbeamer.com/integrations",
+   "https://www.getbeamer.com/guides",
+   "https://app.getbeamer.com/beamer/ideas/en/custom-sso-integration-for-user-identification",
+   "https://www.getbeamer.com/docs",
+   "https://apis.io/security/beamer/beamer-authentication",
+   "https://info-beamer.com/doc/api",
+   "https://dlthub.com/context/pipeline/beamer-to-duckdb",
+   "https://mindcloud.co/docs/universal/rest/beamer/0.0.8",
+   "https://mindcloud.co/docs/universal/rest/beamer/0.0.8/introduction/getting-started"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20849
+ },
+ "slug": "beamer",
+ "sources": [
+  "https://getbeamer.com/help/how-to-install-beamer-using-our-api",
+  "https://www.getbeamer.com/help/how-to-install-beamer-using-our-api",
+  "https://www.getbeamer.com/integrations",
+  "https://www.getbeamer.com/guides",
+  "https://www.getbeamer.com/docs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "getbeamer.com"
+}

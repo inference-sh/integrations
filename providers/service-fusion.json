@@ -1,0 +1,57 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "other",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "customers, jobs, estimates, technicians",
+ "docs_url": "https://docs.servicefusion.com",
+ "key": "service-fusion",
+ "leave_out_reason": "Docs pages fetched are only a rendered RAML console shell and do not state the token endpoint, grant type, scopes, or API host. The only statements about auth (OAuth 2.0, Pro plan only, Connected App credentials provisioned by support) come from third-party sites. The earlier client_credentials guess has no vendor-stated token URL. Cannot build a record without guessing endpoints.",
+ "mcp": null,
+ "name": "Service Fusion",
+ "notes": "The vendor docs console (docs.servicefusion.com) lists authorization methods 'Access token (browser flow)', 'Authorization code (server flow)', 'Client credentials' and 'Password', but no URLs were captured. The auth.servicefusion.com login page asks for Company ID, username and password, which is a user login and not an API token endpoint. Recheck the RAML securitySchemes to get the real token URL and host.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Per third-party reports, API access requires the Pro plan and credentials are provisioned by support; not confirmed on vendor pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.servicefusion.com#/api/customers/post",
+   "https://stack-2.docs.servicefusion.com",
+   "https://docs.servicefusion.com",
+   "https://docs.servicefusion.com#/docs/summary",
+   "https://auth.servicefusion.com/auth/login",
+   "https://academy.servicefusion.com/training/01948f7a-7ef5-7466-9ce8-8e5f87d70220/overview?certification_id=01948f7a-27c5-7b49-a517-e5908a05ce0c",
+   "https://www.servicefusion.com/service-fusion-vs-the-competitors-faq",
+   "https://doc.lucidworks.com/docs/5/fusion/dev-portal/rest-apis",
+   "https://supergood.ai/api-report-card/servicefusion",
+   "https://www.integrate.io/blog/deep-dive-into-the-service-fusion-api",
+   "https://glama.ai/mcp/servers/commair-tools/mcp-servicefusion-public",
+   "https://www.facebook.com/fb-answers/service-fusion-api-documentation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22142
+ },
+ "slug": "service-fusion",
+ "sources": [
+  "https://docs.servicefusion.com",
+  "https://docs.servicefusion.com#/docs/summary",
+  "https://docs.servicefusion.com#/api/customers/post",
+  "https://auth.servicefusion.com/auth/login"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "servicefusion.com"
+}

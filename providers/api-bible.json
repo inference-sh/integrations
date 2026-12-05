@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "rest.api.bible"
+ ],
+ "api_key": {
+  "env_names": [
+   "API_BIBLE_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api.bible/sign-in (key shown in top right of the dashboard)",
+  "key_prefix": null,
+  "param_name": "api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Returns Bible text, books, chapters, verses and search results; no user account data, and any key gets the same catalog (subject to plan-licensed translations).",
+  "free_tier": "Starter plan: $0/month, 5,000 API calls per month, all open access (CC and public domain) Bibles plus up to 3 copyrighted Bibles, non-commercial use only; no overage protection.",
+  "price_note": "Pro starts at $29/month with 150K calls/month; overage example $1 per 1,000 extra calls; commercial copyrighted Bibles may incur extra per-translation fees.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://care.api.bible/article/378-comparing-api-bible-plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "bible versions, books, chapters, verses, search",
+ "docs_url": "https://docs.api.bible/getting-started/authentication",
+ "drift": [],
+ "key": "api-bible",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "API.Bible",
+ "notes": "Docs describe auth as a variation of HTTP Basic Auth but the key is sent in the plain 'api-key' header. APIVerve Bible API is a different, unrelated product and was not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key is shown on the dashboard after signing in at api.bible.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://toolkit-sdk.dev/docs/tools/api-bible",
+   "https://docs.api.bible/quick-start/authentication",
+   "https://docs.api.bible/getting-started/authentication",
+   "https://apiverve.com/marketplace/bible",
+   "https://www.nuget.org/packages/APIVerve.API.Bible",
+   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://docs.identityserver.com/openidentityserver/endpoints/authorize",
+   "https://learn.microsoft.com/en-au/answers/questions/43462/scopes-being-removed-when-getting-a-token",
+   "https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19721
+ },
+ "slug": "api-bible",
+ "sources": [
+  "https://docs.api.bible/getting-started/authentication",
+  "https://docs.api.bible/quick-start/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://rest.api.bible/v1/bibles"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "api.bible"
+}

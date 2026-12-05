@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "amara.org"
+ ],
+ "api_key": {
+  "env_names": [
+   "AMARA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://amara.org/en/profiles/account/",
+  "key_prefix": null,
+  "param_name": "X-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "data_scope: organization -> mixed because the API serves public videos (listing with no filter returns the last 20 public videos) as well as private team workspaces, and any user can generate a key",
+   "api_access: plan_gated -> unknown because the docs say any user can generate a key from their account page, and only ask commercial users to contact enterprise@amara.org. The pricing page's 'Robust API' feature row has no readable per-plan marks, so it does not show that a paid plan is required. No quote decides it",
+   "billed_party: connected_account -> unknown because no page says who pays for API calls or that API access is billed through the account's plan",
+   "pricing_model: subscription kept; the plans are seat subscriptions and pay-per-use, but nothing prices the API itself"
+  ],
+  "confidence": "low",
+  "data_scope": "mixed",
+  "free_tier": "Amara Public is free and includes our award winning editor. Plus includes 60 free AI-generated caption minutes per month.",
+  "price_note": "Plus starts at $24/month with 2 seats, then $12 per additional seat/month; Enterprise and Integrated are contact-us.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://amara.org/subtitling-platform",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "Amara's API reads and writes subtitle teams, workspaces and videos. The Plus, Enterprise and Integrated plans are built around private team workspaces, though public videos and subtitles also exist.",
+   "free_tier": "Amara Public is free and includes the editor. Plus includes 60 free AI-generated caption minutes per month. No page says the API itself is free.",
+   "price_note": "Plus starts at $24/month with 2 seats, then $12 per additional seat/month. The plan comparison lists 'Robust API' as a plan feature. AI captions start at $0.35/minute as part of Plus.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://amara.org/subtitling-platform"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "videos, subtitles, teams",
+ "docs_url": "https://apidocs.amara.org",
+ "drift": [],
+ "key": "amara",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Amara",
+ "notes": "Older docs used X-api-username plus X-api-key headers; current docs require only X-api-key. Some write operations (creating teams, adding users to teams) are limited to partner accounts. Docs show host amara.org (no api subdomain).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; users generate an API key on their Amara account page. Commercial API use requires contacting enterprise@amara.org.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apidocs.amara.org",
+   "https://amara.readthedocs.io/en/dev/api.html",
+   "https://flymy.ai/mcp/amara",
+   "https://www.agenticfabriq.com/integrations/amara",
+   "https://amara.readthedocs.io/en/dev",
+   "https://amara.brenin.co/integration",
+   "https://www.youtube.com/watch?v=nKmvRQVvNdI",
+   "https://engagementledger.com/developers"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17249
+ },
+ "slug": "amara",
+ "sources": [
+  "https://apidocs.amara.org",
+  "https://amara.readthedocs.io/en/dev/api.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://amara.org/api/videos/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "amara.org"
+}

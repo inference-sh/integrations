@@ -1,0 +1,30 @@
+{
+ "api_hosts": [
+  ".auth0.com"
+ ],
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Management and Authentication APIs act on a customer's Auth0 tenant (its users, applications, connections), which belongs to the organization that owns the tenant.",
+  "free_tier": "Free plan: no credit card needed, up to 25,000 monthly active users, 1,000 machine-to-machine authentications; free-tier limits are hard caps per the community answer.",
+  "price_note": "Essentials starts at $35/month (B2C) or $150/month (B2B) for 500 MAUs; Professional starts at $240/month (B2C) or $800/month (B2B), per the Auth0 blog (pricing page itself does not show dollar amounts in the excerpt).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://auth0.com/pricing"
+ },
+ "confidence": "high",
+ "decision": "client_credentials",
+ "hand_row": "pipeline/hand/auth0.go.txt",
+ "key": "auth0",
+ "name": "Auth0",
+ "notes": "Hand row 2026-12-04: client credentials with audience https://{domain}/api/v2/.",
+ "oauth": {},
+ "problems": [],
+ "slug": "auth0",
+ "sources": [
+  "https://auth0.com/docs/secure/tokens/access-tokens/management-api-access-tokens/get-management-api-access-tokens-for-production"
+ ],
+ "status": "ready",
+ "website": "auth0.com"
+}

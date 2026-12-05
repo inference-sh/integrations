@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  "api.docsautomator.co"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCSAUTOMATOR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.docsautomator.co/settings/workspace/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Unlimited testing, no credit card required. See pricing for details.",
+  "api_access_url": "https://www.docsautomator.co/features/rest-api",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Each document above your included documents costs this much. Overage is on for every paid plan.",
+  "billed_party_url": "https://www.docsautomator.co/pricing",
+  "changed": [
+   "pricing_model: per_unit -> subscription because the charge is a monthly plan with an included document allowance; per-doc overage is only secondary and optional (owners can switch it off)."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Preview documents don't count, so test as much as you want for free. (Free trial; the November 2025 post said 20 documents total, but that post is marked as no longer applying.)",
+  "price_note": "Professional $19/mo billed yearly ($29 monthly) for 100 docs; Business $59/mo yearly ($79 monthly) for 1,000; Scale $149/mo yearly ($199 monthly) for 5,000; overage $0.20/$0.10/$0.06 per doc.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.docsautomator.co/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API generates documents from a workspace's own templates and data sources (Airtable, Sheets, etc.), and the workspace has team members and automations, so the data belongs to the organization.",
+   "free_tier": "Unlimited test documents, watermarked, with no credit card. Preview documents don't count toward the plan.",
+   "price_note": "Professional $19/mo billed yearly ($29 monthly) for 100 docs; Business $59/mo yearly ($79 monthly) for 1,000 docs; Scale $149/mo yearly ($199 monthly) for 5,000 docs; overage $0.20/$0.10/$0.06 per doc.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.docsautomator.co/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate documents, automations, e-signatures",
+ "docs_url": "https://docsautomator.co/docs/api-reference/introduction",
+ "drift": [],
+ "key": "docsautomator",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.docsautomator.co/mcp"
+ },
+ "name": "DocsAutomator",
+ "notes": "Key can be sent as Authorization: Bearer or X-API-Key header. Keys belong to a workspace and are shown once. New automations start in test mode (watermarked). MCP supports OAuth (sign-in) or API key as bearer.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "2000 requests per 15 minutes per API key; createDocument has a per-workspace open-request limit; 429 with Retry-After",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; OAuth is only for MCP clients via dynamic registration. API keys are created in Settings > API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docsautomator.co/docs/integrations-api/docsautomator-api",
+   "https://docsautomator.co/docs/api-reference/introduction",
+   "https://github.com/DocsAutomator/docsautomator-mcp",
+   "https://www.corpusiq.io/docs/hermes/mcp/servers/external/docsautomator-mcp",
+   "https://docsautomator.co/docs/integrations-api/docsautomator-mcp",
+   "https://docs.fastn.ai/connectors/catalog/docs-knowledge/docsautomator",
+   "https://apis.io/providers/docsautomator-co",
+   "https://www.docsautomator.co/features/rest-api",
+   "https://docsautomator.co/docs/api-reference/automations/create-automation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19065
+ },
+ "slug": "docsautomator",
+ "sources": [
+  "https://docsautomator.co/docs/integrations-api/docsautomator-api",
+  "https://docsautomator.co/docs/api-reference/introduction",
+  "https://docsautomator.co/docs/integrations-api/docsautomator-mcp",
+  "https://docsautomator.co/docs/api-reference/automations/create-automation",
+  "https://www.docsautomator.co/features/rest-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.docsautomator.co/automations"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "docsautomator.co"
+}

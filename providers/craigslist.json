@@ -1,0 +1,51 @@
+{
+ "api_hosts": [
+  "bapi.craigslist.org"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange"
+ ],
+ "category": "marketing",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "bulk classified postings, images, billing stats",
+ "docs_url": "https://bapi.craigslist.org/bulkpost-docs/v1",
+ "key": "craigslist",
+ "leave_out_reason": "Only official API is the Bulkpost API for approved bulkposting accounts. Its token request sends account email, account id and password as Basic auth, so it is a password-for-short-lived-token exchange (key_exchange). No public data API exists; the other pages are unofficial third-party scrapers.",
+ "mcp": null,
+ "name": "craigslist",
+ "notes": "Token endpoint https://bapi.craigslist.org/bulkpost/oauth/access-token (grant_type=client_credentials, Basic auth of 'email;accountId:password'), scopes bulkpost.posting and bulkpost.account.billing, tokens last 3600s. Third-party vendors (datapilotapi, apiserpent, apify, anakin) are unofficial scrapers and were not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Needs an active bulkposting account; no self-serve app registration documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://datapilotapi.com",
+   "https://bapi.craigslist.org/bulkpost-docs/v1",
+   "https://apiserpent.com/craigslist-api",
+   "https://apify.com/api/craigslist-api",
+   "https://anakin.io/catalog/craigslist",
+   "https://www.1password.dev/users-api/authorization",
+   "https://news.ycombinator.com/item?id=24855750",
+   "https://apis.io/providers/craigslist"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21595
+ },
+ "slug": "craigslist",
+ "sources": [
+  "https://bapi.craigslist.org/bulkpost-docs/v1"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "craigslist.org"
+}

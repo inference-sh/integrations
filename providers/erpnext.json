@@ -1,0 +1,89 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "ERPNEXT_API_KEY",
+   "ERPNEXT_API_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "ERPNEXT_API_SECRET",
+    "label": "API Secret",
+    "sensitive": true
+   },
+   {
+    "key": "ERPNEXT_URL",
+    "label": "Instance URL",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "User avatar > My Settings > API Access > Generate API Key (on your instance)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "self_hosted": true,
+  "url_field": "ERPNEXT_URL",
+  "value_prefix": "token "
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "ERPNext holds a company's ERP records (invoices, inventory, customers, accounting) in its own site, and the API key acts on that organization's data.",
+  "free_tier": "ERPNext is free and open-source; self-hosting costs nothing ('pay us absolutely nothing for running it'). Frappe Cloud has a 14-day free trial. The pages state no separate API charge or paywalled features.",
+  "price_note": "No API fee is stated. Hosting on Frappe Cloud starts at $5/mo for sites and $20/mo for servers; pricing is by compute, not per user.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://erpnext.com/pricing"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "erp records, invoices, inventory, customers",
+ "docs_url": "https://docs.erpnext.com/docs/user/manual/en/erpnext_integration/google_settings",
+ "drift": [],
+ "key": "erpnext",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ERPNext",
+ "notes": "Vendor-owned pages fetched were thin; most detail (token header format 'token api_key:api_secret', OAuth endpoints /api/method/frappe.integrations.oauth2.authorize and .get_token, base URL https://{instance}/api) came from third-party pages, so the OAuth block is left null and the header format is unverified against vendor docs. Two credentials (key and secret) are combined in one Authorization header. Per-instance host; Frappe Cloud hosting also exists but its host was not confirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Self-hosted or hosted instance; OAuth clients are created per instance (OAuth Client doctype); API key/secret generated per user under My Settings > API Access.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://discuss.erpnext.com/t/oauth-client-login-button/29152",
+   "https://docs.erpnext.com/docs/user/manual/en/erpnext_integration/google_settings",
+   "https://discuss.erpnext.com/t/oauth-2-provider-for-frappe-apps/15652",
+   "https://discuss.erpnext.com/t/oauth2-mismatching-redirect-uri/87905",
+   "https://discuss.erpnext.com/c/developers/5/l/latest?page=75",
+   "http://discuss.erpnext.com/t/oauth-permission-scopes/22901/2",
+   "https://dlthub.com/context/source/erpnext",
+   "https://github.com/alyf-de/frappe_api-docs",
+   "https://apis.io/providers/erpnext",
+   "https://github.com/maysaraadmin/mastering-erpnext-dev",
+   "https://www.codewithkarani.com/blog/how-to-authenticate-and-login-to-erpnext-with-an-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19928
+ },
+ "slug": "erpnext",
+ "sources": [
+  "https://docs.erpnext.com/docs/user/manual/en/erpnext_integration/google_settings"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "erpnext.com"
+}

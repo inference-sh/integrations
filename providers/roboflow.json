@@ -1,0 +1,135 @@
+{
+ "api_hosts": [
+  "api.roboflow.com",
+  "serverless.roboflow.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ROBOFLOW_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.roboflow.com (Workspace Settings > API Keys); see https://docs.roboflow.com/reference/authentication/authentication/find-your-roboflow-api-key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Core starts with the Free Tier, which costs nothing, needs no credit card, and includes 10 credits that refresh every month.",
+  "api_access_url": "https://docs.roboflow.com/platform/billing-and-plans",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Every Roboflow workspace API key has access to the Serverless Hosted API. This applies both to our free public plan, which includes a set number of credits each month, and to our paid plans.",
+  "billed_party_url": "https://discuss.roboflow.com/t/serverless-hosted-api-pricing/12359",
+  "changed": [
+   "billed_party: key_or_app_owner -> connected_account because Roboflow API keys are workspace keys, so the workspace owner's plan and credits pay for calls. Calls draw on that workspace's included, prepaid, then flex credits. Our cost is zero when the customer brings their own workspace key. The pages do not show a platform-key setup where the integrator pays, so this holds only for customer-supplied keys."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free Tier: $0, no credit card, 10 credits that refresh every month (enough to train ~30 models or run 80,000 inferences). Includes the Serverless API, Workflows, and Vision Events.",
+  "price_note": "Prepaid credits start at $4 each and on-demand credits are $6. Paid Core is $39/month. Serverless RF-DETR Nano costs 0.000125 credits per image (about 8,000 images per credit).",
+  "pricing_model": "credits",
+  "pricing_url": "https://roboflow.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key reads and acts on a Roboflow workspace's projects, datasets, and models; hosted inference is also run against the workspace's own trained models.",
+   "free_tier": "The Free Tier is $0, needs no credit card, and includes 10 credits a month (enough to train ~30 models or run 80,000 inferences), plus private projects and unlimited admin seats.",
+   "price_note": "Core prepaid credits start at $4 each and on-demand credits are $6. The pricing page also lists a $39/month plan. Serverless inference on small models such as RF-DETR Nano is 0.000125 credits per image (about 8,000 images per credit).",
+   "pricing_model": "credits",
+   "pricing_url": "https://roboflow.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "computer vision projects, datasets, model inference",
+ "docs_url": "https://docs.roboflow.com/reference/authentication/authentication",
+ "drift": [],
+ "key": "roboflow",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Roboflow",
+ "notes": "API key is workspace-scoped; also accepted as api_key query or body param (legacy). OAuth tokens (rfoa_) work on api.roboflow.com only, bound to the workspace chosen at consent. Token endpoint supports client_secret_post (default) or client_secret_basic per app setting. Userinfo endpoint not stated in the fetched pages; an id_token JWT is returned when openid is granted. Dedicated deployments use roboflow.cloud.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.roboflow.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "openid",
+   "profile",
+   "email",
+   "workspace:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token 1h (24h for MCP clients); refresh token 30 days, a new refresh token may be returned near expiry, so always store the latest.",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Workspace Settings > Developer in app.roboflow.com > Create OAuth App; client secret shown once (rfcs_ prefix); no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.roboflow.com/reference/platform/rest-api/authenticate-with-the-rest-api",
+   "https://docs.roboflow.com/reference/authentication/authentication/manage-api-keys",
+   "https://docs.roboflow.com/reference/platform/rest-api",
+   "https://docs.roboflow.com/reference/authentication/authentication/sign-in-with-roboflow-getting-started",
+   "https://docs.roboflow.com/reference/authentication/authentication",
+   "https://github.com/roboflow/siwr_example_app",
+   "https://apis.io/scopes/roboflow/roboflow-scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15358
+ },
+ "slug": "roboflow",
+ "sources": [
+  "https://docs.roboflow.com/reference/platform/rest-api/authenticate-with-the-rest-api",
+  "https://docs.roboflow.com/reference/authentication/authentication/manage-api-keys",
+  "https://docs.roboflow.com/reference/platform/rest-api",
+  "https://docs.roboflow.com/reference/authentication/authentication/sign-in-with-roboflow-getting-started",
+  "https://docs.roboflow.com/reference/authentication/authentication",
+  "https://github.com/roboflow/siwr_example_app"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.roboflow.com/"
+ },
+ "tier": 2,
+ "unverified": [
+  "oauth.token_endpoint=https://app.roboflow.com/oauth/token"
+ ],
+ "website": "roboflow.com"
+}

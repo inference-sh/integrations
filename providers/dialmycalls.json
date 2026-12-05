@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "api.dialmycalls.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DIALMYCALLS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.dialmycalls.com/members/v2/management.php",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Sign up for DialMyCalls now and get 25 free credits to try the platform.",
+  "api_access_url": "https://www.dialmycalls.com/blog/textmagic-alternatives",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Buy credits as needed. Used by organizations with varying usage amounts or infrequent messaging needs.",
+  "billed_party_url": "https://www.dialmycalls.com/pricing",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the pricing page lists 'API Access: Yes' on every plan column, including Pay As You Go, so no particular paid plan is required, and 25 free credits are offered to try the platform. Sending is paid per credit.",
+   "billed_party: connected_account -> key_or_app_owner because API calls consume credits or plan allowances on the account that owns the API key. Charges are per usage (credits), not a free API riding a customer plan. For us, a platform key means we pay for our users' sends.",
+   "price_note: dropped the claim that API access comes with a premium tier near $9.99. The pages show API access on all plans, and the $9.99 figure is the Credit-Based plan start price on the blog, not an API tier."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "25 Free Credits - Try Us Out (also 1 free local or toll-free number)",
+  "price_note": "Credit packages start at $10 for 140 credits; monthly contact-based plans from $7.49/month for 25 contacts. 1 credit = 1 text of up to 160 characters, or one 30-second call, per number.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.dialmycalls.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API acts on a customer's own DialMyCalls account (contacts, broadcasts, caller IDs, numbers), which organizations such as schools, churches and businesses use for mass notifications.",
+   "free_tier": "Free trial with 25 credits; the first local or toll-free number is free with a monthly plan (the number only, sending uses plan credits or contacts).",
+   "price_note": "Pay-as-you-go credit packages start at $10 for 140 credits; monthly plans start around $7.49/month (25 contacts). A blog post says API access comes with a premium tier near $9.99.",
+   "pricing_model": "credits",
+   "pricing_url": "https://www.dialmycalls.com/tutorials/pricing-options-video"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "voice calls, texts, contacts, broadcasts",
+ "docs_url": "https://www.dialmycalls.com/api-documentation",
+ "drift": [],
+ "key": "dialmycalls",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DialMyCalls",
+ "notes": "HTTP basic auth: API key is the username, passed as https://{ApiKey}@api.dialmycalls.com/ (password not documented, presumably empty). Pagination via Range header, max 100 records. Supports JSON and XML.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; each account has a unique API key under API Info in account management",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.dialmycalls.com/api-documentation",
+   "https://mindcloud.co/docs/universal/rest/dialmycalls/latest",
+   "https://www.dialmycalls.com/features/calling-texting-api",
+   "https://www.youtube.com/watch?v=c2_PLANjiC8",
+   "https://happycapy.ai/skills/dialmycalls-automation",
+   "https://tavily.com/knowledge/company/JVhiWSPFjdp0",
+   "https://www.agenticfabriq.com/docs/tools-custom",
+   "https://www.dialmycalls.com/integrations"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16046
+ },
+ "slug": "dialmycalls",
+ "sources": [
+  "https://www.dialmycalls.com/api-documentation",
+  "https://www.dialmycalls.com/features/calling-texting-api",
+  "https://www.dialmycalls.com/integrations"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.dialmycalls.com/2.0/account"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "dialmycalls.com"
+}

@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.infraforge.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "INFRAFORGE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.infraforge.ai (Settings > API)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API provisions and manages a customer's own cold email domains, mailboxes and workspaces, which belong to the customer's company account rather than to a single person or the public.",
+  "free_tier": null,
+  "price_note": "Usage-based: $4/mailbox slot/month and $14/year per .com domain; the API-and-pricing blog post cites plans from $40/month for 10 mailboxes billed quarterly. The pages give no separate API fee and no free tier.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.infraforge.ai/comparison/mailscale-vs-infraforge"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cold email domains, mailboxes, workspaces",
+ "docs_url": "https://www.infraforge.ai/blog/infraforge-api",
+ "drift": [],
+ "key": "infraforge",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Infraforge",
+ "notes": "Base URL https://api.infraforge.ai/public. Authorization header carries the raw key with no Bearer prefix. Infrastructure management API only; it does not send emails. A separate Forge MCP server uses an X-Infraforge-Key header, but its URL was not on the pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key generated in app under Settings > API (may need API access enabled)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.infraforge.ai/blog/infraforge-api",
+   "https://www.infraforge.ai/blog/custom-email-logic-with-apis",
+   "https://www.infraforge.ai/blog/agentmail-alternatives",
+   "https://www.infraforge.ai",
+   "https://www.infraforge.ai/comparison/inframail-vs-infraforge",
+   "https://www.infraforge.ai/blog/zapmail-vs-inboxkit",
+   "https://www.infraforge.ai/blog/mailforge-alternatives",
+   "https://www.infraforge.ai/blog/how-to-secure-email-api-integrations",
+   "https://www.infraforge.ai/blog/cold-email-apis",
+   "https://www.vanderbuild.co/sales-tools-database/tool/infraforge",
+   "https://developer.salesforge.ai",
+   "https://lobehub.com/skills/construct-ai-primary-agent-companies-core-mobile-api-infraforge-mobile-api-integration?activeTab=resources"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21532
+ },
+ "slug": "infraforge",
+ "sources": [
+  "https://www.infraforge.ai/blog/infraforge-api",
+  "https://www.infraforge.ai"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.infraforge.ai/public/workspaces"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "infraforge.ai"
+}

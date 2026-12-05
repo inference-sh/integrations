@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.dp1.us.honeyhive.ai",
+  "api.cp.us.honeyhive.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "HH_PROJECT_API_KEY",
+   "HH_DATA_PLANE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.honeyhive.ai/v2/workspace/api-keys",
+  "key_prefix": "hh_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a team's own traces, datasets, experiments and evaluations in its HoneyHive workspace and projects, so the data belongs to the organization.",
+  "free_tier": "Free Developer plan: 10,000 events per month, up to 5 users, 30-day data retention, no credit card required.",
+  "price_note": "Developer plan is free; Enterprise is custom-priced. The page lists no paid self-serve price and does not separately describe API access.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.honeyhive.ai/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "traces, datasets, experiments, evaluations",
+ "docs_url": "https://docs.honeyhive.ai/v2/workspace/api-keys",
+ "drift": [],
+ "key": "honeyhive",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "HoneyHive",
+ "notes": "Several key types: classic project keys (hh_, hh_ro_ read-only), fine-grained data plane (hh_fgdp_), control plane (hh_fgcp_, host api.cp.us.honeyhive.ai), and ingestion keys (hh_ingst_, traces only). Data plane URL is configurable for self-hosted deployments. Project-scoped routes (/v1/projects/{project_id}/...) require a data plane key and reject classic keys. The test endpoint is a deprecated flat route that accepts classic keys only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app; users create API keys in the HoneyHive dashboard (Settings > Project > API Keys)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/honeyhive",
+   "https://docs.honeyhive.ai/v2/sdk-reference/typescript",
+   "https://docs.honeyhive.ai/v2/workspace/api-keys",
+   "https://github.com/honeyhiveai/typescript-api-client",
+   "https://docs.honeyhive.ai/v2/cli-reference/getting-started",
+   "https://www.honeyhive.ai/learn/mcp-authorization",
+   "https://docs.honeyhive.ai/v2/changelog/product",
+   "https://www.honeyhive.ai/learn/mcp-security",
+   "https://www.honeyhive.ai/learn/google-workspace-mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21300
+ },
+ "slug": "honeyhive",
+ "sources": [
+  "https://docs.honeyhive.ai/v2/sdk-reference/typescript",
+  "https://docs.honeyhive.ai/v2/workspace/api-keys",
+  "https://github.com/honeyhiveai/typescript-api-client",
+  "https://docs.honeyhive.ai/v2/cli-reference/getting-started"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.dp1.us.honeyhive.ai/v1/datasets"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "honeyhive.ai"
+}

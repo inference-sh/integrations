@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "api.mezmo.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MEZMO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.logdna.com/account/signin (Settings > Organization > API Keys)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Sign Up on the Mezmo website. You will be automatically enrolled into a 30 day free trial.",
+  "api_access_url": "https://docs.mezmo.com/docs/mezmo-quick-start-guide",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Once your 30 day trial is over, you will need to select a paid plan to continue using Mezmo.",
+  "billed_party_url": "https://docs.mezmo.com/docs/mezmo-quick-start-guide",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the pages show API keys are available in the 30 day free trial, so API access doesn't need a paid plan. Only a trial is evidenced, so confidence is medium. paid_only or unknown could also fit.",
+   "billed_party: kept connected_account because no page shows API calls billed per request. Charges are usage-based plan charges (ingestion and retention) on the customer's own organization account, and the API key belongs to that org.",
+   "price_note: replaced the press-release figure with what the fetched pages state, because the $0.20/GB figure is not on the provided pages."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "30 day free trial (the free trial plan stores logs for 14 days); no ongoing free plan is stated",
+  "judged": "The quote describes only a 30-day free trial on signup, which is not a free plan, and says nothing about API access on a free tier.",
+  "price_note": "Pay-per-usage pricing based on data volume and retention; the pricing page gives no figures. The $0.20/GB press-release figure is not on the provided pages.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://mezmo.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes an organization's logs, views, alerts and boards in its Mezmo workspace, which the docs describe as an independent organization workspace.",
+   "free_tier": "30 day free trial on sign-up; no ongoing free tier is stated. Log line export is only available on Professional and Enterprise plans.",
+   "price_note": "May 2025 press release: $0.20 per GB ingested and $0.20 per GB retained per month for contract customers.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.mezmo.com/newsroom/mezmo-disrupts-market-by-reducing-observability-cost-structure-by-90"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "logs, pipelines, alerts, dashboards",
+ "docs_url": "https://docs.mezmo.com/docs/authenticating-with-the-api",
+ "drift": [],
+ "key": "mezmo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mezmo",
+ "notes": "Auth header is 'Authorization: Token <key>'. Optional x-delegate-account-id header for enterprise tokens. Key types: service account (sts), personal (sta), enterprise service account (ste); separate ingestion keys are for log ingest only. api.mezmo.com host comes from the third-party-hosted OpenAPI profile (base URL https://api.mezmo.com/v3), not a vendor page, so confidence is medium. Other Mezmo APIs (logs, ingest) may use other hosts not confirmed here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; keys created in the Mezmo web app under Settings > Organization > API Keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.mezmo.com/docs/api",
+   "https://docs.mezmo.com/docs/authenticating-with-the-api",
+   "https://docs.mezmo.com/docs/api-referencesk9h",
+   "https://docs.mezmo.com/telemetry-pipelines/api-references",
+   "https://docs.mezmo.com/api-reference/investigation/retrieve-a-specific-ai-investigation",
+   "https://docs.mezmo.com/docs/ingestion-key",
+   "https://docs.mezmo.com/aura/slack-integration",
+   "https://docs.mezmo.com/api-reference/processor-groups/put-v3transform-group",
+   "https://docs.mezmo.com/api-reference/enterprise/get-pipelines-for-all-child-organizations-of-an-enterprise",
+   "https://apis.apievangelist.com/store/mezmo-destinations-api",
+   "https://docs.scalekit.com/agentkit/connectors/mezmo"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21923
+ },
+ "slug": "mezmo",
+ "sources": [
+  "https://docs.mezmo.com/docs/authenticating-with-the-api",
+  "https://docs.mezmo.com/docs/ingestion-key",
+  "https://docs.mezmo.com/api-reference/investigation/retrieve-a-specific-ai-investigation"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mezmo.com"
+}

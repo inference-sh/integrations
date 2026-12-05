@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "opengraph.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "OPENGRAPH_APP_ID"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.opengraph.io",
+  "key_prefix": null,
+  "param_name": "app_id",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API fetches metadata, screenshots and markdown for any public URL; the key only meters usage and exposes no personal or organization account data.",
+  "free_tier": "Free plan: 100 free API requests per month, no credit card required (1 concurrent request).",
+  "price_note": "Developer plan $25/mo for 50,000 credits (about $0.50 per 1k); overage $1.00/1k credits. A basic /site call costs 1 credit, screenshot 20, query 100.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.opengraph.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "url metadata, screenshots, markdown extraction",
+ "docs_url": "https://www.opengraph.io/docs/concepts/auth",
+ "drift": [],
+ "key": "opengraph",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.opengraph.io/mcp"
+ },
+ "name": "OpenGraph.io",
+ "notes": "App ID is sent as the app_id query parameter on every request. Base URL https://opengraph.io/api/3.0/ (v1.1 at /api/1.1/ is deprecated but still used for query, extract and brand). The hosted MCP also accepts an x-app-id header, which is deprecated. Rotating the App ID invalidates the old one.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Concurrent requests by plan: Free 1, Developer 5, Production 25, Enterprise 100; free tier 100 credits/month",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; App ID is copied from dashboard.opengraph.io after free signup. OAuth 2.1 exists only on the hosted MCP server (consent at dashboard.opengraph.io/oauth/consent), with no documented endpoints or client registration.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.opengraph.io/docs/concepts/auth",
+   "https://www.opengraph.io/docs/api",
+   "https://mcpservers.org/servers/securecoders/opengraph-io-mcp",
+   "https://github.com/securecoders/opengraph-io-mcp",
+   "https://docs.openconnector.dev/docs/tools/opengraph-io",
+   "https://shogo.ai/integrations/composio-opengraph_io",
+   "https://corsair.dev/integrations/opengraph",
+   "https://www.opengraph.io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17861
+ },
+ "slug": "opengraph",
+ "sources": [
+  "https://www.opengraph.io/docs/concepts/auth",
+  "https://www.opengraph.io/docs/api",
+  "https://www.opengraph.io",
+  "https://github.com/securecoders/opengraph-io-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "opengraph.io"
+}

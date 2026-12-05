@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  ".projects.oryapis.com",
+  "api.console.ory.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ORY_API_KEY",
+   "ORY_PROJECT_SLUG"
+  ],
+  "extra_fields": [
+   {
+    "key": "ORY_PROJECT_SLUG",
+    "label": "Project slug",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://console.ory.com/projects/current/settings/api-keys",
+  "key_prefix": "ory_pat_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages a customer's own Ory Network project (identities, sessions, OAuth2 clients, permissions), which belongs to the customer's workspace.",
+  "free_tier": "The Developer tier is listed with no included credit and no per-unit pricing (\"Developer: No\"), and its projects are Development environments only. The pricing page does not describe any free API allowance.",
+  "price_note": "Production $770/year with $21/month included credit; Growth $9,350/year. Usage: $0.14/aDAU/month, $0.007/M2M token/month, $0.000090/permission check (Production rates). Enterprise is custom.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.ory.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "identities, sessions, oauth2 clients, permissions",
+ "docs_url": "https://www.ory.com/docs/concepts/personal-access-token",
+ "drift": [],
+ "key": "ory",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Ory",
+ "notes": "Project API keys (ory_pat_ or ory_apikey_ prefix) work against {slug}.projects.oryapis.com admin endpoints such as /admin/identities. Workspace API keys (ory_wak_ prefix) work against api.console.ory.com for project management only. Keys expire at a date chosen at creation. Ory Hydra is also self-hostable. The Ory Network OAuth2 endpoints (/oauth2/auth, /oauth2/token) belong to each customer's own project, so they are not a shared OAuth sign-in provider. No test endpoint was confirmed on the pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app needed for the admin APIs. Create a project API key in Ory Console under Project settings > Project API keys; workspace keys are created under Workspace settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.ory.com/docs/concepts/personal-access-token",
+   "https://apis.apievangelist.com/store/ory-identity-self-service-api",
+   "https://apis.apievangelist.com/store/ory-well-known-api",
+   "https://docs.gitguardian.com/fr/secrets-detection/secrets-detection-engine/detectors/specifics/ory_api_key",
+   "https://47billion.com/blog/the-ory-advantage-streamlining-user-authentication-and-api-access-control",
+   "https://hexdocs.pm/ory_client/Ory.Api.OAuth2.html",
+   "https://github.com/ory/hydra/blob/master/oauth2/handler.go",
+   "https://www.ory.com/hydra",
+   "https://pkg.go.dev/github.com/ory/hydra/oauth2",
+   "https://www.ory.com/docs/oauth2-oidc/overview/oauth2-concepts",
+   "https://ory-docs.mcp.kapa.ai"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22990
+ },
+ "slug": "ory",
+ "sources": [
+  "https://www.ory.com/docs/concepts/personal-access-token",
+  "https://www.ory.com/hydra"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ory.com"
+}

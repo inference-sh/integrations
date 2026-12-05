@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "api.hireflix.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HIREFLIX_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://admin.hireflix.com/en/my-account/api-keys",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "recruiting",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "GraphQL API with Webhooks so that you can use Hireflix in whatever way you want!",
+  "api_access_url": "https://hireflix.com/pricing",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: plan_gated -> unknown because the pages list the GraphQL API among features of every plan ('All plans include all features'). They never say whether the API can be used on the trial or only after paying, nor that it is gated to a particular plan tier. The plan_gated claim is not supported by a deciding quote.",
+   "billed_party: connected_account -> unknown because no page states who pays for API calls. Calls carry no separate charge; the API appears to ride the customer's subscription, but no quote decides it."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "One-month free trial on the paid plans (no free plan); the trial is not a free API tier.",
+  "price_note": "$75/month (billed yearly) for companies under 50 employees, $150/month for 50 to 250 employees, custom for larger. Unlimited seats, positions and interview responses; all features included.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://hireflix.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a company's Hireflix account: its positions, candidates, interview responses and scores. Access is by API key tied to that account.",
+   "free_tier": "No free tier. The vendor's pages describe a one-month free trial with no credit card required.",
+   "price_note": "$75/month (billed yearly) for companies under 50 employees, $150/month for 50 to 250 employees, custom for larger. Unlimited seats, positions and interview responses; the GraphQL API with webhooks is listed among the features included.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://hireflix.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "video interviews, positions, candidates, scores",
+ "docs_url": "https://docs.hireflix.com/tech",
+ "drift": [],
+ "key": "hireflix",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Hireflix",
+ "notes": "GraphQL API; main authenticated endpoint is https://api.hireflix.com/me (POST JSON {query}). Errors return HTTP 200 with an errors array. Official MCP server exists (docs mention hireflix.com/mcp, OAuth 2.0 dynamic discovery), but the full URL is not confirmed in the fetched pages. A bearer user JWT is also accepted, but it is not documented how to obtain one.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the API; users create an API key in the Hireflix admin account page (My account > API Keys). The MCP server uses OAuth sign-in with dynamic discovery, not a registrable app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.hireflix.com/article/c6l3n1qgrw-integrating-hireflix-in-your-ats",
+   "https://docs.hireflix.com/tech",
+   "https://docs.hireflix.com/llms.txt",
+   "https://support.manatal.com/docs/hireflix-integration",
+   "https://help.workable.com/hc/en-us/articles/360020099334-Integrating-with-Hireflix",
+   "https://docs.hireflix.com/ai/tools/copilot",
+   "https://docs.hireflix.com/ai/tools/chatgpt",
+   "https://claw-link.dev/hermes/hireflix",
+   "https://api.hireflix.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15674
+ },
+ "slug": "hireflix",
+ "sources": [
+  "https://help.hireflix.com/article/c6l3n1qgrw-integrating-hireflix-in-your-ats",
+  "https://docs.hireflix.com/tech",
+  "https://docs.hireflix.com/llms.txt",
+  "https://api.hireflix.com"
+ ],
+ "sources_dropped": [
+  "https://help.workable.com/hc/en-us/articles/360020099334-Integrating-with-Hireflix"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "hireflix.com"
+}

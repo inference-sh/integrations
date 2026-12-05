@@ -1,0 +1,171 @@
+{
+ "api_hosts": [
+  "partner-api.nooks.in"
+ ],
+ "api_key": {
+  "env_names": [
+   "NOOKS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developer.nooks.in (API Keys page in Developer Settings of the Nooks workspace)",
+  "key_prefix": "nooks-api-",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "a workspace without that product gets `403 INSUFFICIENT_PERMISSION` rather than an empty result",
+  "api_access_url": "https://developer.nooks.in",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Nooks Sequencing (the workspace's Sequencing toggle, turned on with its SEP seats)",
+  "billed_party_url": "https://developer.nooks.in",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No API price stated; the pricing page only says 'Get in touch with the team to get a custom quote'. API access rides the workspace's purchased Nooks products (SEP seats, dialer seats, Conversation Intelligence, Deal Management).",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.nooks.in/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "API keys are workspace-scoped and read the company's sequences, prospects, calls, tasks and mailboxes; OAuth tokens act for a user but within the workspace's data.",
+   "free_tier": null,
+   "price_note": "No API price is stated; the pricing page only offers custom quotes. The API docs say endpoints need the matching Nooks product (Sequencing with SEP seats, Dialer seats, Conversation Intelligence) or they return 403 INSUFFICIENT_PERMISSION.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.nooks.in/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sequences, prospects, calls, tasks",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developer.nooks.in",
+ "drift": [],
+ "key": "nooks",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.nooks.in/"
+ },
+ "name": "Nooks",
+ "notes": "Token endpoint request format and client auth method not stated in the pages; the pages mention a /me endpoint but no userinfo URL, so the identity fields are null. PKCE is required. API base is https://partner-api.nooks.in/v1.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://oauth.nooks.in/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "prospects:read",
+   "sequences:read",
+   "sequence-steps:read",
+   "sequence-states:read",
+   "tasks:read",
+   "calls:read",
+   "call-dispositions:read",
+   "emails:read",
+   "email-templates:read",
+   "mailboxes:read",
+   "users:read",
+   "accounts:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access tokens last 1 hour; refresh tokens rotate every 90 days and reuse of an old one is invalidated.",
+  "required_scopes": [
+   "users:read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://oauth.nooks.in/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update prospects",
+    "key": "nooks.prospects",
+    "name": "Prospects",
+    "scopes": [
+     "prospects:write"
+    ]
+   },
+   {
+    "description": "manage sequences, steps and enrollments",
+    "key": "nooks.sequences",
+    "name": "Sequences",
+    "scopes": [
+     "sequences:write",
+     "sequence-steps:write",
+     "sequence-states:write"
+    ]
+   },
+   {
+    "description": "create, update, complete, skip and delete tasks",
+    "key": "nooks.tasks",
+    "name": "Tasks",
+    "scopes": [
+     "tasks:write"
+    ]
+   },
+   {
+    "description": "create and update emails",
+    "key": "nooks.emails",
+    "name": "Emails",
+    "scopes": [
+     "emails:write"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "per workspace per endpoint, fixed one-minute window; X-RateLimit headers and 429 with Retry-After",
+ "registration": "self_serve",
+ "registration_note": "Workspace admin with a Nooks Sequencing or Coaching seat creates an OAuth app under Developer > OAuth Apps; apps start Private, with In Review/Published statuses for broader distribution.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.nooks.in",
+   "https://apis.io/apis/nooks/nooks-emails-api",
+   "https://github.com/api-evangelist/nooks",
+   "https://support.nooks.ai/articles/9129590393-how-to-set-up-a-nooks-oauth-app",
+   "https://docs.scalekit.com/agentkit/connectors/nooksapikey",
+   "https://apis.io/scopes/nooks/nooks-scopes",
+   "https://support.nooks.ai/articles/7188609428-setting-up-a-nooks-oauth-app-for-custom-claude-connectors"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23463
+ },
+ "slug": "nooks",
+ "sources": [
+  "https://developer.nooks.in",
+  "https://support.nooks.ai/articles/9129590393-how-to-set-up-a-nooks-oauth-app"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "nooks.ai"
+}

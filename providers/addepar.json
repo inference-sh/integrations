@@ -1,0 +1,126 @@
+{
+ "api_hosts": [
+  "api.addepar.com",
+  ".addepar.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ADDEPAR_API_KEY",
+   "ADDEPAR_API_SECRET",
+   "ADDEPAR_FIRM_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "ADDEPAR_API_SECRET",
+    "label": "API secret",
+    "sensitive": true
+   },
+   {
+    "key": "ADDEPAR_FIRM_ID",
+    "label": "Firm ID (Addepar-Firm header)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Firm Administration > Firm Settings > API Access Key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "basic"
+ ],
+ "category": "finance",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "portfolios, entities, positions, transactions, reports",
+ "docs_url": "https://developers.addepar.com/docs/oauth",
+ "key": "addepar",
+ "leave_out_reason": "OAuth clients are issued by an Addepar contact (partner-only), with a per-integration authorize URL. The API key route needs two credentials per call (key and secret in Basic auth, plus an Addepar-Firm header) against a per-firm host, so it does not fit a single pasted key.",
+ "mcp": null,
+ "name": "Addepar",
+ "notes": "Token response includes addepar_subdomain and addepar_firm. Dev token host is examplefirm.clientdev.addepar.com. The firm API base is https://<firm>.addepar.com/api/v1. Authorize URL is given per integration by Addepar; id.addepar.com is only the docs example.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://id.addepar.com/oauth2/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "PROFILE",
+   "PORTFOLIO"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token valid 60 minutes; refresh token renews it indefinitely. Auth code expires after 60 seconds.",
+  "required_scopes": [
+   "PROFILE"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.addepar.com/public/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update entities",
+    "key": "addepar.entities",
+    "name": "Entities write",
+    "scopes": [
+     "ENTITIES_WRITE"
+    ]
+   },
+   {
+    "description": "create and update transactions",
+    "key": "addepar.transactions",
+    "name": "Transactions write",
+    "scopes": [
+     "TRANSACTIONS_WRITE"
+    ]
+   },
+   {
+    "description": "generate reports",
+    "key": "addepar.reports",
+    "name": "Reports",
+    "scopes": [
+     "REPORTS_WRITE"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Addepar issues client_id, client_secret and scopes. The app supplies redirect URIs and ToS/privacy URLs. Contact an Addepar representative to set up.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/addepar/addepar-authentication",
+   "https://documentation.blueprism.com/workhq/en-us/connectors/connector-addepar.htm",
+   "https://developers.addepar.com/docs/basic-authentication",
+   "https://developers.addepar.com/docs/oauth",
+   "https://www.trycaddi.com/integrations/addepar/api",
+   "https://www.campaigncreators.com/integration-products/addepar-hubspot-integration?hs_amp=true",
+   "https://practifisuccess.zendesk.com/hc/en-us/articles/15313995848335-Enabling-the-Addepar-Integration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15833
+ },
+ "slug": "addepar",
+ "sources": [
+  "https://developers.addepar.com/docs/basic-authentication",
+  "https://developers.addepar.com/docs/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "addepar.com"
+}

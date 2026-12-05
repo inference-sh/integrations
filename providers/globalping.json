@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.globalping.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "GLOBALPING_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dash.globalping.io",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "none"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Runs ping, traceroute, DNS, HTTP and MTR measurements from a public probe network; any key gets the same kind of results and no personal or org account data is read.",
+  "free_tier": "250 free tests per hour per IP without authentication; 500 tests per hour with a free account/API token (\"at the time of writing\").",
+  "price_note": "No paid plan is stated; extra tests beyond the hourly limit use credits (1 credit = 1 test), earned by hosting a probe or sponsoring on GitHub (sponsors from $10/month).",
+  "pricing_model": "credits",
+  "pricing_url": "https://blog.globalping.io/globalping-dashboard-adopt-probes-earn-credits"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "network ping, traceroute, dns, http measurements",
+ "docs_url": "https://globalping.io/docs/api.globalping.io",
+ "drift": [],
+ "key": "globalping",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.globalping.dev/mcp"
+ },
+ "name": "Globalping",
+ "notes": "API works without auth; token only raises limits. The MCP server accepts OAuth or a bearer API token. A different MCP URL (mcp.globalping.io) appears in a registry listing, which is unconfirmed. The /v1/limits path is inferred from the SDK's getLimits method and not stated verbatim, so it is unverified.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free hourly test allowance (per IP unauthenticated, higher when authenticated); extra tests cost credits",
+ "registration": "none",
+ "registration_note": "OAuth is currently available only to official Globalping apps (per the npm package docs); third parties use API tokens from dash.globalping.io. The API also works with no auth.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://automatable.tools/globalping",
+   "https://apis.io/providers/globalping-io",
+   "https://arxiv.org/html/2411.00124v3",
+   "https://www.npmjs.com/package/globalping",
+   "https://blog.globalping.io/run-ping-with-http-using-globalping-api",
+   "https://mcptest.io/servers/globalping",
+   "https://github.com/jsdelivr/globalping-mcp-server",
+   "https://mcp.so/servers/globalping-mcp-server",
+   "https://pkg.go.dev/github.com/jsdelivr/globalping-cli/globalping"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21855
+ },
+ "slug": "globalping",
+ "sources": [
+  "https://blog.globalping.io/run-ping-with-http-using-globalping-api",
+  "https://github.com/jsdelivr/globalping-mcp-server"
+ ],
+ "sources_dropped": [
+  "https://www.npmjs.com/package/globalping"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.globalping.io/v1/limits"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "globalping.io"
+}

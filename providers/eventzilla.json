@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "www.eventzillaapi.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "EVENTZILLA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Eventzilla Settings > Developers > API Credentials",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Access to advanced REST API",
+  "api_access_url": "https://www.eventzilla.net/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Access to advanced REST API",
+  "billed_party_url": "https://www.eventzilla.net/pricing",
+  "changed": [
+   "pricing_model: unknown -> per_unit because the plans are charged per registration, so the cost rides the customer's plan and is not an API fee. This is a judgment call: the API itself has no separate price."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Start free, no credit card required. Free events stay free.",
+  "price_note": "No separate API price. Plans are charged per registration: Basic $1.50, Pro 1.9% + $1.50, Plus 2.9% + $1.50, Custom is annual pricing. The pricing page lists 'Access to advanced REST API' as a plan feature.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.eventzilla.net/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and manages an organizer's events, orders, attendees and check-ins, which belong to the organizer's Eventzilla account.",
+   "free_tier": null,
+   "price_note": "The pricing page lists 'Access to advanced REST API' as a plan feature, in a plan comparison where Basic is $1.50 per registration. The pages give no separate API price.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://www.eventzilla.net/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "events, orders, attendees, check-ins",
+ "docs_url": "https://developer.eventzilla.net",
+ "drift": [],
+ "key": "eventzilla",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Eventzilla",
+ "notes": "Base URL https://www.eventzillaapi.net/api/v2 taken from example URLs on the docs page. Paging uses offset and limit. Webhooks are documented on a separate page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API key created in Eventzilla under Settings > Developers > API Credentials.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.eventzilla.net",
+   "https://truto.one/integrations/detail/eventzilla",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/eventzilla",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://openconnector.dev/integrations/eventzilla",
+   "https://www.eventzilla.net/e/high-security-oauth-2138814972",
+   "https://leadsbridge.com/documentation/eventzilla",
+   "https://mindcloud.co/docs/universal/rest/eventzilla/latest/introduction/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10721
+ },
+ "slug": "eventzilla",
+ "sources": [
+  "https://developer.eventzilla.net"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://www.eventzillaapi.net/api/v2/events?limit=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "eventzilla.net"
+}

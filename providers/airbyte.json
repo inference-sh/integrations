@@ -1,0 +1,49 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [],
+ "category": "data",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "data pipelines, connections, sources, destinations",
+ "docs_url": "https://docs.airbyte.com/platform/using-airbyte/oauth",
+ "key": "airbyte",
+ "leave_out_reason": "The supplied pages only cover how Airbyte connectors use OAuth against third-party platforms. None of them describe Airbyte's own API authentication, token endpoint, API host or key format, so no record can be built without guessing.",
+ "mcp": null,
+ "name": "Airbyte",
+ "notes": "The previous client_credentials guess is unsupported by the pages. They only cover OAuth overrides via the Airbyte API (workspace/organization) and connector-level OAuth, and no Airbyte API token URL appears. Re-research from the Airbyte API reference (reference.airbyte.com) to decide.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Not stated on the fetched pages. The Airbyte Cloud API OAuth override endpoints are only linked, not documented here.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.airbyte.com/platform/using-airbyte/oauth",
+   "https://docs.airbyte.com/integrations/sources/linear",
+   "https://docs.airbyte.com/platform/connector-development/connector-builder-ui/authentication",
+   "https://docs.airbyte.com/platform/connector-development/config-based/advanced-topics/oauth",
+   "https://docs.airbyte.com/integrations/sources/trustpilot",
+   "https://docs.airbyte.com/platform/using-airbyte/configuring-api-access",
+   "https://docs.airbyte.com/integrations/sources/okta",
+   "https://docs.airbyte.com/platform/connector-development/config-based/understanding-the-yaml-file/authentication",
+   "https://www.scalekit.com/blog/airbyte-mcp-vs-api",
+   "https://github.com/airbytehq/airbyte/blob/master/docs/platform/connector-development/config-based/advanced-topics/oauth.md"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20561
+ },
+ "slug": "airbyte",
+ "sources": [
+  "https://docs.airbyte.com/platform/using-airbyte/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "airbyte.com"
+}

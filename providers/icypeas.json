@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "app.icypeas.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ICYPEAS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.icypeas.com/bo/api",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "signed_jwt"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Looks up emails, profiles and companies in Icypeas's B2B lead database and scrapes public profile URLs; it does not read the key owner's own account data, so any key gets the same answers.",
+  "free_tier": "Sign up today and get 50 free data enrichment credits; the API key is free with any Icypeas account. Count endpoints and results/files/subscription endpoints are free.",
+  "price_note": "Credit plans from $39/month for 4,000 credits (Premium) or $190/year for 12,000 (Basic); 1 credit per email found, 0.1 per verification, 0.02 per find-people result.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.icypeas.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "find and verify emails, scrape profiles",
+ "docs_url": "https://api-doc.icypeas.com/api-key",
+ "drift": [],
+ "key": "icypeas",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Icypeas",
+ "notes": "Key sent alone in Authorization header, no Bearer prefix. Searches are asynchronous (submit, then poll /bulk-single-searchs/read or use webhooks). Input errors return HTTP 200 with success:false. Test endpoint is POST with an empty body. Signed requests (HMAC-SHA1) are optional, so they are not the default.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "email-search, email-verification, domain-search 10/s; bulk-search 1/s (5,000 rows); find-people/companies 30/s; result read 30/min",
+ "registration": "none",
+ "registration_note": "No OAuth; API key created in app.icypeas.com/bo/api after switching on Activate API Access. Optional HMAC-SHA1 request signing with API secret.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://leadocean.io/blog/icypeas-api-alternatives",
+   "https://api-doc.icypeas.com/api-key",
+   "https://api-doc.icypeas.com/llms.txt",
+   "https://api-doc.icypeas.com/reference/overview",
+   "https://www.agenticfabriq.com/integrations/icypeas",
+   "https://api-doc.icypeas.com/llms-full.txt",
+   "https://relevanceai.com/integrations/icypeas"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20661
+ },
+ "slug": "icypeas",
+ "sources": [
+  "https://api-doc.icypeas.com/api-key",
+  "https://api-doc.icypeas.com/llms.txt",
+  "https://api-doc.icypeas.com/reference/overview",
+  "https://api-doc.icypeas.com/llms-full.txt"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://app.icypeas.com/api/a/actions/subscription-information"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "icypeas.com"
+}

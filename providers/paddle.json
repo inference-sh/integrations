@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "api.paddle.com",
+  "sandbox-api.paddle.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PADDLE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://vendors.paddle.com (Paddle > My account > Settings > Authentication > API keys)",
+  "key_prefix": "pdl_live_apikey_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages a seller's own Paddle account data (products, prices, customers, subscriptions, transactions), authenticated with an account-level API key.",
+  "free_tier": null,
+  "price_note": "No separate API charge is stated; Paddle's page lists 5% + 50c per transaction, all-inclusive, with separate fees for invoices and for transactions under $10.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.paddle.com/paddle-101"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscriptions, transactions, customers, products, prices",
+ "docs_url": "https://developer.paddle.com/api-reference/about/authentication",
+ "drift": [],
+ "key": "paddle",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.paddle.com/mcp"
+ },
+ "name": "Paddle",
+ "notes": "Separate sandbox and live environments with separate hosts and keys (sandbox keys prefixed pdl_sdbx_apikey_). Keys have per-key permissions and expire (default 90 days, max 1 year). Legacy keys before 2025-05-06 are 50-char lowercase with no prefix. New OAuth for apps (2026) is for apps other Paddle users install; endpoints not documented in provided pages. Paddle Classic is a separate incompatible product.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests/second per API key; 429 on breach (third-party summary)",
+ "registration": "partner",
+ "registration_note": "OAuth for apps exists but endpoints are not in the provided pages; apps guide and marketplace publisher program application required. Merchants integrating Paddle should use API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.paddle.com/api-reference/about/authentication",
+   "https://www.stitchflow.com/user-management/paddle/api",
+   "https://developer.paddle.com/changelog/2026/build-apps-for-paddle",
+   "https://developer.paddle.com/sdks/ai/paddle-mcp",
+   "https://developer.paddle.com/api-reference/about",
+   "https://wellapp.ai/integrations/paddle",
+   "https://github.com/PaddleHQ/paddle-remote-mcp-instructions",
+   "https://portable.io/connectors/paddle/bigquery",
+   "https://paddlehq.mcp.kapa.ai"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20668
+ },
+ "slug": "paddle",
+ "sources": [
+  "https://developer.paddle.com/api-reference/about/authentication",
+  "https://developer.paddle.com/api-reference/about",
+  "https://developer.paddle.com/changelog/2026/build-apps-for-paddle",
+  "https://developer.paddle.com/sdks/ai/paddle-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.paddle.com/event-types"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "paddle.com"
+}

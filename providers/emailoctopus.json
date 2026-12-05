@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.emailoctopus.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "EMAILOCTOPUS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api.emailoctopus.com/developer/api-keys/create",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on the account owner's lists, contacts, campaigns and automations, which is the sender's business marketing data rather than one person's private data or public data.",
+  "free_tier": "API v2 is included on every plan, the free one too. The free Starter plan covers up to 2,500 subscribers and 10,000 emails a month, with no time limit.",
+  "price_note": "Pro from $9 a month billed yearly (500 subscribers), $40 a month at 10,000 subscribers; paying monthly costs about 10% more.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://emailoctopus.com/the-facts"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "lists, contacts, campaigns, tags, automations",
+ "docs_url": "https://emailoctopus.com/api-documentation/v2",
+ "drift": [],
+ "key": "emailoctopus",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.emailoctopus.com/mcp"
+ },
+ "name": "EmailOctopus",
+ "notes": "The API key is a Bearer token and is account-wide, with no scopes. Keys created before 2024-10-07 are legacy and fail on v2 with 401. The official MCP server is in beta, read-only, and uses OAuth, but no public OAuth endpoints are documented. Only one fetched page is vendor-owned (the help center MCP article); the API key details come from third-party pages (apis.io, which quotes the vendor's OpenAPI spec, and Ninja Forms), so they are not confirmed on vendor pages. Claims of OAuth 2.0 for apps on other third-party pages are unverified.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "MCP: 100 requests per minute per connection. API: 10 requests/second sustained, burst 100 (from a third-party catalogue, not vendor-confirmed).",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; API keys are created in the account dashboard under Integrations & API. The MCP server uses OAuth but is beta.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/emailoctopus/emailoctopus-authentication",
+   "https://www.youtube.com/watch?v=6tWE6SrRXmU",
+   "https://ninjaforms.com/docs/emailoctopus",
+   "https://www.skillsdirectory.com/skills/membranedev-emailoctopus",
+   "https://help.emailoctopus.com/article/479-how-to-connect-the-emailoctopus-mcp-with-your-ai-tools",
+   "https://advancedformintegration.com/fluentcart-to-emailoctopus",
+   "https://advancedformintegration.com/registrationmagic-to-emailoctopus",
+   "https://advancedformintegration.com/wp-user-registration-to-emailoctopus",
+   "https://faun.dev/toolbox/emailoctopus-vs-kit",
+   "https://apis.io/providers/emailoctopus"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15030
+ },
+ "slug": "emailoctopus",
+ "sources": [
+  "https://help.emailoctopus.com/article/479-how-to-connect-the-emailoctopus-mcp-with-your-ai-tools"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.emailoctopus.com/lists"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "emailoctopus.com"
+}

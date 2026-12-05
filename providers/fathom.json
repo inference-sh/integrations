@@ -1,0 +1,131 @@
+{
+ "api_hosts": [
+  "api.fathom.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "FATHOM_API_KEY_AUTH"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://fathom.video/customize#api-access-header",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "API access\u2014keys and webhooks\u2014 are included on all plans. Generate a key in User Settings \u2192 API Access.",
+  "api_access_url": "https://developers.fathom.ai/faq",
+  "billed_party": "none",
+  "billed_party_quote": "Yes. API keys, webhooks, and SDKs are included on every Fathom plan, including Free.",
+  "billed_party_url": "https://www.fathom.ai/features/api",
+  "changed": [
+   "data_scope: mixed -> personal because API keys are issued per user and return only the meetings that user can access; organization-level API keys aren't available, and OAuth apps connect each user's own Fathom account",
+   "api_access: unknown -> free because the FAQ and API page say API access is included on all plans, including Free, with no separate charge",
+   "billed_party: unknown -> none because the API is free and no API charges exist; no one pays for calls",
+   "pricing_model: unknown -> free because the API has no metering or per-call price; seat pricing applies only to the Fathom product"
+  ],
+  "confidence": "high",
+  "data_scope": "personal",
+  "free_tier": "API keys, webhooks, and SDKs are included on every Fathom plan, including Free.",
+  "price_note": "API itself is free on every plan; Fathom's own product is seat-priced (Free $0, Premium $20/user/mo, Team $19/user/mo, Business $34/user/mo, monthly).",
+  "pricing_model": "free",
+  "pricing_url": "https://www.fathom.ai/features/api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "mixed",
+   "data_scope_why": "Fathom's API reads a user's own meeting recordings, transcripts and summaries, and on Team plans it can also reach shared team workspace calls, so it covers both personal and organization data.",
+   "free_tier": null,
+   "price_note": "The pages list a 'Public API & MCP' feature row pointing to developers.fathom.ai, but never say which plans include API access or whether it is charged separately. Seat pricing is stated: Free $0, Premium $20/user/month ($16 annual), Team $19/user/month ($15 annual), Business $34/user/month ($25 annual).",
+   "pricing_model": "unknown",
+   "pricing_url": "https://fathom.ai/pricing?plan=individuals"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "meetings, summaries, transcripts, action items",
+ "docs_url": "https://developers.fathom.ai/sdks/authentication",
+ "drift": [],
+ "key": "fathom",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fathom",
+ "notes": "API key is the normal path for own or team data; no profile endpoint exists. OAuth authorization endpoint is not stated on the fetched pages (SDK builds the URL), so it is left null. OAuth apps cannot use include_summary/include_transcript on /meetings and must use /recordings endpoints. Webhook secrets are whsec_-prefixed. API base is https://api.fathom.ai/external/v1.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "public_api"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": "Fathom account",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh tokens are one-time-use and rotate on each refresh; concurrent refreshes of the same token fail with HTTP 400. Access tokens are short-lived.",
+  "required_scopes": [
+   "public_api"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.fathom.ai/external/v1/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "60 requests per 60s per user across all keys; 30 per 60s for heavy endpoints (summaries, transcripts, recordings)",
+ "registration": "review",
+ "registration_note": "OAuth apps must be registered with Fathom via its OAuth Setup Guide (developers.fathom.ai/oauth) to get client credentials; API keys are self-serve and included on all plans.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.appmixer.com/connector-configuration/fathom",
+   "https://www.coffee.ai/articles/fathom-crm-api-integration",
+   "https://developers.fathom.ai/faq",
+   "https://developers.fathom.ai/sdks/authentication",
+   "https://developers.fathom.ai/sdks/oauth",
+   "https://help.fathom.video/en/articles/448640",
+   "https://www.scalekit.com/blog/fathom-mcp-vs-api",
+   "https://developers.fathom.ai/oauth",
+   "https://api.fathom.ai/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19955
+ },
+ "slug": "fathom",
+ "sources": [
+  "https://developers.fathom.ai/faq",
+  "https://developers.fathom.ai/sdks/authentication",
+  "https://developers.fathom.ai/sdks/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.fathom.ai/external/v1/meetings?limit=1"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "fathom.video"
+}

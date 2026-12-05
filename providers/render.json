@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.render.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RENDER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.render.com/u/settings?add-api-key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "cloud",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Render API manages a workspace's services, deploys, databases, logs and metrics, all of which belong to the team's workspace.",
+  "free_tier": "The Hobby workspace plan is $0/mo (plus compute), with free instance types (limitations apply). The pages do not state a separate charge for calling the API; the workflow run endpoints are rate limited per workspace (Hobby: 50 requests per minute, Pro or higher: 1500).",
+  "price_note": "Workspace plans: Hobby $0/mo, Pro $25/mo, Scale $499/mo, each plus compute. Compute is billed per instance (e.g. $7/month for a starter service); workflow tasks are billed per hour (e.g. $0.40/hour for 2c-4g).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://render.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "services, deploys, databases, logs, metrics",
+ "docs_url": "https://api-docs.render.com/reference/authentication",
+ "drift": [],
+ "key": "render",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Render",
+ "notes": "API key is sent as Authorization: Bearer and grants access to all workspaces the owner belongs to; each resource carries an owner_id. The vendor pages fetched here do not give the MCP server URL, so mcp is left null. Render's API docs describe no scopes for keys.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for the REST API; users create API keys in Account Settings of the Render Dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.scalekit.com/blog/render-mcp-vs-api",
+   "https://render.com/blog/building-custom-integrations-with-the-render-api",
+   "https://apis.io/security/render/render-authentication",
+   "https://www.robertodiasduarte.com.br/en/api-key-vs-oauth-tutorial-completo-para-autenticacao-em-apis",
+   "https://api-docs.render.com/reference/authentication",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html",
+   "https://docs.slack.dev/authentication/installing-with-oauth",
+   "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "https://developer.vanta.com/docs/concepts/authentication",
+   "https://www.canva.dev/docs/apps/authenticating-users/oauth",
+   "https://api.render.ai/mcp",
+   "https://mcp.render.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20214
+ },
+ "slug": "render",
+ "sources": [
+  "https://api-docs.render.com/reference/authentication",
+  "https://render.com/blog/building-custom-integrations-with-the-render-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.render.com/v1/services?limit=3"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "render.com"
+}

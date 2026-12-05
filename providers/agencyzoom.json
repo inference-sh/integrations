@@ -1,0 +1,51 @@
+{
+ "api_hosts": [
+  "api.agencyzoom.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange",
+  "api_key"
+ ],
+ "category": "crm",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "leads, customers, policies, tasks",
+ "docs_url": null,
+ "key": "agencyzoom",
+ "leave_out_reason": "Auth is key exchange only: the API requires a JWT bearer token obtained by posting a username and password to /v1/api/auth/login. Full access requires the agency owner's own login. The in-app API key and secret (Integrations > Zapier) are a separate credential, and one endpoint (policy creation) uses an X-Api-Token header. No public OAuth app registration was found. The vendor's own docs were not among the fetched pages; the facts come from the third-party pages provided.",
+ "mcp": null,
+ "name": "AgencyZoom",
+ "notes": "Base URL is https://api.agencyzoom.com/v1/api. The OpenAPI spec is reportedly at app.agencyzoom.com/openapi/agencyzoom.yaml. AgencyZoom is owned by Vertafore. api.agencyzoom.org is an unrelated product. The sources list is empty because none of the fetched pages were vendor-owned.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "about 30 calls per minute in business hours, 60 overnight (third-party report)",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; credentials come from the agency's own login or the Integrations page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/agencyzoom-ca67272",
+   "https://truto.one/integrations/detail/agencyzoom",
+   "https://www.usecarly.com/blog/agencyzoom-api",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/agencyzoom",
+   "https://apis.io/apis/agencyzoom/agencyzoom-authentication-api",
+   "https://formwise.ai/integrations/agencyzoom",
+   "https://developers.zoom.us/docs/integrations/oauth",
+   "https://emergent.sh/integrations/agencyzoom"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16890
+ },
+ "slug": "agencyzoom",
+ "sources": [],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "agencyzoom.com"
+}

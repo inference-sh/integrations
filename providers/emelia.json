@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  "api.emelia.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "EMELIA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://v3.emelia.io/settings/api",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Emelia puts its API and webhooks on all three plans, at up to 100, 300 or 1,000 requests a minute on Start, Grow and Scale, with webhooks from the entry plan.",
+  "api_access_url": "https://emelia.io/software/instantly",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Emelia's API comes with each of its plans.",
+  "billed_party_url": "https://emelia.io/software/prospeo/pricing",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the pages show API access on all three plans and a 7-day free trial with no card. The paid plan is the product subscription, not a charge per API call. Note that the trial's API access is not stated explicitly, so this is a judgment call. plan_gated could also be defended, since the pages never say the API works without a paid plan after the trial."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "7-day free trial. No credit card. Unlimited sending and warmup, included.",
+  "judged": "The quote lists API access on three paid-looking plans (Start, Grow, Scale) with no free plan mentioned, so it does not show free-plan API access.",
+  "price_note": "Start $37/mo (3 mailboxes, 1 LinkedIn), Grow $97/mo, Scale $297/mo; API access is in every plan's feature table; optional credit packs from $19/mo for 1,000 credits.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://emelia.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key is tied to an Emelia account/workspace and reaches its campaigns, contacts, LinkedIn accounts and the inbox of its connected mailboxes.",
+   "free_tier": "Emelia's own pricing page says: 'Start free for 7 days, no credit card required.' The 7-day trial is the only free access stated for Emelia's own plans, and the pages don't say whether the trial includes API calls. Credits at signup: 500 on Start, 1,000 on Grow, 5,000 on Scale.",
+   "price_note": "Start $37/mo (3 mailboxes, 1 LinkedIn), Grow $97/mo, Scale $297/mo; API access is listed in every plan's feature table; optional credit packs from $19/mo for 1,000 credits. The Inbox API has a quota of 10,000 requests per month and 60 per minute per account.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://emelia.io/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cold email campaigns, lists, contacts",
+ "docs_url": "https://docs.emelia.io/docs/authentication",
+ "drift": [],
+ "key": "emelia",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.emelia.io/mcp"
+ },
+ "name": "Emelia",
+ "notes": "Authorization header carries the raw key with no Bearer prefix (the MCP page says raw or Bearer is accepted there; the API page shows 'Authorization: YOUR_API_KEY'). The inbox API is at api.emelia.io/inbox/api/v1 on the same host. Legacy campaign endpoints are deprecated. The MCP server also accepts the key in X-Api-Key. The MCP OAuth is for MCP clients only, and its endpoints are not documented in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per minute quota, details at docs.emelia.io/docs/rate-limits",
+ "registration": "none",
+ "registration_note": "The MCP server offers OAuth sign-in for MCP clients, but no public OAuth app registration or endpoints are documented for the API. The API uses a key created in Settings, API & Webhooks.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.emelia.io/docs/mcp",
+   "https://docs.emelia.io/docs/authentication",
+   "https://docs.emelia.io/docs/all-endpoints",
+   "https://tray.ai/connectors/emelia-integrations",
+   "http://docs.otera.ai/docs/overview/agentic-flow-builder/nodes/credentials/emelia/index.html",
+   "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1",
+   "https://hachyderm.io/@thisismissem/111093787114195072",
+   "https://datatracker.ietf.org/doc/draft-emelia-oauth-as-metadata-dpop-required",
+   "https://www.pabbly.com/connect/integrations/amazon-seller-central-legacy/emelia",
+   "http://www.watersprings.org/pub/id/draft-emelia-oauth-as-metadata-dpop-required-00.xml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24842
+ },
+ "slug": "emelia",
+ "sources": [
+  "https://docs.emelia.io/docs/mcp",
+  "https://docs.emelia.io/docs/authentication",
+  "https://docs.emelia.io/docs/all-endpoints"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.emelia.io/lists/list"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "emelia.io"
+}

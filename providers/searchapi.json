@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "www.searchapi.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "SEARCHAPI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.searchapi.io/users/sign_up",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Returns publicly available search engine results (Google, Maps, Shopping, etc.); any customer's API key gets the same answers and no user account data is involved.",
+  "free_tier": "Sign up for 100 free requests; no credit card required.",
+  "price_note": "Developer Plan $40/month for 10,000 searches ($4 per 1,000); higher plans down to $1 per 1,000 searches (Octo 5M, $5,000/month). Only successful (200) searches are charged.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.searchapi.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "real-time search engine results, shopping, maps",
+ "docs_url": "https://www.searchapi.io/docs/google",
+ "drift": [],
+ "key": "search",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://www.searchapi.io/mcp"
+ },
+ "name": "SearchApi",
+ "notes": "The api_key can be sent as an api_key query parameter or as an Authorization: Bearer header. The base URL is https://www.searchapi.io/api/v1/search, with the engine chosen via an engine parameter. The MCP server also accepts an X-MCP-Token header (a separate MCP token) alongside OAuth 2.1. The pages do not state a key prefix or a dashboard path for API keys; the sign-up URL is the only issuance link given.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "The API key is created after signing up on searchapi.io. OAuth applies only to the MCP server, which has no documented app registration for customers.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.searchapi.io/integrations/mcp",
+   "https://www.searchapi.io/announcements",
+   "https://www.searchapi.io/docs/imdb-search-api",
+   "https://www.searchapi.io/docs/google",
+   "https://www.searchapi.io/docs/amazon-search",
+   "https://searchapi.io/integrations/mcp",
+   "https://www.searchapi.io/blog/google-goto-redirects",
+   "https://dlthub.com/context/source/search-api",
+   "https://apis.io/providers/searchapi",
+   "https://docs.keyfactor.com/agilesec/3.4/agilesec-on-prem/search-api",
+   "https://github.com/api-evangelist/searchapi",
+   "https://marketplace.dify.ai/plugin/langgenius/searchapi"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24485
+ },
+ "slug": "searchapi",
+ "sources": [
+  "https://www.searchapi.io/integrations/mcp",
+  "https://www.searchapi.io/docs/imdb-search-api",
+  "https://www.searchapi.io/docs/google",
+  "https://www.searchapi.io/docs/amazon-search",
+  "https://www.searchapi.io/announcements"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "searchapi.io"
+}

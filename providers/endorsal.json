@@ -1,0 +1,107 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "ENDORSAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Try our Free plan that comes with our core features plus 100 total contacts and 1,000 monthly visitors.",
+  "api_access_url": "https://endorsal.io/pricing",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: plan_gated -> unknown because the pricing table shows a dash for API calls on the Free plan, which suggests no API access there, but no page states that API use needs a paid plan. A free_tier label is also not supported, since the quote I have only describes the Free plan's contacts and visitors. The label is therefore unknown, not plan_gated.",
+   "billed_party: connected_account -> unknown because no page quote says who pays for API calls. The API appears to be bundled in the customer's own plan, which would point to connected_account, but nothing decides it."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free plan with core features, 100 total contacts and 1,000 monthly visitors. The API calls row shows a dash for Free, so API access on the Free plan is not confirmed.",
+  "price_note": "Plans are priced by contacts and visitors, with approximate USD prices. The API call allowance is 2,500-100,000 per month on Starter and Professional, and 500,000+ on Advanced. The pricing page text gives no dollar prices.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://endorsal.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a business's Endorsal account and reads and writes that business's testimonials, reviews and contacts.",
+   "free_tier": "Free plan: 100 total contacts, 1,000 monthly visitors, 50 emails and 10 SMS a month, plus a 14-day free trial with no credit card. Third-party pages say the free plan has no API access.",
+   "price_note": "Paid plans are metered by contacts and visitors. Third-party pages report Starter from $39/mo ($351/yr) and Professional from $79/mo. The vendor page lists API calls as 2,500-100,000 per month on Starter and Professional and 500,000+ on Advanced, with a dash for Free.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://endorsal.io/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "testimonials, reviews, contacts",
+ "docs_url": "https://developers.endorsal.io",
+ "drift": [],
+ "key": "endorsal",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Endorsal",
+ "notes": "Endorsal has a public REST API (v1, paths like /v1/contacts) and webhooks, but the Stoplight docs did not render, so the API host, auth scheme and key location are unconfirmed. Bearer placement is a guess and should be verified. api_hosts left empty because the host is not on any fetched page.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": "Monthly API call quotas by plan (2,500 to 500,000+); not available on the free plan",
+ "registration": "none",
+ "registration_note": "Public REST API documented on Stoplight at developers.endorsal.io; the pages fetched did not render the auth scheme, host or key creation location.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://roadmap.endorsal.io/b/feature-requests/public-api",
+   "https://developers.endorsal.io/docs/endorsal/YXBpOjE2OTAxMDk-public-rest-api",
+   "https://endorsal.io",
+   "https://endorsal.io/features/autorequests",
+   "https://roadmap.endorsal.io/b/feature-requests/white-label-api",
+   "https://endorsal.io/blog/add-customers-endorsal-testimonial-collection",
+   "https://endorsal.io/blog/product-reviews-squarespace-stores",
+   "http://endorsal.io/blog/product-reviews-squarespace-stores",
+   "https://developers.endorsal.io",
+   "https://endorsal.io/pricing",
+   "https://endorsal.io/reviews/endorsal/9?platform=Endorsal",
+   "https://endorsal.io/reviews/endorsal/3?platform=Endorsal",
+   "https://portable.io/connectors/endorsal/postgresql",
+   "https://www.agenticfabriq.com/integrations/endorsal",
+   "https://doc.ibexa.co/projects/connect/en/latest/apps/endorsal",
+   "https://getknit.dev/ipaas-connectors/endorsal",
+   "https://docs.fastn.ai/connectors/catalog/marketing/endorsal"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21114
+ },
+ "slug": "endorsal",
+ "sources": [
+  "https://developers.endorsal.io",
+  "https://endorsal.io",
+  "https://endorsal.io/pricing",
+  "https://endorsal.io/blog/add-customers-endorsal-testimonial-collection"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "endorsal.io"
+}

@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  ".netx.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "NETX_API_TOKEN",
+   "NETX_SITE_HOST"
+  ],
+  "extra_fields": [
+   {
+    "key": "NETX_SITE_HOST",
+    "label": "NetX site host (e.g. acme.netx.net)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://support.netx.net/hc/en-us/articles/4409800634391-Managing-User-Integrations",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "apiToken "
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "storage",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Available integrations and API access depend on the selected plan and the",
+  "api_access_url": "https://www.netx.net/blogs/what-is-netx-dam",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Plans scale based on users, storage, workflows, integrations, governance requirements and advanced DAM capabilities.",
+  "billed_party_url": "https://www.netx.net/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No prices published; Essential, Signature and Premium plans are quote-based via 'Request a Consult'. API access is listed only under the Premium plan (50 admin users, 5 TB, DSS, API access, dedicated test/dev site).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.netx.net/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "NetX is a DAM platform; the API reads and writes a customer organization's own asset library, folders, metadata and collections.",
+   "free_tier": null,
+   "price_note": "No prices published; plans (Essential, Signature, Premium) are quote-based via 'Request a Consult'. API access is listed in the Premium plan features, not in Essential or Signature.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.netx.net/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "digital assets, folders, metadata, collections",
+ "docs_url": "https://developer.netx.net",
+ "drift": [],
+ "key": "netx",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "NetX",
+ "notes": "JSON-RPC 2.0 over POST to https://<site>/api/rpc; per-customer site host. Docs show header as 'Authorization: apiToken' followed by the token (placeholder stripped in fetched text). Token creation limited to users in the API-access group. OAuth 2 section exists but was truncated, so oauth left null. Site hosts may be custom domains, so .netx.net is an assumption. Second fetched page (docs.netx.as) is an unrelated router product and was not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "OAuth 2 is mentioned in docs but endpoints not visible in fetched page; API tokens created by users in NetX UI under Integrations",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.netx.net",
+   "https://docs.netx.as/docs/api/api.html",
+   "https://www.netx.net/product/open-api",
+   "https://www.loginradius.com/blog/engineering/oauth-vs-api-key-vs-mtls-for-api-authentication",
+   "https://aembit.io/blog/api-keys-vs-oauth-authentication-security",
+   "https://medium.com/@iamprovidence/oauth-2-0-and-openid-in-simple-terms-7196089a1b29",
+   "https://developer.authorize.net/api/reference/features/oauth.html",
+   "https://duendesoftware.com/blog/20251126-securing-openapi-and-swagger-ui-with-oauth-in-dotnet-10",
+   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
+   "https://frontegg.com/blog/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22989
+ },
+ "slug": "netx",
+ "sources": [
+  "https://developer.netx.net",
+  "https://www.netx.net/product/open-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "netx.net"
+}

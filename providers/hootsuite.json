@@ -1,0 +1,135 @@
+{
+ "api_hosts": [
+  "platform.hootsuite.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "No! Hootsuite\u2019s REST API end-points and the SDK are free for anyone with approved developer access.",
+  "api_access_url": "https://developer.hootsuite.com/platform/faq",
+  "billed_party": "none",
+  "billed_party_quote": "The Hootsuite APIs are currently provided for free, but Hootsuite reserves the right in its sole discretion to charge for the Hootsuite APIs in the future.",
+  "billed_party_url": "https://www.hootsuite.com/legal/api-terms-of-service",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Access to the Hootsuite REST APIs is free (REST API endpoints and the SDK are free for anyone with approved developer access).",
+  "price_note": "API is free, though the API terms say Hootsuite may charge for it in the future. End users sit on Hootsuite plans starting at $99 per user/month billed annually. The ow.ly URL shortener API is Enterprise only.",
+  "pricing_model": "free",
+  "pricing_url": "https://developer.hootsuite.com/platform/faq",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API acts on a Hootsuite account's connected social profiles, scheduled messages and analytics, which belong to a team or brand workspace. Content may only be used on behalf of the consenting Hootsuite User.",
+   "free_tier": "\"Access to the Hootsuite REST APIs is free.\" The REST endpoints and SDK are free for anyone with approved developer access.",
+   "price_note": "API is free, though the API terms say Hootsuite may charge for it in the future. The Hootsuite product plans the end users sit on start at $99 per user/month billed annually. The ow.ly URL shortener API is Enterprise only.",
+   "pricing_model": "free",
+   "pricing_url": "https://developer.hootsuite.com/platform/faq"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "social profiles, scheduled messages, analytics",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developer.hootsuite.com/docs/api-authentication",
+ "drift": [],
+ "key": "hootsuite",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Hootsuite",
+ "notes": "The /v1/me endpoint is referenced in the upgrade page (operation retrieveMe), but its response fields are not shown in the fetched pages, so identifier/account_id/name_template are left null. A member_app grant (grant_type=member_app with member_id, scope analytics:read) is available for single-customer use. State param must be 8+ chars if included. Redirect URIs must start with https:// or http://localhost. Publishing API does not support TikTok, YouTube, Bluesky.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://platform.hootsuite.com/oauth2/auth",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [
+   "offline"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access tokens last 1 hour; use refresh token (offline scope) to get new ones. Previous attempt noted single-use rotating refresh tokens.",
+  "required_scopes": [
+   "offline"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://platform.hootsuite.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [
+  "no identity (identifier)"
+ ],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "Create an app in the Hootsuite developer portal (App directory > Developer apps); first-time developer account needs a developer review; app owner can install and use own app without app review; redirect URIs set under Security tab.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.hootsuite.com/api-reference/rest-api/get-my-ad-accounts",
+   "https://developer.hootsuite.com/api-reference/rest-api/retrieve-me-organizations",
+   "https://developer.hootsuite.com/llms.txt",
+   "https://developer.hootsuite.com/api-reference/rest-api/get-social-profiles",
+   "https://developer.hootsuite.com/analytics/concepts/output-fields",
+   "https://developer.hootsuite.com/api-reference/inbox/inbox-2-0-api-reference",
+   "https://developer.hootsuite.com/docs/using-the-api",
+   "https://developer.hootsuite.com/api-reference/inbox-custom-social-profile/custom-social-profile-api",
+   "https://developer.hootsuite.com/platform/faq",
+   "https://developer.hootsuite.com/docs/api-overview",
+   "https://developer.hootsuite.com/docs/upgrading-to-platform-hootsuite-com",
+   "https://developer.hootsuite.com/v1.0/docs/upgrading-to-platform-hootsuite-com",
+   "https://developer.hootsuite.com/docs/getting-started-with-the-rest-api",
+   "https://developer.hootsuite.com/apps/predefined-api/enabling-oauth",
+   "https://dlthub.com/context/source/hootsuite",
+   "http://cloud-elements.github.io/docs/elements/hootsuite/setup.html",
+   "https://apis.io/security/hootsuite/hootsuite-authentication",
+   "https://www.activepieces.com/blog/hootsuite-api-setup-authentication-and-docs-2026"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23876
+ },
+ "slug": "hootsuite",
+ "sources": [
+  "https://developer.hootsuite.com/docs/using-the-api",
+  "https://developer.hootsuite.com/platform/faq",
+  "https://developer.hootsuite.com/docs/api-overview",
+  "https://developer.hootsuite.com/docs/upgrading-to-platform-hootsuite-com",
+  "https://developer.hootsuite.com/api-reference/rest-api/get-social-profiles",
+  "https://developer.hootsuite.com/api-reference/rest-api/retrieve-me-organizations"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://platform.hootsuite.com/v1/me"
+ },
+ "tier": 2,
+ "unverified": [
+  "oauth.userinfo_url=https://platform.hootsuite.com/v1/me"
+ ],
+ "website": "hootsuite.com"
+}

@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.carbone.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "CARBONE_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://account.carbone.io/",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Carbone renders documents from templates and JSON the caller supplies; it reads no third-party account's data, and any key gets the same rendering service.",
+  "free_tier": "Free plan: 100 documents per month (1,200 per year) with the production token; the test token generates unlimited watermarked PDFs for free.",
+  "price_note": "Essential is \u20ac29/month (\u20ac26 billed annually) for 1,000 documents per month; Advanced is \u20ac159/month for 20,000 documents. Documents beyond the plan quota are invoiced separately.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://carbone.io/pricing.html"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate documents from templates and json",
+ "docs_url": "https://carbone.io/documentation/developer/http-api/introduction.html",
+ "drift": [],
+ "key": "carbone",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Carbone",
+ "notes": "Two token types: test token (watermarked, PDF only) and production token. Requests also use a carbone-version: 5 header. On-premise deployments have auth disabled by default and use their own host. GET /render/{renderId} and GET /status need no auth.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "sync render timeout 60s, async 5 min; rendered files kept 1 hour; free sandbox 100 credits/month",
+ "registration": "none",
+ "registration_note": "API key copied from the account home page at account.carbone.io; no OAuth app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://carbone.io/documentation/developer/http-api/introduction.html",
+   "https://carbone.io/documentation/quickstart/integration/for-developers.html",
+   "https://help.carbone.io/en-us/article/api-keys-6ld73i",
+   "https://www.cdata.com/kb/tech/carbone-ado-setup.rst",
+   "https://apis.io/providers/carbone",
+   "https://carbone.io/blog/carbone-studio-authentication-self-hosted-installation-with-oauth2-identity-provider",
+   "https://fastn.ai/integrations/carbone",
+   "https://developer.pingidentity.com/blog/securing-agents-on-aws-agentcore-with-token-exchange-and-platform-identity",
+   "https://mindcloud.co/apps/hubspot/integrations/carbone-io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15986
+ },
+ "slug": "carbone",
+ "sources": [
+  "https://carbone.io/documentation/developer/http-api/introduction.html",
+  "https://carbone.io/documentation/quickstart/integration/for-developers.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "carbone.io"
+}

@@ -1,0 +1,135 @@
+{
+ "api_hosts": [
+  "www.strava.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "A Strava subscription will be required to access the API as a Standard Tier developer.",
+  "api_access_url": "https://communityhub.strava.com/insider-journal-9/an-update-to-our-developer-program-13428",
+  "billed_party": "connected_account",
+  "billed_party_quote": "There isn\u2019t a paid plan but the API developer will need a normal Strava subscription.",
+  "billed_party_url": "https://communityhub.strava.com/developers-api-7/new-strava-api-update-what-the-message-means-13433",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": "Active developers without a current subscription are entitled to 3-months free. Extended Access Tier developers need no Strava subscription.",
+  "price_note": "No per-call fee; the developer needs a regular Strava subscription (Individual R$149.90/year, about R$12.49/month, on the Brazil pricing page; a forum user cites about $11/month). API Agreement 3.2 says access is currently provided at no charge.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.strava.com/subscribe",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "OAuth per athlete; the API returns only the signed-in athlete's own activities, routes and profile, and the API Agreement limits display of that data to that athlete.",
+   "free_tier": null,
+   "price_note": "No per-call fee. The developer needs a Strava subscription to create an app (Individual about $11.99/month on the Strava pricing page, R$149.90/year in Brazil). Default limits are 200 requests/15 min and 2,000/day.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.strava.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "athlete activities, routes, segments, profile",
+ "docs_url": "https://developers.strava.com/docs/authentication",
+ "drift": [],
+ "key": "strava",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Strava",
+ "notes": "Item named 'Strava (Mobile)': mobile authorize endpoint (www.strava.com/oauth/mobile/authorize) is a variant of the same OAuth; web endpoint used here. API policy (June 2026) prohibits use of Strava data with AI applications and sharing across users; new base URL api-v3.strava.com planned from 2027-01-04. Strava offers an official MCP Connector but no URL given on pages. Callback domain must match app settings; single-athlete until raised.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://www.strava.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "scope",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read",
+   "activity:read_all",
+   "profile:read_all"
+  ],
+  "extra_authorize_params": {
+   "approval_prompt": "auto"
+  },
+  "identifier": "{{user.username}}",
+  "name_template": "{{user.firstname}} {{user.lastname}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires in 6 hours (21600s); refresh token rotates on each new access token issued; refresh via grant_type=refresh_token at token endpoint.",
+  "required_scopes": [
+   "read"
+  ],
+  "revocation_endpoint": "https://www.strava.com/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": "https://www.strava.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://www.strava.com/api/v3/athlete",
+  "write_capabilities": [
+   {
+    "description": "create manual activities, uploads, edit activities",
+    "key": "strava.activity_write",
+    "name": "Activity write",
+    "scopes": [
+     "activity:write"
+    ]
+   },
+   {
+    "description": "update weight and FTP, star or unstar segments",
+    "key": "strava.profile_write",
+    "name": "Profile write",
+    "scopes": [
+     "profile:write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "200 req/15min and 2,000/day overall; 100/15min and 1,000/day reads; upgraded apps 400/4,000 overall",
+ "registration": "self_serve",
+ "registration_note": "Create app at strava.com/settings/api (needs active Strava subscription); new app limited to owner athlete, raised to 10 self-serve, more needs Strava review.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://appsforstrava.com/developers",
+   "https://context7.com/websites/developers_strava_authentication",
+   "https://gist.github.com/greenido/bc5ea268c22cf31ca9a9b5929a424f56",
+   "https://developers.strava.com/docs/authentication",
+   "https://docs.appmixer.com/connector-configuration/strava",
+   "https://appsforstrava.com/developers/authentication",
+   "https://apis.io/scopes/strava/strava-scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19915
+ },
+ "slug": "strava",
+ "sources": [
+  "https://developers.strava.com/docs/authentication",
+  "https://appsforstrava.com/developers",
+  "https://appsforstrava.com/developers/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://www.strava.com/api/v3/athlete"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "strava.com"
+}

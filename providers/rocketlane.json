@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.rocketlane.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ROCKETLANE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Rocketlane account Settings > API section (developer console)",
+  "key_prefix": null,
+  "param_name": "api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because the pages show API listed under Standard, Premium and the help article's plan list includes Essential, but no page states that the API is unavailable without a paid plan or that API calls are free or paid, so no deciding quote exists",
+   "billed_party: connected_account -> unknown because no page states who is billed for API calls; the terms only define the API as part of the Services under the customer's Subscription Plan, which is not an explicit billing statement"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Standard $49 per team member/month billed annually (min 5 team members); Premium $69; Enterprise custom. API is listed as a feature on the Standard plan.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.rocketlane.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's Rocketlane workspace (projects, tasks, time entries, invoices), authenticated with a workspace api-key.",
+   "free_tier": null,
+   "price_note": "Standard $49 per team member/month billed annually (min 5 team members); Premium $69; Enterprise custom. API is listed as a feature on the Standard plan.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.rocketlane.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "projects, tasks, time entries, invoices",
+ "docs_url": "https://developer.rocketlane.com/v1.3/docs/quick-start",
+ "drift": [],
+ "key": "rocketlane",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://rocket-mcp.rl-platforms.rocketlane.com/mcp"
+ },
+ "name": "Rocketlane",
+ "notes": "Base URL https://api.rocketlane.com/api/1.0. The MCP OAuth (authorize and token endpoints on rocketlane.scalekit.com) requires client credentials provisioned by Rocketlane support, so it is not self-serve and is not included as an oauth block.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "REST API uses a workspace API key generated in Settings > API; OAuth exists only for MCP and credentials are issued by Rocketlane support.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/rocketlane",
+   "https://apis.io/security/rocketlane/rocketlane-authentication",
+   "https://developer.rocketlane.com/v1.3/docs/quick-start",
+   "https://developer.rocketlane.com/docs/examples",
+   "https://developer.rocketlane.com/v1.3/docs/examples",
+   "https://help.rocketlane.com/support/solutions/articles/67000754482-connecting-rocketlane-mcp-to-gemini-enterprise",
+   "https://help.statisfy.com/rest-api/reference/integrations/list-rocketlane-projects",
+   "https://portable.io/connectors/rocketlane/redshift",
+   "https://help.rocketlane.com/support/solutions/articles/67000758000-netsuite-integration-for-rocketlane",
+   "https://help.rocketlane.com/support/solutions/articles/67000711953-getting-started-with-the-rocketlane-salesforce-integration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18488
+ },
+ "slug": "rocketlane",
+ "sources": [
+  "https://developer.rocketlane.com/v1.3/docs/quick-start",
+  "https://developer.rocketlane.com/docs/examples",
+  "https://help.rocketlane.com/support/solutions/articles/67000754482-connecting-rocketlane-mcp-to-gemini-enterprise"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "rocketlane.com"
+}

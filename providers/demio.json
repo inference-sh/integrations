@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "my.demio.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DEMIO_API_KEY",
+   "DEMIO_API_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "DEMIO_API_SECRET",
+    "label": "API Secret (sent as Api-Secret header)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "Demio dashboard: Account Settings > API (Owner only)",
+  "key_prefix": null,
+  "param_name": "Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Free trial accounts are able to make up to 100 API calls per day.",
+  "api_access_url": "https://help.demio.com/en/articles/4544025-api-limitations",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Paying customers are able to make up to 5,000 API calls per day.",
+  "billed_party_url": "https://help.demio.com/en/articles/4544025-api-limitations",
+  "changed": [
+   "api_access: plan_gated -> free_tier because API calls are available on the free trial (100 calls/day) and the paid plans only raise the limit to 5,000/day. The pages do not say the API needs a particular paid plan. Note the trial is time-limited (14 days), so the free_tier label is a judgment call, not a permanent free plan."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free trial accounts are able to make up to 100 API calls per day (14-day free trial).",
+  "judged": "The quote only says free trial accounts can make API calls, which is a trial, not a free plan; it does not show a permanent free plan with API access.",
+  "price_note": "No separate API charge. Starter is $45/mo single host paid yearly, or $63/mo single host paid monthly. Paying customers get 5,000 API calls per day.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.demio.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a Demio account, and it reads and acts on that account's webinar events, registrations and attendance reports.",
+   "free_tier": "No free API tier. Free trial accounts can make up to 100 API calls per day, and the trial lasts 14 days.",
+   "price_note": "No separate API charge. Paying customers get 5,000 calls per day. The Starter plan is $45/mo with annual billing, or $63/mo billed monthly, per single host.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://help.demio.com/en/articles/4544025-api-limitations"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "webinar events, registrations, attendance reports",
+ "docs_url": "https://api-docs.demio.com",
+ "drift": [],
+ "key": "demio",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Demio",
+ "notes": "Two credentials per call (Api-Key and Api-Secret headers, or api_key/api_secret query params), both fixed and long-lived. Base URL https://my.demio.com/api/v1 comes from a third-party OpenAPI listing, not a vendor page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; account Owner generates API key and secret under Account Settings > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/demio-reports-api",
+   "https://developer.transmitsecurity.com/guides/automated-workflows/integrations/builtin/credentials/demio",
+   "https://api-docs.demio.com",
+   "https://docs.otera.ai/docs/overview/agentic-flow-builder/nodes/credentials/demio",
+   "https://cdn.cdata.com/help/FAN/api/demio/pg_connectionprofile.htm",
+   "https://docs.dremio.com/dremio-cloud/api/oauth-token",
+   "https://docs.dremio.com/current/security/authentication",
+   "https://portable.io/connectors/demio/mysql",
+   "https://mcp.ai/demio",
+   "https://publicdemioapi.docs.apiary.io/reference/events/register/register"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12137
+ },
+ "slug": "demio",
+ "sources": [
+  "https://api-docs.demio.com",
+  "https://publicdemioapi.docs.apiary.io/reference/events/register/register"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "demio.com"
+}

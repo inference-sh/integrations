@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.the-odds-api.com",
+  "ipv6-api.the-odds-api.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "THE_ODDS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dash.the-odds-api.com/",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Sports odds, scores and bookmaker market data; no user account data, any key gets the same answers.",
+  "free_tier": "Starter plan: FREE, 500 credits per month, all sports, most bookmakers, all betting markets",
+  "price_note": "Paid plans start at $30/month for 20,000 credits; $59 for 100K, $119 for 5M, $249 for 15M credits per month",
+  "pricing_model": "credits",
+  "pricing_url": "https://the-odds-api.com"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sports odds, scores, bookmaker markets",
+ "docs_url": "https://the-odds-api.com/liveapi/guides/v4",
+ "drift": [],
+ "key": "the-odds",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "The Odds API",
+ "notes": "Key can be sent as apiKey query parameter or x-api-key header (header preferred for privacy). Do not confuse with OddsPapi (oddspapi.io), a different company. v3 still maintained, v4 current.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "usage credits per month by plan (free 500); /sports does not count against quota; headers x-requests-remaining, x-requests-used, x-requests-last",
+ "registration": "none",
+ "registration_note": "no OAuth; API key emailed on subscribing, free starter plan with 500 credits per month",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://the-odds-api.com/liveapi/guides/v4",
+   "https://oddspapi.io/blog/what-is-oddspapi",
+   "https://developer.opticodds.com/docs/odds-api-getting-started-guide",
+   "https://mindcloud.co/docs/universal/rest/the-odds/latest",
+   "https://the-odds-api.com/liveapi/guides/v3",
+   "https://codezup.com/securing-api-gateway-with-oauth-2-0-and-jwt",
+   "https://the-odds-api.com",
+   "https://the-odds-api.com#pricing"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23655
+ },
+ "slug": "the-odds-api",
+ "sources": [
+  "https://the-odds-api.com/liveapi/guides/v4",
+  "https://the-odds-api.com/liveapi/guides/v3",
+  "https://the-odds-api.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.the-odds-api.com/v4/sports/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "the-odds-api.com"
+}

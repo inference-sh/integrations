@@ -1,0 +1,92 @@
+{
+ "api_hosts": [
+  "cloud.langfuse.com",
+  "us.cloud.langfuse.com",
+  "jp.cloud.langfuse.com",
+  "hipaa.cloud.langfuse.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LANGFUSE_PUBLIC_KEY",
+   "LANGFUSE_SECRET_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "LANGFUSE_PUBLIC_KEY",
+    "label": "Public key (pk-lf-..., used as basic auth username)",
+    "sensitive": false
+   },
+   {
+    "key": "LANGFUSE_BASE_URL",
+    "label": "Base URL (region host)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Langfuse project Settings > API Keys (https://cloud.langfuse.com)",
+  "key_prefix": "sk-lf-",
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a team's own Langfuse project data (traces, scores, prompts, datasets), authenticated with project API keys. It is the organization's workspace data, not public data.",
+  "free_tier": "Hobby plan: 50k units / month included, 30 days data access, 2 users, no credit card required. Self-hosting is free under the MIT license.",
+  "price_note": "Core $29/month with 100k units included, then $8/100k units (lower with volume); Pro $199/month; Enterprise $2499/month. A unit is a trace, observation, or score.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://langfuse.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "llm traces, scores, prompts, datasets",
+ "docs_url": "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+ "drift": [],
+ "key": "langfuse",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Langfuse",
+ "notes": "HTTP Basic auth with public key as username and secret key as password; two credentials per call. Base path /api/public. Regional hosts EU, US, JP, HIPAA; self-hosted instances use their own host. Project keys are not tied to a user. Org-level keys exist for the organization API. A GitHub discussion confirms no OAuth provider support. Langfuse has an MCP server doc page but its URL was not in fetched content.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth for third-party apps; project API key pair (public + secret) created in Project Settings > API Keys",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/langfuse",
+   "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+   "https://docs.stackone.com/connectors/langfuse/guides/link-account/project-api-key",
+   "https://docs.langflow.org/integrations-langfuse",
+   "https://langfuse.com/docs/administration/rbac",
+   "https://github.com/orgs/langfuse/discussions/16442",
+   "https://www.wiline.com/blog/ai-tutorials/sso-langfuse-authentik-oidc",
+   "https://langfuse.com/self-hosting/security/authentication-and-sso",
+   "https://langfuse.com/docs/administration/authentication-and-sso",
+   "https://cloud.langfuse.com/api/public/mcp",
+   "https://cloud.langfuse.com/generated/api/openapi.yml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22587
+ },
+ "slug": "langfuse",
+ "sources": [
+  "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+  "https://langfuse.com/docs/administration/rbac"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "langfuse.com"
+}

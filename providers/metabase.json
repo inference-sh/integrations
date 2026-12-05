@@ -1,0 +1,106 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "METABASE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Admin > Settings > Authentication > API Keys > Create API Key",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "self_hosted": true,
+  "url_field": "METABASE_URL",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Open Source Free ... Unlimited questions & dashboards",
+  "api_access_url": "https://www.metabase.com/pricing",
+  "billed_party": "unknown",
+  "billed_party_quote": "Both billing frequencies include a flat monthly or annual payment, and bill additional user accounts each month on a prorated basis",
+  "billed_party_url": "https://www.metabase.com/how-billing-works",
+  "changed": [
+   "api_access: plan_gated -> free because the compare-plans page lists the Agent API and CLI as Yes on Open Source, Starter, Pro and Enterprise. The pricing page shows Open Source as free, so the API is not locked behind a paid plan. Calls themselves are not charged.",
+   "billed_party: connected_account -> connected_account (unchanged). The instance owner pays via its own plan or hosting, and API calls carry no charge. The quote supports the plan billing, not per-call billing."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Open Source is free with unlimited users; the Agent API and CLI are listed as available on Open Source, Starter, Pro and Enterprise. Metabase's AI service includes the first 1M tokens free on Cloud.",
+  "price_note": "Starter $100/month (5 users included, $6 per extra user); Pro $575/month (10 users, $12 per extra user); Enterprise from $20,000/year. Plans are priced per instance and seat, not per API call. Optional add-ons are usage-based (AI $3.75 per 1M tokens, Transforms $0.01 per run after 1,000).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.metabase.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=free (quote not on the pages)",
+   "billed_party=connected_account (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The Metabase API reads and acts on a company's own instance (dashboards, questions, databases, collections) via an instance API key; the data is the org's.",
+   "free_tier": "Open Source is free with unlimited users and includes the REST API with API keys; the pages say 'The open-source edition is free under the AGPL license, and you host it yourself.'",
+   "price_note": "Starter $100/month (5 users included, $6 per extra user); Pro $575/month (10 users, $12 per extra user); Enterprise from $20,000/year. The pages price the plans, not API calls, so no per-call charge is stated.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.metabase.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "dashboards, questions, databases, collections",
+ "docs_url": "https://www.metabase.com/docs/latest/people-and-groups/api-keys",
+ "drift": [],
+ "key": "metabase",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Metabase",
+ "notes": "Each customer instance has its own URL (self-hosted or Metabase Cloud), so no fixed API host is documented; the instance URL is supplied via METABASE_URL. The API lives under /api on that host. Live OpenAPI docs are at /api/docs on the instance. The key's permissions come from its assigned group. The API is unversioned and may change. Session token and JWT auth also exist but are not needed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; an admin creates an API key in Admin > Settings > Authentication > API Keys, tied to a permission group.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.metabase.com/docs/latest/people-and-groups/api-keys",
+   "https://www.metabase.com/docs/latest/embedding/authentication",
+   "https://www.metabase.com/docs/latest/ai/agent-api",
+   "https://discourse.metabase.com/t/accessing-rest-api-with-google-oauth/10237",
+   "https://www.metabase.com/learn/metabase-basics/administration/administration-and-operation/metabase-api",
+   "https://www.metabase.com/docs/latest/ai/mcp",
+   "https://www.metabase.com/docs/latest/configuring-metabase/slack",
+   "https://metabase.com/docs/latest/configuring-metabase/slack",
+   "https://www.metabase.com/docs/latest/people-and-groups/authenticating-with-oidc",
+   "https://metabase.com/docs/v0.60/ai/mcp",
+   "https://dlthub.com/context/source/metabase-instance",
+   "https://apis.apievangelist.com/store/metabase-sessions-api",
+   "https://docs.langdock.com/en/admin/manage-integrations/integration-setup-guides/metabase",
+   "https://www.metabase.com/docs/latest/developers-guide/api-changelog"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22920
+ },
+ "slug": "metabase",
+ "sources": [
+  "https://www.metabase.com/docs/latest/people-and-groups/api-keys",
+  "https://www.metabase.com/docs/latest/ai/agent-api",
+  "https://www.metabase.com/learn/metabase-basics/administration/administration-and-operation/metabase-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "metabase.com"
+}

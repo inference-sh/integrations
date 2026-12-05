@@ -1,0 +1,87 @@
+{
+ "api_hosts": [
+  "api.bigmailer.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "BIGMAILER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.bigmailer.io/console/accounts/api",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a BigMailer account and brand workspace, so it reads and acts on the organization's own lists, contacts, campaigns and templates.",
+  "free_tier": "All accounts start on a (free) Startup plan, which doesn't require adding a credit card; under 1000 contacts costs $0 (BigMailer logo in emails, Amazon SES connection required).",
+  "price_note": "Paid plans are priced by contacts stored: $30/month for up to 20,000 contacts when sending via your own Amazon SES (Business Basic), or $60/month with BigMailer sending (Business Pro, $0.75 per 1000 emails over the limit). The pages give no separate API pricing.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docs.bigmailer.io/docs/5-plans-pricing-and-billing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email lists, contacts, campaigns, transactional emails",
+ "docs_url": "https://docs.bigmailer.io/docs/getting-started-api",
+ "drift": [],
+ "key": "bigmailer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BigMailer",
+ "notes": "Base URL https://api.bigmailer.io/v1. Key is sent in the X-API-Key header on every call.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "10 requests per second and 4 concurrent calls per account; 429 when exceeded",
+ "registration": "none",
+ "registration_note": "No OAuth; create an API key on the API key management page in the BigMailer console.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.bigmailer.io/transactional-email-api-templates-examples",
+   "https://www.bigmailer.io/whats-new-and-product-roadmap",
+   "https://www.bigmailer.io/platform-demo-tour",
+   "https://www.bigmailer.io/help",
+   "https://docs.bigmailer.io/reference/getlist",
+   "https://docs.bigmailer.io/docs/getting-started-api",
+   "https://docs.bigmailer.io/reference/updatetransactionalcampaign",
+   "https://docs.bigmailer.io/reference/listcontacts",
+   "https://docs.bigmailer.io/reference/createfield",
+   "https://www.bigmailer.io/blog/bigmailer-transactional-email-support",
+   "https://www.bigmailer.io?p=133107",
+   "https://www.bigmailer.io/privacy-policy",
+   "https://doc.ibexa.co/projects/connect/en/latest/apps/bigmailer",
+   "https://mindcloud.co/docs/universal/rest/bigmailer/latest",
+   "https://newsletterglue.com/integrations/esp/big-mailer-integration",
+   "https://posthog.com/docs/cdp/sources/bigmailer",
+   "https://docs.airbyte.com/integrations/sources/bigmailer"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19335
+ },
+ "slug": "bigmailer",
+ "sources": [
+  "https://docs.bigmailer.io/docs/getting-started-api",
+  "https://www.bigmailer.io/transactional-email-api-templates-examples",
+  "https://www.bigmailer.io/blog/bigmailer-transactional-email-support"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.bigmailer.io/v1/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "bigmailer.io"
+}

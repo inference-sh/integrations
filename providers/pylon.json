@@ -1,0 +1,100 @@
+{
+ "api_hosts": [
+  "api.usepylon.com",
+  "api.eu.usepylon.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PYLON_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.usepylon.com/settings/api-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Professional | $89 per seat/month, annual contract | Core support, viewer seats, analytics, automations, Skills, broadcasts, MCP, API, integrations",
+  "api_access_url": "https://www.usepylon.com/pylon-facts",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Pylon pricing = seats + agentic credits. Pylon does not charge per ticket.",
+  "billed_party_url": "https://www.usepylon.com/pylon-facts",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Professional $89 per seat/month and Advanced $139 per seat/month on annual contracts; Enterprise is a custom quote. Agentic features run on credits. No free plan; free trials only through sales.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.usepylon.com/pylon-facts",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a company's support workspace (issues, accounts, contacts), and all API tokens and rate limits are shared per organization.",
+   "free_tier": null,
+   "price_note": "Professional $89 per seat/month and Advanced $139 per seat/month on annual contracts; Enterprise is a custom quote. Agentic features run on credits. API is listed as included in Professional. No free plan; free trials only through sales.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.usepylon.com/pylon-facts"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "b2b support issues, accounts, contacts",
+ "docs_url": "https://docs.usepylon.com/pylon-docs/developer/api/authentication",
+ "drift": [],
+ "key": "pylon",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.usepylon.com/"
+ },
+ "name": "Pylon",
+ "notes": "Two regions: US api.usepylon.com and EU api.eu.usepylon.com, and the tenant region can't be discovered from the token. Actions show under the token's name. Token creation is Admin only. The MCP server is OAuth only (DCR) and runs as the connecting user. It has no customer reply tool.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "REST API uses admin-created bearer tokens; the hosted MCP server uses OAuth with dynamic client registration only, so no app is created by the customer.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://agentman.ai/agentskills/connections/mcp-server/pylon",
+   "https://www.scalekit.com/blog/pylon-mcp-vs-api",
+   "https://docs.usepylon.com/pylon-docs/developer/api/authentication",
+   "https://www.c1.ai/docs/product/admin/mcp-server/pylon",
+   "https://truto.one/integrations/detail/pylon",
+   "https://docs.hatz.ai/en/articles/14599963-pylon-mcp-integration",
+   "https://pkg.go.dev/github.com/thruqe/pylon/pkg/auth/oauth2",
+   "https://mcp.usepylon.com/"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19316
+ },
+ "slug": "pylon",
+ "sources": [
+  "https://docs.usepylon.com/pylon-docs/developer/api/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.usepylon.com/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "usepylon.com"
+}

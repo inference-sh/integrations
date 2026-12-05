@@ -1,0 +1,115 @@
+{
+ "api_hosts": [
+  "api.airtop.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "AIRTOP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://portal.airtop.ai/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Free $0/mo 1,000 Credits 3 simultaneous sessions 1 deployed agent 10,000 one-time credit bonus",
+  "api_access_url": "https://www.airtop.ai/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Airtop's credit-based model means you pay for actual agent activity rather than platform access.",
+  "billed_party_url": "https://www.airtop.ai/blog/airops-vs-airtop-content-creation",
+  "changed": [
+   "data_scope: mixed -> public because Airtop is a cloud browser/automation service and the pages show no account data of its own. The browser sessions act on whatever sites the user directs, so no single account's data is read.",
+   "price_note: Starter $26/Pro $80/Enterprise $342 -> Starter $29/Pro $189/Enterprise $558 because the vendor's own pricing page is current and the blog figures are older and conflict with it."
+  ],
+  "confidence": "medium",
+  "data_scope": "public",
+  "free_tier": "Free $0/mo: 1,000 credits plus a 10,000 one-time credit bonus, 3 simultaneous sessions, 1 deployed agent",
+  "price_note": "Airtop's own pricing page lists Starter $29/mo, Professional $189/mo, Enterprise $558/mo, plus Custom volume pricing. Older blog comparison pages show $26, $80 and $342, so the claim's prices are stale.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.airtop.ai/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "mixed",
+   "data_scope_why": "Airtop provides cloud browser sessions that can browse public websites, but agents can also act inside a user's logged-in accounts (e.g. behind logins, LinkedIn, Gmail, X), so the data depends on what the session is pointed at.",
+   "free_tier": "Free plan: $0/mo, 1,000 credits + 10K bonus, 1 agent, 3 simultaneous sessions",
+   "price_note": "Paid plans from Starter $26/mo (30,000 credits), Professional $80/mo (100,000 credits), Enterprise $342/mo (500,000 credits); usage-based credits.",
+   "pricing_model": "credits",
+   "pricing_url": "https://www.airtop.ai/blog/copyai-vs-airtop-content-creation"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cloud browser sessions and automation",
+ "docs_url": "https://docs.airtop.ai/guides/getting-started/quick-start",
+ "drift": [
+  "host api.airtop.ai unreachable"
+ ],
+ "key": "airtop",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Airtop",
+ "notes": "Authorization: Bearer <apiKey> on REST calls. The CDP websocket (cdpWsUrl) also takes the bearer header; its host isn't stated in the pages. The test endpoint is a list call whose behavior with a bare key is unconfirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in the Airtop developer portal; no OAuth app registration documented",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.airtop.ai/api-reference/airtop-api/windows/list",
+   "https://docs.airtop.ai/api-reference/airtop-api/sessions/create",
+   "https://docs.airtop.ai/api-reference/airtop-api",
+   "https://docs.airtop.ai/api-reference/airtop-api/windows/prompt-content",
+   "https://www.airtop.ai/integrations",
+   "https://docs.airtop.ai/api-reference/airtop-api/files/get",
+   "https://docs.airtop.ai/api-reference/airtop-api/files/list",
+   "https://docs.airtop.ai/api-reference/airtop-api/automations/list",
+   "https://docs.airtop.ai/guides/getting-started/what-is-airtop",
+   "https://docs.airtop.ai/recipes/recipes/extract-data-behind-authentication",
+   "https://docs.airtop.ai/guides/getting-started/quick-start",
+   "https://airtop.ai/docs/guides/authentication",
+   "https://docs.airtop.ai/api-reference/airtop-api/windows/click",
+   "https://docs.airtop.ai/api-reference/airtop-api/windows/type?explorer=true",
+   "https://mindcloud.co/docs/universal/rest/airtop/latest/introduction/getting-started",
+   "https://mindcloud.co/docs/universal/rest/airtop/latest",
+   "https://mindcloud.co/docs/universal/rest/airtop/0.0.8",
+   "https://apis.apievangelist.com/store/airtop-sessions-api",
+   "https://apis.io/providers/airtop"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20355
+ },
+ "slug": "airtop",
+ "sources": [
+  "https://docs.airtop.ai/api-reference/airtop-api",
+  "https://docs.airtop.ai/api-reference/airtop-api/sessions/create",
+  "https://docs.airtop.ai/api-reference/airtop-api/windows/list",
+  "https://docs.airtop.ai/guides/getting-started/quick-start",
+  "https://docs.airtop.ai/recipes/recipes/extract-data-behind-authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.airtop.ai/api/v1/automations"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "airtop.ai"
+}

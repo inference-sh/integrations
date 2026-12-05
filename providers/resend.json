@@ -1,0 +1,118 @@
+{
+ "api_hosts": [
+  "api.resend.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RESEND_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://resend.com/api-keys",
+  "key_prefix": "re_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a team's Resend account and acts on that team's domains, contacts, emails and sending quota, not on any one person's mailbox.",
+  "free_tier": "Free plan: 3,000 emails/month (100/day), 1,000 marketing contacts, 3 domains, 3 inboxes, 10,000 automation runs/month, described as a 'free-forever plan'",
+  "price_note": "Pro starts at $20/mo for 50,000 emails; overage $0.90 per 1,000 emails when pay-as-you-go is enabled; Scale from $90/mo",
+  "pricing_model": "tiered subscription",
+  "pricing_url": "https://resend.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send emails, manage domains, contacts",
+ "docs_url": "https://resend.com/docs/api-reference/introduction",
+ "drift": [],
+ "key": "resend",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Resend",
+ "notes": "All requests need a User-Agent header or get 403. Keys can be full_access or sending_access (optionally domain-restricted). OAuth 2.1 with PKCE and public clients (token_endpoint_auth_method none); the authorization endpoint URL was not on the fetched pages, so it is null. There is no documented userinfo endpoint. A remote MCP server exists per the changelog, but its URL was not given.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token is a JWT expiring in 15 minutes (900s); refresh token rotates on every use.",
+  "required_scopes": [],
+  "revocation_endpoint": "https://api.resend.com/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.resend.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "send emails and broadcasts",
+    "key": "resend.send",
+    "name": "Send email",
+    "scopes": [
+     "emails:send"
+    ]
+   },
+   {
+    "description": "access every other API route",
+    "key": "resend.full",
+    "name": "Full access",
+    "scopes": [
+     "full_access"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "10 requests per second per team by default; 429 on exceeding",
+ "registration": "self_serve",
+ "registration_note": "OAuth clients are registered dynamically via POST https://api.resend.com/oauth/register (Dynamic Client Registration); no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://resend.com/docs/api-reference/introduction",
+   "https://resend.com/docs/create-an-api-key",
+   "https://resend.com/docs/dashboard/api-keys/introduction",
+   "https://www.youtube.com/watch?v=gMpw8oFkwM0",
+   "https://resend.com/docs/api-reference/api-keys/create-api-key",
+   "https://resend.com/changelog/oauth-support",
+   "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1",
+   "https://sendcloud.dev/api/v3/oauth2/token",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html",
+   "https://raw.githubusercontent.com/resend/resend-openapi/main/resend.yaml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24542
+ },
+ "slug": "resend",
+ "sources": [
+  "https://resend.com/docs/api-reference/introduction",
+  "https://resend.com/docs/create-an-api-key",
+  "https://resend.com/docs/dashboard/api-keys/introduction",
+  "https://resend.com/docs/api-reference/api-keys/create-api-key",
+  "https://resend.com/changelog/oauth-support"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "resend.com"
+}

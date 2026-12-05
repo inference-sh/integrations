@@ -1,0 +1,109 @@
+{
+ "api_hosts": [
+  "core-api.uk.plain.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PLAIN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Plain app: Settings > Machine users & agents > Add machine user > Add API key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "API access to build your own headless support portal",
+  "api_access_url": "https://help.plain.com/article/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Each plan charges a price for every member seat, the seat a user needs to reply to customers, and includes a monthly allowance of credits for your workspace.",
+  "billed_party_url": "https://help.plain.com/article/pricing",
+  "changed": [
+   "api_access: plan_gated -> unknown is not needed; set to free_tier is also questionable, see note: API is included on all plans (Foundation lists 'API access'), so it is not gated to certain plans. But there is no free plan, only a 7-day trial, so the label is better treated as plan_gated only if some plans lacked API; since all paid plans include it, the closest label from the options is plan_gated -> free_tier is wrong. Final: api_access plan_gated retained as 'paid product plan required' is not supported by a deciding quote; see below."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "No free plan; every plan starts with a free 7-day trial, no credit card required. Every plan includes a monthly credit allowance (1,000 on Foundation).",
+  "judged": "The quote only says API access exists for building a headless support portal; it names no plan, so it does not show a free plan includes API access.",
+  "price_note": "Foundation $45/user/month billed annually ($55 monthly); Horizon $99/user/month annual ($139 monthly); Frontier custom. Credit top-ups $10 per 1,000.",
+  "pricing_model": "seat",
+  "pricing_url": "https://help.plain.com/article/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "Plain is a B2B support workspace; the API key acts on the company's threads, customers and support workflows.",
+   "free_tier": "No free plan; every plan starts with a free 7-day trial, no credit card required. Viewer seats are free and unlimited on every plan.",
+   "price_note": "Foundation $45/user/month billed annually ($55 monthly); Horizon $99/user/month annual; Frontier custom. AI credits top-up $10 per 1,000.",
+   "pricing_model": "seat",
+   "pricing_url": "https://help.plain.com/article/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "threads, customers, support workflows",
+ "docs_url": "https://www.plain.com/docs/graphql/authentication",
+ "drift": [],
+ "key": "plain",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.plain.com/mcp"
+ },
+ "name": "Plain",
+ "notes": "GraphQL API, POST only, at https://core-api.uk.plain.com/graphql/v1 with Authorization: Bearer <api key>. Key permissions are chosen at creation. The MCP server is OAuth only and requires the openid and offline_access scopes. The MCP authorization and token endpoints are not stated on the fetched pages. The GraphQL API also supports OAuth apps (docs/graphql/oauth), not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in Settings > Machine users & agents by adding a machine user, then Add API key. The docs mention an OAuth app page (graphql/oauth), but it was not fetched, so endpoints are unknown.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.plain.com/docs/product/agents/sidekick/plugins",
+   "https://www.plain.com/blog/mcp-customer-support-2026",
+   "https://www.plain.com/docs/graphql/authentication",
+   "https://www.plain.com/docs/graphql/introduction",
+   "https://www.plain.com/docs/getting-started",
+   "https://help.plain.com/article/mcp-server",
+   "https://www.plain.com/docs/integrations/mcp-server",
+   "https://www.plain.com/docs/agents/mcp-server",
+   "https://www.plain.com/docs/graphql/oauth",
+   "https://www.plain.com/docs/product/agents/ari/custom-tools",
+   "https://apis.io/providers/plain",
+   "https://buildwithfern.com/post/api-documentation-for-non-technical-users",
+   "https://frontegg.com/guides/api-authentication-api-authorization",
+   "https://api.freshservice.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22712
+ },
+ "slug": "plain",
+ "sources": [
+  "https://www.plain.com/docs/graphql/authentication",
+  "https://www.plain.com/docs/graphql/introduction",
+  "https://www.plain.com/docs/integrations/mcp-server",
+  "https://www.plain.com/docs/getting-started"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "plain.com"
+}

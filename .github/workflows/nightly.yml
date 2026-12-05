@@ -1,0 +1,85 @@
+name: Nightly
+
+# The directory keeps itself current, like agentprotocol's conformance nightly:
+# providers/ are the expected files, tonight's run measures the world against
+# them, and what changed goes to a branch for a person to merge.
+#
+#   discover  open feeds (integrations.sh, APIs.guru, the MCP registry,
+#             feeds/*.json) minus providers/: the new services, ranked
+#   detect    every record's machine signals, no LLM (OAuth metadata, token
+#             endpoint alive, hosts answer, MCP initialize, source pages'
+#             hashes): drift
+#   research  new + drifted + stale (> 90 days) records, up to BUDGET, through
+#             inference.sh (Tavily search/extract + a model that may use only
+#             the fetched vendor pages; every URL and host it states is
+#             checked against the page text)
+#   validate  schema and rules (https, hosts under the vendor's domains,
+#             read-only defaults, no aggregator sources)
+#   propose   providers/ changes to branch nightly/<run> with a summary; a
+#             person merges. export.py turns merged records into the go/api
+#             rows + recipes PR.
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: 'Records to research tonight'
+        default: '40'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      INFERENCE_API_KEY: ${{ secrets.INFERENCE_API_KEY }}
+      BUDGET: ${{ inputs.budget || '40' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Install belt
+        run: curl -fsSL https://cli.inference.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Discover
+        run: python3 pipeline/discover.py providers queue-new.json --limit "$BUDGET"
+      - name: Detect
+        run: |
+          cat providers/*.json | jq -c . > all.jsonl
+          python3 pipeline/detect.py all.jsonl detect.jsonl --prev state/detect.jsonl
+          cp detect.jsonl state/detect.jsonl
+      - name: Plan research
+        # Drifted first, then new, then the stalest, up to BUDGET.
+        run: python3 pipeline/plan.py providers detect.jsonl queue-new.json "$BUDGET" > queue.json
+      - name: Research
+        run: python3 pipeline/research.py queue.json researched.jsonl --workers 8
+      - name: Validate and write records
+        run: python3 pipeline/validate.py researched.jsonl providers --report report.md
+      - name: Commercial facts for new and changed records
+        # Whose data and who pays (pipeline/COMMERCIAL.md), from the vendor's pricing pages.
+        run: |
+          python3 pipeline/commercial.py providers commercial.jsonl --workers 8 --only "$(jq -r '[.[].key] | join(",")' queue.json)"
+          python3 pipeline/commercial.py --merge commercial.jsonl providers
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: go.mod
+      - name: Check records
+        run: go test ./...
+      - name: Propose
+        run: |
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          git diff --quiet -- providers state && { echo "nothing changed"; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add providers state
+          git commit -q -m "nightly ${{ github.run_id }}: $(git diff --cached --name-only -- providers | wc -l) records" -F report.md
+          git push -f origin HEAD:refs/heads/nightly/${{ github.run_id }}
+          echo "branch: nightly/${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"

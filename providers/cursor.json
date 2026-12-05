@@ -1,0 +1,133 @@
+{
+ "api_hosts": [
+  "api.cursor.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CURSOR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://cursor.com/dashboard/api",
+  "key_prefix": "crsr_",
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": null,
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": null,
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because the pages describe product plans and say Cloud Agents are added on Premium, but none of them says whether the Cloud Agents / team usage API itself needs a paid plan or what API-key calls cost. The API docs pages were not provided.",
+   "billed_party: connected_account -> unknown because the pages show that usage and third-party model charges land on the subscribing account's plan or prepaid credit, but no page says who pays for calls made with an API key. No quote decides it."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free plan: \"Agent and Chat with limited usage.\" (applies to the product, not shown to cover the Cloud Agents API)",
+  "price_note": "Plans: Free $0, Plus $8/mo, Premium $30/mo, Super $100/mo, Ultra $200/mo, Teams $30, $100 or $200 per seat/mo, Enterprise custom. Third-party models are billed at API list price from prepaid credit.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://cursor.com/docs/models-and-pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API we reach (cloud agents, team usage, analytics) acts on a team's or organization's Cursor workspace, usage and analytics, authenticated with an API key.",
+   "free_tier": "Free plan: \"Agent and Chat with limited usage.\" The pages do not say the Cloud Agents API is available on Free. Cloud Agents and Automations are listed from Premium ($30/mo) up.",
+   "price_note": "Plans: Free $0, Plus $8/mo, Premium $30/mo, Super $100/mo, Ultra $200/mo, Teams $30, $100 or $200 per seat/mo, Enterprise custom. Third-party models are billed at API list price from prepaid credit.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://cursor.com/docs/models-and-pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cloud agents, team usage, analytics",
+ "docs_url": "https://cursor.com/docs/api",
+ "drift": [],
+ "key": "cursor",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Cursor",
+ "notes": "Key is Basic-auth username with empty password; Cloud Agents API also accepts Bearer. Admin/Analytics APIs are Enterprise only. Key format crsr_ documented for Admin keys. Cursor is an MCP client; Origin MCP at api.origin.cursor.com/mcp is not covered by these keys. OAuth is partner-only, so api_key chosen. Origin API uses separate auth.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://cursor.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "access token 1 hour; refresh token rotates on each refresh; expires after 90 days without refresh, max 365 days after consent",
+  "required_scopes": [],
+  "revocation_endpoint": "https://api2.cursor.sh/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api2.cursor.sh/oauth/applications/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "run agents on a personal account",
+    "key": "cursor.agents",
+    "name": "Run agents",
+    "scopes": [
+     "agent:*"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "default 20 req/min per endpoint; Analytics 100/min team-level; Cloud Agents per-minute and per-hour limits per endpoint",
+ "registration": "partner",
+ "registration_note": "OAuth applications are registered by team admins on the dashboard OAuth Applications page, but are currently available only to select partners (contact account manager).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.truefoundry.com/blog/mcp-authentication-in-cursor-oauth-api-keys-and-secure-configuration",
+   "https://cursor.com/docs/api",
+   "https://cursor.com/docs/mcp",
+   "https://apis.io/security/cursor/cursor-authentication",
+   "https://www.scalekit.com/blog/cursor-mcp-vs-api",
+   "https://cursor.com/docs/security/oauth-applications",
+   "https://developer.webex.com/docs/webex-agentic-mcp-servers-cursor",
+   "https://dev.to/danny_odii/building-a-production-ready-remote-mcp-server-with-oauth-20-pkce-493c",
+   "https://forum.cursor.com/t/we-need-cursor-to-support-oauth-flow-for-remote-mcp-servers/91719",
+   "https://cursor.com/docs-static/cloud-agents-openapi.yaml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22307
+ },
+ "slug": "cursor",
+ "sources": [
+  "https://cursor.com/docs/api",
+  "https://cursor.com/docs/mcp",
+  "https://cursor.com/docs/security/oauth-applications"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.cursor.com/v1/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "cursor.com"
+}

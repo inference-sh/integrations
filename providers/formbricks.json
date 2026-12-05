@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "app.formbricks.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FORMBRICKS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.formbricks.com (Settings > API Keys)",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "Formbricks Free includes the full API from day one, including MCP support, with no separate developer tier to unlock.",
+  "api_access_url": "https://formbricks.com/blog/pendo-pricing",
+  "billed_party": "none",
+  "billed_party_quote": "Connects to Salesforce, HubSpot, Slack, Google Sheets, and Notion through webhooks and a free API on every tier, including the self-hosted Community Edition",
+  "billed_party_url": "https://formbricks.com/blog/zoho-survey-pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free forever: 1 workspace, 100 responses/month, unlimited seats, full API access (incl. MCP), hosted in Frankfurt; free self-hosted Community Edition",
+  "price_note": "The API itself is free on every tier. Paid plans are priced on responses and workspaces: Pro is $79/month ($59/month billed annually) for 1,000 responses, +$49 per extra 1,000 responses, +$49/month per extra workspace.",
+  "pricing_model": "free",
+  "pricing_url": "https://formbricks.com/blog/zoho-survey-pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages an organization's own surveys, responses, contacts and webhooks inside its Formbricks workspace; it does not read any one person's personal account or public data.",
+   "free_tier": "Free plan: $0 forever, 100 responses/month, 1 workspace, unlimited seats, full API access including MCP and integrations. The pages also describe the API as \"a free, unrestricted API available on every tier, including the self-hosted Community Edition.\"",
+   "price_note": "The API carries no separate charge. Paid plans are priced on responses and workspaces: Pro is $79/month ($59/month billed annually) for 1,000 responses, with $49 per extra 1,000 responses and $49/month per extra workspace.",
+   "pricing_model": "free",
+   "pricing_url": "https://formbricks.com/blog/formstack-pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "surveys, responses, contacts, webhooks",
+ "docs_url": "https://www.mintlify.com/formbricks/formbricks/api/authentication",
+ "drift": [
+  "source gone https://www.mintlify.com/formbricks/formbricks/api/authentication"
+ ],
+ "key": "formbricks",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://app.formbricks.com/api/mcp"
+ },
+ "name": "Formbricks",
+ "notes": "Self-hosted instances use their own host, so api_hosts may need the instance domain. Keys carry read/write/manage permissions per environment or workspace. The MCP URL is inferred from the path /api/mcp on the cloud app host; the docs state only the path. The key header is x-api-key; the MCP handbook also lists other accepted header names.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests/min per API key for management and webhooks routes; 5/min for storage upload and delete",
+ "registration": "none",
+ "registration_note": "API keys are created in the Formbricks dashboard under Settings > API Keys; no OAuth app registration needed for the REST API. OAuth 2.1 with dynamic client registration exists only for the MCP endpoint.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.mintlify.com/formbricks/formbricks/api/authentication",
+   "https://mintlify.com/formbricks/formbricks/self-hosting/configuration/authentication",
+   "https://formbricks.com/docs/development/technical-handbook/mcp-server",
+   "https://formbricks.com/docs/development/standards/practices/documentation",
+   "https://github.com/formbricks/formbricks/blob/main/.env.example",
+   "https://formbricks.com/docs/self-hosting/configuration/ai-features",
+   "https://formbricks.com/docs/self-hosting/configuration/auth-sso/google-oauth",
+   "https://www.agenticfabriq.com/integrations/formbricks",
+   "https://formbricks.com/docs/api-reference/generate-key"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22454
+ },
+ "slug": "formbricks",
+ "sources": [
+  "https://formbricks.com/docs/development/technical-handbook/mcp-server"
+ ],
+ "sources_dropped": [
+  "https://www.mintlify.com/formbricks/formbricks/api/authentication"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.formbricks.com/api/v1/management/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "formbricks.com"
+}

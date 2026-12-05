@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.imgix.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "IMGIX_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.imgix.com/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Management API configures the account's own Sources, assets, cache purges and analytics, using an account-level API key with admin-assigned permissions.",
+  "free_tier": "Every plan starts with a free 30-day trial: 100 credits, no credit card required. After the trial, the Starter plan is paid.",
+  "price_note": "Starter is $25/mo ($250/yr) for 100 credits/mo, about $0.25 per credit monthly or $0.21 annually. Overage credits cost a 20% premium.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.imgix.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "image sources, assets, cache purge, analytics",
+ "docs_url": "https://docs.imgix.com/apis/management/overview",
+ "drift": [],
+ "key": "imgix",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Imgix",
+ "notes": "JSON:API format; send Accept and Content-Type application/vnd.api+json. Key permissions: Account Admin, Analytics, Sources, Purge, Asset Manager Browse/Edit. Rendering API is URL-based on separate source domains, not covered here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "default 4/sec per endpoint; create/update source 60/hour; get asset 10/sec; refresh asset 10/min; upload v1 2/sec; purge 20/sec",
+ "registration": "none",
+ "registration_note": "No OAuth documented; API keys are created in the Imgix dashboard API Keys view (max 20 per account).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.imgix.com/apis/management/overview",
+   "https://apis.io/security/imgix/imgix-authentication",
+   "https://apis.io/providers/imgix",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/imgix",
+   "https://documentation.sailpoint.com/entro/help/supported-secrets/specific-secrets/imgix-api-key.html",
+   "https://mcp.ai/imgix",
+   "https://www.scalekit.com/connectors/imgix",
+   "https://docs.imgix.com/apis/management/general-usage"
+  ],
+  "pipeline": "research.py",
+  "tokens": 11542
+ },
+ "slug": "imgix",
+ "sources": [
+  "https://docs.imgix.com/apis/management/overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.imgix.com/api/v1/sources"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "imgix.com"
+}

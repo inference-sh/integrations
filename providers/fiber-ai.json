@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.fiber.ai",
+  "mcp.fiber.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "FIBER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://fiber.ai/app/api",
+  "key_prefix": "sk_live_",
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Searches a shared B2B database of companies and people (850M+ profiles); any org's key gets the same answers, with no signed-in account's data involved.",
+  "free_tier": "Free trial, no credit card needed. Sandbox keys (sk_test_) don't charge credits. Polls, 429s and key management calls are free.",
+  "price_note": "Prospector $300/mo for 15,000 credits; credits cost $20 per 1,000 on a subscription and $30 per 1,000 pay-as-you-go; search is 2\u00a2 per result.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.fiber.ai/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "b2b company search, contact enrichment",
+ "docs_url": "https://docs.fiber.ai/account/api-keys",
+ "drift": [],
+ "key": "fiber-ai",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.fiber.ai/mcp/v3"
+ },
+ "name": "Fiber AI",
+ "notes": "Key can also be sent as Authorization: Bearer or apiKey in body/query. Sandbox keys start with sk_test_ and are free. MCP V2 and Core use API key at mcp.fiber.ai/mcp/v2 and /mcp; V3 uses OAuth (SSO via app.fiber.ai). Credits are charged per call.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per-org per-minute limits per endpoint; key management 30 requests/min; 429 on exceed",
+ "registration": "none",
+ "registration_note": "No OAuth app registration; API keys are created in the dashboard at fiber.ai/app/api. OAuth exists only for the V3 MCP server (SSO), with no documented app registration.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.fiber.ai/build/mcp",
+   "https://docs.fiber.ai/account/api-keys",
+   "https://docs.fiber.ai/article/using-mcp-in-llms",
+   "https://www.fiber.ai/integrations",
+   "https://github.com/fiber-ai/mcp",
+   "https://github.com/fiber-ai/fiber-ai-plugin/blob/main/README.md",
+   "https://docs.fiber.ai/article/developing-with-ai-agents",
+   "https://www.fiber.ai/llms.txt"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24007
+ },
+ "slug": "fiber-ai",
+ "sources": [
+  "https://docs.fiber.ai/build/mcp",
+  "https://docs.fiber.ai/account/api-keys",
+  "https://docs.fiber.ai/article/using-mcp-in-llms",
+  "https://www.fiber.ai/integrations",
+  "https://github.com/fiber-ai/mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.fiber.ai/v1/get-org-credits"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "fiber.ai"
+}

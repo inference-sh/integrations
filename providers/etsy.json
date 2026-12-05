@@ -1,0 +1,154 @@
+{
+ "api_hosts": [
+  "api.etsy.com",
+  "openapi.etsy.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ETSY_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "ETSY_SHARED_SECRET",
+    "label": "Shared secret (sent as keystring:secret in x-api-key)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://www.etsy.com/developers/your-apps",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: free_tier -> unknown because no page states any free allowance or any charge for API calls. Access is gated by app type and review (Seller App, Personal App, Commercial Access), not by price, so 'free_tier' has no support.",
+   "billed_party: key_or_app_owner -> unknown because no page shows API calls costing money. The rule says key_or_app_owner needs the calls themselves to cost money, and the pages give no price or plan for calls. The claim's 'higher rate limits... charges' and 'Enterprise Fees' text comes from API Terms, which was not among the pages provided.",
+   "pricing_model: free -> unknown because no provided page says the API is free or lists a price. The fees page covers only seller fees such as listing fees and Etsy Plus, not API use.",
+   "price_note: dropped because it relied on the API Terms, which are not in the provided pages."
+  ],
+  "confidence": "low",
+  "data_scope": "mixed",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null,
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "low",
+   "data_scope": "mixed",
+   "data_scope_why": "The API reads and acts on a seller's own shop, listings, orders and receipts through OAuth, and it also serves public marketplace listing data under public auth.",
+   "free_tier": "The rate-limits page says every API key gets a default QPS and QPD allocation (example headers show 150 QPS and 100,000 QPD). It lists no per-call charge, and the pages do not describe it as a free tier.",
+   "price_note": "No per-call price is published. The API Terms say higher rate limits may be granted on condition of additional terms and/or charges. The Enterprise Tier (over 3 million calls per day) requires an annual commitment and Enterprise Fees, with no amounts stated.",
+   "pricing_model": "free",
+   "pricing_url": "https://www.etsy.com/legal/policy/enterprise-tier-terms/1373915429624"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "shops, listings, orders, receipts",
+ "docs_url": "https://developer.etsy.com/documentation/essentials/authentication",
+ "drift": [],
+ "key": "etsy",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Etsy",
+ "notes": "Two credentials per call: x-api-key header (keystring:shared secret) on every request plus Bearer token formatted as {user_id}.{access_token} on scoped endpoints. Client_id is the keystring. No userinfo endpoint confirmed in pages, so identifier is null. Token endpoint client auth is body (client_id only, no secret, per docs).",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://www.etsy.com/oauth/connect",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "shops_r",
+   "listings_r",
+   "transactions_r"
+  ],
+  "extra_authorize_params": {
+   "code_challenge_method": "S256"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token lasts 1 hour; refresh token lasts 90 days, obtained via refresh_token grant.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.etsy.com/v3/public/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update listings",
+    "key": "etsy.listings",
+    "name": "Manage listings",
+    "scopes": [
+     "listings_w"
+    ]
+   },
+   {
+    "description": "update receipts and transactions",
+    "key": "etsy.orders",
+    "name": "Manage orders",
+    "scopes": [
+     "transactions_w"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "Create an app at etsy.com/developers/your-apps; keystring is the client_id. Requires an Etsy account; the pages do not confirm whether unapproved apps work for testing.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.etsy.com/documentation/essentials/authentication",
+   "https://public-api.org/api/1126/etsy",
+   "https://www.insightagent.app/guides/etsy-api-integration-guide",
+   "https://developers.etsy.com/documentation/essentials/requests",
+   "https://apix-drive.com/en/blog/other/etsy-api-integration",
+   "https://www.rapidevelopers.com/bubble-integrations/etsy-api",
+   "https://proxidize.com/blog/etsy-api-guide",
+   "https://medium.com/@anastasia.bizyayeva/a-comprehensive-guide-to-oauth-2-0-setup-for-etsy-v3-open-api-f514e63b436f",
+   "https://python-social-auth.readthedocs.io/en/latest/backends/etsy.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19657
+ },
+ "slug": "etsy",
+ "sources": [
+  "https://developer.etsy.com/documentation/essentials/authentication",
+  "https://developers.etsy.com/documentation/essentials/requests"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "etsy.com"
+}

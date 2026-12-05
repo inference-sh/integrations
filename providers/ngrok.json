@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.ngrok.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "NGROK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.ngrok.com/access-tokens",
+  "key_prefix": "ngrok_pat_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages the account's own endpoints, domains, tunnels and credentials, which belong to the customer's ngrok account or team.",
+  "free_tier": "Free plan: $5 of one-time included usage, up to 3 online endpoints, up to 1GB data transfer, up to 20k HTTP/S requests, 1 team member. No additional usage beyond the credit.",
+  "price_note": "Pay-as-you-go: $20 monthly included usage, then $1 per 100k HTTP requests, $0.10/GB data transfer, $0.01/hr custom domains. Hobbyist: $10 monthly included usage.",
+  "pricing_model": "credits",
+  "pricing_url": "https://ngrok.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "endpoints, domains, tunnels, credentials",
+ "docs_url": "https://ngrok.com/docs/api",
+ "drift": [],
+ "key": "ngrok",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ngrok",
+ "notes": "Requests must also send the header ngrok-version: 2 and content-type application/json. Fine-grained access tokens (prefix ngrok_pat_, scoped, sent as bearer) work in place of API keys; plain API keys have no documented prefix. An ngrok MCP server is mentioned, but its URL was not on the fetched pages, so it is left null. No test endpoint URL was stated on the pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "120 requests per rolling 60 seconds per account; 429 ERR_NGROK_226",
+ "registration": "none",
+ "registration_note": "no OAuth app for the ngrok API; the OAuth action in the docs is for protecting visitor access to endpoints, not API access. Credentials are API keys or access tokens created in the dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/ngrok/ngrok-authentication",
+   "https://ngrok.com/docs/api",
+   "https://ngrok.com/docs/cloud-edge/modules/oauth",
+   "https://apis.apievangelist.com/store/ngrok-tunnels-api",
+   "https://ngrok.com/blog/authentication-with-ngrok",
+   "https://ngrok.com/docs/integrations/oauth/google-oauth",
+   "https://ngrok.com/docs/iam/access-tokens",
+   "https://ngrok.com/blog/access-tokens",
+   "https://ngrok.com/docs/gateway/traffic-policy/actions/oauth",
+   "https://ngrok.com/docs/integrations/oauth/linkedin-oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21695
+ },
+ "slug": "ngrok",
+ "sources": [
+  "https://ngrok.com/docs/api",
+  "https://ngrok.com/docs/iam/access-tokens",
+  "https://ngrok.com/blog/access-tokens"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ngrok.com"
+}

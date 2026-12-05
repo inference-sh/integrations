@@ -1,0 +1,50 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "support",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "help desk tickets, contacts, agents",
+ "docs_url": "https://support.happyfox.com/kb/article/476-create-api-key-auth-code-happyfox",
+ "key": "happyfox",
+ "leave_out_reason": "api uses two credentials per call (api key plus auth code as basic auth user/password) on per-tenant domains; no public oauth for the api",
+ "mcp": null,
+ "name": "HappyFox",
+ "notes": "Per third-party summaries, HTTP Basic uses api key and auth code (two credentials); tenant-specific domains. Exact API host and base path not stated on the fetched vendor pages. The vendor KB page text was truncated, so details are limited.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "api key and auth code created in the helpdesk under Apps > Goodies > API",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://truto.one/integrations/detail/happyfox",
+   "https://mindcloud.co/docs/universal/rest/happyfox/latest",
+   "https://www.lonti.com/integrations/happyfox",
+   "https://developer.happyfoxchat.com",
+   "https://support.happyfox.com/kb/article/476-create-api-key-auth-code-happyfox",
+   "https://clonepartner.com/blog/podium-to-happyfox-migration-the-technical-guide",
+   "https://support.happyfox.com/kb/article/1414-integrate-your-google-endpoint-management-with-happyfox-helpdesk",
+   "https://support.happyfox.com/kb/article/1604-jira-authentication-upgrade-for-happyfox-helpdesk-%E2%80%93-data-center-edition-oauth-1-0-%E2%86%92-oauth-2-0",
+   "https://jprog.happyfox.com/kb/article/121-oauth2-api-client"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13486
+ },
+ "slug": "happyfox",
+ "sources": [
+  "https://support.happyfox.com/kb/article/476-create-api-key-auth-code-happyfox"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "happyfox.com"
+}

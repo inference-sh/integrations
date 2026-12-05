@@ -1,0 +1,52 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "support",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "tickets, companies, contacts, service boards",
+ "docs_url": "https://developer.connectwise.com/",
+ "key": "connectwise-psa",
+ "leave_out_reason": "Auth is a compound Basic credential (companyId+publicKey:privateKey) plus a mandatory clientId header, so two or more credentials are needed per call. The API host is per-tenant and instance-specific. No vendor OAuth flow was documented on the fetched pages. Note that the developers.cloudservices.connectwise.com page is the SkyKick API, not PSA.",
+ "mcp": null,
+ "name": "ConnectWise PSA",
+ "notes": "The requested item is labelled Staging. The fetched pages are third-party (Microsoft connector, Stitchflow) and give no vendor-owned API docs for PSA. Base path is https://{site}/v4_6_release/apis/3.0, and the site host is per-tenant. Requests without the clientId header get 401. The Microsoft connector page describes an independent-publisher connector, not an official one.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API member keys are created in ConnectWise Manage (System > Members > API Keys); a clientId is registered at developer.connectwise.com.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://learn.microsoft.com/en-us/connectors/connectwisepsa",
+   "https://developers.cloudservices.connectwise.com/Guides/Authentication",
+   "https://help.flowgear.net/v2/nodes/connectwise-psa",
+   "https://www.reddit.com/r/ConnectWise/comments/17g3xt2/how_to_use_connectwise_psa_rest_apis_cant_figure",
+   "https://www.stitchflow.com/user-management/connectwise/api",
+   "https://documentation.sysaid.com/docs/dex-find-your-app-credentials",
+   "https://docs.rewst.help/documentation/integrations/integration-guides/connectwise-integration-setup",
+   "https://connect.withsecure.com/integrations-catalog/connectwise",
+   "https://www.neoagent.io/integrations/connectwise"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18284
+ },
+ "slug": "connectwise-psa",
+ "sources": [
+  "https://learn.microsoft.com/en-us/connectors/connectwisepsa"
+ ],
+ "sources_dropped": [
+  "https://www.stitchflow.com/user-management/connectwise/api"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "connectwise.com"
+}

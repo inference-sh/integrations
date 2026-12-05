@@ -1,0 +1,62 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic",
+  "api_key"
+ ],
+ "category": "productivity",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "schedules, appointments, users, slots",
+ "docs_url": "https://www.supersaas.com/info/dev/authentication",
+ "key": "supersaas",
+ "leave_out_reason": "every API call needs two credentials, the account name and the API key, sent as Basic auth (username = account name, password = API key) or as query parameters. The pages describe no OAuth flow for the REST API, and the pages do not state the API host.",
+ "leave_out_reason_detail": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://www.supersaas.com/mcp"
+ },
+ "name": "SuperSaaS",
+ "notes": "The REST API takes the account name and API key as Basic auth (user = account name, password = key), as query parameters, or as an MD5 checksum for client-side calls. The MCP server URL is only shown for the .com.br domain (https://www.supersaas.com.br/mcp), so the .com URL is inferred. The MCP server also accepts a manual Bearer Authorization value generated on the Account Info page. Official SDKs read the SSS_API_ACCOUNT_NAME and SSS_API_KEY environment variables.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration is documented for the REST API. The API key is on the Account Info page. The MCP server uses OAuth, but its endpoints are not documented on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.supersaas.com/info/dev/authentication",
+   "https://openconnector.dev/docs/tools/supersaas",
+   "https://packagist.org/packages/supersaas/api-client",
+   "https://www.supersaas.com/info/dev/user_api",
+   "https://github.com/SuperSaaS/supersaas-python-api-client",
+   "https://www.supersaas.com.br/info/doc/integracao/mcp-server",
+   "https://arahi.ai/connect/stripe-to-supersaas",
+   "https://relevanceai.com/integrations/supersaas",
+   "https://apis.io/scopes",
+   "https://authdigital.com/supersaas-single-sign-on"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20468
+ },
+ "slug": "supersaas",
+ "sources": [
+  "https://www.supersaas.com/info/dev/authentication",
+  "https://www.supersaas.com/info/dev/user_api",
+  "https://www.supersaas.com.br/info/doc/integracao/mcp-server",
+  "https://github.com/SuperSaaS/supersaas-python-api-client"
+ ],
+ "sources_dropped": [
+  "https://packagist.org/packages/supersaas/api-client"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "supersaas.com"
+}

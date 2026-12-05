@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.documint.me"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCUMINT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Documint app: Settings > API keys > New API key",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Try Documint free for 14 days with the Silver plan. Upgrade when ready!",
+  "api_access_url": "https://documint.me/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Each document created is counted as a merge. You can have unlimited variables in your template.",
+  "billed_party_url": "https://documint.me/pricing",
+  "changed": [
+   "api_access: paid_only -> free_tier because the pricing page offers a free trial, and the comparison and use-case pages say Documint has a free tier. The pricing page itself lists only a 14-day trial and no permanent free plan, so confidence is lowered. A strict reading would keep paid_only with a trial, since only the 14-day trial is documented on the pricing page."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial of the Silver plan with full access to all features (REST API is listed as included on every plan). One page also mentions a free tier, but it is not shown on the pricing page.",
+  "price_note": "Silver $39/month billed annually (2,400 documents/yr); Gold $124/month (12,000/yr); Platinum $249/month (60,000/yr). Extra document packs and e-sign envelopes are add-ons, e.g. 100 docs for $24.50/mo on Silver.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://documint.me/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "paid_only",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API generates PDFs from the customer's own templates and data merged into a company workspace account; it reads and acts on the org's templates, not public data or one person's personal account.",
+   "free_tier": "No free plan: only a 14-day free trial on the Silver plan (the pricing page says Documint has a 14-day free trial and money-back guarantee, not a free plan). Other pages mention a 'free tier', but the vendor's own blog says it has no free plan.",
+   "price_note": "REST API is included on all plans: Silver $39/month billed annually (2,400 documents/yr), Gold $124/month, Platinum $249/month; extra document packs are sold as add-ons.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://documint.me/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate pdf documents from templates",
+ "docs_url": "https://documint.me/blog/how-to-use-the-documint-rest-api-for-custom-document-workflows",
+ "drift": [],
+ "key": "documint",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Documint",
+ "notes": "Key is sent in a header literally named api_key. Merge endpoint is POST /1/templates/{template_id}/content. Returned PDF url is temporary. Full API reference is a Postman documenter page (not fetched).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API key created in Documint under Settings > API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://documint.me/blog/how-to-use-the-documint-rest-api-for-custom-document-workflows",
+   "https://docs.documint.me/introduction/use-case-library/purchase-orders",
+   "https://docs.documint.me/integrations/airtable/add-your-airtable-personal-access-token",
+   "https://documint.me/use-cases/real-estate",
+   "https://documint.me/contact",
+   "https://docs.documint.me/integrations/airtable/connecting-your-documint-account-with-airtable",
+   "https://docs.documint.me/integrations/airtable/add-your-airtable-personal-access-token#create-the-token",
+   "https://docs.documint.me/integrations/airtable/add-your-airtable-personal-access-token#personal-access-token-pat",
+   "https://docs.documint.me/integrations/airtable/add-your-airtable-personal-access-token#add-scopes",
+   "https://mindcloud.co/docs/universal/rest/documint/latest",
+   "https://www.youtube.com/watch?v=XtovdnuY43c",
+   "https://www.youtube.com/watch?v=8TfvTRG-6tM",
+   "https://github.com/api-evangelist/documint"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22763
+ },
+ "slug": "documint",
+ "sources": [
+  "https://documint.me/blog/how-to-use-the-documint-rest-api-for-custom-document-workflows",
+  "https://documint.me/contact"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.documint.me/1/templates"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "documint.me"
+}

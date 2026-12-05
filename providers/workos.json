@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.workos.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WORKOS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.workos.com/api-keys",
+  "key_prefix": "sk_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "WorkOS User Management is free for up to 1 million monthly active users.",
+  "api_access_url": "https://workos.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Each enterprise customer you support with SSO or Directory Sync is counted as one connection.",
+  "billed_party_url": "https://workos.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Up to 1 million users free for AuthKit/User Management; first 1,000 Radar checks free; all products free in the staging environment.",
+  "price_note": "SSO and Directory Sync are $125/month per connection for connections 1-15, with volume discounts down to $65 (51-100). AuthKit is $2,500/month per additional 1M users.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://workos.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages a developer's own WorkOS environment: its organizations, SSO connections, directory sync and users, which belong to the customer company's workspace.",
+   "free_tier": "First 1 million active users free (AuthKit); all products free to try in the staging environment; first 1,000 Radar checks free",
+   "price_note": "SSO and Directory Sync are $125/month per connection for connections 1-15, with volume discounts down to $65. AuthKit is $2,500/month per additional 1M users.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://workos.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "organizations, users, sso, directory sync",
+ "docs_url": "https://workos.com/docs/reference/api-authentication",
+ "drift": [],
+ "key": "workos",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "WorkOS",
+ "notes": "Keys are environment-scoped (staging/production); production keys are shown only once. Authorization: Bearer sk_... over HTTPS. WorkOS Connect/AuthKit OAuth and M2M client credentials exist, but they are for apps built on WorkOS, not the management API, and use a per-environment authkit.app subdomain.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in the WorkOS Dashboard (dashboard.workos.com/api-keys); no OAuth app needed for the management API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://workos.com/docs/reference/api-authentication",
+   "https://workos.com/blog/cli-authentication-guide",
+   "https://www.telerik.com/blogs/authenticating-users-workos",
+   "https://workos.com/blog/api-keys-vs-m2m-applications",
+   "https://github.com/mcp-use/mcp-oauth-workos-template",
+   "https://workos.com/guide/the-complete-guide-to-oauth",
+   "https://workos.com/docs/authkit/connect/token-claims",
+   "https://workos.com/blog/oauth-authorization-code-grant",
+   "https://workos.com/guide/client-credentials",
+   "https://workos.com/docs/pipes/custom-providers",
+   "https://mcp.workos.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19346
+ },
+ "slug": "workos",
+ "sources": [
+  "https://workos.com/docs/reference/api-authentication",
+  "https://workos.com/blog/api-keys-vs-m2m-applications"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "workos.com"
+}

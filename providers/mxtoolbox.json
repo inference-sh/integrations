@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.mxtoolbox.com",
+  "mxtoolbox.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MXTOOLBOX_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://mxtoolbox.com/user/api",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Lookups (MX, SPF, DMARC, blacklist, etc.) query public DNS and network data for any domain or IP; anyone's key gets the same answers. Monitor queries touch the account's own monitors, but the core API is public lookups.",
+  "free_tier": "Start free with 64 simple lookups a day; the free plan covers simple lookups and the Usage API. Monitor queries and network lookups need a paid plan.",
+  "price_note": "Paid plans scale daily lookup quotas; the pricing page lists Delivery Center at $129/month and Delivery Center Plus at $399/month, and Enterprise is custom with unlimited lookups. The API page does not state a per-plan API price.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://mxtoolbox.com/productinfo/mxtoolboxapi"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "dns lookups, blacklist checks, monitors",
+ "docs_url": "https://mxtoolbox.com/api/api-reference",
+ "drift": [],
+ "key": "mxtoolbox",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "MxToolbox",
+ "notes": "Authorization header carries the bare UUID key with no Bearer prefix. Docs show lookups at both mxtoolbox.com/api/v1 and api.mxtoolbox.com/api/v1. Monitor endpoints need a paid key. example.com lookups work without a key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "daily DNS and network lookup quotas per plan; variable rate limiting, 403 on excess; free accounts get 68 DNS requests",
+ "registration": "none",
+ "registration_note": "no OAuth; API key issued from account settings API tab at mxtoolbox.com/user/api",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.blinkops.com/docs/case-management/blinks-automated-case-management/sources/mxtoolbox/mxtoolbox",
+   "https://mxtoolbox.com/api/api-reference",
+   "https://blog.mxtoolbox.com/2013/10/11/rest-api-api-access-now-available",
+   "https://flymy.ai/mcp/mx-toolbox",
+   "https://corsair.dev/integrations/mxtoolbox",
+   "https://sistava.com/en/integrations/mx_toolbox",
+   "https://ibmresilient.github.io/resilient-community-apps/fn_mxtoolbox/README.html",
+   "https://www.scalekit.com/connectors/mxtoolbox",
+   "https://knowledgebase.mxtoolbox.com/home/about-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14253
+ },
+ "slug": "mxtoolbox",
+ "sources": [
+  "https://mxtoolbox.com/api/api-reference",
+  "https://knowledgebase.mxtoolbox.com/home/about-api",
+  "https://blog.mxtoolbox.com/2013/10/11/rest-api-api-access-now-available"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mxtoolbox.com/api/v1/Usage"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mxtoolbox.com"
+}

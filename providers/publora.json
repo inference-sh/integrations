@@ -1,0 +1,87 @@
+{
+ "api_hosts": [
+  "api.publora.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PUBLORA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://publora.com (dashboard: API > Generate API Key)",
+  "key_prefix": "sk_",
+  "param_name": "x-publora-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "personal",
+  "data_scope_why": "The API key acts on the owner's own Publora account and the social accounts they connected via OAuth (posting, scheduling, stats); Agency workspaces extend this to client accounts, but the core use is the key owner's own connected accounts.",
+  "free_tier": "Starter plan is free and includes the REST API and MCP server: 3 connected accounts, 15 posts a month, 3 scheduled at a time, up to 7 days ahead, all networks except X.",
+  "price_note": "Pro is $5.99 per account/month ($3.99 per account billed yearly) for accounts 1-5, dropping to $2.99 and $0.99 at higher tiers; Agency is $59/month flat for the first 10 accounts. Webhooks are Pro only.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.publora.com/getting-started"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "schedule and publish social media posts",
+ "docs_url": "https://docs.publora.com/authentication",
+ "drift": [],
+ "key": "publora",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.publora.com/mcp"
+ },
+ "name": "Publora",
+ "notes": "Keys never expire; up to 10 active dashboard keys; key shown only once. MCP accepts Authorization: Bearer sk_... or x-publora-key. Base URL https://api.publora.com/api/v1. X posting requires Pro plan.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; users generate a key in dashboard under API. The MCP server offers OAuth 2.1 with dynamic client registration, but the REST API uses keys only.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.publora.com/authentication",
+   "https://github.com/publora/publora-api-docs/blob/main/docs/mcp/client-setup.md",
+   "https://apis.io/security/publora/publora-authentication",
+   "https://github.com/publora/publora-api-docs/blob/main/docs/getting-started.md",
+   "https://github.com/publora/publora-api-docs/blob/main/docs/guides/mcp-server.md",
+   "https://publora.com/x-api",
+   "https://publora.com/glossary/oauth-for-agents",
+   "https://docs.publora.com/platforms/facebook",
+   "https://publora.com/tiktok-api",
+   "https://docs.publora.com/endpoints/test-connection",
+   "https://mcp.publora.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21602
+ },
+ "slug": "publora",
+ "sources": [
+  "https://docs.publora.com/authentication",
+  "https://github.com/publora/publora-api-docs/blob/main/docs/mcp/client-setup.md",
+  "https://github.com/publora/publora-api-docs/blob/main/docs/getting-started.md",
+  "https://github.com/publora/publora-api-docs/blob/main/docs/guides/mcp-server.md",
+  "https://publora.com/x-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.publora.com/api/v1/platform-connections"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "publora.com"
+}

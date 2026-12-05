@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.twelvedata.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TWELVE_DATA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://twelvedata.com/account/api-keys",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "apikey "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Market prices, indicators and fundamentals; any API key gets the same answers, with no personal or organization account data involved.",
+  "free_tier": "Basic plan is free with 800 API requests per day (8 credits/min), real-time US stocks included, no credit card required. Not licensed for commercial use.",
+  "price_note": "Paid individual plans start at Grow $29/month ($24/month billed annually); business Venture plans start at $149/month.",
+  "pricing_model": "credits",
+  "pricing_url": "https://twelvedata.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "market prices, indicators, fundamentals",
+ "docs_url": "https://twelvedata.com/docs/introduction",
+ "drift": [],
+ "key": "twelvedata",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.twelvedata.com/mcp"
+ },
+ "name": "Twelve Data",
+ "notes": "The key can also be sent as the apikey query parameter; the Authorization header is the recommended method. A demo key (apikey=demo) exists. WebSocket streaming is at wss://ws.twelvedata.com.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Credits counted per minute by plan; the Basic plan also has a daily cap of 800 credits, resetting at midnight UTC.",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; the API key is created in the account dashboard. OAuth on the MCP server is partner-arranged.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/twelve-data",
+   "https://twelvedata.com/docs/introduction",
+   "https://apis.apievangelist.com/store/twelvedata-advanced-api",
+   "https://publicapi.dev/twelve-data-api",
+   "https://github.com/twelvedata/mcp",
+   "https://discuss.ai.google.dev/t/mcp-store-listing-request-twelve-data-remote-mcp-server-oauth/199278",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-12"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21621
+ },
+ "slug": "twelvedata",
+ "sources": [
+  "https://twelvedata.com/docs/introduction",
+  "https://github.com/twelvedata/mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.twelvedata.com/api_usage"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "twelvedata.com"
+}

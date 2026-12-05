@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "api.callingly.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CALLINGLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://help.callingly.com/article/38-callingly-api-documentation",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "This is why we provide API Access to all accounts.",
+  "api_access_url": "https://help.callingly.com/article/43-the-plans-we-offer",
+  "billed_party": "connected_account",
+  "billed_party_quote": "AI calls and the texts you send are paid from that credit, starting with the first one, at your plan's rates. Anything past the credit bills at the same rates.",
+  "billed_party_url": "https://callingly.com/help/article/81-guide-to-your-plan-billing",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the help page says API access is provided to all accounts, with no paid plan required for the API itself. The only free usage is the 14-day trial, so free_tier is the closest label. A paid subscription is still needed for ongoing use of the product."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial on every plan, no credit card needed. API access is provided to all accounts.",
+  "judged": "The quote says API access is provided to all accounts but never mentions a free plan, so it doesn't show that a free plan exists or includes API access; 'all accounts' could mean only paid or trial accounts.",
+  "price_note": "Growth $250/month (includes $250 usage credit); AI calls $0.45, SMS $0.10/segment; Scale $750, Business $2,000; Starter $100 for accounts already on it.",
+  "pricing_model": "credits",
+  "pricing_url": "https://callingly.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API (webhooks & REST API, API key) acts on a company's Callingly account: its leads, calls, texts and sequences, with unlimited team users.",
+   "free_tier": "14-day free trial on every plan, no credit card needed. The pages describe no free API tier.",
+   "price_note": "Growth $250/month (includes $250 usage credit); AI calls $0.45, SMS $0.10/segment; Scale $750, Business $2,000; Starter $100 for accounts already on it.",
+   "pricing_model": "credits",
+   "pricing_url": "https://callingly.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "leads, calls, sms, follow-up sequences",
+ "docs_url": "https://help.callingly.com/article/38-callingly-api-documentation",
+ "drift": [],
+ "key": "callingly",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.callingly.com/mcp"
+ },
+ "name": "Callingly",
+ "notes": "Send Authorization: Bearer <token> and Accept: application/json on every request. Agency keys can pass account_id to act for client accounts. The key is shown only once at creation. The MCP server uses OAuth 2.0 with PKCE and scope mcp:use. The test endpoint is only usable with agency accounts, so a different read endpoint such as GET /v1/leads may be safer.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key created in Callingly dashboard under Settings -> API Keys; no OAuth app registration documented for the REST API (OAuth only for the MCP server via dynamic client registration).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.callingly.com/article/38-callingly-api-documentation",
+   "https://openconnector.dev/docs/tools/callingly",
+   "https://apis.io/providers/callingly-com",
+   "https://www.verslay.com/connection-guides/callingly",
+   "https://www.agenticfabriq.com/integrations/callingly",
+   "https://github.com/callingly/mcp",
+   "https://www.scalekit.com/connectors/callingly",
+   "https://callingly.com/features/mcp",
+   "https://www.callring.ai/docs/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14393
+ },
+ "slug": "callingly",
+ "sources": [
+  "https://help.callingly.com/article/38-callingly-api-documentation",
+  "https://github.com/callingly/mcp",
+  "https://callingly.com/features/mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.callingly.com/v1/clients"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "callingly.com"
+}

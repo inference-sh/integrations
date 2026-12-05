@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "api.netlify.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "NETLIFY_AUTH_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.netlify.com/user/applications#personal-access-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on a Netlify team's sites, deploys, forms and DNS, which belong to the account or team that owns the token.",
+  "free_tier": "Free plan: \"$0 forever\" with 300 credits/month as a hard limit; \"hard monthly limits that cannot be exceeded or incur any costs.\"",
+  "price_note": "Personal $9/month (1,000 credits); Pro $20/month with unlimited members (from 3,000 credits); add-on credits $5 / 500 (Personal) or $10 / 1,500 (Pro) via auto recharge.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.netlify.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sites, deploys, forms, dns",
+ "docs_url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api",
+ "drift": [],
+ "key": "netlify",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Netlify",
+ "notes": "Token endpoint is not on an official docs page. The only mention of it is a community forum post, which cites https://api.netlify.com/oauth/token, so it is left null. The official OpenAPI declares only the implicit flow and no scopes. Personal access tokens carry the full authority of the issuing account, with no scoping. The PAT is the simplest path for agents, so decision is api_key.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.netlify.com/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "not documented in the fetched pages",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "500 requests/min for most endpoints; deploys via API limited to 3/min and 100/day",
+ "registration": "self_serve",
+ "registration_note": "Register an OAuth app in Netlify user settings > Applications (app.netlify.com/applications); no approval mentioned. Personal access tokens are created at app.netlify.com/user/applications#personal-access-tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api",
+   "https://developers.netlify.com/guides/generating-personal-access-tokens-with-netlify-oauth",
+   "https://answers.netlify.com/t/oauth-application-with-response-type-code/26467",
+   "https://apis.apievangelist.com/store/netlify-deploykey-api",
+   "https://nhimg.org/netlify-tokens-security-guide",
+   "https://apis.io/scopes/netlify/netlify-scopes",
+   "https://docs.netlify.com/manage/security/secure-access-to-sites/oauth-provider-tokens",
+   "https://developers.netlify.com/sdk/oauth/get-started",
+   "https://bollardai.com/resources/netlify",
+   "https://answers.netlify.com/t/any-usage-documentation-for-the-oauth-api-endpoints/23863",
+   "https://netlify-mcp.netlify.app/mcp",
+   "https://api.apis.guru/v2/specs/netlify.com/2.15.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22505
+ },
+ "slug": "netlify",
+ "sources": [
+  "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api",
+  "https://developers.netlify.com/guides/generating-personal-access-tokens-with-netlify-oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.netlify.com/api/v1/sites"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "netlify.com"
+}

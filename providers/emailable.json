@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.emailable.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "EMAILABLE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.emailable.com/signup",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Verifies whatever email address is submitted; no account's own data is read, and any key gets the same answers for a given address.",
+  "free_tier": "Every new account starts with 250 credits (250 free verifications, no credit card required).",
+  "price_note": "Pay-as-you-go credits, 1 credit per verification, minimum purchase 5,000 credits; volume discounts apply automatically and a subscription saves 15%. Unknown results and duplicates are refunded.",
+  "pricing_model": "credits",
+  "pricing_url": "https://emailable.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email address verification, account credits",
+ "docs_url": "https://emailable.com/docs/api/authentication",
+ "drift": [],
+ "key": "emailable",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Emailable",
+ "notes": "API key can go in Authorization: Bearer header, as api_key URL param, or as POST data. Test keys return random sample responses. Docs mention OAuth 2 (authorization code and device grant) but endpoints were not on the fetched pages, so the oauth block is left null. Account endpoint exists at /docs/api/account (not fetched), so no test endpoint was filled in.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "OAuth 2 (authorization code and device grants) is mentioned on the docs index but the OAuth page was not fetched, so app registration details are unknown.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://emailable.com/docs/api/authentication",
+   "https://emailable.com/docs/api",
+   "https://emailable.com/docs/api/emails",
+   "https://www.loginradius.com/blog/engineering/oauth-vs-api-key-vs-mtls-for-api-authentication",
+   "https://blog.alexrusin.com/api-authentication-methods-explained",
+   "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html",
+   "https://developerdocs.instructure.com/services/canvas/oauth2/file.developer_keys",
+   "https://developers.google.com/identity/protocols/oauth2/web-server"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18552
+ },
+ "slug": "emailable",
+ "sources": [
+  "https://emailable.com/docs/api/authentication",
+  "https://emailable.com/docs/api",
+  "https://emailable.com/docs/api/emails"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "emailable.com"
+}

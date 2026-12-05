@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  ".centralstationcrm.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "CENTRALSTATIONCRM_API_KEY",
+   "CENTRALSTATIONCRM_ACCOUNT"
+  ],
+  "extra_fields": [
+   {
+    "key": "CENTRALSTATIONCRM_ACCOUNT",
+    "label": "Account name (subdomain)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://centralstationcrm.com/api-basics (My settings in the account)",
+  "key_prefix": null,
+  "param_name": "X-apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a company's CRM account (people, companies, tasks, deals) at accountname.centralstationcrm.net, using a key created by a user of that account.",
+  "free_tier": "The pages say the starter plan is free and that you can try CentralStationCRM for free for an unlimited period as long as you don't upgrade to a fee-based plan. They also say the API is reachable with a free account.",
+  "price_note": "Package prices depend on users, contacts and storage, and the page text does not state them. The pricing page shows them in an image. There are no per-user charges and no separate API fee.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://centralstationcrm.com/plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "people, companies, tasks, deals",
+ "docs_url": "https://centralstationcrm.com/api-basics",
+ "drift": [],
+ "key": "centralstationcrm",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CentralStationCRM",
+ "notes": "Per-account subdomain host. API key via X-apikey header; URL parameter apikey is deprecated. Swagger docs at api.centralstationcrm.net/api-docs.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "50 requests per 10 seconds; 429 with Retry-After",
+ "registration": "none",
+ "registration_note": "No OAuth documented; each user creates an API key in My settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://centralstationcrm.com/api-basics",
+   "https://github.com/netresearch/sdk-api-central-station/blob/main/README.md",
+   "https://help.leadinfo.com/en/centralstation-crm-integration",
+   "https://docs.fastn.ai/connectors/catalog/crm-sales/central-station-crm",
+   "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html",
+   "https://truto.one/blog/what-is-oauth-token-management-the-b2b-saas-guide",
+   "https://ajuda.rdstation.com/s/article/API-Keys?language=en_US",
+   "https://developer.close.com/api/overview/oauth-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12169
+ },
+ "slug": "centralstationcrm",
+ "sources": [
+  "https://centralstationcrm.com/api-basics"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://accountname.centralstationcrm.net/api/people.json?perpage=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "centralstationcrm.com"
+}

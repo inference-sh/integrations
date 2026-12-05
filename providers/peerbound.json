@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.peerbound.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PEERBOUND_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.peerbound.com/settings/api-keys",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Authentication is handled via an API key that can be generated in the Peerbound UI. Only admin users can access the API keys page.",
+  "api_access_url": "https://help.peerbound.com/articles/3351558006-peerbound-public-api",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: plan_gated -> unknown because no page says the API requires a particular paid plan. The pages only say an admin generates the key and a CSM enables the MCP; neither states a plan requirement or a price.",
+   "billed_party: connected_account -> unknown because no page says who is charged for API use. The G2 plan requirement on the integration page applies to G2's API, not Peerbound's."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No API pricing is published. The pages say only that an admin generates the key, the MCP is enabled through a CSM, and the product is sold by demo (Book a Demo).",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.peerbound.com",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads a company's own customer proof library (quotes, stories, reviews) and CRM-linked data. An admin generates the API key for the org's workspace.",
+   "free_tier": null,
+   "price_note": "No API pricing is published. The pages say only that an admin generates the key, the MCP is enabled through a CSM, and the product is sold by demo. A free 90-day trial of Peerbound Measure is offered to existing customers.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://help.peerbound.com/articles/3351558006-peerbound-public-api"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "customer proof quotes, stories, reviews",
+ "docs_url": "https://api.peerbound.com/api/public/v1/redoc",
+ "drift": [],
+ "key": "peerbound",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.peerbound.com/api/mcp"
+ },
+ "name": "Peerbound",
+ "notes": "The public REST API (OpenAPI docs at api.peerbound.com/api/public/v1/redoc) takes an X-API-Key header. The MCP server (mcp.peerbound.com) uses OAuth or a Bearer API key from the same settings page, and a CSM must enable it for the organization. The MCP key is sent as an Authorization Bearer header. The OAuth authorization and token endpoints are not stated in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created by a Peerbound admin in Settings > API Keys; the OAuth endpoints for the MCP are not documented, and OAuth app registration is unclear.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.peerbound.com/articles/2744944512-peerbound-mcp-quick-start-guide",
+   "https://api.peerbound.com/api/public/v1/redoc",
+   "https://help.peerbound.com/articles/3351558006-peerbound-public-api",
+   "https://www.peerbound.com",
+   "https://www.peerbound.com/integrations",
+   "https://help.peerbound.com/articles/2351201329-peerbound-x-salesforce-integration-instructions",
+   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/peerbound",
+   "https://slack.com/marketplace/A07NN5ZHP88-peerbound",
+   "https://help.peerbound.com/collections/4514875221-integrations_and_setup"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21073
+ },
+ "slug": "peerbound",
+ "sources": [
+  "https://help.peerbound.com/articles/2744944512-peerbound-mcp-quick-start-guide",
+  "https://api.peerbound.com/api/public/v1/redoc",
+  "https://help.peerbound.com/articles/3351558006-peerbound-public-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "peerbound.com"
+}

@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.greynoise.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "GREYNOISE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://viz.greynoise.io/ (profile menu > My API Key)",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "IP threat intelligence lookups return the same GreyNoise dataset answers for any key; no customer account data is read.",
+  "free_tier": "Community API: unauthenticated users get a limited number of lookups per day; Free Tier accounts with a business email get an API key for up to 50 lookups per week (combined with the Visualizer).",
+  "price_note": "Paid platform tiers (Standard, Advanced, Elite) are contact-sales with no listed price; GreyNoise Block is $9,999/year.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.greynoise.io/plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ip threat intelligence, scanner noise lookups",
+ "docs_url": "https://docs.greynoise.io/reference",
+ "drift": [],
+ "key": "greynoise",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "GreyNoise",
+ "notes": "Key sent in 'key' HTTP header. Free Community API (/v3/community/ip/{ip}); other Enterprise APIs need a paid subscription or trial. A GreyNoise MCP server is mentioned, but no URL was given on the pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key from viz.greynoise.io profile under My API Key",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/greynoise-utility-api",
+   "https://explained.tines.com/en/articles/8393787-greynoise-authentication-guide",
+   "https://publicapi.dev/grey-noise-api",
+   "https://www.youtube.com/watch?v=qT4H5D2SWhs",
+   "https://docs.dropzone.ai/integrations/data/greynoise",
+   "https://viz.greynoise.io/cves/CVE-2026-54560",
+   "https://viz.greynoise.io/cves/CVE-2026-53512",
+   "https://github.com/api-evangelist/greynoise",
+   "https://www.greynoise.io/resources/video-greynoise-api-documentation-guide-with-brad-chiappetta",
+   "https://viz.greynoise.io/cves/CVE-2026-70478"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18936
+ },
+ "slug": "greynoise",
+ "sources": [
+  "https://www.greynoise.io/resources/video-greynoise-api-documentation-guide-with-brad-chiappetta"
+ ],
+ "sources_dropped": [
+  "https://apis.apievangelist.com/store/greynoise-utility-api",
+  "https://docs.dropzone.ai/integrations/data/greynoise"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "greynoise.io"
+}

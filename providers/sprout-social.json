@@ -1,0 +1,99 @@
+{
+ "api_hosts": [
+  "api.sproutsocial.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SPROUT_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "Sprout app: your name > Account and settings > Global Features > API > Generate API Token",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Your account must be on an Advanced plan to include API access.",
+  "api_access_url": "https://support.sproutsocial.com/hc/en-us/articles/38272064706317-How-to-access-create-find-and-manage-my-Sprout-Social-API-Token",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Everything in Professional, plus: Enhance Reply by AI Assist Sentiment in the Smart Inbox and Reviews The Sprout API and Helpdesk integrations",
+  "billed_party_url": "https://sproutsocial.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "No free API tier. Sprout offers a free 30-day trial of its plans (no credit card required), but no free API usage is stated.",
+  "price_note": "The Sprout API is included in the Advanced plan at $399 per seat/month billed annually; Enterprise is custom. No separate per-call API charge is stated.",
+  "pricing_model": "seat",
+  "pricing_url": "https://sproutsocial.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The Sprout API reads and acts on a company's connected social profiles, messages, publishing and analytics in its Sprout workspace.",
+   "free_tier": null,
+   "price_note": "The Sprout API is listed under the Advanced plan at $399 per seat/month billed annually, and Enterprise is custom. Rate limit is 60 requests per minute. No separate API charge is stated.",
+   "pricing_model": "seat",
+   "pricing_url": "https://sproutsocial.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "social profiles, posts, analytics, publishing",
+ "docs_url": "https://support.sproutsocial.com/hc/en-us/articles/38272064706317-How-to-access-create-find-and-manage-my-Sprout-Social-API-Token",
+ "drift": [],
+ "key": "sprout-social",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Sprout Social",
+ "notes": "The pages do not state the token placement or the exact API base URL. Bearer placement is an assumption, and api.sproutsocial.com is inferred from the docs link https://api.sproutsocial.com/docs/. The token has no fixed expiry. The API is restricted to Advanced plan accounts authorized by a Sprout representative. The pages mention an OAuth 2.0 provider but give no endpoints, so the oauth block is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "API access needs an Advanced plan and the API Permissions entitlement; vendor pages mention an OAuth 2.0 provider but give no endpoints or app registration steps.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.sproutsocial.com/hc/en-us/articles/38272064706317-How-to-access-create-find-and-manage-my-Sprout-Social-API-Token",
+   "https://sproutsocial.com/insights/sprout-social-api",
+   "https://support.sproutsocial.com/hc/en-us/articles/360045006152-Sprout-Public-API",
+   "https://influencersupport.sproutsocial.com/hc/en-us/articles/38401880872333-Influencer-Marketing-Single-Sign-on",
+   "https://sproutsocial.com/security/employee-advocacy",
+   "https://support.sproutsocial.com/hc/en-us/articles/202530023-Understanding-User-Permissions-in-Sprout-Social-Access-Levels-and-Feature-Settings",
+   "https://support.sproutsocial.com/hc/en-us/articles/14412784552333-Salesforce-integration-security-and-privacy",
+   "https://social-api.ai/blog/sprout-social-api",
+   "https://www.rapidevelopers.com/lovable-integration/sprout-social",
+   "https://www.postzen.dev/blog/sprout-social-api",
+   "https://www.outstand.so/blog/sprout-social-api-alternative"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21152
+ },
+ "slug": "sprout-social",
+ "sources": [
+  "https://support.sproutsocial.com/hc/en-us/articles/38272064706317-How-to-access-create-find-and-manage-my-Sprout-Social-API-Token",
+  "https://sproutsocial.com/insights/sprout-social-api",
+  "https://support.sproutsocial.com/hc/en-us/articles/360045006152-Sprout-Public-API",
+  "https://support.sproutsocial.com/hc/en-us/articles/202530023-Understanding-User-Permissions-in-Sprout-Social-Access-Levels-and-Feature-Settings"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "sproutsocial.com"
+}

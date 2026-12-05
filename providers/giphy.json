@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.giphy.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GIPHY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developers.giphy.com/dashboard/?create=true",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "GIPHY's API searches and fetches its public GIF and sticker library; any key gets the same results and no user account data is involved.",
+  "free_tier": "No fee to use a beta key, which is rate limited to 100 searches/API calls per hour.",
+  "price_note": "A fee applies to upgrade to an unlimited Production Key; a GIPHY team member discusses pricing after the application is submitted. No price is published.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://support.giphy.com/hc/en-us/articles/10389869671322-Is-there-a-fee-for-using-GIPHY-s-API"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "search and fetch gifs, stickers",
+ "docs_url": "https://developers.giphy.com/docs/api",
+ "drift": [],
+ "key": "giphy",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "GIPHY",
+ "notes": "api_key is sent as a query parameter. Upload API uses upload.giphy.com (listed by a third-party profile, not confirmed on vendor pages), so it is omitted from api_hosts. Docs say calls should be made client-side and not proxied; this may conflict with server-side agent use.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "beta keys: 100 searches/API calls per hour; production keys need approval",
+ "registration": "self_serve",
+ "registration_note": "create an API key on the GIPHY Developer Dashboard (account required); keys start as rate-limited beta keys, production needs an application",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/giphy-gifs-api",
+   "https://apis.apievangelist.com/store/giphy-animate-api",
+   "https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/apis",
+   "https://developers.giphy.com/docs/api",
+   "https://developers.giphy.com/docs",
+   "https://apis.io/apis/giphy/giphy-upload-api",
+   "https://www.pinterest.com/pin/oauth-20-flows-explained-in-gifs--17451517299695861",
+   "https://openid.net/specs/openid-connect-basic-1_0.html",
+   "https://docs.pagerduty.com/developer/oauth-functionality",
+   "https://dev.to/hem/oauth-2-0-flows-explained-in-gifs-2o7a",
+   "https://api.apis.guru/v2/specs/giphy.com/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19992
+ },
+ "slug": "giphy",
+ "sources": [
+  "https://developers.giphy.com/docs/api",
+  "https://developers.giphy.com/docs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.giphy.com/v1/gifs/trending"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "giphy.com"
+}

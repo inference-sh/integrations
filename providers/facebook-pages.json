@@ -1,0 +1,118 @@
+{
+ "api_hosts": [
+  "graph.facebook.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "confidence": "medium",
+ "covered_by": "meta",
+ "decision": "covered_by",
+ "description": "page posts, comments, insights, metadata",
+ "docs_url": "https://developers.facebook.com/documentation/pages-api",
+ "drift": [],
+ "key": "facebook",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Facebook Pages",
+ "notes": "Page access token is obtained from the user token via /me/accounts or /{page-id}?fields=access_token. /me/accounts may return empty for Business Suite pages without business_management. Family meta; slug 'meta-ai' exists but is a different product. The /me userinfo response fields (id, name) are not confirmed on the vendor pages given; the endpoint comes from a third-party page.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://www.facebook.com/v22.0/dialog/oauth",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "pages_show_list",
+   "pages_read_engagement",
+   "pages_read_user_content"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.name}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "no refresh tokens; short-lived user token is exchanged server-side (grant_type=fb_exchange_token) for a ~60-day long-lived token; page tokens derived from a long-lived user token do not expire",
+  "required_scopes": [
+   "pages_show_list"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": "https://graph.facebook.com/v22.0/oauth/access_token",
+  "token_request": "form",
+  "userinfo_url": "https://graph.facebook.com/v22.0/me",
+  "write_capabilities": [
+   {
+    "description": "publish and schedule page posts",
+    "key": "facebook-pages.posts",
+    "name": "Publish posts",
+    "scopes": [
+     "pages_manage_posts"
+    ]
+   },
+   {
+    "description": "moderate comments and delete posts",
+    "key": "facebook-pages.engagement",
+    "name": "Moderate comments",
+    "scopes": [
+     "pages_manage_engagement"
+    ]
+   },
+   {
+    "description": "update page settings and metadata",
+    "key": "facebook-pages.metadata",
+    "name": "Manage page settings",
+    "scopes": [
+     "pages_manage_metadata"
+    ]
+   },
+   {
+    "description": "send and manage messages as the page",
+    "key": "facebook-pages.messaging",
+    "name": "Page messaging",
+    "scopes": [
+     "pages_messaging"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "create a Meta app with the Pages API use case in the developer dashboard; App Review needed for advanced access to most page permissions, though app-role users can test before review",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/apis/facebook-pages/facebook-pages-meta-graph-api-pages-api",
+   "https://apis.apievangelist.com/store/facebook-pages-meta-graph-api-pages-api",
+   "https://developers.facebook.com/documentation/pages-api",
+   "https://apis.io/apis/facebook-pages/graph-pages-api",
+   "https://developers.facebook.com/documentation/pages-api.md",
+   "https://postproxy.dev/blog/oauth-flows-for-every-social-media-platform-compared",
+   "https://developers.facebook.com/community/threads/2201508633719539",
+   "https://developers.facebook.com/community/threads/985555656616468",
+   "https://communityforums.atmeta.com/discussions/Questions_Discussions/pages-read-engagement-permission-present-in-token-scopes-but-api-returns-error/1365694?autoScroll=true",
+   "https://logto.io/oauth-providers-explorer/facebook",
+   "https://mcp.facebook.com/devtools"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18766
+ },
+ "slug": "facebook-pages",
+ "sources": [
+  "https://developers.facebook.com/documentation/pages-api",
+  "https://developers.facebook.com/documentation/pages-api.md"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://graph.facebook.com/v22.0/me/accounts"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "facebook.com"
+}

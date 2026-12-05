@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "app.docsumo.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCSUMO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.docsumo.com/settings/webhook-api/",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a company's Docsumo account and reads and acts on that account's documents, cases, workflows, members and settings, with access governed by the account's role and plan.",
+  "free_tier": "Free plan: 14-day trial, up to 1,000 free pages, 10 user licences, with webhooks, APIs and Excel downloads included.",
+  "price_note": "Business and Enterprise are custom quotes based on page volume, workflow steps and monthly or annual billing; setup fees are charged on top of the subscription.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.docsumo.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "document extraction, uploads, review, results",
+ "docs_url": "https://support.docsumo.com/reference/getting-started-with-your-api",
+ "drift": [],
+ "key": "docsumo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Docsumo",
+ "notes": "Getting-started page shows an 'apikey' header, while a FAQ page says Authorization bearer; the reference page is taken as authoritative. Base URL is https://app.docsumo.com. No numeric rate limits stated.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth documented; API key copied from app settings (webhook-api page)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.docsumo.com/reference/authentication",
+   "https://support.docsumo.com/docs/using-docsumo-api",
+   "https://support.docsumo.com/docs/api-keys",
+   "https://support.docsumo.com/reference/getting-started-with-your-api",
+   "https://mindcloud.co/docs/universal/rest/docsumo/latest",
+   "https://portable.io/connectors/docsumo/postgresql",
+   "https://www.anygen.io/showcase/docsumo/index.html",
+   "https://www.docsumo.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16752
+ },
+ "slug": "docsumo",
+ "sources": [
+  "https://support.docsumo.com/reference/authentication",
+  "https://support.docsumo.com/reference/getting-started-with-your-api",
+  "https://support.docsumo.com/docs/api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "docsumo.com"
+}

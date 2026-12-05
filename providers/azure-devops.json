@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  "dev.azure.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AZURE_DEVOPS_PAT"
+  ],
+  "extra_fields": [
+   {
+    "key": "AZURE_DEVOPS_ORGANIZATION",
+    "label": "Organization",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://dev.azure.com/{organization} > user settings > Personal access tokens > New Token",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: free_tier -> unknown because no page states whether API calls are free, tiered, or gated, and no quote decides it",
+   "billed_party: connected_account -> unknown because no page says who is charged for API use. The only billing hint is a community post saying Azure DevOps organizations are billed through an Azure subscription, which does not decide the API question",
+   "pricing_model: seat -> unknown because the pages mention only \"flexible licensing options for bundles and individual services\" and do not say per-user pricing",
+   "free_tier: the claim's \"Free for 5 users\" is not in the pages supplied, so it is set to null",
+   "data_scope: organization unchanged. The community post refers to \"Azure DevOps organizations\", which supports an org-level scope"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "The pages only say: \"Tailor Azure DevOps to your team\u2019s needs with flexible licensing options for bundles and individual services.\" No unit price and no \"Free for 5 users\" statement appears in the pages provided.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://dev.azure.com",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "Azure DevOps repos, pipelines, work items and builds belong to an organization's projects, even though people sign in to reach them.",
+   "free_tier": "Azure DevOps: \"5 users with unlimited private Git repos\" (listed as Always free on the Azure free services page)",
+   "price_note": "Free for 5 users; beyond that, licensing is per user, though the pages given state no unit price. The page mentions \"flexible licensing options for bundles and individual services.\"",
+   "pricing_model": "seat",
+   "pricing_url": "https://azure.com/free?ocid=buildia24_60days_blogs"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "repos, pipelines, work items, builds",
+ "docs_url": "https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops",
+ "drift": [],
+ "key": "azure-devops",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Azure DevOps",
+ "notes": "PAT is sent as HTTP Basic with an empty username (base64 of ':PAT'). Global PATs stop working on 2027-01-27, so use organization-scoped PATs. Legacy Azure DevOps OAuth is deprecated and closed to new registrations. Entra ID OAuth is recommended for new apps, and service principals and managed identities are also supported, but their endpoints were not on the fetched pages, so the oauth block is null. Other hosts (e.g. vssps.dev.azure.com, *.visualstudio.com) are not confirmed on the pages. Azure DevOps Server (on-premises) supports PATs only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Legacy Azure DevOps OAuth no longer accepts new app registrations (since April 2025). Microsoft Entra ID OAuth is the recommended path, but the endpoints were not on the fetched pages. Users create PATs in user settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth?view=azure-devops",
+   "https://www.grizzlypeaksoftware.com/library/oauth-application-development-for-azure-devops-d266qm9n",
+   "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/authentication-guidance?view=azure-devops",
+   "https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops",
+   "https://ronaldbosma.github.io/blog/2025/11/10/call-oauth-protected-apis-from-azure-devops-using-federated-credentials",
+   "https://developercommunity.visualstudio.com/t/Issue-with-Azure-DevOps-API-Call-using-O/10588484?q=scope",
+   "https://michev.info/blog/post/3700/obtain-azure-devops-personal-access-token-programmatically",
+   "https://www.ibm.com/docs/en/targetprocess/atp/saas?topic=nili-implementing-oauth-20-client-credentials-flow-azure-devops-integration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20664
+ },
+ "slug": "azure-devops",
+ "sources": [
+  "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth?view=azure-devops",
+  "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/authentication-guidance?view=azure-devops",
+  "https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "dev.azure.com"
+}

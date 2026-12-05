@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.hyperbrowser.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "HYPERBROWSER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.hyperbrowser.ai/",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Hyperbrowser runs cloud browsers, scraping and crawling against public web pages; it reads no personal or organizational account's data, and any key gets the same service.",
+  "free_tier": "Free plan: $0, 5,000 credits, 1 concurrent session, 7 days data retention",
+  "price_note": "Startup $30/month for 30,000 credits and 25 concurrent sessions; Scale $100/month for 100,000 credits. Usage: browser $0.10/hour (100 credits), proxy $10/GB, Fetch $0.001/page, Search $0.005/query.",
+  "pricing_model": "credits",
+  "pricing_url": "https://tech.hyperbrowser.ai/hyperbrowser-vs-browserbase-2026"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cloud browsers, scraping, crawling, extraction",
+ "docs_url": "https://hyperbrowser.ai/docs/quickstart",
+ "drift": [],
+ "key": "hyperbrowser",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Hyperbrowser",
+ "notes": "Base URL api.hyperbrowser.ai and x-api-key header are confirmed by third-party pages (dlthub, OpenAPI excerpt on apis.io) rather than vendor docs alone. The official MCP docs mention OAuth 2.0 over Streamable HTTP, but the MCP URL was not stated. Key is shown once at creation.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; API key generated in dashboard Settings > API Keys. OAuth 2.0 applies only to the hosted MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://hyperbrowser.ai/docs/quickstart",
+   "https://unleashx.mintlify.app/mcp/hyperbrowser",
+   "https://apis.io/apis/hyperbrowser/web-api",
+   "https://dlthub.com/context/source/hyperbrowser",
+   "https://apis.io/providers/hyperbrowser",
+   "https://www.hyperbrowser.ai/docs/mcp/authentication",
+   "https://codeontime.com/products/restful-api/standalone-spa-with-restful-hypermedia-and-oauth2",
+   "https://openconnector.dev/integrations/hyperbrowser",
+   "https://www.hyperbrowser.ai/docs/mcp/overview",
+   "https://docs.discord.com/developers/topics/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23534
+ },
+ "slug": "hyperbrowser",
+ "sources": [
+  "https://hyperbrowser.ai/docs/quickstart",
+  "https://www.hyperbrowser.ai/docs/mcp/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "hyperbrowser.ai"
+}

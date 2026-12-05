@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.mailboxvalidator.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MBV_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.mailboxvalidator.com/dashboard",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Email validation checks any address against DNS and mail servers; it reads no account's data, so any key gets the same answers.",
+  "free_tier": "Free API plan with up to 300 validations every 30 days (one API plan per account); an invite-code plan gives 600 queries.",
+  "price_note": "Paid API plans start at 3,000 queries for $0.01/query, down to $0.0009/query at 375,000 queries.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.mailboxvalidator.com/plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email address validation and verification",
+ "docs_url": "https://www.mailboxvalidator.com/api-single-validation",
+ "drift": [],
+ "key": "mailboxvalidator",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "MailboxValidator",
+ "notes": "Key is sent as the 'key' query parameter. Current endpoint is v2 (v1 appears in an older article). Errors return HTTP 400/401/500 with error.error_code. Credits are consumed per validation, so a test call costs a credit. Disposable and free email APIs are on the same host (paths not fetched).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key issued on signing up for any API plan (free plan available), retrieved from the dashboard",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.mailboxvalidator.com/resources?p=2177",
+   "https://www.mailboxvalidator.com/resources/articles/introduction-to-mailboxvalidator-api",
+   "https://www.mailboxvalidator.com/resources/articles/consuming-mailboxvalidator-api-using-php",
+   "https://www.mailboxvalidator.com/api-single-validation",
+   "https://www.mailboxvalidator.com/resources/articles/how-to-use-mailboxvalidator-laravel-email-validation-package-to-validate-email-during-registration",
+   "https://www.mailboxvalidator.com/resources/articles/how-to-use-mailboxvalidator-to-validate-email-in-pipedream",
+   "https://www.mailboxvalidator.com/resources/articles/using-postman-to-call-mailboxvalidator-email-validation-api",
+   "https://www.mailboxvalidator.com/web-service",
+   "https://mindcloud.co/docs/universal/rest/mailboxvalidator/latest",
+   "https://learn.microsoft.com/en-us/connectors/mailboxvalidatorip",
+   "https://shuffler.io/apps/X/integrations/MailboxValidator_Email_Validation",
+   "https://github.com/cc46808/Simple-Mailbox-Validator-API",
+   "https://doc.ibexa.co/projects/connect/en/latest/apps/mailboxvalidator"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20028
+ },
+ "slug": "mailboxvalidator",
+ "sources": [
+  "https://www.mailboxvalidator.com/api-single-validation",
+  "https://www.mailboxvalidator.com/resources/articles/introduction-to-mailboxvalidator-api",
+  "https://www.mailboxvalidator.com/resources/articles/consuming-mailboxvalidator-api-using-php",
+  "https://www.mailboxvalidator.com/resources/articles/how-to-use-mailboxvalidator-laravel-email-validation-package-to-validate-email-during-registration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mailboxvalidator.com/v2/validation/single?email=test@test.com"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mailboxvalidator.com"
+}

@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api.crmworkspace.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WEALTHBOX_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.crmworkspace.com/settings/access_tokens",
+  "key_prefix": null,
+  "param_name": "ACCESS_TOKEN",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API gives read/write access to a firm's CRM account data (contacts, households, tasks, opportunities, notes). OAuth authorization is scoped to individual users, but the data belongs to the advisory firm's workspace.",
+  "free_tier": null,
+  "price_note": "No API charge is stated. The API comes with a Wealthbox CRM account, which costs $59 per user/month (Basic), $75 (Pro) or $99 (Premier), with a 14-day free trial. The feature table lists 'API Development Support' only on some plans.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.wealthbox.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, households, tasks, opportunities, notes",
+ "docs_url": "https://dev.wealthbox.com",
+ "drift": [],
+ "key": "wealthbox",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Wealthbox",
+ "notes": "OAuth requires emailing support to get credentials, so the self-serve personal access token is the default. A third-party guide (not vendor-owned, not cited as a source) says personal tokens will be deprecated on 2026-10-21, so verify with Wealthbox. No native webhooks. OAuth scopes are login and data. API calls with an OAuth token use Authorization: Bearer. Authorization is per user. No userinfo endpoint was shown in the pages.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.crmworkspace.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "login",
+   "data"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token lives 2 hours; refresh token lives 90 days; refresh via grant_type=refresh_token at the token endpoint.",
+  "required_scopes": [
+   "login"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.crmworkspace.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "about 1 request/second averaged over 5 minutes; 429 above that",
+ "registration": "review",
+ "registration_note": "OAuth client ID/secret issued only after emailing support@wealthbox.com with app details; personal access tokens are self-serve in settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.campaigncreators.com/integration-products/wealthbox-hubspot-integration?hs_amp=true",
+   "https://fluidlabs.com/resources/wealthbox-api-integration-guide-auth-webhooks-ai",
+   "https://www.wealthbox.com/api",
+   "https://dev.wealthbox.com",
+   "https://www.trycaddi.com/integrations/wealthbox/api",
+   "https://apis.apievangelist.com/store/wealthbox-notes-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15717
+ },
+ "slug": "wealthbox",
+ "sources": [
+  "https://dev.wealthbox.com",
+  "https://www.wealthbox.com/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.crmworkspace.com/v1/contacts"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "wealthbox.com"
+}

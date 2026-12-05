@@ -1,0 +1,111 @@
+{
+ "api_hosts": [
+  ".odoo.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ODOO_API_KEY",
+   "ODOO_URL",
+   "ODOO_DATABASE"
+  ],
+  "extra_fields": [
+   {
+    "key": "ODOO_URL",
+    "label": "Instance URL",
+    "sensitive": false
+   },
+   {
+    "key": "ODOO_DATABASE",
+    "label": "Database name (X-Odoo-Database)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Odoo instance: Preferences/My Profile > Account Security > New API Key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Access to data via the external API is only available on Custom Odoo pricing plans. Access to the external API is not available on One App Free or Standard plans.",
+  "api_access_url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Custom - Includes all in-house Odoo apps plus customizations, multiple companies, and external API - $37.40 per user per month",
+  "billed_party_url": "https://www.odoo.com/page/odoo-vs-salesforce-crm",
+  "changed": [
+   "price_note: R$ 69.10/user/month (R$ 86.40 monthly, struck-through R$ 108.00) -> $37.40/user/month because the supplied pages only state the $37.40 Custom figure and none of them contain the R$ prices; the regional figures can't be verified from these pages"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "One App Free plan: 'Includes 1 Odoo application for free, forever' for unlimited users, but the docs say it does not include external API access.",
+  "price_note": "External API is included only on the Custom plan, which the Odoo comparison page lists at $37.40 per user per month (price varies by region and billing term; the Standard and One App Free plans do not include it).",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.odoo.com/page/odoo-vs-salesforce-crm",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The external API reads and writes a company's Odoo database (partners, sales, inventory records), which is the organization's data.",
+   "free_tier": "One App Free plan: one app, unlimited users, Odoo Online (but it does not include External API access)",
+   "price_note": "External API is included only on the Custom plan, listed at R$ 69.10/user/month on yearly billing (R$ 86.40 monthly, struck-through R$ 108.00). The Standard and One App Free plans do not include it.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.odoo.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "erp records, partners, sales, inventory",
+ "docs_url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+ "drift": [],
+ "key": "odoo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Odoo",
+ "notes": "Per-instance host (e.g. mycompany.odoo.com or self-hosted domain). Odoo 19+/20 JSON-2 API: POST /json/2/<model>/<method> with Authorization: bearer <API key>, optional X-Odoo-Database header. Keys max 3 months lifetime in 20.0 docs. Older versions use XML-RPC /xmlrpc/2 with login plus API key as password (basic-like, uid needed). No OAuth found in the provided pages, so the OAuth framing is not supported.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth authorization-code flow documented for the external API; users generate API keys in their Odoo profile (Account Security > New API Key). External API only on Custom plans.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.cudio.com/odoo-api-integration-how-to-seamlessly-connect-your-business-applications",
+   "https://www.odoo.com/documentation/18.0/developer/reference/external_api.html",
+   "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+   "https://www.odoo.com/documentation/15.0/ro/developer/reference/external_api.html",
+   "https://www.cybrosys.com/blog/how-to-connect-with-odoo-18-using-an-api-key",
+   "https://apps.odoo.com/apps/modules/18.0/ekika_oauth2_provider",
+   "https://ariashaw.com/downloads/oauth-validator",
+   "https://www.odoo.com/documentation/20.0/applications/general/users/azure.html",
+   "https://github.com/zestsoftware/oauth2-client-odoo"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19214
+ },
+ "slug": "odoo",
+ "sources": [
+  "https://www.odoo.com/documentation/18.0/developer/reference/external_api.html",
+  "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+  "https://www.odoo.com/documentation/15.0/ro/developer/reference/external_api.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "odoo.com"
+}

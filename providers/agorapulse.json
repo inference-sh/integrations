@@ -1,0 +1,98 @@
+{
+ "api_hosts": [
+  "api.agorapulse.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AGORAPULSE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Agorapulse app > avatar > Personal settings > API Keys > Create new API keys",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Open API is available to users on a Custom subscription plan. If you would like to change your plan to access this feature, feel free to reach out to us here.",
+  "api_access_url": "https://support.agorapulse.com/en/articles/12417183-how-to-connect-to-agorapulse-s-open-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Unlock full reporting capabilities: import historical data, integrate via API, and analyze sentiment",
+  "billed_party_url": "https://www.agorapulse.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Standard $79 per user/month billed annually ($99 monthly); Professional $119/$149; Advanced $149/$199; Custom is tailored pricing and is the only plan listing API integration. 30-day free trial, no free plan.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.agorapulse.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a brand's or team's connected social profiles, inbox, calendar and media inside a shared Agorapulse organization workspace.",
+   "free_tier": "No free plan on the pricing page; a 30-day free trial with no credit card (two 15-day trials, Advanced plan features). The pricing FAQ mentions a free plan, but the pricing page and the blog say there is none.",
+   "price_note": "Standard $79 per user/month billed annually ($99 monthly); Professional $119/$149; Advanced $149/$199; Custom is tailored pricing. The pricing page lists API integration under the Custom plan.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.agorapulse.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "social inbox, analytics, calendar notes, media",
+ "docs_url": "https://support.agorapulse.com/en/articles/12417183-how-to-connect-to-agorapulse-s-open-api",
+ "drift": [],
+ "key": "agorapulse",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.agorapulse.com/mcp"
+ },
+ "name": "Agorapulse",
+ "notes": "Open API requires Custom subscription plan. Key is per user and permissions follow that user's access. Support article says read-only, though the third-party spec lists reply/draft/media endpoints. Base URL api.agorapulse.com taken from third-party spec listing; docs at api.agorapulse.com/docs. A third-party guide claims client-credentials OAuth at app.agorapulse.com/api/oauth/token, not confirmed by vendor pages, so ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "500 requests per 30 minutes",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the Open API; users create a personal API key in Personal settings > API Keys (Custom plan required). OAuth is only offered via the MCP connector.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.agorapulse.com/en/articles/12417183-how-to-connect-to-agorapulse-s-open-api",
+   "https://apis.apievangelist.com/store/agorapulse-organizations-api",
+   "https://www.rapidevelopers.com/bubble-integrations/agorapulse",
+   "https://apis.apievangelist.com/store/agorapulse-conversations-api",
+   "https://support.agorapulse.com/en/articles/18514813-how-to-connect-agorapulse-to-claude-chatgpt-and-copilot",
+   "https://www.rapidevelopers.com/retool-integrations/agorapulse",
+   "https://www.agorapulse.com/blog/social-media-management/social-media-api",
+   "https://www.agorapulse.com/google-api-disclosure",
+   "https://support.agorapulse.com/en/articles/8985782-how-to-manage-tokens-in-agorapulse"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19587
+ },
+ "slug": "agorapulse",
+ "sources": [
+  "https://support.agorapulse.com/en/articles/12417183-how-to-connect-to-agorapulse-s-open-api",
+  "https://support.agorapulse.com/en/articles/18514813-how-to-connect-agorapulse-to-claude-chatgpt-and-copilot"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "agorapulse.com"
+}

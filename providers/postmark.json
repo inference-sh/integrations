@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.postmarkapp.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "POSTMARK_SERVER_TOKEN",
+   "POSTMARK_ACCOUNT_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "POSTMARK_ACCOUNT_TOKEN",
+    "label": "Account API token (X-Postmark-Account-Token, for servers, sender signatures, domains; optional)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://account.postmarkapp.com/api_tokens",
+  "key_prefix": null,
+  "param_name": "X-Postmark-Server-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "Postmark sends and tracks email for the account owner's own servers, domains and message streams. This is the customer's company email infrastructure, not one person's mailbox and not public data.",
+  "free_tier": "Free Developer plan: 100 emails/month, no overages allowed, never expires",
+  "price_note": "Basic from $15/month for 10,000 emails; Pro $16.50 and Platform $18 at 10K; overage $1.80/1,000 on Basic at lower volumes",
+  "pricing_model": "tiered_placeholder",
+  "pricing_url": "https://postmarkapp.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send and track transactional email",
+ "docs_url": "https://postmarkapp.com/developer/api/overview",
+ "drift": [],
+ "key": "postmark",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Postmark",
+ "notes": "Two token types: Server token (X-Postmark-Server-Token, found under the server's API Tokens tab) for sending, templates, messages, stats; Account token (X-Postmark-Account-Token, account owner/admins) for servers, sender signatures, domains. Wrong token type returns 401 (error code 10). No OAuth flow documented. test_endpoint left null because no verified safe GET endpoint was on the fetched vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "not published numerically; 429 returned when exceeded",
+ "registration": "none",
+ "registration_note": "no OAuth documented on vendor pages; static server and account tokens from the Postmark account",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://shekhar14.medium.com/a-postmark-backdoor-thats-downloading-emails-ecc86838067d",
+   "https://developers.osano.com/integrations/data-discovery-integrations/postmark",
+   "https://postmarkapp.com/developer/user-guide/managing-your-account",
+   "https://www.youtube.com/watch?v=YA2v-PH31_0",
+   "https://apis.io/providers/postmark",
+   "https://www.stitchflow.com/user-management/postmark/api",
+   "https://saastr.ai/apireport/postmark",
+   "https://postmarkapp.com/developer/api/overview",
+   "https://deanhume.com/postmark-email-delivery-for-web-apps"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20425
+ },
+ "slug": "postmark",
+ "sources": [
+  "https://postmarkapp.com/developer/api/overview",
+  "https://postmarkapp.com/developer/user-guide/managing-your-account"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "postmarkapp.com"
+}

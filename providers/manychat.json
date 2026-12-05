@@ -1,0 +1,98 @@
+{
+ "api_hosts": [
+  "api.manychat.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MANYCHAT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.manychat.com (Settings > API > Generate your API Key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Access the Manychat API to build custom integrations and workflows",
+  "api_access_url": "https://help.manychat.com/en/articles/17742197-pro-plan",
+  "billed_party": "connected_account",
+  "billed_party_quote": "You can create and manage multiple Manychat accounts, and each one is billed separately. Pricing is applied per account, not per user.",
+  "billed_party_url": "https://help.manychat.com/en/articles/17742215-manychat-subscription-how-to-choose-the-right-one-for-you",
+  "changed": [
+   "price_note: Essential $17/month and $0.10 overage on Essential -> replaced with figures the pages state, because the pages show Pro overage as $0.05 per additional contact monthly ($0.038 annual), and Essential's monthly price and overage are not stated; only the $14 annual figure is."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free \u2013 Best for getting started. Includes up to 25 Active Contacts and basic automations.",
+  "price_note": "Pro is $39/month monthly ($29/month annual) with 2,500 Active Contacts; Advanced $199/month ($139 annual). Pro overage is $0.05 per extra contact monthly ($0.038 annual). Essential's price is not on these pages except $14/month annual.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://help.manychat.com/en/articles/17742197-pro-plan",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API acts on a business's own ManyChat account: its subscribers, tags, flows and messaging, reached with an account-level API key.",
+   "free_tier": "Free plan is $0 and includes up to 25 Active Contacts per month, 1 user, 2 channels and 4 live automations. The billing FAQ lists the Manychat API among the features unlocked on upgrade to Pro (pre-March 2026 plans).",
+   "price_note": "Essential starts at $17/month billed monthly ($14 annual); Pro is $39/month ($29 annual) with 2,500 Active Contacts; overage is $0.10 per extra Active Contact on Essential monthly.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://manychat.com/blog/manychat-pricing-explained"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscribers, tags, flows, chat messaging",
+ "docs_url": "https://help.manychat.com/en/articles/17742089-how-to-generate-a-token-for-the-manychat-api-and-where-to-get-parameters",
+ "drift": [],
+ "key": "manychat",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ManyChat",
+ "notes": "Key is page-scoped, format pageId:hash, sent as Authorization: Bearer <pageId:hash>. Separate Profile API key exists under profile settings. Dev-program App Keys exist for app developers (scoped, 401 on out-of-scope). Refreshing or deleting the key disables API calls.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per endpoint: 10-100 RPS (getInfo/getTags 100 RPS, sending 25 RPS, most writes 10 RPS)",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key generated per page in ManyChat Settings > API (available on certain paid plans).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/manychat/manychat-authentication",
+   "https://docs.appmixer.com/connector-configuration/manychat",
+   "https://help.manychat.com/en/articles/17742089-how-to-generate-a-token-for-the-manychat-api-and-where-to-get-parameters",
+   "https://webflow.com/integrations/manychat",
+   "https://mindcloud.co/docs/universal/rest/manychat/latest",
+   "https://apis.io/providers/manychat",
+   "https://help.manychat.com/en/articles/17742152-dev-program-obtaining-api-access-through-apps",
+   "https://github.com/api-evangelist/manychat/blob/main/apis.yml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20053
+ },
+ "slug": "manychat",
+ "sources": [
+  "https://help.manychat.com/en/articles/17742089-how-to-generate-a-token-for-the-manychat-api-and-where-to-get-parameters",
+  "https://help.manychat.com/en/articles/17742152-dev-program-obtaining-api-access-through-apps"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.manychat.com/fb/page/getInfo"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "manychat.com"
+}

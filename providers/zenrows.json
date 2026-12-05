@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.zenrows.com",
+  "async.api.zenrows.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ZENROWS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.zenrows.com (Settings > API keys)",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "ZenRows fetches publicly reachable web pages for whoever holds the API key; no user account's data is read.",
+  "free_tier": "Free plan: 5,000 credits/month, no card, everything unlocked except standalone Residential Proxies, 5 concurrent requests; monthly refresh, no rollover.",
+  "price_note": "Build is $16/mo for 45K credits (the API reference page says $19/mo; the pricing page says $16). A standard request costs 1 credit, JS rendering 5, premium proxies 10, both 25. Failed requests are not charged.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.zenrows.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping, page extraction, crawling",
+ "docs_url": "https://docs.zenrows.com/authentication",
+ "drift": [],
+ "key": "zenrows",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.zenrows.com/mcp"
+ },
+ "name": "ZenRows",
+ "notes": "Fetch and Extract take the key in the apikey query parameter; Batch uses the X-API-Key header (base URL https://async.api.zenrows.com/v1). The remote MCP server accepts OAuth 2.1 with PKCE, where the issued access token is the account's API key, or the API key as a Bearer token. The OpenAPI spec is at https://www.zenrows.com/openapi.json. Agents can self-signup via POST https://app.zenrows.com/api/agent/signup. The Fetch base path /v1/ on api.zenrows.com comes from a third-party blog, not vendor docs, so there is no test endpoint.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; keys are created in the dashboard (Settings > API keys, up to 10 per account). OAuth 2.1 with DCR exists only for the MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.zenrows.com/authentication",
+   "https://public-api.org/api/394/zenrows",
+   "https://docs.zenrows.com/mcp/overview",
+   "https://www.scalekit.com/blog/zenrows-mcp-vs-api",
+   "https://docs.zenrows.com/batch/setup",
+   "https://docs.zenrows.com/integrations/claude"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16144
+ },
+ "slug": "zenrows",
+ "sources": [
+  "https://docs.zenrows.com/authentication",
+  "https://docs.zenrows.com/mcp/overview",
+  "https://docs.zenrows.com/batch/setup",
+  "https://docs.zenrows.com/integrations/claude"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "zenrows.com"
+}

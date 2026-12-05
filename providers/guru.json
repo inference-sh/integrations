@@ -1,0 +1,144 @@
+{
+ "api_hosts": [
+  "api.getguru.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GURU_USER",
+   "GURU_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "GURU_USER",
+    "label": "Username (user email, or collection ID for collection tokens)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://developer.getguru.com/docs/getting-started",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "strengthening our API offering, which is now available to all accounts on our Builder, Expert, and Enterprise paid plans.",
+  "api_access_url": "https://www.getguru.com/blog/collaborative-knowledge-for-remote-teams",
+  "billed_party": "connected_account",
+  "billed_party_quote": "One pool, shared across the organization. Credits are not assigned to individual users. A heavy user can draw on capacity that lighter users leave unused",
+  "billed_party_url": "https://help.getguru.com/docs/about-guru-credits",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Manual work stays free: \"Everything a person does by hand in Guru is included with their seat. Credits only apply when AI does the work.\" No free API usage is stated.",
+  "price_note": "API call = 1 credit; card views or content retrievals through API or MCP = 1 per 100. No dollar price is given; the pricing page says pricing is tailored and scoped in a first conversation.",
+  "pricing_model": "credits",
+  "pricing_url": "https://help.getguru.com/docs/about-guru-credits",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The Guru API reads and writes a company's shared knowledge base (cards, collections, folders, sources). Users sign in, but the content is the organization's shared Content.",
+   "free_tier": "The developer page says 'Sign up for a free developer account'. The Starter plan is described as 'forever free' for the first 10 users. Neither page states that API calls are free.",
+   "price_note": "Each API call uses 1 credit from the organization's shared credit pool. Card views or content retrievals through API or MCP use 1 credit per 100. The pages give no dollar price, and the pricing page says pricing is custom.",
+   "pricing_model": "credits",
+   "pricing_url": "https://help.getguru.com/docs/about-guru-credits"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "knowledge cards, collections, folders, tags",
+ "docs_url": "https://developer.getguru.com/reference/authentication",
+ "drift": [
+  "metadata token_endpoint https://mcp.api.getguru.com/oauth/mcp/token != https://api.getguru.com/oauth/token"
+ ],
+ "key": "guru",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.api.getguru.com/mcp"
+ },
+ "name": "Guru",
+ "notes": "Basic Auth with a username plus token (two values per call, but the token is long-lived). User token is read/write; collection token is read-only. OAuth2 scope separator in the GPT example is a comma. The MCP url was only a pointer and was not fetched, so its auth type is unconfirmed. Other pages in the batch (Resource Guru, mySites.guru, Tire Guru, eSchoolData) are different vendors.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.getguru.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "read:cards",
+   "read:announcements"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": null,
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": "https://api.getguru.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create drafts in Guru",
+    "key": "guru.drafts",
+    "name": "Drafts",
+    "scopes": [
+     "write:drafts"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth2 clients are created via the Guru API (Create an OAuth2 Client endpoint); the docs do not state whether approval is needed.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://resourceguruapp.com/docs/api",
+   "https://mysites.guru/blog/mysites-guru-api",
+   "https://api.prod.tireguru.net/docs/introduction",
+   "https://developer.getguru.com/reference/authentication",
+   "https://developer.getguru.com/docs/getting-started",
+   "https://developer.getguru.com/docs/oauth2-example-custom-gpt",
+   "https://tray.ai/connectors/resource-guru-integrations",
+   "https://guru-csiu.eschooldata.com/api",
+   "https://mcp.api.getguru.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17716
+ },
+ "slug": "guru",
+ "sources": [
+  "https://developer.getguru.com/reference/authentication",
+  "https://developer.getguru.com/docs/getting-started",
+  "https://developer.getguru.com/docs/oauth2-example-custom-gpt"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.getguru.com/api/v1/teams"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "getguru.com"
+}

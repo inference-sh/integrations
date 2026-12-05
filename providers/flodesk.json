@@ -1,0 +1,121 @@
+{
+ "api_hosts": [
+  "api.flodesk.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FLODESK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.flodesk.com/account/integration/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API keys are available to paid Flodesk members only. They're not available on trial or free plan accounts.",
+  "api_access_url": "https://help.flodesk.com/en/articles/4477889",
+  "billed_party": "connected_account",
+  "billed_party_quote": "All integrations and API access are included on every paid plan at no extra cost.",
+  "billed_party_url": "https://flodesk.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Free plan: unlimited forms, landing pages, and link-in-bio pages with no subscriber limit. Email sending requires a paid plan or free trial, and API keys are not available on the free plan or trial.",
+  "price_note": "Unlimited Email $38/month billed annually ($46 monthly); Unlimited Everything $79/month billed annually ($99 monthly). Both include unlimited subscribers and emails. API access adds no extra cost.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://help.flodesk.com/en/articles/14551297",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a Flodesk member's own account data (subscribers, segments, workflows), which is a business's marketing workspace. Keys are per account, and OAuth partner integrations act on the customer's own Flodesk account.",
+   "free_tier": "Free plan: \"unlimited forms, landing pages, and link-in-bio pages with no subscriber limit\"; email sending requires a paid plan or the 14-day free trial.",
+   "price_note": "Email plan $38/month billed annually ($46 monthly); Everything plan $79/month billed annually ($99 monthly). Both include unlimited subscribers and emails.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://flodesk.com/ai-information"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email subscribers, segments, workflows",
+ "docs_url": "https://developers.flodesk.com",
+ "drift": [],
+ "key": "flodesk",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Flodesk",
+ "notes": "API key sent as the Basic auth username with an empty password. A User-Agent header is requested. The only OAuth scope is 'all' (full access, so there are no read-only scopes). The userinfo endpoint exists, but its URL was not shown on the fetched page, so userinfo_url is null. API keys require a paid plan.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://api.flodesk.com/oauth2/authorize",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "all"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.full_name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Rotating single-use refresh token (prefix fd_rt_); access token expires_in 86400s; auth code expires in 30 minutes.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.flodesk.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "100 requests/min default; 20/min for POST /v1/subscribers/batch",
+ "registration": "partner",
+ "registration_note": "OAuth is for partner integrations only; apply via Flodesk's partner integration request form, access must be approved by Flodesk.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.flodesk.com",
+   "https://help.flodesk.com/en/articles/4477761",
+   "https://webflow.com/integrations/flodesk",
+   "https://help.flodesk.com/en/articles/4477889",
+   "https://rekomi.com/docs/brands/crm/flodesk",
+   "https://www.instagram.com/p/DUqe5tVkQsz",
+   "https://truto.one/blog/connect-flodesk-to-chatgpt-manage-subscribers-and-segments",
+   "https://portable.io/connectors/flodesk/redshift"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16266
+ },
+ "slug": "flodesk",
+ "sources": [
+  "https://developers.flodesk.com",
+  "https://help.flodesk.com/en/articles/4477761",
+  "https://help.flodesk.com/en/articles/4477889"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.flodesk.com/v1/subscribers?per_page=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "flodesk.com"
+}

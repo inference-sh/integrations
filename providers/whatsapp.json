@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "graph.facebook.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WHATSAPP_ACCESS_TOKEN",
+   "WHATSAPP_PHONE_NUMBER_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "WHATSAPP_PHONE_NUMBER_ID",
+    "label": "Phone number ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://business.facebook.com/settings",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on a business's WhatsApp account, phone numbers, templates and Messaging account, all held under a business portfolio.",
+  "free_tier": "Each business phone number has one free tier of 1,000 delivered service messages per month. Messages in a free entry point window are also not charged.",
+  "price_note": "Charged per delivered message, with rates varying by market and category. Meta Business Agent messages cost $2.00 USD per 1M tokens, roughly 4-5 cents per message.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send whatsapp messages, manage templates",
+ "docs_url": "https://developers.facebook.com/blog/post/2022/12/05/auth-tokens",
+ "drift": [],
+ "key": "whatsapp",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "WhatsApp Business Platform",
+ "notes": "Cloud API hosted by Meta. A temporary token expires in under 24 hours; use a system user token (whatsapp_business_messaging permission) for permanent access. Messages are sent via POST https://graph.facebook.com/v13.0/<PHONE_NUMBER_ID>/messages with a Bearer header. Meta's family slug is not in our list, so the slug is whatsapp. The other pages fetched are third-party (otpless, uipath, nexla etc.) and were not used as sources.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create a Business app at developers.facebook.com and add the WhatsApp product; a system user in Business Settings generates a permanent token. Meta OAuth endpoints are not stated on the fetched vendor page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.interakt.shop/whatsapp-business-api/documentation/complete-guide",
+   "https://otpless.com/docs/api-reference/endpoint/sign-in/whatsapp/whatsapp-oauth",
+   "https://docs.uipath.com/integration-service/automation-cloud/latest/user-guide/uipath-meta-whatsapp-authentication",
+   "https://apis.io/apis/insider/insider-otp-for-whatsapp-api",
+   "https://www.walytic.com/api-reference",
+   "https://docs.nexla.com/user-guides/connectors/whatsapp_business_api",
+   "https://gambot.co.il/whatsapp-api-for-developers",
+   "https://www.infiq.in/glossary/oauth",
+   "https://academy.insiderone.com/docs/create-a-whatsapp-template-with-oauth-2-0",
+   "https://developers.facebook.com/blog/post/2022/12/05/auth-tokens",
+   "https://api.apis.guru/v2/specs/whatsapp.local/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 28340
+ },
+ "slug": "whatsapp",
+ "sources": [
+  "https://developers.facebook.com/blog/post/2022/12/05/auth-tokens"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "whatsapp.com"
+}

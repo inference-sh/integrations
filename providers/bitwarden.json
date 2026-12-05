@@ -1,0 +1,121 @@
+{
+ "api_hosts": [
+  "api.bitwarden.com",
+  "api.bitwarden.eu"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Access to the Bitwarden Public API is available for all Enterprise and Teams organizations.",
+  "api_access_url": "https://bitwarden.com/help/public-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Teams organizations include all premium features for all enrolled users, unlimited secure data sharing within the Teams organization, and a suite of operational tools such as event logging and an API for organization management.",
+  "billed_party_url": "https://bitwarden.com/help/password-manager-plans",
+  "changed": [
+   "price_note: Teams $4 per user per month billed annually; Enterprise $6 per user per month billed annually -> Enterprise $6 per user per month only, because the pages state only the Enterprise $6 price and give no Teams price or annual billing detail"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Enterprise plan is $6 per user per month (per Bitwarden's comparison page); the Teams price is not stated in the fetched pages.",
+  "pricing_model": "seat",
+  "pricing_url": "https://bitwarden.com/help/password-manager-plans",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The Public API (client_credentials with organization API key) manages an organization's members, collections, groups and event logs, not an individual's vault.",
+   "free_tier": "Free Organizations are limited to 2 users and 2 collections; the pages do not say whether the organization API is available on that tier. Event logs are listed as a Teams feature.",
+   "price_note": "Teams $4 per user per month billed annually; Enterprise $6 per user per month billed annually.",
+   "pricing_model": "seat",
+   "pricing_url": "https://bitwarden.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "organization members, collections, groups, event logs",
+ "docs_url": "https://bitwarden.com/help/public-api",
+ "drift": [],
+ "key": "bitwarden",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Bitwarden",
+ "notes": "Token endpoints: https://identity.bitwarden.com/connect/token or https://identity.bitwarden.eu/connect/token (EU). Public API base is api.bitwarden.com/public. Self-hosted: https://your.domain.com/api and /identity/connect/token. Org client_id has format organization.<id>; grant_type=client_credentials, scope=api.organization, form-encoded body with client_id and client_secret. Personal API keys (user.<id>, scope api) exist but are for the CLI/private API. Public API does not manage individual vault items. Secrets Manager uses separate machine account access tokens (bws CLI), not covered here.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "api.organization"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Region host (bitwarden.com or bitwarden.eu)",
+   "placeholder": "bitwarden.com",
+   "var": "region",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "No refresh token documented; access token expires_in 3600 seconds, request a new one with client credentials.",
+  "required_scopes": [
+   "api.organization"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://identity.bitwarden.com/connect/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "429 returned when too many requests; limits not documented",
+ "registration": "none",
+ "registration_note": "Organization owner copies client_id and client_secret from Admin Console > Settings > Organization info > API key; Teams or Enterprise plan required.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://bitwarden.com/help/public-api",
+   "https://contributing.bitwarden.com/architecture/deep-dives/authentication",
+   "https://community.bitwarden.com/t/unable-to-get-bitwarden-api-token/41755",
+   "https://bitwarden.com/help/secrets-manager-quick-start",
+   "https://bitwarden.com/help/access-tokens",
+   "https://bitwarden.com/help/personal-api-key",
+   "https://contributing.bitwarden.com/getting-started/server/public-api",
+   "https://bitwarden.com/resources/api-key-security-best-practices",
+   "https://bitwarden.com/help/configure-sso-oidc",
+   "https://www.youtube.com/watch?v=0Nh5tYGDYyA",
+   "https://apis.io/providers/bitwarden",
+   "https://www.youtube.com/watch?v=jrEFRPYd-gg"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20863
+ },
+ "slug": "bitwarden",
+ "sources": [
+  "https://bitwarden.com/help/public-api",
+  "https://bitwarden.com/help/personal-api-key",
+  "https://contributing.bitwarden.com/architecture/deep-dives/authentication",
+  "https://contributing.bitwarden.com/getting-started/server/public-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "bitwarden.com"
+}

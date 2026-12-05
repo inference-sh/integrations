@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.cloudlayer.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLOUDLAYER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://beta-app.cloudlayer.io",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API renders PDFs and images from HTML, URLs or templates the caller supplies; it reads no third-party account's data and any key gets the same service.",
+  "free_tier": "Every plan includes a free 30-day trial with full access, no credit card required. There is no ongoing free tier.",
+  "price_note": "Starter $49/mo for 5,000 documents; Growth $199/mo; Business $249/mo (up to 100,000 documents); per-document overage billed beyond the plan.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://cloudlayer.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate pdfs and images from html",
+ "docs_url": "https://cloudlayer.io/docs/api-overview",
+ "drift": [
+  "source gone https://cloudlayer.io/llms-full.html"
+ ],
+ "key": "cloudlayer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "cloudlayer.io",
+ "notes": "v1 returns raw binary, v2 returns JSON job metadata (async by default). The homepage mentions an MCP server, but no URL appears on the fetched pages, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "60 requests per 60 seconds on all plans, plus a plan usage quota; 429 on excess",
+ "registration": "none",
+ "registration_note": "no OAuth; API key created in the cloudlayer.io dashboard",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://cloudlayer.io/llms-full.html",
+   "https://cloudlayer.io/docs/api-overview",
+   "https://cloudlayer.io/docs/sdks",
+   "https://github.com/cloudlayerio/cloudlayerio-dotnet",
+   "https://cloudlayer.io",
+   "https://www.scalekit.com/connectors/cloudlayer",
+   "https://cloudlayer.io/docs",
+   "https://getknit.dev/ipaas-connectors/cloudlayer-io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22426
+ },
+ "slug": "cloudlayer",
+ "sources": [
+  "https://cloudlayer.io/docs/api-overview",
+  "https://cloudlayer.io/llms-full.html",
+  "https://cloudlayer.io/docs/sdks",
+  "https://cloudlayer.io"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.cloudlayer.io/v2/account"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "cloudlayer.io"
+}

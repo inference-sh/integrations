@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api.uplead.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "UPLEAD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.uplead.com/#authentication",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Plus: A step up with technographic and enrichment API at $149/month billed annually ($1,788 per year, 4,800 credits). Professional: custom pricing on annual billing, with buyer intent data, competitor intelligence, full API access",
+  "api_access_url": "https://www.uplead.com/seamless-ai-pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "UpLead charges a flat monthly rate for a set number of credits, detailed on the UpLead pricing page.",
+  "billed_party_url": "https://www.uplead.com/uplead-vs-clay",
+  "changed": [
+   "billed_party: connected_account -> connected_account (kept) because the API rides the customer's own UpLead subscription and credit pool; no evidence the key owner pays separately for calls. The quote supports a customer-held plan, though it does not explicitly say who pays for API calls, so confidence is moderate.",
+   "data_scope: public -> public (kept) because UpLead's B2B contact database returns the same answers to any account's key; it does not read the customer's own org data."
+  ],
+  "confidence": "medium",
+  "data_scope": "public",
+  "free_tier": "7-day free trial with 5 credits (a trial, not an ongoing free plan)",
+  "price_note": "Essentials $99/mo ($74/mo annual) for 170 credits/mo; Plus $199/mo ($149/mo annual) for 400 credits/mo and enrichment API; extra credits $0.60 (Essentials) / $0.50 (Plus). Full API access on custom-priced Professional (annual only).",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.uplead.com/uplead-vs-clay",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "public",
+   "data_scope_why": "UpLead's API returns B2B company and contact records from its own database; any key gets the same answers and no customer account's data is read.",
+   "free_tier": "7-day free trial with 5 credits; no permanent free plan",
+   "price_note": "Essentials $99/mo ($74/mo billed annually) for 170 credits/mo; Plus $199/mo ($149/mo annual) includes enrichment API; extra credits $0.60 (Essentials) or $0.50 (Plus). Full API access is on the custom-priced Professional plan.",
+   "pricing_model": "credits",
+   "pricing_url": "https://www.uplead.com/uplead-vs-leadiq"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "b2b company and contact enrichment",
+ "docs_url": "https://docs.uplead.com",
+ "drift": [],
+ "key": "uplead",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "UpLead",
+ "notes": "Authorization header carries the raw API key with no Bearer prefix. Credits are deducted per returned record. The logo API is on logo.uplead.com, which is free and needs no key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "500 requests per minute",
+ "registration": "none",
+ "registration_note": "No OAuth; API key found in account settings (free key requested via form).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.uplead.com",
+   "https://www.uplead.com/apollo-io-api",
+   "https://www.uplead.com/data-api",
+   "https://www.uplead.com",
+   "https://github.com/api-evangelist/uplead",
+   "https://frontal.so/gtm-apis/compare/uplead-vs-zoominfo",
+   "https://support.uplead.com/en/articles/12763997-how-to-integrate-uplead-with-zoho-crm",
+   "https://support.uplead.com/en/articles/12898849-how-to-integrate-uplead-with-salesforce",
+   "https://developer.productboard.com/reference/oauth-server-to-server"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20139
+ },
+ "slug": "uplead",
+ "sources": [
+  "https://docs.uplead.com",
+  "https://www.uplead.com/data-api",
+  "https://www.uplead.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.uplead.com/v2/credits"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "uplead.com"
+}

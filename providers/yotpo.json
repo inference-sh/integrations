@@ -1,0 +1,58 @@
+{
+ "api_hosts": [
+  "api.yotpo.com",
+  "developers.yotpo.com",
+  "loyalty.yotpo.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange",
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "reviews, loyalty, customers, orders, products",
+ "docs_url": "https://docs.yotpo.com/reference/authentication",
+ "key": "yotpo",
+ "leave_out_reason": "Merchant API uses key_exchange: store ID plus API secret are traded via POST /oauth/token for a token sent in X-Yotpo-Token. The Loyalty API needs two credentials per call (x-guid and x-api-key). The OAuth install flow is for registered app partners only, and Yotpo issues the client ID after approval.",
+ "mcp": null,
+ "name": "Yotpo",
+ "notes": "Merchant token: POST https://api.yotpo.com/oauth/token with the store ID (app_key) and API secret. The token goes in the X-Yotpo-Token header; Authorization: Bearer is not supported on most endpoints. The app-partner token is per store, does not expire, and is used on developers.yotpo.com. The Loyalty V2 API on loyalty.yotpo.com uses x-guid and x-api-key headers. The authorize and token endpoint URLs for the partner OAuth flow are not stated in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Partner apps are registered with Yotpo, which issues the kong_client_id (application ID) and client secret after approval. Merchants authorize the install in the Yotpo admin.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/yotpo-authentication-api",
+   "https://docs.yotpo.com/docs/authenticating",
+   "https://www.stitchflow.com/user-management/yotpo/api",
+   "https://dlthub.com/context/source/yotpo-reviews",
+   "https://docs.yotpo.com/reference/authentication",
+   "https://core-api.yotpo.com/docs/what-you-can-build",
+   "https://develop.yotpo.com/docs/what-you-can-build",
+   "https://loyaltyapi.yotpo.com/v3.0/llms.txt"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22955
+ },
+ "slug": "yotpo",
+ "sources": [
+  "https://docs.yotpo.com/docs/authenticating",
+  "https://docs.yotpo.com/reference/authentication",
+  "https://core-api.yotpo.com/docs/what-you-can-build",
+  "https://develop.yotpo.com/docs/what-you-can-build"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "yotpo.com"
+}

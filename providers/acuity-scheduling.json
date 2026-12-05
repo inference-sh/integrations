@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "acuityscheduling.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ACUITY_USER_ID",
+   "ACUITY_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "ACUITY_USER_ID",
+    "label": "Numeric User ID (basic auth username)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://secure.acuityscheduling.com/app.php?action=settings&key=api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "CSS customization and API access are available on the Premium or Powerhouse plan.",
+  "api_access_url": "https://help.acuityscheduling.com/hc/en-us/articles/16676949253389-Using-custom-CSS-webhooks-and-APIs",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Webhooks are available on any plan level. CSS customization and API access are available on the Premium or Powerhouse plan.",
+  "billed_party_url": "https://help.acuityscheduling.com/hc/en-us/articles/16676949253389-Using-custom-CSS-webhooks-and-APIs",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "No free plan. A 7-day free trial with no credit card required; \"Acuity doesn't offer free appointment scheduling at this time\".",
+  "price_note": "Starter from $16/month billed annually; API access ('Custom API & CSS for Developers') only on the Premium plan (up to 36 calendars).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://acuityscheduling.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a business's Acuity account: its appointments, clients, calendars and availability.",
+   "free_tier": "No free plan. Only a 7-day free trial, no credit card required.",
+   "price_note": "Starter starts at $16/month with an annual subscription; the pricing page lists 'Custom API & CSS for Developers' under the Premium plan only.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://acuityscheduling.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "appointments, clients, calendars, availability",
+ "docs_url": "https://developers.acuityscheduling.com/reference/quick-start",
+ "drift": [],
+ "key": "acuity-scheduling",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Acuity Scheduling",
+ "notes": "Basic auth uses two credentials: numeric User ID as username and API Key as password. The OAuth2 authorize and token endpoints are not stated on the fetched pages, so the oauth block is left null. The api-v1 scope is the only one supported and grants full access. A different docs page (developers.acuityscheduling.com/docs/oauth2) is referenced but was not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth2 app registered via a form at acuityscheduling.com/oauth2/register (client id and secret shown once); the API key and numeric user ID are under Integrations in the Acuity account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/acuity-scheduling",
+   "https://docs.nexla.com/user-guides/connectors/acuity_scheduling_api",
+   "http://cloud-elements.github.io/docs/elements/acuity/events.html?elementId=6156",
+   "https://apis.io/providers/acuity-scheduling",
+   "https://developers.acuityscheduling.com/reference/quick-start",
+   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/acuity-scheduling",
+   "https://bollardai.com/resources/acuity",
+   "https://supergood.ai/api-report-card/acuity-scheduling",
+   "https://apis.io/scopes/acuity/acuity-scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21397
+ },
+ "slug": "acuity-scheduling",
+ "sources": [
+  "https://developers.acuityscheduling.com/reference/quick-start"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://acuityscheduling.com/api/v1/appointments"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "acuityscheduling.com"
+}

@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  "charliehr.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CHARLIEHR_CLIENT_ID",
+   "CHARLIEHR_CLIENT_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "CHARLIEHR_CLIENT_SECRET",
+    "label": "Client Secret",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "Company > Integrations > API Keys tab in the Charlie app (Super Admin only)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token token="
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "hr",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "billed_party: connected_account -> unknown because none of the pages say anything about API access or who pays for API calls. They only describe the product subscription, so there is no quote showing the API rides the customer's plan.",
+   "api_access: unknown -> unknown (kept) because no page mentions the CharlieHR API, so no quote decides whether it is free, gated or paid."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "7 day free trial of core features, no credit card required (this is a product trial, not an API free tier)",
+  "price_note": "Product subscription is bracket-priced by team size, from \u00a321/month for 1-4 people; an older help page says core starts from \u00a35/month. No API-specific pricing is stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.charliehr.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's HR data (team members, leave, salaries, offices), which belongs to the employer's CharlieHR account.",
+   "free_tier": "7 day free trial of core features, no credit card required (this is for the product; the pages say nothing about API access)",
+   "price_note": "Product subscription is bracket-priced by team size, from \u00a321/month for 1-4 people (an older help page says from \u00a35/month), excluding UK VAT. No API-specific pricing is stated.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.charliehr.com/b/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "team members, leave, salaries, offices",
+ "docs_url": "https://help.charliehr.com/en/articles/9579162-integrate-charlie-with-unlisted-platforms",
+ "drift": [],
+ "key": "charliehr",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CharlieHR",
+ "notes": "The official API docs page only says the Authorization header carries the access credentials. The base URL https://charliehr.com/api/v1 and the 'Token token=ID:SECRET' header format come from third-party pages (Knit, ClonePartner, an APIs.io spec), not vendor pages. Those pages also conflict on whether the auth is a client-credentials OAuth flow (the spec) or this header format, so the placement is unverified. The credential is a Client ID and Client Secret pair, and the secret is shown only once. Third-party docs list endpoints /company, /team_members, /leave_requests, /salaries, and others. V3 keys can be Super Admin or Admin scoped, and read-only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Super Admin generates a Client ID and Client Secret under Company > Integrations > API Keys (V3 section for custom use); no OAuth app registration.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.charliehr.com/en/articles/6193173-integrate-charlie-with-listed-platforms",
+   "https://help.charliehr.com/en/articles/9579162-integrate-charlie-with-unlisted-platforms",
+   "https://help.charliehr.com/en/collections/3453150-integrations-api",
+   "https://help.charliehr.com/en",
+   "https://help.charliehr.com/en/articles/10131534-integrating-with-your-existing-career-page",
+   "https://help.charliehr.com/en/articles/6495029-troubleshooting-workable-integration",
+   "https://app.charliehr.com/api_docs",
+   "https://getknit.dev/blog/charliehr-api-directory-ebcukz",
+   "https://apis.apievangelist.com/store/charliehr-company-api",
+   "https://docs.safeguard.sh/docs/compliance-connectors/setup/hris/charlie-hr",
+   "https://clonepartner.com/blog/how-to-export-data-from-charlie-charliehr-methods-api-limits",
+   "https://bindbee.dev/blog/charliehr-api-data-exposed"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22598
+ },
+ "slug": "charliehr",
+ "sources": [
+  "https://help.charliehr.com/en/articles/6193173-integrate-charlie-with-listed-platforms",
+  "https://help.charliehr.com/en/articles/9579162-integrate-charlie-with-unlisted-platforms",
+  "https://app.charliehr.com/api_docs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "charliehr.com"
+}

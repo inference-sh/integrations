@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api-app2.simpletexting.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SIMPLETEXTING_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app2.simpletexting.com/integrations/webhooks",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API sends texts from the business's own SimpleTexting account and numbers and manages that account's contacts, lists and campaigns.",
+  "free_tier": "No free API tier. The pages mention a 14-day free trial with 50 messaging credits and no credit card needed, but the API page says to use the API on any paid plan.",
+  "price_note": "Plans start at $29/month for 500 credits (1 credit per SMS, 3 per MMS), with overage at 2-5.5\u00a2 per extra credit. Inbound SMS is free. A one-time carrier registration fee and a number fee also apply.",
+  "pricing_model": "credits",
+  "pricing_url": "https://simpletexting.com/api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sms campaigns, contacts, messages",
+ "docs_url": "https://api-doc.simpletexting.com#section/Authentication",
+ "drift": [],
+ "key": "simpletexting",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "SimpleTexting",
+ "notes": "v2 api host taken from the documented campaigns example url. api is by approval only (email support). the older v1 api used a deprecated query param 'token' and is only for accounts that started before 2021-09-01. a support article also mentions credentials for basic/hmac auth on a sinch engage endpoint (us.app.api.sinch.com), not confirmed in the fetched text.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no oauth documented; api access is by approval, token is found in account settings under api & webhooks",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://simpletexting.com/api/docs",
+   "https://support.app4.simpletexting.com/hc/en-us/articles/15749051963151",
+   "https://simpletexting.com/features/api",
+   "https://simpletexting.com/api",
+   "https://support.app4.simpletexting.com/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCI%2Fn4epSDjoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCA8NNdtQDjoLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSJGL2hjL2VuLXVzL2FydGljbGVzLzE1NzQ5MjkwNzgwNTU5LVNpbXBsZVRleHRpbmctQVBJLWRvY3VtZW50YXRpb24GOwhUOglyYW5raQY%3D--8191275dc1b3cd2b5b2c837d12195ab1ef60a281",
+   "https://api-doc.simpletexting.com",
+   "https://api-doc.simpletexting.com#operation/createMessage#operation/sendSmsPost",
+   "https://api-doc.simpletexting.com#section/Authentication",
+   "https://apis.io/providers/simpletexting",
+   "https://portable.io/connectors/simpletexting/redshift",
+   "https://github.com/api-evangelist/simpletexting"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22387
+ },
+ "slug": "simpletexting",
+ "sources": [
+  "https://api-doc.simpletexting.com",
+  "https://simpletexting.com/api/docs",
+  "https://simpletexting.com/api",
+  "https://simpletexting.com/features/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api-app2.simpletexting.com/v2/api/campaigns"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "simpletexting.com"
+}

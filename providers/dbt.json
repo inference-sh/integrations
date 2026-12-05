@@ -1,0 +1,163 @@
+{
+ "api_hosts": [
+  "cloud.getdbt.com",
+  ".dbt.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DBT_API_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "DBT_ACCOUNT_ID",
+    "label": "Account ID",
+    "sensitive": false
+   },
+   {
+    "key": "DBT_HOST",
+    "label": "Access URL host",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://docs.getdbt.com/docs/dbt-apis/user-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Accounts on the Starter, Enterprise, and Enterprise+ plans can query the dbt APIs.",
+  "api_access_url": "https://docs.getdbt.com/docs/dbt-apis/overview",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Accounts on the Starter, Enterprise, and Enterprise+ plans can query the dbt APIs.",
+  "billed_party_url": "https://docs.getdbt.com/docs/dbt-apis/overview",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "The Developer plan (one seat, 3,000 successful models built per month, 1 project) is free, but it does not include API access. dbt State has a 30 day free trial and free monthly usage.",
+  "price_note": "Starter has no listed price on the pricing page (it shows five developer seats, 15,000 models built per month, and API access). Enterprise and Enterprise+ are custom. The dbt State add-on is pay-as-you-go at $0.094 / DATT. A 2023 dbt blog post gave $100/user/month for the Team plan, which is now called Starter.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.getdbt.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages an organization's dbt platform account: its projects, jobs, runs, environments and artifacts.",
+   "free_tier": "Developer plan: one Developer seat, 3,000 successful models built per month, 1 project. The pricing page lists API access as a feature of Starter, and the Developer plan's feature list does not include it.",
+   "price_note": "Starter is $100 per user/month, per the third-party apis.io listing. The dbt pricing page itself shows no Starter price. Enterprise and Enterprise+ are custom. The dbt State add-on is pay-as-you-go at $0.094 per DATT.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.getdbt.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "jobs, runs, projects, environments, artifacts",
+ "docs_url": "https://docs.getdbt.com/docs/dbt-apis/user-tokens",
+ "drift": [
+  "token_endpoint https://YOUR_PREFIX.dbt.com/oauth/token -> None",
+  "mcp https://YOUR_PREFIX.dbt.com/api/ai/v1/mcp -> None"
+ ],
+ "key": "dbt",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://YOUR_PREFIX.dbt.com/api/ai/v1/mcp"
+ },
+ "name": "dbt platform (dbt Cloud)",
+ "notes": "Personal access tokens are account-scoped and sent as Authorization: Bearer; service tokens are also recommended for account-level access. Legacy user API keys are deprecated. Hosts are regional or account-specific (cloud.getdbt.com, us1/emea/au.dbt.com, single-tenant INSTANCE.getdbt.com). The OAuth app-integrations feature is beta; its endpoints use the account's subdomain prefix. Databricks and Snowflake OAuth pages are about dbt connecting to warehouses and are not relevant.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://YOUR_PREFIX.dbt.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "account:read",
+   "catalog:read",
+   "projects:query",
+   "offline_access"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "dbt platform subdomain prefix",
+   "placeholder": "abc123.us1",
+   "var": "prefix",
+   "where": "app_key"
+  },
+  "pkce": true,
+  "refresh": "offline_access scope grants a refresh token; consent screen has a keep-session-alive toggle",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://YOUR_PREFIX.dbt.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "view, edit and re-trigger dbt jobs",
+    "key": "dbt.jobs",
+    "name": "Run jobs",
+    "scopes": [
+     "jobs:run"
+    ]
+   },
+   {
+    "description": "use development tooling to update dbt models",
+    "key": "dbt.develop",
+    "name": "Develop",
+    "scopes": [
+     "projects:develop"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Account admins on Starter/Enterprise/Enterprise+ create OAuth clients manually in Account settings > Integrations > App integrations (beta, PKCE, no client secret). Dynamic registration (RFC 7591) is also supported.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.getdbt.com/docs/dbt-apis/user-tokens",
+   "https://docs.getdbt.com/docs/platform/manage-access/set-up-databricks-oauth",
+   "https://medium.com/snowflake/implementing-snowflake-sso-with-dbt-cloud-63bd6dd1b1b5",
+   "https://community.databricks.com/t5/technical-blog/using-dbt-core-with-oauth-on-azure-databricks/ba-p/46605",
+   "https://medium.com/@alice_thomaz/exploring-the-dbt-cloud-api-87d112c656d2",
+   "https://docs.getdbt.com/docs/platform/manage-access/connect-apps-oauth",
+   "https://docs.getdbt.com/docs/platform/manage-access/snowflake-external-oauth",
+   "https://docs.getdbt.com/docs/platform/manage-access/set-up-bigquery-oauth",
+   "https://www.1password.dev/users-api/authorization",
+   "https://raw.githubusercontent.com/dbt-labs/dbt-cloud-openapi-spec/master/openapi-v3.yaml",
+   "https://metadata.cloud.getdbt.com/graphql"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21966
+ },
+ "slug": "dbt",
+ "sources": [
+  "https://docs.getdbt.com/docs/dbt-apis/user-tokens",
+  "https://docs.getdbt.com/docs/platform/manage-access/connect-apps-oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "getdbt.com"
+}

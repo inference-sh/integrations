@@ -1,0 +1,117 @@
+{
+ "api_hosts": [
+  "backboard.railway.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RAILWAY_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://railway.com/account/tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "cloud",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages projects, services, deployments and variables in a Railway workspace; workspace and project tokens scope to the team's resources, though account tokens also reach personal resources.",
+  "free_tier": "Free plan: $0 a month, includes $1 of resource usage each month, no credit card required. API rate limit on Free is 100 requests per hour.",
+  "price_note": "No separate API charge; API access is included with the account's plan (Hobby $5/mo, Pro $20/mo), with usage billed at RAM $10/GB/mo, CPU $20/vCPU/mo, egress $0.05/GB. Rate limits rise by plan: 100 RPH Free, 1000 Hobby, 10000 Pro.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.railway.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "projects, services, deployments, variables",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://docs.railway.com/integrations/api",
+ "drift": [],
+ "key": "railway",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Railway",
+ "notes": "GraphQL API; test with the query { me { name email } } (account tokens only). Account and workspace tokens use Authorization: Bearer. Project tokens use the Project-Access-Token header instead. Tokens created before the Oct 2026 incident were invalidated. Workspace and project OAuth scopes (workspace:viewer, workspace:member, workspace:admin, project:viewer, project:member) come from a non-vendor page, so they are not listed as write capabilities.",
+ "oauth": {
+  "account_id": "{{user.sub}}",
+  "authorization_endpoint": "https://backboard.railway.com/oauth/auth",
+  "callback_params": [
+   "iss"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [
+   "openid",
+   "email",
+   "profile",
+   "offline_access"
+  ],
+  "extra_authorize_params": {
+   "prompt": "consent"
+  },
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token expires in 1 hour. Refresh tokens are rotated and last one year from issuance. They require the offline_access scope plus prompt=consent. Maximum of 100 refresh tokens per user authorization.",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://backboard.railway.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://backboard.railway.com/oauth/me",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "Per hour: 100 Free, 1000 Hobby, 10000 Pro. Per second: 10 Hobby, 50 Pro. HTTP 429 with Retry-After.",
+ "registration": "self_serve",
+ "registration_note": "Create an OAuth app in Railway account Developer Settings; the better-auth page (non-vendor) describes this, so confidence on the exact path is moderate.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.railway.com/integrations/api",
+   "https://openconnector.dev/docs/tools/railway",
+   "https://blog.stackademic.com/railway-api-token-not-working-a3b84eeb30c9",
+   "https://www.stitchflow.com/user-management/railway/api",
+   "https://github.com/dev2919/RAIL-API",
+   "https://better-auth.com/docs/authentication/railway",
+   "https://docs.railway.com/integrations/oauth/login-and-tokens",
+   "https://docs.railway.com/integrations/oauth",
+   "https://news.ycombinator.com/item?id=47915568",
+   "https://upplai-mcp-server-production.up.railway.app/mcp",
+   "https://oaimcp-production.up.railway.app/mcp",
+   "https://calorieappguidemcp-production.up.railway.app/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23020
+ },
+ "slug": "railway",
+ "sources": [
+  "https://docs.railway.com/integrations/api",
+  "https://docs.railway.com/integrations/oauth/login-and-tokens",
+  "https://docs.railway.com/integrations/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://backboard.railway.com/graphql/v2"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "railway.com"
+}

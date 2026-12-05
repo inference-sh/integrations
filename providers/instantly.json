@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "api.instantly.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "INSTANTLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developer.instantly.ai/quickstart",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is available on all Outbound plans.",
+  "api_access_url": "https://help.instantly.ai/en/articles/10432807-api-v2",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API access is available on all Outbound plans.",
+  "billed_party_url": "https://help.instantly.ai/en/articles/10432807-api-v2",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Only a 14-day free trial of the product; no free API plan is stated.",
+  "price_note": "Outbound Growth plan $47/mo (5,000 emails/month, 1,000 uploaded contacts); Hypergrowth $97/mo; API v2 access included on Growth plan and above, with no per-call charge stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://instantly.ai/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key acts on a workspace's campaigns, leads, and connected email accounts, which belong to the customer's organization (rate limits apply to the whole Workspace).",
+   "free_tier": "14-day free trial: 250 uploaded contacts + 1,000 emails; 1,000 free welcome credits for Data Credits trial",
+   "price_note": "Outbound plans start at $47/month (Growth: 1,000 uploaded contacts, 5,000 emails/month); API v2 and webhooks come at no additional fee on paid plans.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://help.instantly.ai/en/articles/10273259-instantly-plans-overview"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cold email campaigns, leads, accounts",
+ "docs_url": "https://developer.instantly.ai/getting-started/authorization",
+ "drift": [],
+ "key": "instantly",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.instantly.ai/mcp"
+ },
+ "name": "Instantly",
+ "notes": "Bearer API v2 key with scopes (e.g. accounts:read); v1 keys do not work. Docs home says base URL is api.instantly.ai/api/v2. Third-party summary mentions an OAuth 2.0 authorization server, but no endpoints appear on the vendor pages, so oauth is null. The key path in Settings > Integrations > API Keys comes from the quickstart as relayed by a non-vendor article. The test endpoint and MCP URL are likewise reported only by non-vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests/second and 6000 requests/minute per workspace, shared across all keys",
+ "registration": "none",
+ "registration_note": "API v2 keys are created in the workspace dashboard with selectable scopes; the vendor OAuth page only covers connecting Google/Microsoft mailboxes, not an app-registration flow for API access.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.instantly.ai/guides/oauth-connection-flow",
+   "https://apis.io/providers/instantly-ai",
+   "https://developer.instantly.ai/getting-started/authorization",
+   "https://developer.instantly.ai",
+   "https://imisofts.com/blog/instantly-api",
+   "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps",
+   "https://developer.vanta.com/docs/concepts/authentication",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "https://developer.sumup.com/tools/authorization/oauth",
+   "https://mcp.instantly.ai/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23756
+ },
+ "slug": "instantly",
+ "sources": [
+  "https://developer.instantly.ai",
+  "https://developer.instantly.ai/getting-started/authorization",
+  "https://developer.instantly.ai/guides/oauth-connection-flow"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.instantly.ai/api/v2/accounts?limit=1"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "instantly.ai"
+}

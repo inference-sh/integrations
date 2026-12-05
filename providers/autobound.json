@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "signals.autobound.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "AUTOBOUND_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://signalapi.autobound.ai/keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The Signal API returns B2B signals (news, SEC filings, hiring, funding, buyer intent) on companies and contacts from Autobound's own dataset; any key gets the same answers and no customer account's data is read.",
+  "free_tier": "1,000 free credits at signup; zero-result requests are free, and metadata endpoints (signal types, single signal, credit balance) are free",
+  "price_note": "Credit packs are one-time purchases from $19 for 2,000 credits (Starter); search costs 2 credits per result and enrich 2 credits per signal returned; credits never expire.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.autobound.ai/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "company and contact buying signals",
+ "docs_url": "https://autobound-api.readme.io/docs/autobounds-mcp",
+ "drift": [],
+ "key": "autobound",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.autobound.ai/mcp"
+ },
+ "name": "Autobound",
+ "notes": "The MCP page says to send the key as a Bearer token on the MCP server, and the REST API is assumed to take the same placement. The REST host signals.autobound.ai comes from the homepage curl example. The REST API reference shows POST /v1/companies/enrich and lists a free credits endpoint, but the exact REST auth header is not stated on the fetched pages. The MCP server uses OAuth with dynamic client setup (the ChatGPT instructions say to leave client ID and secret empty). Usage is credit-based, with 1,000 free credits at signup.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in the Autobound portal; the MCP server uses OAuth with an Autobound account, but no OAuth endpoints or app registration are documented on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.autobound.ai/apis/company-enrichment-api",
+   "https://www.autobound.ai/integrations/mcp",
+   "https://truto.one/integrations/detail/autobound",
+   "https://www.autobound.ai",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://www.scalekit.com/connectors/autoboundmcp",
+   "https://stackoverflow.com/questions/77683051/how-to-set-up-an-oauth2-token-endpoint",
+   "https://www.autobound.ai/integrations/gmail"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21384
+ },
+ "slug": "autobound",
+ "sources": [
+  "https://www.autobound.ai/apis/company-enrichment-api",
+  "https://www.autobound.ai/integrations/mcp",
+  "https://www.autobound.ai"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "autobound.ai"
+}

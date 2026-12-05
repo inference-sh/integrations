@@ -1,0 +1,130 @@
+{
+ "api_hosts": [
+  "dovetail.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOVETAIL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dovetail.com/settings/user/account",
+  "key_prefix": "api.",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Public API and CLI\n\nBuild custom integrations for sources without a native connector.\n\nBronze: Not included",
+  "api_access_url": "https://dovetail.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Dovetail One pricing has three parts: the platform, the users who can access your workspace, and credits, a shared AI usage balance for data processing and AI features.",
+  "billed_party_url": "https://dovetail.com/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free plan for new customers. New workspaces start with a 30-day free trial of Gold (work email required).",
+  "price_note": "Bronze is $4,800 a year for the platform and up to 5 users, plus credits at 15c each. Silver and Gold are sold through sales.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://dovetail.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reaches the workspace's projects, notes, highlights and channels. A personal API key acts with the creating user's access, but the data belongs to the company workspace.",
+   "free_tier": null,
+   "price_note": "Bronze is $4,800 a year for the platform and up to 5 users, plus credits at 15c each. The pricing page lists 'Public API and CLI' as not included on Bronze and included on Silver and Gold. Silver and Gold are sold through sales.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://dovetail.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "research projects, notes, highlights, channels",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developers.dovetail.com/docs/authorization",
+ "drift": [],
+ "key": "dovetail",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://dovetail.com/api/mcp"
+ },
+ "name": "Dovetail",
+ "notes": "API tokens expire (30 days per the authorization page; the docs site says the expiry is chosen at creation). Tokens can be limited by access level or scopes. The OAuth endpoints are documented for the MCP server only, and the OAuth block is enterprise-provisioned, so API key is the primary path. Base URL is https://dovetail.com/api/v1.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://auth.dovetail.com/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {
+   "audience": "https://dovetail.com/api/mcp"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh via the same token endpoint; rotation and expiry not stated.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://auth.dovetail.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "200 requests per minute per workspace; 429 with Retry-After",
+ "registration": "review",
+ "registration_note": "OAuth clients only provisioned manually by Dovetail for enterprise customers (email mcp@dovetail.com); no DCR or self-serve app registration. Personal API tokens are self-serve.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.dovetail.com/docs/authorization",
+   "https://docs.dovetail.com/integrations/dovetail-api",
+   "https://developers.dovetail.com/docs/mcp",
+   "https://www.agenticfabriq.com/integrations/dovetail",
+   "https://apis.io/providers/dovetailapp-com",
+   "https://developers.dovetail.com/docs/scopes",
+   "https://agentman.ai/agentskills/connections/mcp-server/dovetail",
+   "https://docs.dovetail.com/integrations/salesforce-service-cloud",
+   "https://apis.io/security/dovetail/dovetail-authentication",
+   "https://dovetail.com/api/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20750
+ },
+ "slug": "dovetail",
+ "sources": [
+  "https://developers.dovetail.com/docs/authorization",
+  "https://docs.dovetail.com/integrations/dovetail-api",
+  "https://developers.dovetail.com/docs/mcp",
+  "https://developers.dovetail.com/docs/scopes"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://dovetail.com/api/v1/projects"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "dovetail.com"
+}

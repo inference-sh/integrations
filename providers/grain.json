@@ -1,0 +1,130 @@
+{
+ "api_hosts": [
+  "api.grain.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GRAIN_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://grain.com/app/settings/integrations?tab=api",
+  "key_prefix": "grain_pat_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Not for personal API access, which is available on every plan, including Free. Workspace API access is available on Business and Enterprise plans and requires admin access to generate.",
+  "api_access_url": "https://support.grain.com/en/articles/15507288-grain-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Personal API and webhooks, Zapier, and Claude and ChatGPT through basic MCP",
+  "billed_party_url": "https://support.grain.com/en/articles/9253220-plans",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the personal API (PAT) works on every plan including Free, and only the workspace-wide token requires Business or Enterprise. Some API access exists without a paid plan."
+  ],
+  "confidence": "high",
+  "data_scope": "mixed",
+  "free_tier": "Personal API and webhooks are included on the Free plan ($0); a Personal Access Token is available on every plan, including Free.",
+  "price_note": "Workspace API needs Business at $29 per seat per month billed yearly ($39 monthly), minimum 2 seats; Pro is $15/month billed yearly ($19 monthly) and is for one person. API calls themselves are not charged.",
+  "pricing_model": "seat",
+  "pricing_url": "https://support.grain.com/en/articles/9253220-plans",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "mixed",
+   "data_scope_why": "A Personal Access Token reads one user's own recordings at their permission level, while a Workspace Access Token (Business/Enterprise) reads all recordings in the company workspace.",
+   "free_tier": "Personal API and webhooks are included on the Free plan ($0); personal API access is available on every plan, including Free.",
+   "price_note": "Workspace API requires Business at $29 per seat/month billed yearly ($39 monthly), min 2 Full seats; Pro is $15/month billed yearly ($19 monthly).",
+   "pricing_model": "seat",
+   "pricing_url": "https://support.grain.com/en/articles/9253220-plans"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "meeting recordings, transcripts, highlights, webhooks",
+ "docs_url": "https://developers.grain.com/authentication.html",
+ "drift": [],
+ "key": "grain",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.grain.com/_/mcp"
+ },
+ "name": "Grain",
+ "notes": "Chosen api_key because OAuth client registration is manual with Grain; PAT never expires. Token endpoint URL not stated on fetched pages (docs say POST oauth2/token), so left null. Every request needs a Public-Api-Version header. Workspace tokens (WAT) are not accepted by the MCP server.",
+ "oauth": {
+  "account_id": "{{user.user_id}}",
+  "authorization_endpoint": "https://grain.com/_/public-api/oauth2/authorize",
+  "callback_params": [
+   "code"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "personal"
+  ],
+  "extra_authorize_params": {
+   "code_challenge_method": "S256"
+  },
+  "identifier": null,
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access tokens expire (about an hour per third-party report) and must be refreshed; token response returns access_token and refresh_token on refresh. The scope param is named 'scopes'.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": "https://api.grain.com/_/public-api/v2/token-info",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "300 requests/minute per token; Public-Api-Version header required (2025-10-31)",
+ "registration": "review",
+ "registration_note": "OAuth client_id/secret must be requested from Grain manually with a redirect URI; no self-serve registration. Public clients (MCP, native) can use an HTTPS client metadata document URL as client_id with no secret. Workspace scope only for Grain-verified clients.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.scalekit.com/blog/grain-mcp-vs-api",
+   "https://developers.grain.com/authentication.html",
+   "https://github.com/BrainGridAI/grain-cli",
+   "https://developers.grain.com",
+   "https://workos.com/docs/pipes/relay",
+   "https://docs.cloudglue.dev/data-connectors/grain",
+   "https://pydantic.dev/docs/ai/harness/grain",
+   "https://api.grain.com/_/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20762
+ },
+ "slug": "grain",
+ "sources": [
+  "https://developers.grain.com/authentication.html",
+  "https://developers.grain.com",
+  "https://github.com/BrainGridAI/grain-cli"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.grain.com/_/public-api/v2/token-info"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "grain.com"
+}

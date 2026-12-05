@@ -1,0 +1,122 @@
+{
+ "api_hosts": [
+  "api.getjobber.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "For Jobber customers who are looking to build apps with Jobber, the Plus Plan includes an API tour where a developer looking to build can meet over Zoom with one of Jobber's API specialists.",
+  "api_access_url": "https://help.getjobber.com/en/articles/the-plus-plan",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API Tour with API Access: Quickly leverage Jobber's Open API with an expert-led tour and ongoing support.",
+  "billed_party_url": "https://www.getjobber.com/plus/pricing",
+  "changed": [
+   "api_access: unknown -> plan_gated because the Plus plan page lists 'API Tour with API Access' as a Plus feature, which implies the API rides the paid plan. The pages do not state outright that lower plans lack API access, so this is a weak inference.",
+   "billed_party: kept connected_account. The API appears to ride the customer's subscription, with no per-call charge on any page. The quote shows API access bundled into the Plus plan, but it does not say who is billed.",
+   "price_note: added the Plus price ($280/mo) and flagged the conflict with the comparison page."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial of Jobber, no credit card required. No free API tier is stated.",
+  "price_note": "No separate API price on Jobber's own pages. Plans start at $21/mo (Core, annual billing) per the pricing page. The Plus plan, which bundles the API tour and API access, starts at $280/mo per the pricing page. A competitor comparison page lists different figures ($29/mo Core, from $399/mo Plus), so the numbers are inconsistent.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.getjobber.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a Jobber business account's clients, jobs, quotes and invoices via OAuth, so the data belongs to the company.",
+   "free_tier": null,
+   "price_note": "The pages give no separate API price. Jobber plans start at $21/mo (Core, annual billing) on the pricing page. The API is described as open to building apps and custom integrations, with no per-call charge mentioned.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.getjobber.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "clients, jobs, quotes, invoices",
+ "docs_url": "https://developer.getjobber.com/docs/building_your_app/app_authorization",
+ "drift": [],
+ "key": "jobber",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Jobber",
+ "notes": "GraphQL only: single POST endpoint; requires X-JOBBER-GRAPHQL-VERSION header (e.g. 2025-04-16). Scopes are configured on the app in Developer Center, not sent in the authorize request. Identity lookup is the GraphQL query { account { id name } }, which works regardless of scopes; the user query returns userId. Authorization code exchange is form-encoded with client_id and client_secret in the body.",
+ "oauth": {
+  "account_id": "{{account.id}}",
+  "authorization_endpoint": "https://api.getjobber.com/api/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": "{{account.name}}",
+  "name_template": "{{account.name}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token expires in 60 minutes; refresh token rotation applies (see Refresh Token Rotation doc); regenerating client secret revokes refresh tokens; each new authorization invalidates prior refresh tokens for that app and admin.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": "https://api.getjobber.com/api/graphql",
+  "write_capabilities": []
+ },
+ "problems": [
+  "oauth.token_endpoint missing or not https"
+ ],
+ "rate_limits": "10,000 cost points per app/account pair, restoring 500/sec; 2,500 requests per 5 minutes",
+ "registration": "self_serve",
+ "registration_note": "Create an app in the Developer Center at developer.getjobber.com (free signup); scopes are chosen on the app; dev test account works without review; marketplace publishing requires app review.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.getjobber.com/docs/getting_started",
+   "https://developer.getjobber.com/docs/publishing_your_app/manage_app_button",
+   "https://developer.getjobber.com/docs/using_jobbers_api/api_queries_and_mutations",
+   "https://developer.getjobber.com/docs/using_jobbers_api/api_queries_and_mutations#quotes",
+   "https://developer.getjobber.com/docs/using_jobbers_api/api_queries_and_mutations#taxrate",
+   "https://developer.getjobber.com/docs/building_your_app/app_authorization",
+   "https://developer.getjobber.com/docs",
+   "https://developer.getjobber.com/docs/building_your_app/app_authorization#handling-app-disconnects",
+   "https://developer.getjobber.com/docs#about-jobber",
+   "https://dlthub.com/context/source/jobber",
+   "https://www.youtube.com/watch?v=QBgvF88bOnU"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22614
+ },
+ "slug": "jobber",
+ "sources": [
+  "https://developer.getjobber.com/docs/getting_started",
+  "https://developer.getjobber.com/docs/building_your_app/app_authorization",
+  "https://developer.getjobber.com/docs",
+  "https://developer.getjobber.com/docs/using_jobbers_api/api_queries_and_mutations"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://api.getjobber.com/api/graphql"
+ },
+ "tier": 2,
+ "unverified": [
+  "oauth.token_endpoint=https://api.getjobber.com/api/oauth/token"
+ ],
+ "website": "getjobber.com"
+}

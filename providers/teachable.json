@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "developers.teachable.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TEACHABLE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.teachable.com/docs/quickstart-guide (school admin Settings > API > Create API Key)",
+  "key_prefix": null,
+  "param_name": "apiKey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "As your business scales, the Growth plan unlocks unlimited integrations and public API access.",
+  "api_access_url": "https://www.teachable.com/compare/teachable-vs-thinkific",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Schools on the Pro plan and up can now access and make requests to the Teachable API.",
+  "billed_party_url": "https://changelog.teachable.com/teachable-api-231125",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Public API sits on the Growth plan and up: Growth is $189/mo billed monthly ($139/mo billed annually); Starter $39/mo, Builder $89/mo; Custom is contact sales. Matrix shows 10,000 requests/month and 100/minute. Imported students: 100 free, then $0.50/month each. No free plan, only a 7-day trial.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.teachable.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a creator's school (courses, enrollments, users, sales transactions), which is the business's workspace data rather than one person's account.",
+   "free_tier": null,
+   "price_note": "Public API listed in the plan feature matrix (10,000 requests/month, 100/minute shown in the matrix); self-serve plans from $39/mo billed monthly ($29/mo billed annually) for Starter, $89 Builder, $189 Growth; Custom is contact sales. Students added via the API count toward the 100 included before $0.50/student/month.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.teachable.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "courses, enrollments, users, sales transactions",
+ "docs_url": "https://docs.teachable.com/docs/quickstart-guide",
+ "drift": [],
+ "key": "teachable",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Teachable",
+ "notes": "Base URL https://developers.teachable.com/v1; the key is sent in the apiKey request header. Public API requires Growth plan or higher. Third-party pages mention an OAuth API with scopes, but the vendor pages fetched did not document its endpoints, so they are left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "API key created by the school owner in school admin under Settings > API (Create API Key); requires Growth plan or higher. OAuth for third-party apps is mentioned only on third-party pages, so no OAuth details were confirmed from vendor docs.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.rapidevelopers.com/v0-integrations/teachable",
+   "https://apis.io/providers/teachable",
+   "https://tray.ai/connectors/teachable-integrations",
+   "https://docs.teachable.com/docs/quickstart-guide",
+   "https://www.youtube.com/watch?v=TrIT37wWRN8",
+   "https://apis.io/scopes/teachable/teachable-scopes",
+   "https://help.teable.ai/en/api-doc/oauth",
+   "https://apis.apievangelist.com/store/teachable-current-user-api",
+   "https://docs.teachable.com/v2/docs/mcp",
+   "https://docs.teachable.com/v2/docs/quickstart-guide"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19604
+ },
+ "slug": "teachable",
+ "sources": [
+  "https://docs.teachable.com/docs/quickstart-guide"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://developers.teachable.com/v1/courses"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "teachable.com"
+}

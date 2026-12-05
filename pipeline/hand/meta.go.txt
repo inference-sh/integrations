@@ -1,0 +1,25 @@
+		// Meta: review. One Meta app (developers.facebook.com, Facebook Login or Facebook Login for Business) reaches Facebook Pages, Instagram professional accounts, Ads and WhatsApp Business, each a capability granted at sign-in. People with a role on the app connect at once; others once App Review grants advanced access.
+		// Web login's token lasts 1-2 hours and Meta issues no refresh token: ExchangeGrant trades it at once for the ~60-day one (developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived); after that the person signs in again. Graph API versions retire about two years after release: v26.0 is pinned here.
+		oauth("meta", "Meta", "facebook pages, instagram, ads, whatsapp business", "https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow", shared.AuthMethod{
+			AuthorizationEndpoint: "https://www.facebook.com/v26.0/dialog/oauth",
+			Scopes:                []string{"public_profile", "email"},
+			RequiredScopes:        []string{"public_profile"},
+			ScopeSeparator:        ",",
+			TokenEndpoint:         "https://graph.facebook.com/v26.0/oauth/access_token",
+			ClientAuth:            shared.AuthMethodClientAuthBody,
+			ExchangeGrant:         "fb_exchange_token",
+			TokenParams:           map[string]map[string]string{"fb_exchange_token": {"fb_exchange_token": "{{token.access_token}}"}},
+			UserInfoURL:           "https://graph.facebook.com/v26.0/me?fields=id,name,email",
+			Identifier:            "{{user.email|user.name}}",
+			AccountID:             "{{user.id}}",
+			Name:                  "{{user.name}}",
+			Capabilities: []shared.AuthMethodCapability{
+				cap("meta.pages", []string{"pages_show_list", "pages_read_engagement", "pages_read_user_content"}, "Read Pages", "List the Pages you manage and read their posts, comments and engagement."),
+				cap("meta.pages.publish", []string{"pages_show_list", "pages_manage_posts", "pages_manage_engagement"}, "Publish to Pages", "Create, edit and delete Page posts; reply to and moderate comments.", "meta.pages"),
+				cap("meta.instagram", []string{"pages_show_list", "instagram_basic", "instagram_manage_insights"}, "Read Instagram", "Read your Instagram professional accounts' media, profile and insights."),
+				cap("meta.instagram.publish", []string{"instagram_content_publish", "instagram_manage_comments"}, "Publish to Instagram", "Publish media and manage comments on your Instagram professional accounts.", "meta.instagram"),
+				cap("meta.ads", []string{"ads_read"}, "Read Ads", "Read ad accounts, campaigns and their insights."),
+				cap("meta.ads.manage", []string{"ads_management"}, "Manage Ads", "Create and change campaigns, ad sets and ads.", "meta.ads"),
+				cap("meta.whatsapp", []string{"whatsapp_business_management", "whatsapp_business_messaging"}, "WhatsApp Business", "Manage WhatsApp Business accounts and send messages."),
+			},
+		}),

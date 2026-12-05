@@ -1,0 +1,60 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "other",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "courses, content, grades, enrollments",
+ "docs_url": "https://help.anthology.com/blackboard/administrator/en/integrations/three-legged-oauth.html",
+ "key": "blackboard",
+ "leave_out_reason": "Each Learn instance is customer-hosted at an unknown host, and the fetched pages give no authorize or token URLs or hosts. An application is registered on the developer portal, then an admin must enable its application ID per instance. The pages also give no userinfo endpoint. Both flows need a per-customer Learn URL that the pages do not state.",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.api.blackboard.com"
+ },
+ "name": "Blackboard Learn",
+ "notes": "The two-legged flow is POST /token on the Learn server with grant_type=client_credentials, using the portal key and secret. Three-legged OAuth is also supported, but the pages don't give its endpoints. The pages give no per-tenant URL pattern, so none is written. The MCP server is the hosted endpoint at mcp.api.blackboard.com and is off by default until an admin turns it on.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Technical-preview limit of 10,000 requests per 24 hours per application per institution. Tokens last one hour.",
+ "registration": "per_customer",
+ "registration_note": "Register an app at developer.blackboard.com to get a key, secret and application ID. A Learn admin must then enable the app ID under REST API Integrations. Developer apps are limited to non-production testing.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.anthology.com/apex/downloadArticleasPDF?id=kaEPU0000004QVQ2A2",
+   "https://docs.anthology.com/assets/files/DevCon2020-MBK-PythonAndPostman-f734c558ff7902070771517cfcfc5a3b.pdf",
+   "https://docs.anthology.com/blog/2021/01/06/2021/How%20to%20Create%20a%20User%20With%20Limited%20Entitlements%20For%20REST%20API%20Calls",
+   "https://help.anthology.com/blackboard/administrator/en/integrations/rest-api-integrations.html",
+   "https://help.anthology.com/blackboard/administrator/en/integrations/building-blocks-and-rest-apis.html",
+   "https://help.anthology.com/blackboard/administrator/en/integrations/three-legged-oauth.html",
+   "https://help.anthology.com/blackboard/administrator/en/integrations/blackboard-mcp-server/blackboard-mcp-server--security-and-ai-governance-faq.html",
+   "https://www.lonti.com/integrations/blackboard-learn",
+   "https://automatable.tools/blackboard-learn",
+   "https://www.youtube.com/watch?v=mvd6aabhssA",
+   "https://www.youtube.com/watch?v=fOo04uMcsDA"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18456
+ },
+ "slug": "blackboard",
+ "sources": [],
+ "sources_dropped": [
+  "https://help.anthology.com/blackboard/administrator/en/integrations/rest-api-integrations.html",
+  "https://help.anthology.com/blackboard/administrator/en/integrations/three-legged-oauth.html",
+  "https://help.anthology.com/blackboard/administrator/en/integrations/blackboard-mcp-server/blackboard-mcp-server--security-and-ai-governance-faq.html",
+  "https://support.anthology.com/apex/downloadArticleasPDF?id=kaEPU0000004QVQ2A2"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "blackboard.com"
+}

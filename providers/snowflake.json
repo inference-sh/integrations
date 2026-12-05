@@ -1,0 +1,110 @@
+{
+ "api_hosts": [
+  ".snowflakecomputing.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SNOWFLAKE_PAT"
+  ],
+  "extra_fields": [
+   {
+    "key": "SNOWFLAKE_ACCOUNT",
+    "label": "Account identifier",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://docs.snowflake.com/en/user-guide/programmatic-access-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "signed_jwt",
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API runs SQL and manages objects in a customer's Snowflake account, which holds the organization's own data and warehouses.",
+  "free_tier": null,
+  "price_note": "Consumption-based: you pay for credits used (compute, storage, data transfer). Credit price depends on edition, cloud provider, region and account type, and is given in the Service Consumption Table. The pages give no dollar figure.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.snowflake.com/en/pricing-options"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "run sql, manage warehouse objects",
+ "docs_url": "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication",
+ "drift": [],
+ "key": "snowflake",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Snowflake",
+ "notes": "Per-account host orgname-accountname.snowflakecomputing.com. Key-pair JWT (max 1 hour) and programmatic access tokens also accepted as Bearer, optional X-Snowflake-Authorization-Token-Type header. OAuth scopes are session:role:<ROLE> per the Prismatic docs (third-party, not cited); the OAuth endpoint paths come from that page and should be verified against vendor docs. Userinfo endpoint not stated in the pages, so left null. ACCOUNTADMIN, SECURITYADMIN and ORGADMIN roles blocked from OAuth by default.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://{account}.snowflakecomputing.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Account identifier",
+   "placeholder": "myorg-myaccount",
+   "var": "account",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": null,
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://{account}.snowflakecomputing.com/oauth/token-request",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "customer admin runs CREATE SECURITY INTEGRATION (TYPE=OAUTH, OAUTH_CLIENT=CUSTOM) in their own account; no vendor approval",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication",
+   "https://www.activepieces.com/blog/snowflake-api-which-one-to-use-2026-guide",
+   "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating",
+   "https://www.activepieces.com/blog/snowflake-api-for-developers-which-one-to-use",
+   "https://prismatic.io/docs/components/snowflake",
+   "https://docs.snowflake.com/en/user-guide/oauth-custom",
+   "https://docs.snowflake.com/en/user-guide/oauth-ext-overview",
+   "https://www.stitchflow.com/user-management/snowflake/api",
+   "https://docs.posit.co/connect/admin/integrations/oauth-integrations/snowflake",
+   "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21286
+ },
+ "slug": "snowflake",
+ "sources": [
+  "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication",
+  "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "snowflake.com"
+}

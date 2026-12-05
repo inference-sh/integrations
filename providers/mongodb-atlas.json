@@ -1,0 +1,99 @@
+{
+ "api_hosts": [
+  "cloud.mongodb.com",
+  "cloud.mongodbgov.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials",
+  "basic"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Atlas Administration API manages an organization's projects, clusters, database users and org membership, all of which belong to the org rather than one person.",
+  "free_tier": "The pages give no price for Administration API calls and show only rate limits (token buckets, 429 on exhaustion). The free-forever M0 cluster (512 MB storage, 100 ops/sec) is a separate product tier.",
+  "price_note": "No charge for Administration API calls is stated. Billing applies to the resources it creates: Flex clusters $8 to $30 per month, Dedicated M10 from $0.08/hr (about $60/mo).",
+  "pricing_model": "free",
+  "pricing_url": "https://www.mongodb.com/docs/atlas/api/api-rate-limit"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "clusters, projects, database users, organizations",
+ "docs_url": "https://www.mongodb.com/docs/atlas/api/api-authentication",
+ "drift": [],
+ "key": "mongodb-atlas",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "MongoDB Atlas",
+ "notes": "Service accounts (OAuth2 client credentials, token POST https://cloud.mongodb.com/api/oauth/token with Basic auth and grant_type=client_credentials) are recommended; API keys (public/private key via HTTP Digest) are legacy and need two credentials, so not modeled as api_key. Requests need Accept: application/vnd.atlas.<date>+json versioned header. IP access list may be required for API calls. Gov uses cloud.mongodbgov.com token endpoint https://cloud.mongodbgov.com/api/oauth/token (gov docs show a mixed cloudgov.mongodb.com host in API examples; unclear). Client secrets start with mdb_sa_sk_.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "No refresh tokens; access token valid 1 hour (3600s), request a new one via client credentials when expired.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://cloud.mongodb.com/api/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Org Owner creates a service account (client ID + secret) in Atlas Organization Access Manager; no approval needed. Legacy API keys use HTTP Digest.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.mongodb.com/es/docs/api/doc/atlas-admin-api-v2",
+   "https://www.mongodb.com/ja-jp/docs/api/doc/atlas-admin-api-v2",
+   "https://www.mongodb.com/pt-br/docs/api/doc/atlas-admin-api-v2/preview",
+   "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/preview.md",
+   "https://www.mongodb.com/developer/products/mongodb/mongodb-atlas-authentication-using-service-accounts-oauth",
+   "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/preview",
+   "https://www.mongodb.com/docs/atlas/api/api-authentication",
+   "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v1",
+   "https://www.mongodb.com/docs/atlas/government/api",
+   "https://www.mongodb.com/docs/atlas/configure-api-access",
+   "https://www.mongodb.com/docs/atlas/app-connections/partner-integration-guide",
+   "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2?partial=true",
+   "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2",
+   "https://apis.apievangelist.com/store/mongodb-atlas-projects-api",
+   "https://www.mongodb.com/docs/atlas/architecture/current/auth/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23517
+ },
+ "slug": "mongodb-atlas",
+ "sources": [
+  "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/preview",
+  "https://www.mongodb.com/docs/atlas/api/api-authentication",
+  "https://www.mongodb.com/docs/atlas/configure-api-access",
+  "https://www.mongodb.com/docs/atlas/government/api",
+  "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/preview.md"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://cloud.mongodb.com/api/atlas/v2/orgs"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mongodb.com"
+}

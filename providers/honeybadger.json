@@ -1,0 +1,89 @@
+{
+ "api_hosts": [
+  "app.honeybadger.io",
+  "eu-app.honeybadger.io",
+  "api.honeybadger.io",
+  "eu-api.honeybadger.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "HONEYBADGER_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.honeybadger.io/users/edit#authentication",
+  "key_prefix": "hbu_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Data API reads and changes a Honeybadger account's projects, faults, uptime checks and check-ins, which belong to the team or company, though auth uses a personal token.",
+  "free_tier": "Developer plan is free forever: 5,000 errors/mo, 50 MB/day of performance and logging data, 1 uptime monitor, 1 status page, 1 user.",
+  "price_note": "Team plan starts at $26/month ($286/yr billed annually); Business starts at $80/month ($880/yr); optional overage billing of $0.0003 (Team) or $0.0006 (Business) per notification over quota.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.honeybadger.io/plans"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "errors, uptime checks, check-ins, deploys",
+ "docs_url": "https://docs.honeybadger.io/api/v3/authentication",
+ "drift": [],
+ "key": "honeybadger",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.honeybadger.io/mcp"
+ },
+ "name": "Honeybadger",
+ "notes": "Data API v3 uses Bearer tokens (hbu_ user, hba_ account, hbo_ OAuth access token); v2 basic auth tokens are not accepted by v3. Tokens are region-specific (US vs EU). Separate Ingestion Keys (hbp_) are used for the Reporting API at api.honeybadger.io. Tokens carry scopes and can be limited to projects. MCP auth type is unconfirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "360 requests/hour by default; X-RateLimit-* headers; 429 with Retry-After on v3",
+ "registration": "none",
+ "registration_note": "API tokens are created in user settings at app.honeybadger.io/users/edit#authentication; OAuth app registration is not documented on the fetched vendor pages",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/honeybadger/latest",
+   "https://github.com/honeybadger-io/cli",
+   "https://github.com/corsairdev/corsair/issues/2544",
+   "https://apis.io/providers/honeybadger",
+   "https://docs.honeybadger.io/api/getting-started",
+   "https://www.honeybadger.io/blog/oauth-in-php",
+   "https://docs.honeybadger.io/api/v3/authentication",
+   "https://www.honeybadger.io/changelog/api-v3",
+   "https://pkg.go.dev/github.com/James-HoneyBadger/honey-ledger/pkg/auth/oauth2/provider/github",
+   "https://mcp.honeybadger.io/mcp",
+   "https://docs.honeybadger.io/api/v3/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19326
+ },
+ "slug": "honeybadger",
+ "sources": [
+  "https://github.com/honeybadger-io/cli",
+  "https://docs.honeybadger.io/api/getting-started",
+  "https://docs.honeybadger.io/api/v3/authentication",
+  "https://www.honeybadger.io/changelog/api-v3"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.honeybadger.io/v3/projects"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "honeybadger.io"
+}

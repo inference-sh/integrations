@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "api.us.nylas.com",
+  "api.eu.nylas.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "NYLAS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard-v3.nylas.com",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "You get full API access to every product for free: email, calendar, Notetaker, and Agent Accounts, with enough included to build and test a proof of concept. No credit card required and no charges, ever.",
+  "api_access_url": "https://www.nylas.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Anything beyond that is billed at the rates shown on each plan, and rates get lower on higher plans.",
+  "billed_party_url": "https://www.nylas.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "personal",
+  "free_tier": "Free plan, $0/month, 'Free forever': 5 email + calendar connected accounts, 5 bot hours, 3 Agent Accounts (3K emails/month, 3 GB storage & bandwidth). No credit card required.",
+  "price_note": "Essentials $15/month incl. 10 connected accounts, then $2.25 per extra account; Pro $49/month ($43 annual) incl. 25 accounts, $2.00 per extra ($1.75 annual).",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.nylas.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "personal",
+   "data_scope_why": "Nylas connects to individual users' own mailboxes and calendars (Gmail, Outlook, etc.) and hosts agent mailboxes; the data read is each connected account's, though the customer is a developer organization.",
+   "free_tier": "Free plan: $0/month, 5 email + calendar connected accounts, 5 Notetaker bot hours, 3 Agent Accounts with 3K emails/month and 3 GB storage & bandwidth. No credit card required. Free forever.",
+   "price_note": "Essentials $15/month incl. 10 connected accounts, then $2.25 per extra account; Pro $49/month ($43 annual) incl. 25 accounts, $2.00 per extra.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.nylas.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email, calendar, contacts across providers",
+ "docs_url": "https://developer.nylas.com/docs/v3/auth",
+ "drift": [],
+ "key": "nylas",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Nylas",
+ "notes": "Hosted OAuth is Nylas' own broker (/v3/connect/auth, /v3/connect/token) that creates per-user grants over Google, Microsoft, Yahoo, IMAP and others; the application API key plus grant_id is the recommended server-side auth. Regional hosts: US api.us.nylas.com (shown in the docs) and EU api.eu.nylas.com (shown in a forum post quoting docs). The bearer placement, the dashboard URL and the lack of a key prefix are not stated on the fetched pages, so they are inferred or null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create a Nylas application in the Nylas Dashboard; the API key is app-specific and is used with each user's grant_id after hosted OAuth.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.nylas.com/docs/reference/api/authentication-apis",
+   "https://developer.nylas.com/docs/v3/auth",
+   "https://developer.nylas.com/docs/v3/auth/hosted-oauth-apikey",
+   "https://developer.nylas.com/docs/reference/api/authentication-apis/exchange_oauth2_token",
+   "https://forums.nylas.com/t/trouble-syncing-gmail-with-nylas-api-need-help-with-oauth-setup/731",
+   "https://developer.nylas.com/docs/cookbook/use-cases/build/connect-user-accounts-oauth",
+   "https://developer.nylas.com/docs/dev-guide/scopes",
+   "https://cli.nylas.com/guides/oauth-scopes-for-email-explained",
+   "https://developer.nylas.com/docs/v2/developer-guide-v2/authentication/hosted-authentication",
+   "https://apis.io/apis/nylas/nylas-authentication-apis-api",
+   "https://developer.nylas.com/docs/v2/developer-guide-v2/authentication/authentication-scopes",
+   "https://developer.nylas.com/docs/api/v3"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25153
+ },
+ "slug": "nylas",
+ "sources": [
+  "https://developer.nylas.com/docs/reference/api/authentication-apis",
+  "https://developer.nylas.com/docs/v3/auth",
+  "https://developer.nylas.com/docs/v3/auth/hosted-oauth-apikey",
+  "https://developer.nylas.com/docs/reference/api/authentication-apis/exchange_oauth2_token",
+  "https://developer.nylas.com/docs/cookbook/use-cases/build/connect-user-accounts-oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "nylas.com"
+}

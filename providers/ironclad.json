@@ -1,0 +1,64 @@
+{
+ "api_hosts": [
+  "ironcladapp.com",
+  "eu1.ironcladapp.com",
+  "demo.ironcladapp.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "productivity",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "contract workflows, records, approvals",
+ "docs_url": "https://developer.ironcladapp.com/reference/authentication-api",
+ "key": "ironclad",
+ "leave_out_reason": "OAuth is supported (authorization code and client credentials) but the fetched pages give no authorize/token endpoint URLs, no scope names and no userinfo endpoint, so a correct record cannot be built without guessing. Legacy bearer tokens are deprecated.",
+ "mcp": null,
+ "name": "Ironclad",
+ "notes": "Authorization code tokens are scoped to the consenting user. Client credentials tokens need an x-as-user-email or x-as-user-id header on each request. Each environment is independent, so the host is per-customer. Endpoint paths and scopes were not stated on the fetched pages, so they are left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Company Settings > API tab > Create new app; needs the API add-on; client apps are per environment (ironcladapp.com, eu1.ironcladapp.com, demo.ironcladapp.com).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.ironcladapp.com/docs/launch-a-workflow",
+   "https://clickwrap-developer.ironcladapp.com/docs/getting-started-rest-api",
+   "https://developer.ironcladapp.com/docs/byosp-middleware-endpoints",
+   "https://developer.ironcladapp.com/docs/servicenow-guide",
+   "https://developer.ironcladapp.com/reference/auth-design-considerations",
+   "https://developer.ironcladapp.com/reference/authentication-api",
+   "https://developer.ironcladapp.com/reference/register-oauth-client",
+   "https://developer.ironcladapp.com/reference/oauth-20-faqs",
+   "https://developer.ironcladapp.com/reference/guidance-for-oauth-migration",
+   "https://developer.ironcladapp.com/reference/authorization-code-grant",
+   "https://developer.ironcladapp.com/reference/client-credentials-grant",
+   "https://developer.ironcladapp.com/docs/prerequisites",
+   "https://clickwrap-developer.ironcladapp.com/docs/getting-your-access-token",
+   "https://developer.ironcladapp.com/reference/authenticate-a-request",
+   "https://www.trycaddi.com/integrations/ironclad/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19725
+ },
+ "slug": "ironclad",
+ "sources": [
+  "https://developer.ironcladapp.com/reference/authentication-api",
+  "https://developer.ironcladapp.com/reference/register-oauth-client",
+  "https://developer.ironcladapp.com/reference/auth-design-considerations",
+  "https://developer.ironcladapp.com/reference/oauth-20-faqs"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ironcladapp.com"
+}

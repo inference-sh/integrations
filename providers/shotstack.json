@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.shotstack.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "SHOTSTACK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.shotstack.io (account menu > API Keys)",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Renders videos and AI assets from the caller's own JSON edits; it reads no one's personal or organizational account data, and any key gets the same service.",
+  "free_tier": "10 credits when you sign up, valid for 30 days, no credit card; sandbox renders are free (watermarked) but need at least one credit in the account",
+  "price_note": "Pay as you go $10 for 50 minutes (20\u00a2/min); subscriptions from $39/month for 250 minutes; AI generation charged per model in credits (e.g. 0.5 credits for a Nano Banana 2 1K image)",
+  "pricing_model": "credits",
+  "pricing_url": "https://shotstack.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "render videos, templates, ai assets",
+ "docs_url": "https://shotstack.io/docs/guide/getting-started/request-api-keys",
+ "drift": [],
+ "key": "shotstack",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Shotstack",
+ "notes": "Separate sandbox (https://api.shotstack.io/edit/stage, watermarked) and production (https://api.shotstack.io/edit/v1) base URLs, each with its own key. Keys are 40-character random strings. The x-api-key header comes from a third-party tutorial (apidog); the vendor pages fetched do not state the header name. The official MCP server is in beta and uses OAuth, but its URL was not shown on the fetched page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys (sandbox and production) are generated in the Shotstack dashboard after sign-up; no OAuth app registration for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://public-api.org/api/1786/shotstack",
+   "https://shotstack.io/learn/connect-shotstack-to-ai-tools-with-mcp",
+   "https://docs.qibb.com/platform/shotstack",
+   "https://apidog.com/blog/shotstack-api",
+   "https://shotstack.io/docs/guide/getting-started/request-api-keys",
+   "https://www.agenticfabriq.com/integrations/shotstack",
+   "https://portable.io/connectors/shotstack/snowflake",
+   "https://api.apis.guru/v2/specs/shotstack.io/v1/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13821
+ },
+ "slug": "shotstack",
+ "sources": [
+  "https://shotstack.io/docs/guide/getting-started/request-api-keys",
+  "https://shotstack.io/learn/connect-shotstack-to-ai-tools-with-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "shotstack.io"
+}

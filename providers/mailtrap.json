@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "mailtrap.io",
+  "send.api.mailtrap.io",
+  "bulk.api.mailtrap.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILTRAP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://mailtrap.io/settings/api-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key acts on the account's own sending domains, templates, logs, sandboxes and contacts, which belong to the customer's organization workspace.",
+  "free_tier": "Free forever plan, no credit card: 4,000 emails/mo (150/day) for Email Live Sending, 50 test emails/mo for Email Sandbox, 500 contacts and 1,500 emails/mo for Email Marketing",
+  "price_note": "Email Live Sending: Basic from $15/mo for 10,000 emails; overage $1.00 per 1,000 on Basic, $0.88 on Business, $0.55 on Enterprise",
+  "pricing_model": "tiered subscription",
+  "pricing_url": "https://mailtrap.io/pricing.md"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send emails, sandbox inboxes, templates",
+ "docs_url": "https://docs.mailtrap.io/api-docs/authentication",
+ "drift": [
+  "source gone https://github.com/mailtrap/mailtrap-docs/blob/main/documentation/getting-started/email-api-smtp.md"
+ ],
+ "key": "mailtrap",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mailtrap",
+ "notes": "Bearer is shown in docs (Authorization: Bearer $MAILTRAP_API_KEY). Live sending uses send.api.mailtrap.io (transactional) and bulk.api.mailtrap.io (bulk); account management and sandbox use mailtrap.io/api. The sandbox API host was not stated explicitly on the fetched pages. The authentication page content was truncated, so alternate header forms are unconfirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; users create API tokens at mailtrap.io/settings/api-tokens",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mailtrap.io/blog/send-emails-with-gmail-api",
+   "https://apis.io/providers/mailtrap",
+   "https://docs.mailtrap.io/api-docs",
+   "https://github.com/mailtrap/mailtrap-docs/blob/main/documentation/getting-started/email-api-smtp.md",
+   "https://docs.mailtrap.io/api-docs/authentication",
+   "https://tessl.io/registry/skills/github/mailtrap/mailtrap-skills/authorizing-api-requests",
+   "https://docs.mailtrap.io/integrations/guides/salesforce",
+   "https://proskills.md/skills/other/mailtrap-mailtrap-skills-skills-authorizing-api-requests",
+   "https://innernet.live/skills/mailtrap-authorizing-api-requests"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21539
+ },
+ "slug": "mailtrap",
+ "sources": [
+  "https://docs.mailtrap.io/api-docs",
+  "https://github.com/mailtrap/mailtrap-docs/blob/main/documentation/getting-started/email-api-smtp.md",
+  "https://docs.mailtrap.io/api-docs/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://mailtrap.io/api/accounts"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mailtrap.io"
+}

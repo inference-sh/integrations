@@ -1,0 +1,53 @@
+{
+ "api_hosts": [
+  "api.anthropic.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "confidence": "medium",
+ "covered_by": "anthropic",
+ "decision": "covered_by",
+ "description": "organization, workspaces, api keys, usage, cost",
+ "docs_url": "https://platform.claude.com/docs/en/api/overview",
+ "key": "anthropic-admin",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Anthropic Administrator",
+ "notes": "The Admin API (organization, users, workspaces, API keys, usage and cost reports) is part of the Anthropic platform, which we already have as the anthropic slug. The provided pages do not describe the admin key's placement or prefix, so the api_key block is left null. Third-party pages about OAuth for Claude Code are not vendor sources and were not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No third-party OAuth program; Anthropic's OAuth is limited to Claude Code and Claude.ai. The Admin API is part of the Claude API at api.anthropic.com. The pages fetched do not describe the admin key format.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.moltis.org/anthropic-oauth.html",
+   "https://info.apiant.com/docs/get-started/api-authentication",
+   "https://www.meta-intelligence.tech/en/insight-openclaw-oauth.html",
+   "https://deepwiki.com/dontry/claude-code/6.1-anthropic-api-client-and-oauth",
+   "https://platform.claude.com/docs/en/api/overview",
+   "https://help.gohighlevel.com/support/solutions/articles/155000008391-highlevel-mcp-for-anthropic-increased-scopes",
+   "https://pi.dev/packages/pi-claude-oauth?page=2",
+   "https://platform.claude.com/docs/en/manage-claude/oauth-apps/endpoints-and-parameters",
+   "https://github.com/querymt/anthropic-auth",
+   "https://saastr.ai/apireport/anthropic"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20551
+ },
+ "slug": "anthropic",
+ "sources": [],
+ "sources_dropped": [
+  "https://platform.claude.com/docs/en/api/overview"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "anthropic.com"
+}

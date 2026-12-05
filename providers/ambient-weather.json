@@ -1,0 +1,52 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "personal weather station devices and observations",
+ "docs_url": "https://ambientweather.docs.apiary.io/introduction/create-api",
+ "key": "ambient-weather",
+ "leave_out_reason": "every REST call needs two credentials (applicationKey and apiKey), so a single pasted key does not fit; there is no OAuth",
+ "mcp": null,
+ "name": "Ambient Weather",
+ "notes": "The pages show apiKey and applicationKey sent as query parameters on the /devices and /devices/:macAddress endpoints. No API host appears on the fetched pages, so api_hosts is empty. The weatherapi.com page is an unrelated vendor and was not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "1 request/second per apiKey, 3 requests/second per applicationKey; 429 when exceeded",
+ "registration": "self_serve",
+ "registration_note": "Application key and API key are both created on the user's AmbientWeather.net account page; no approval is mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.weatherapi.com/",
+   "https://kestrelmet.com/support/question/view/id/1934",
+   "https://github.com/lrosenman/ambient",
+   "https://ambientweather.docs.apiary.io/introduction/create-api",
+   "https://ambientweather.com/faqs/question/view/id/1811",
+   "https://kestrelballistics.com/faqs/question/view/id/1934",
+   "https://github.com/avryhof/ambient_api_postman_collection",
+   "https://adk.dev/tools-custom/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16391
+ },
+ "slug": "ambient-weather",
+ "sources": [
+  "https://ambientweather.docs.apiary.io/introduction/create-api",
+  "https://ambientweather.com/faqs/question/view/id/1811"
+ ],
+ "sources_dropped": [
+  "https://kestrelmet.com/support/question/view/id/1934"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ambientweather.net"
+}

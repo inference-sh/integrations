@@ -1,0 +1,60 @@
+{
+ "api_hosts": [
+  "identitytoolkit.googleapis.com",
+  "securetoken.googleapis.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "signed_jwt",
+  "api_key"
+ ],
+ "category": "cloud",
+ "confidence": "medium",
+ "covered_by": "google",
+ "decision": "covered_by",
+ "description": "projects, auth users, realtime database",
+ "docs_url": "https://firebase.google.com/docs/database/rest/auth",
+ "key": "firebase",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Firebase",
+ "notes": "Firebase is a Google product, so it maps to our google provider. The Web API key only identifies the project for quota and is not an access credential. The Realtime Database also accepts Google OAuth2 access tokens from a service account. firebase.googleapis.com is not stated on the fetched vendor pages and is inferred from the Firebase Management API mentioned in the MindCloud third-party page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Firebase APIs use Google OAuth2 tokens (user or service account) with Google scopes such as firebase, firebase.database, and cloud-platform. No separate Firebase OAuth app exists; Google OAuth covers it.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/google-firebase/google-firebase-authentication",
+   "https://firebase.google.com/docs/projects/api-keys",
+   "https://mindcloud.co/docs/universal/rest/firebase/0.0.1/introduction/authentication",
+   "https://firebase.google.com/docs/reference/rest/auth",
+   "https://dev.to/connorholland54/using-firebase-api-for-authentication-3k65",
+   "https://apis.io/scopes/firebase/firebase-scopes",
+   "https://firebase.google.com/docs/database/rest/auth",
+   "https://logto.io/oauth-providers-explorer/x",
+   "https://firebase.google.com/docs/auth/configure-oauth-rest-api",
+   "https://stackoverflow.com/questions/53393717/firebase-bearer-token-from-oauth2-playground"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19899
+ },
+ "slug": "firebase",
+ "sources": [
+  "https://firebase.google.com/docs/projects/api-keys",
+  "https://firebase.google.com/docs/reference/rest/auth",
+  "https://firebase.google.com/docs/database/rest/auth"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [
+  "host=firebase.googleapis.com"
+ ],
+ "website": "firebase.google.com"
+}

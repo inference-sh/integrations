@@ -1,0 +1,73 @@
+{
+ "api_hosts": [
+  "api.peopledatalabs.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PDL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.peopledatalabs.com",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API returns person and company records from PDL's own dataset; any API key gets the same answers and no customer account data is read.",
+  "free_tier": "Free plan: up to 100 credits/mo (100 records/mo) for testing, with contact data obfuscated and no premium fields",
+  "price_note": "Pro person data starts at $98/mo (350 credits, $0.28/credit at Tier 1); company data starts at $100/mo (1,000 records, $0.10/credit)",
+  "pricing_model": "credits",
+  "pricing_url": "https://support.peopledatalabs.com/hc/en-us/articles/25794271805211-Pricing-credits"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "person and company enrichment, search",
+ "docs_url": "https://docs.peopledatalabs.com/docs/authentication",
+ "drift": [],
+ "key": "peopledatalabs",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "People Data Labs",
+ "notes": "Key can also be sent as api_key query parameter. Sandbox endpoints exist but their host was not confirmed on fetched pages. Free tier obfuscates contact fields.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per-key fixed window, varies by plan and endpoint; see x-ratelimit headers",
+ "registration": "none",
+ "registration_note": "No OAuth; API key created in the dashboard at dashboard.peopledatalabs.com.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pipeline.zoominfo.com/sales/people-data-labs-api-review",
+   "https://frontal.so/gtm-apis/enrichment-apis/people-data-labs-api-review",
+   "https://dlthub.com/context/source/people-data-labs",
+   "https://apis.io/security/peopledatalabs/peopledatalabs-authentication",
+   "https://docs.peopledatalabs.com/docs/authentication",
+   "https://truto.one/blog/connect-people-data-labs-to-chatgpt-enrich-and-clean-global-data",
+   "https://www.microfocus.com/documentation/access-manager/developer-documentation-5.0/pdfdoc/oauth-application-developer-guide/oauth-application-developer-guide.pdf",
+   "https://medium.com/@nagarajubru/databricks-token-scopes-explained-least-privilege-access-e4630677d4d6"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23017
+ },
+ "slug": "peopledatalabs",
+ "sources": [
+  "https://docs.peopledatalabs.com/docs/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "peopledatalabs.com"
+}

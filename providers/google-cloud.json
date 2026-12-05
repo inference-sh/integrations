@@ -1,0 +1,60 @@
+{
+ "api_hosts": [
+  "bigquery.googleapis.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "signed_jwt"
+ ],
+ "category": "data",
+ "confidence": "medium",
+ "covered_by": "google-cloud",
+ "decision": "covered_by",
+ "description": "sql queries, datasets, tables",
+ "docs_url": "https://download.huihoo.com/google/gdgdevkit/DVD1/developers.google.com/bigquery/docs/authorization.html",
+ "key": "bigquery",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://bigquery.googleapis.com"
+ },
+ "name": "BigQuery",
+ "notes": "BigQuery does not support API-key access. Auth is Google OAuth (scopes bigquery, bigquery.readonly) or a service account JSON key. Token URI is https://oauth2.googleapis.com/token. The MCP URL comes from an APIs.io listing, which is not a vendor page, so treat it as unconfirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth client ID created in Google Cloud console under APIs & Services > Credentials; BigQuery is a Google Cloud product, so Google OAuth and service accounts already cover it.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.osano.com/integrations/data-discovery-integrations/googlebigquery",
+   "https://aembit.io/blog/how-to-authenticate-to-google-bigquery-using-oauth-2-0-client-credentials",
+   "https://download.huihoo.com/google/gdgdevkit/DVD1/developers.google.com/bigquery/docs/authorization.html",
+   "https://apis.io/providers/google-bigquery",
+   "https://stackoverflow.com/questions/13615311/trying-to-authorize-access-to-google-bigquery-via-api-key",
+   "https://docs.getdbt.com/docs/platform/manage-access/set-up-bigquery-oauth",
+   "https://developers.google.com/identity/protocols/oauth2/scopes",
+   "https://docs.atlan.com/apps/connectors/data-warehouses/google-bigquery/how-tos/enable-sso-for-google-bigquery",
+   "https://bigquery.googleapis.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24261
+ },
+ "slug": "google-cloud",
+ "sources": [
+  "https://developers.google.com/identity/protocols/oauth2/scopes"
+ ],
+ "sources_dropped": [
+  "https://developers.osano.com/integrations/data-discovery-integrations/googlebigquery",
+  "https://docs.getdbt.com/docs/platform/manage-access/set-up-bigquery-oauth"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "cloud.google.com"
+}

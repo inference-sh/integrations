@@ -1,0 +1,99 @@
+{
+ "api_hosts": [
+  "app.getoutline.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "OUTLINE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Settings => API & Apps in the Outline workspace",
+  "key_prefix": "ol_api_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "When you create a team your first 30 days are free. Once this trial period elapses your knowledge base becomes read-only until a payment method is added.",
+  "api_access_url": "https://www.getoutline.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Currently plans are based on the number of members in your team. If your team outgrows your plan then it will automatically move to the next pricing tier.",
+  "billed_party_url": "https://www.getoutline.com/pricing",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the API is not tied to a paid plan on the pages. The self-hosted Community Edition is free, and the cloud has a 30-day trial. The developers page lists no plan restriction on API keys. The Slab comparison shows 'API & webhooks: Yes' for Outline with no plan gate.",
+   "pricing_model: seat is kept, but cloud pricing is flat tiers by member count, not strictly per seat. Only the self-hosted plans are per user.",
+   "price_note: replaced the claimed Cloud prices ($3 and $4 per user, Standard and Business) because the pricing page shows different figures. Cloud is $10, $79 and $249 per month by team size."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Community Edition (self-hosted): $0, limited features, no support. Cloud: 30-day free trial.",
+  "judged": "The quote describes only a 30-day free trial that turns read-only until payment is added, and it says nothing about a free plan or API access, so it gives no evidence of free-tier API use.",
+  "price_note": "Cloud tiers by team size: $10/mo (1-10 members), $79/mo (11-100), $249/mo (101-200). Self-hosted Business $4/user/mo billed annually, 10 user min. No separate API charge appears on the pages.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.getoutline.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "API keys and OAuth apps act on a workspace's documents, collections and users; the wiki content belongs to the team's workspace.",
+   "free_tier": "No free API tier is stated. Cloud workspaces get a 30-day free trial, and the self-hosted Community Edition is $0 with limited features and no support.",
+   "price_note": "Cloud: Standard $3/user/mo billed monthly ($30/user yearly), Business $4/user/mo billed monthly ($40/user yearly). The API has no separate charge on the pages given.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.getoutline.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "documents, collections, knowledge base wiki",
+ "docs_url": "https://www.getoutline.com/developers",
+ "drift": [],
+ "key": "outline",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Outline",
+ "notes": "The RPC-style API uses POST to https://app.getoutline.com/api/:method. Keys are 'ol_api_' plus 38 characters. The page doesn't give the OAuth authorize or token endpoints, so the oauth block is null. Self-hosted instances use their own host. Scopes are read, write, namespaced (documents:read) and per-endpoint.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Mutating endpoints are stricter than read-only ones; a 429 response includes a Retry-After header.",
+ "registration": "self_serve",
+ "registration_note": "OAuth apps are registered under Settings => Applications in the workspace; the page does not state whether approval is needed.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.getoutline.com/developers",
+   "https://frontegg.com/guides/api-authentication-api-authorization",
+   "https://developers.kit.com/api-reference/authentication",
+   "https://frontegg.com/blog/oauth",
+   "https://developer.copper.com/introduction/authentication.html",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://developer.zendesk.com/api-reference/sales-crm/authentication/reference"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21556
+ },
+ "slug": "outline",
+ "sources": [
+  "https://www.getoutline.com/developers"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "getoutline.com"
+}

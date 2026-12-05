@@ -1,0 +1,136 @@
+{
+ "api_hosts": [
+  "console.neon.tech"
+ ],
+ "api_key": {
+  "env_names": [
+   "NEON_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.neon.tech (Account settings > API keys)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Neon API manages an organization's or account's projects, branches, databases and Postgres compute, not one person's personal data.",
+  "free_tier": "Free plan: up to 100 projects at $0, each with 100 CU-hours monthly and 1 GB of storage. Calling the Management API itself is not separately charged.",
+  "price_note": "Launch: usage-based, $0.106 per CU-hr compute and $0.35 per GB-month storage; Scale: $0.222 per CU-hr.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.neon.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "projects, branches, databases, postgres management",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://neon.com/docs/reference/api/get-started",
+ "drift": [],
+ "key": "neon",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Neon",
+ "notes": "Three key types: personal, organization, project-scoped (org keys need an admin). Keys are shown once and valid until revoked. OAuth is partner-only, so api_key is the chosen path; the oauth block is from the published discovery doc. The /auth endpoint (https://console.neon.tech/api/v2/auth) also returns credential details.",
+ "oauth": {
+  "account_id": "{{user.sub}}",
+  "authorization_endpoint": "https://oauth2.neon.tech/oauth2/auth",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "openid",
+   "offline",
+   "offline_access",
+   "urn:neoncloud:projects:read",
+   "urn:neoncloud:orgs:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "offline and offline_access scopes required to receive a refresh token",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": "https://oauth2.neon.tech/oauth2/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://oauth2.neon.tech/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": "https://oauth2.neon.tech/userinfo",
+  "write_capabilities": [
+   {
+    "description": "create and modify projects",
+    "key": "neon.projects",
+    "name": "Manage projects",
+    "scopes": [
+     "urn:neoncloud:projects:create",
+     "urn:neoncloud:projects:update"
+    ]
+   },
+   {
+    "description": "delete projects",
+    "key": "neon.projects_delete",
+    "name": "Delete projects",
+    "scopes": [
+     "urn:neoncloud:projects:delete"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Neon OAuth apps are only provided to partners with an active commercial relationship; contact your Neon representative. API keys are self-serve in the Console.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://neon.com/docs/reference/api/get-started",
+   "https://neon.com/docs/manage/api-keys",
+   "https://neon.com/docs/auth/guides/setup-oauth",
+   "https://neon.com/docs/reference/api/users/get-auth-details",
+   "https://neon.com/docs/reference/api/auth-legacy/update-neon-auth-oauth-provider",
+   "https://neon.com/docs/auth/guides/plugins/oauth-provider",
+   "https://neon.com/docs/guides/oauth-integration",
+   "https://neon.com/faqs/how-to-let-other-apps-sign-in-with-your-app",
+   "https://neon.com/docs/reference/claimable-neon",
+   "https://neon.com/blog/bringing-mcp-to-the-cloud",
+   "https://developer.neoncrm.com/authentication",
+   "https://apis.io/apis/neon/neon-data-api-api",
+   "https://apis.io/apis/neon/auth",
+   "https://data.neonscience.org/data-api",
+   "https://apis.io/providers/neon"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22532
+ },
+ "slug": "neon",
+ "sources": [
+  "https://neon.com/docs/reference/api/get-started",
+  "https://neon.com/docs/manage/api-keys",
+  "https://neon.com/docs/guides/oauth-integration",
+  "https://neon.com/docs/reference/api/users/get-auth-details"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://console.neon.tech/api/v2/projects"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "neon.com"
+}

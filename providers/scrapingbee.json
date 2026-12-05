@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "app.scrapingbee.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SCRAPINGBEE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.scrapingbee.com/account/manage/api_key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API fetches publicly available web pages, screenshots and search results for whatever URL or query is sent. It reads no ScrapingBee account's data, and any key gets the same answers.",
+  "free_tier": "1,000 free API credits on sign-up, no credit card required",
+  "price_note": "Hobby plan $19/mo for 75,000 API credits; a basic request costs 1 credit, and JavaScript rendering, premium proxies or AI extraction cost more.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.scrapingbee.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping, screenshots, search results",
+ "docs_url": "https://www.scrapingbee.com/documentation",
+ "drift": [],
+ "key": "scrapingbee",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.scrapingbee.com/mcp"
+ },
+ "name": "ScrapingBee",
+ "notes": "Bearer header is recommended; api_key query param is deprecated. The MCP server's sign-in page takes the API key (wrapped OAuth), or accepts it as a Bearer header. The usage endpoint path comes from a third-party review, not the vendor docs fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "concurrency cap per plan (25 on Hobby up to 900); excess requests get 429, not billed; usage endpoint 6 calls/min",
+ "registration": "none",
+ "registration_note": "no OAuth app; API key from account settings after signup",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/scrapingbee",
+   "https://www.scrapingbee.com/documentation/remote-mcp",
+   "https://frontal.so/gtm-apis/source-apis/scrapingbee-api-review",
+   "https://www.scrapingbee.com/documentation",
+   "https://github.com/ScrapingBee/scrapingbee-python",
+   "https://mcp.ai/scrapingbee",
+   "https://github.com/ScrapingBee/ScrapingBee",
+   "https://www.scrapingbee.com/tutorials/getting-started-with-scrapingbee-and-c",
+   "https://mcp.scrapingbee.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21313
+ },
+ "slug": "scrapingbee",
+ "sources": [
+  "https://www.scrapingbee.com/documentation",
+  "https://www.scrapingbee.com/documentation/remote-mcp",
+  "https://github.com/ScrapingBee/scrapingbee-python"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.scrapingbee.com/api/v1/usage"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "scrapingbee.com"
+}

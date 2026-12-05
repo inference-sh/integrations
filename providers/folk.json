@@ -1,0 +1,94 @@
+{
+ "api_hosts": [
+  "api.folk.app"
+ ],
+ "api_key": {
+  "env_names": [
+   "FOLK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.folk.app/apps/contacts/network/settings/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Advanced features: Email sequences Dashboards Deals API Advanced roles & permissions",
+  "api_access_url": "https://help.folk.app/en/articles/6600210-pricing-plans",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Price per seat (calculated based on the number of members in your workspace):",
+  "billed_party_url": "https://help.folk.app/en/articles/6600210-pricing-plans",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "No free plan; a 2-week free trial with Premium features on first sign-up, after which the account is blocked unless upgraded.",
+  "price_note": "API access is in Premium: $60/member/month billed monthly or $48/member/month billed yearly. Standard ($30 monthly / $24 yearly) does not include API access. Enterprise is from $100/member/month monthly or $80 yearly.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.folk.app/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "Folk is a team CRM; the API reads and writes a workspace's people, companies, deals, notes and reminders, shared by its members.",
+   "free_tier": "No free API tier. New workspaces get a 2-week free trial with Premium features, no credit card required; after that the account is blocked unless upgraded.",
+   "price_note": "API access is listed under Premium: $60/member/month billed monthly, or $48/member/month billed yearly (Standard $30/$24 does not include API). Enterprise is from $100/member/month monthly.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.folk.app/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "people, companies, deals, notes, reminders",
+ "docs_url": "https://developer.folk.app/guides/quick-start",
+ "drift": [],
+ "key": "folk",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Folk",
+ "notes": "Bearer API key from workspace Settings > API; admins can see all keys. Version can be pinned via X-API-Version header. A /v1/users/me endpoint is mentioned only on a third-party profile page, so test_endpoint is left null. API access reportedly requires a paid plan (Premium/Enterprise), according to a third-party profile; the vendor pages fetched do not state this.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth documented; API keys are created in workspace Settings > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.folk.app/en/articles/11666479-folk-api",
+   "https://github.com/api-evangelist/folk-app",
+   "https://help.folk.app/en/articles/12801931-how-to-connect-folk-allo",
+   "https://apis.io/providers/folk",
+   "https://developer.folk.app/guides/quick-start",
+   "https://clonepartner.com/blog/folk-crm-vs-close-architecture-tco-migration-guide",
+   "https://apis.io/scopes/the-folklore/the-folklore-scopes",
+   "https://developer.lofty.com/authentication/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19090
+ },
+ "slug": "folk",
+ "sources": [
+  "https://help.folk.app/en/articles/11666479-folk-api",
+  "https://developer.folk.app/guides/quick-start",
+  "https://help.folk.app/en/articles/12801931-how-to-connect-folk-allo"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "folk.app"
+}

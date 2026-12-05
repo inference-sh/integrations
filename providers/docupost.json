@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "api.docupost.com",
+  "app.docupost.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCUPOST_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://help.docupost.com/quick-start/account (Account Settings > Developer API > Generate API Token)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API sends mail and reads the balance of the account holder's DocuPost account (team seats, shared balance, audit log). It does not read personal or public data.",
+  "free_tier": "Free plan: $0 a month, 1 user, letters and postcards, no send limits. Mail is paid per piece from a prepaid account balance (minimum deposit $10).",
+  "price_note": "Letters from 95\u00a2 base (Standard Class) plus 30\u00a2/page B&W or 40\u00a2/page color; postcards from 99\u00a2; checks from $2 (checks require Premium at $9.95/mo). The API charges exactly what the app does.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docupost.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send letters, postcards, checks by mail",
+ "docs_url": "https://help.docupost.com/developer-documentation/generate-api-token",
+ "drift": [],
+ "key": "docupost",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.docupost.com/mcp"
+ },
+ "name": "DocuPost",
+ "notes": "V2 API at api.docupost.com (bearer token, per MCP page header example); legacy v1.1 at app.docupost.com/api/1.1/wf/sendpostcard takes api_token as a query string parameter. V2 reference at api.docupost.com/docs not fetched, so the exact V2 base path and test endpoint are unknown. The MCP server accepts a bearer API token or OAuth via the Connect button.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API token generated in Account Settings > Developer API; no OAuth app registration documented for customers (MCP connect uses OAuth but no app registration or endpoints documented).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.docupost.com/developer-documentation/send-postcard-api",
+   "https://emergent.sh/integrations/docupost",
+   "https://help.docupost.com/quick-start/account",
+   "https://help.docupost.com/developer-documentation/generate-api-token",
+   "https://docupost.com/mcp",
+   "https://corsair.dev/integrations/docupost",
+   "https://help.docupost.com/developer-documentation/send-letter-api",
+   "https://docupost.com/tag/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10643
+ },
+ "slug": "docupost",
+ "sources": [
+  "https://help.docupost.com/developer-documentation/send-postcard-api",
+  "https://help.docupost.com/quick-start/account",
+  "https://help.docupost.com/developer-documentation/generate-api-token",
+  "https://docupost.com/mcp",
+  "https://help.docupost.com/developer-documentation/send-letter-api",
+  "https://docupost.com/tag/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "docupost.com"
+}

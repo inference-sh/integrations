@@ -1,0 +1,50 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "other",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "forms, entries, form stats",
+ "docs_url": "https://wpforms.com/developers/wpforms-rest-api",
+ "key": "wpforms",
+ "leave_out_reason": "WPForms is a self-hosted WordPress plugin. Its REST API lives on each customer's own site and is authenticated with a WordPress username plus an Application Password (two credentials per call). There is no central vendor API host and no OAuth flow. The existing wordpress provider is the closer fit.",
+ "mcp": null,
+ "name": "WPForms",
+ "notes": "Endpoints sit at {site}/wp-json/wp-abilities/v1/abilities/wpforms/... (list-forms, get-form, get-form-stats, get-entry, search-entries). Reads are GET with input[...] query params. Writes need WPForms 1.10.2+ and must be enabled by the site owner. WPForms is not at a fixed API host, so per-tenant hosts cannot be listed. Auth is HTTP Basic with username:application-password.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "No OAuth app. The user creates an Application Password under Users > Profile on their own WordPress site (WordPress 6.9+, WPForms 1.9.9+).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://wpforms.com/developers/wpforms-rest-api",
+   "https://wpforms.com/how-to-send-wordpress-form-data-to-any-api-with-webhooks",
+   "https://docs.gravityforms.com/rest-api-v2",
+   "https://wpgetapi.com/docs/send-wpforms-data-to-api",
+   "https://www.contactformtoapi.com/connect-wpform-to-any-api",
+   "https://wp-oauth.com/docs/general/endpoints",
+   "https://www.typeform.com/developers/get-started/scopes",
+   "https://ramizwebdev.com/blog/create-api-wordpress-oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18885
+ },
+ "slug": "wpforms",
+ "sources": [
+  "https://wpforms.com/developers/wpforms-rest-api",
+  "https://wpforms.com/how-to-send-wordpress-form-data-to-any-api-with-webhooks"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "wpforms.com"
+}

@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "api.openalex.org"
+ ],
+ "api_key": {
+  "env_names": [
+   "OPENALEX_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://openalex.org/settings/api-key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "none"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Scholarly works, authors and institutions are CC0 public data; any key gets the same answers and no personal or org account data is read.",
+  "free_tier": "Every account gets $1 of API usage per day for free, with no payment method required; keyless use gets $0.10/day. Single-entity lookups are free and unlimited.",
+  "price_note": "Usage-based: list/filter $0.10 per 1,000 calls, search $1 per 1,000, content download $10 per 1,000; prepaid usage in $1 increments; annual plans from $5,000/year (Member).",
+  "pricing_model": "per_request",
+  "pricing_url": "https://help.openalex.org/access/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "scholarly works, authors, institutions, citations",
+ "docs_url": "https://help.openalex.org/api/authentication",
+ "drift": [],
+ "key": "openalex",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.openalex.org/mcp"
+ },
+ "name": "OpenAlex",
+ "notes": "Key can be sent as Bearer header or api_key query param. Keyless use works at a low budget. Agents can obtain a key via POST https://api.openalex.org/api-keys with the user's email (needs email activation). MCP server advertises OAuth with dynamic client registration (from a third-party GitHub issue, so medium reliability).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Daily USD budget: $0.10 no key, $1 free key; 10 req/s no key, 30 with key; 429 on excess",
+ "registration": "self_serve",
+ "registration_note": "Free account at openalex.org; copy key from Settings \u2192 API key; no OAuth app registration for the API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.openalex.org/api/authentication",
+   "https://openalex.mintlify.app/api-reference/introduction",
+   "https://openalex.mintlify.app/api-reference/authentication",
+   "https://help.openalex.org/quickstart",
+   "https://jentic.com/apis/openalex.org/openalex",
+   "https://github.com/posit-dev/assistant-feedback/issues/125",
+   "https://casrai.org/guides/openalex-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17669
+ },
+ "slug": "openalex",
+ "sources": [
+  "https://help.openalex.org/api/authentication",
+  "https://openalex.mintlify.app/api-reference/introduction",
+  "https://openalex.mintlify.app/api-reference/authentication",
+  "https://help.openalex.org/quickstart"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.openalex.org/rate-limit"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "openalex.org"
+}

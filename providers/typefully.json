@@ -1,0 +1,109 @@
+{
+ "api_hosts": [
+  "api.typefully.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TYPEFULLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://typefully.com/?settings=api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Free API",
+  "api_access_url": "https://typefully.com",
+  "billed_party": "unknown",
+  "billed_party_quote": "Free API",
+  "billed_party_url": "https://typefully.com",
+  "changed": [
+   "api_access: unknown -> free because the homepage lists \"Free API\" as a feature.",
+   "billed_party: connected_account -> none because the API is advertised as free and no API call charges appear on the pages; the API key inherits the creating user's permissions and the user's own plan limits apply, but no per-call billing is described.",
+   "pricing_model: subscription -> free because API calls are free; the $12.50 Starter plan covers the product, not the API."
+  ],
+  "confidence": "low",
+  "data_scope": "personal",
+  "free_tier": "Free plan with the editor and images; the homepage lists a \"Free API\" feature and says \"Get started now with our free plan\".",
+  "price_note": "API listed as free; the Starter plan is $12.50/month for multiple accounts, unlimited scheduling, AI writer and advanced analytics (per Typefully's blog).",
+  "pricing_model": "free",
+  "pricing_url": "https://typefully.com",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=free (quote not on the pages)",
+   "billed_party=none (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "personal",
+   "data_scope_why": "API keys inherit the permissions of the user who created them and act on that user's social sets (their X, LinkedIn, Threads and other accounts) and drafts, though team-owned social sets are also reachable.",
+   "free_tier": "Free plan lets you write posts in the editor and add images; the Writing Assistant has limited usage on the free plan. No page says whether the API itself is available or limited on the free plan.",
+   "price_note": "Starter plan from $12.50/month (per Typefully's blog); extra AI usage is billed at token cost + 20%.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://typefully.com/blog/typefully-vs-ordinal-review-alternative"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "social drafts, scheduling, threads, media",
+ "docs_url": "https://typefully.com/docs/api",
+ "drift": [],
+ "key": "typefully",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.typefully.com/mcp"
+ },
+ "name": "Typefully",
+ "notes": "v1 API shut down; v1 keys incompatible with v2 (v2 uses Authorization: Bearer). Drafts are scoped under social_set_id from GET /v2/social-sets. Keys inherit the creating user's permissions.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per user and per social set; 429 on exceed; X-RateLimit-* headers; list limit max 50",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for the REST API; users create an API key in Typefully Settings > API. OAuth is used only by the MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.typefully.com/en/articles/13133296-typefully-api-v1-v2-migration-guide",
+   "https://opentweet.io/how-to/typefully-api-alternative",
+   "https://support.typefully.com/en/articles/13128440-typefully-mcp-server",
+   "https://typefully.com/docs/api",
+   "https://support.typefully.com/en/articles/15112337-typefully-agent-skills",
+   "https://cybrlink.dev/integrations/typefully-v2",
+   "https://gist.github.com/rajatkapoor/e5be4497506f58b3546a35925db6a3a8",
+   "https://www.typeform.com/developers/get-started/scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25435
+ },
+ "slug": "typefully",
+ "sources": [
+  "https://typefully.com/docs/api",
+  "https://support.typefully.com/en/articles/13133296-typefully-api-v1-v2-migration-guide",
+  "https://support.typefully.com/en/articles/13128440-typefully-mcp-server",
+  "https://support.typefully.com/en/articles/15112337-typefully-agent-skills"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.typefully.com/v2/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "typefully.com"
+}

@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.bettercontact.rocks"
+ ],
+ "api_key": {
+  "env_names": [
+   "BETTERCONTACT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.bettercontact.rocks/api_requests",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "BetterContact is a lead and contact data lookup service; the API enriches and finds contacts from its own database for any key holder, and does not read a connected account's own data.",
+  "free_tier": "Accounts without an active plan get a fixed number of searches (limit lowered to 25); 50 credits free at signup, no credit card; Company Finder is free, capped at 100 searches per day per organisation.",
+  "price_note": "Starter $15/mo for 200 credits, Pro from $49/mo for 1,000 credits; 1 credit = 1 valid email, 10 credits = 1 mobile phone, charged only when valid data is found.",
+  "pricing_model": "credits",
+  "pricing_url": "https://bettercontact.rocks/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "lead search, email and phone enrichment",
+ "docs_url": "https://doc.bettercontact.rocks/quickstart",
+ "drift": [],
+ "key": "bettercontact",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BetterContact",
+ "notes": "Quickstart names the X-API-Key header as the auth method. The marketing page's curl example shows an Authorization Bearer header and /v2/enrich, which conflicts with the docs, so the docs header is used. The API host api.bettercontact.rocks comes only from that marketing example and is not confirmed on a docs page. Enrichment is asynchronous (request_id plus polling or webhook). The Constant Contact and generic OAuth pages in the batch are unrelated to this vendor and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Company Finder: free, up to 100 searches per day per organisation",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key is created in the BetterContact app API settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://doc.bettercontact.rocks/quickstart",
+   "https://developer.constantcontact.com/api_guide/auth_overview.html",
+   "https://www.loginradius.com/blog/engineering/oauth-vs-api-key-vs-mtls-for-api-authentication",
+   "https://aembit.io/blog/api-keys-vs-oauth-authentication-security",
+   "https://bettercontact.rocks/integrations",
+   "https://developer.constantcontact.com/api_guide/scopes.html",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://www.oauth.com/oauth2-servers/map-oauth-2-0-specs",
+   "https://frontegg.com/blog/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22889
+ },
+ "slug": "bettercontact",
+ "sources": [
+  "https://doc.bettercontact.rocks/quickstart",
+  "https://bettercontact.rocks/integrations"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "bettercontact.rocks"
+}

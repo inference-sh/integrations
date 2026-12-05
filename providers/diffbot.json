@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.diffbot.com",
+  "kg.diffbot.com",
+  "nl.diffbot.com",
+  "llm.diffbot.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DIFFBOT_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.diffbot.com/docs/authentication",
+  "key_prefix": null,
+  "param_name": "token",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Web extraction, a web search index, and a Knowledge Graph of public entities; any key gets the same answers and no user account's data is read.",
+  "free_tier": "Free plan: 10,000 credits / month, no credit card required (web search: 1 credit per query, 60 QPM per the web-search docs)",
+  "price_note": "Startup $299/mo for 250,000 credits (overage $0.001/credit); Plus $899/mo for 1,000,000 credits; web search is 1 credit per query, top-up $1 per 1,000 credits",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.diffbot.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web extraction, knowledge graph, web search",
+ "docs_url": "https://www.diffbot.com/docs/authentication",
+ "drift": [],
+ "key": "diffbot",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Diffbot",
+ "notes": "Most APIs take the token as a `token` query parameter. The web search and LLM endpoints (llm.diffbot.com) likely take it as a Bearer header, but that claim comes from a third-party page, not vendor docs. The Python SDK documents the hosts api.diffbot.com, kg.diffbot.com, nl.diffbot.com and llm.diffbot.com. The vendor docs show no account-details URL, so test_endpoint is left null. A first-party MCP server exists (github.com/diffbot/diffbot-mcp), but its URL is not given on the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; a token is created at account registration (free token available) and shown in the Diffbot Dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.diffbot.com/docs/authentication",
+   "https://apis.io/providers/diffbot",
+   "https://github.com/diffbot/diffbot-python",
+   "https://www.diffbot.com/docs/extract",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://apis.io/security/diffbot/diffbot-authentication",
+   "https://github.com/diffbot/diffbot-mcp",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://www.1password.dev/users-api/authorization"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21482
+ },
+ "slug": "diffbot",
+ "sources": [
+  "https://www.diffbot.com/docs/authentication",
+  "https://www.diffbot.com/docs/extract",
+  "https://github.com/diffbot/diffbot-python",
+  "https://github.com/diffbot/diffbot-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "diffbot.com"
+}

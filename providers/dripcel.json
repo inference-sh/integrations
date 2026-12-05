@@ -1,0 +1,100 @@
+{
+ "api_hosts": [
+  "api.dripcel.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DRIPCEL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.dripcel.com/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is also available on select plans if you need custom integrations.",
+  "api_access_url": "https://www.dripcel.com/crm-pricing-v2",
+  "billed_party": "connected_account",
+  "billed_party_quote": "You can authenticate using an API key for your Dripcel organisation. You can generate a key by logging into your account and going to the API keys page.",
+  "billed_party_url": "https://docs.dripcel.com/API/overview",
+  "changed": [
+   "api_access: unknown -> plan_gated because the pricing FAQ says API access is available only on 'select plans', and the AI CRM page lists 'API Access' under the Pro tier (and the advanced tier) rather than Starter. The API has no per-call charge, so access depends on the paid plan.",
+   "pricing_model: unknown -> subscription because the CRM plans are priced per month (R999, R1,749, R3,429) and the API rides on those plans."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "14 Days Free Trial (CRM plans); no free API tier stated",
+  "price_note": "CRM plans: Starter R999/month, Pro R1,749/month, Unlimited R3,429/month (20% off annually). API Access is listed under the Pro and Unlimited feature groups on the AI CRM page; the pricing page only says 'select plans'. Messaging credits are separate.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.dripcel.com/crm-pricing-v2",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a Dripcel organisation and acts on that org's contacts, tags, campaigns, and credit balance.",
+   "free_tier": null,
+   "price_note": "CRM plans on the pricing page start at R999/month (Starter), but the pages don't say what API access costs or which plans include it. Messaging (SMS/MMS/WhatsApp) is billed pay-as-you-go on top of the plan fee.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://www.dripcel.com/subscription-billing-terms"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, tags, sms campaigns, credits",
+ "docs_url": "https://docs.dripcel.com/API/overview",
+ "drift": [],
+ "key": "dripcel",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Dripcel",
+ "notes": "API keys carry role-based permissions, defaulting to the creating user's permissions. Responses use an {ok, data|error} envelope. Third-party pages mention OAuth, but Dripcel's own docs only document API keys.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "~50 requests per minute per organisation; 429 with Retry-After header",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; API keys are generated in the Dripcel app under API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.dripcel.com/API/overview",
+   "https://docs.ubby.ai/en/connectors/dripcel",
+   "https://portable.io/connectors/dripcel/snowflake",
+   "https://metorial.com/docs/integrations/dripcel",
+   "https://mindcloud.co/docs/universal/rest/dripcel/0.0.7/introduction/requests",
+   "https://portable.io/connectors/dripcel/bigquery",
+   "https://dripcel.com/integrations",
+   "https://shogo.ai/integrations/composio-dripcel",
+   "https://getglow.ai/integrations/dripcel"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10915
+ },
+ "slug": "dripcel",
+ "sources": [
+  "https://docs.dripcel.com/API/overview",
+  "https://dripcel.com/integrations"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.dripcel.com/balance"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "dripcel.com"
+}

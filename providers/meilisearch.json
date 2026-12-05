@@ -1,0 +1,87 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "MEILISEARCH_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "MEILISEARCH_URL",
+    "label": "Meilisearch instance URL",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "POST MEILISEARCH_URL/keys with the master key (see https://www.meilisearch.com/docs/reference/api/keys/create-api-key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "self_hosted": true,
+  "url_field": "MEILISEARCH_URL",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes the indexes, documents and settings of a Meilisearch instance or project that belongs to the customer's own organization, not a person's account and not shared public data.",
+  "free_tier": "No free cloud tier, only a 14-day free trial with no credit card required. Self-hosting the open-source engine is free with no usage limits.",
+  "price_note": "Meilisearch Cloud starts at $20/month for an XS instance (0.5 vCPU, 1 GB RAM) with 32 GiB disk, plus $0.165 per GiB of disk and $0.15 per GB of outbound bandwidth. Enterprise is priced by quote.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.meilisearch.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "search indexes, documents, settings",
+ "docs_url": "https://www.meilisearch.com/docs/reference/api/keys/create-api-key",
+ "drift": [],
+ "key": "meilisearch",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Meilisearch",
+ "notes": "Instance is customer-run (or cloud project) at its own URL, shown as MEILISEARCH_URL in docs; no fixed cloud host stated in the pages. Auth is Authorization: Bearer with the master key or a scoped API key; actions and indexes scope each key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; keys are created via POST /keys on the instance using the master key",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.meilisearch.com/docs/reference/api/keys/get-api-key",
+   "https://meilisearch.com/docs/reference/api/keys/get-api-key",
+   "https://www.meilisearch.com/docs/reference/api/keys/create-api-key",
+   "https://www.meilisearch.com/docs/reference/api/indexes/list-index-fields",
+   "https://www.meilisearch.com/docs/reference/api/settings/list-all-settings",
+   "https://www.meilisearch.com/docs/reference/api/search/search-with-post",
+   "https://www.meilisearch.com/docs/reference/management-api/authentication",
+   "https://www.meilisearch.com/docs/reference/management-api/meilisearch-versions/list-meilisearch-versions",
+   "https://www.meilisearch.com/blog/next-js-shopify-storefront-with-blazity",
+   "https://www.meilisearch.com/docs/reference/api/authorization",
+   "https://blog.logrocket.com/getting-started-with-meilisearch",
+   "https://apis.io/providers/meilisearch"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22987
+ },
+ "slug": "meilisearch",
+ "sources": [
+  "https://www.meilisearch.com/docs/reference/api/keys/get-api-key",
+  "https://www.meilisearch.com/docs/reference/api/keys/create-api-key",
+  "https://www.meilisearch.com/docs/reference/api/indexes/list-index-fields",
+  "https://www.meilisearch.com/docs/reference/api/settings/list-all-settings",
+  "https://www.meilisearch.com/docs/reference/api/search/search-with-post"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "meilisearch.com"
+}

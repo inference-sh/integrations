@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.perplexity.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "PERPLEXITY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.perplexity.ai/project/keys",
+  "key_prefix": "pplx-",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The Perplexity API (Search, Agent, Orchestrator, Context, Embeddings) answers from the web and models, not from any account's own data, so any key gets the same answers.",
+  "free_tier": null,
+  "price_note": "Pay-as-you-go: Orchestrator billed per token at each model's rate; Search API per successful request; Context API $1.00 per 1,000 fetched URLs ($0.001 per URL); Decisions web grounding $0.001 per search. The help center says there are no complimentary API credits.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docs.perplexity.ai/docs/getting-started/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web search and cited answers",
+ "docs_url": "https://docs.perplexity.ai/docs/admin/api-key-management",
+ "drift": [],
+ "key": "perplexity",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Perplexity",
+ "notes": "Bearer auth via Authorization header. Endpoints: POST /search, POST /v1/agent (alias /v1/responses). Key shown once at creation; /generate_auth_token and /revoke_auth_token manage keys programmatically. The pplx- prefix is only seen in an example in the docs. An official MCP server exists (Perplexity API MCP server) but its URL is not on the fetched pages, so mcp is null. OAuth pages found were for third-party MCP servers connecting to Perplexity, not Perplexity's own API.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app for the Perplexity API; keys are created in the console under a project (console.perplexity.ai/project/keys).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.bigdata.com/mcp-reference/api-integrations/perplexity-mcp-integration",
+   "https://www.socialcrawl.dev/platforms/perplexity",
+   "https://docs.perplexity.ai/docs/search/quickstart",
+   "https://docs.perplexity.ai/docs/agent-api/quickstart",
+   "https://docs.perplexity.ai/docs/admin/api-key-management",
+   "https://mcpemails.com/docs/perplexity",
+   "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors",
+   "https://www.get-ryze.ai/how-to-connect-perplexity-to-posthog",
+   "https://community.qlik.com/t5/Official-Support-Articles/Connect-Perplexity-ai-to-Qlik-MCP-server/ta-p/2552671",
+   "https://github.com/can1357/oh-my-pi/issues/5315",
+   "https://www.perplexity.ai/rest/computer/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22584
+ },
+ "slug": "perplexity",
+ "sources": [
+  "https://docs.perplexity.ai/docs/search/quickstart",
+  "https://docs.perplexity.ai/docs/agent-api/quickstart",
+  "https://docs.perplexity.ai/docs/admin/api-key-management"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "perplexity.ai"
+}

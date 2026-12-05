@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.lusha.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LUSHA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.lusha.com/ (API & connectors > Manage API Keys)",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API returns Lusha's own B2B database of contacts, companies and signals. Any key gets the same answers for the same query, and it does not read the customer's own workspace data.",
+  "free_tier": "Free plan: up to 40 credits per month, no credit card. API access is on every plan including Free, with strict rate limits (40 requests/minute, 100/day).",
+  "price_note": "Paid plans start at Starter $49.90/month billed monthly (400 credits); Pro $69.90/month (600 credits); Premium $399.90/month; Scale is custom. Reveals cost 1 credit per email and 5 per phone.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.lusha.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "b2b contacts, companies, signals, prospecting",
+ "docs_url": "https://docs.lusha.com/authentication",
+ "drift": [],
+ "key": "lusha",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.lusha.com"
+ },
+ "name": "Lusha",
+ "notes": "Key goes in the api_key header on the REST API. The MCP server accepts x-api-key or OAuth, and OAuth is listed only for Claude, ChatGPT and Codex. Sources conflict on API access for Free/Starter plans: the vendor doc says every plan has a key, a third-party review says Pro and above. Reply.io said owner.email is required with API-key auth, which is unverified from vendor pages. Credits are charged per revealed item. V2 is deprecating; use V3.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per key: Pro 50/min, 150/hr, 1,500/day; Premium 300/min, 1,800/hr, 18,000/day; Free/Starter 40/min, 100/day; 429 on excess",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; users copy a key from API & connectors in the Lusha dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.scalekit.com/blog/lusha-mcp-vs-api",
+   "https://frontal.so/gtm-apis/enrichment-apis/lusha-api-review",
+   "https://docs.lusha.com/authentication",
+   "https://docs.lusha.com/user-guide/lushas-api/all-there-is-to-know-about-lushas-api",
+   "https://reply.io/blog/lusha-api",
+   "https://github.com/api-evangelist/lusha",
+   "https://truto.one/integrations/detail/lusha",
+   "https://www.lusha.com/blog/best-data-enrichment-tools-for-salesforce",
+   "https://docs.lusha.com/user-guide/salesforce/salesforce-integration",
+   "https://mcp.lusha.com/"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19701
+ },
+ "slug": "lusha",
+ "sources": [
+  "https://docs.lusha.com/authentication",
+  "https://docs.lusha.com/user-guide/lushas-api/all-there-is-to-know-about-lushas-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "lusha.com"
+}

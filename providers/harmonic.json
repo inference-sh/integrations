@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "api.harmonic.ai",
+  "mcp.api.harmonic.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "HARMONIC_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.harmonic.ai/docs/dashboard",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API returns Harmonic's own database of companies, people and investors. Any customer's key gets the same answers; it does not read the customer's private account data (saved searches and lists are minor extras).",
+  "free_tier": null,
+  "price_note": "No public prices; pricing is 'Get pricing' via a demo. The Harmonic vs Crunchbase comparison says 'Harmonic does not offer a free tier.' API calls draw on the team's API credits, and Scout via API is metered by token usage.",
+  "pricing_model": "credits",
+  "pricing_url": "https://harmonic.ai/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "company, people, investor data enrichment and search",
+ "docs_url": "https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide",
+ "drift": [],
+ "key": "harmonic",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.api.harmonic.ai/"
+ },
+ "name": "Harmonic",
+ "notes": "API key header must be named exactly 'apikey' for both REST (api.harmonic.ai) and MCP. REST also supports GraphQL. The MCP server also accepts OAuth 2.0 with auto-discovery and Firebase JWT tokens, but no authorize/token endpoints are listed on the fetched pages. Deal data is a paid add-on.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "API credit quota per plan (402 when over quota); MCP OAuth users get 100 requests/day on the Included plan, unlimited on Unlimited plans",
+ "registration": "none",
+ "registration_note": "OAuth is only documented for the MCP server via dynamic discovery (login at console.harmonic.ai); no customer app registration or endpoint URLs documented. API key comes from the API Usage Dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide",
+   "https://support.harmonic.ai/en?q=developer+api",
+   "https://support.harmonic.ai/en?q=api+credits",
+   "https://support.harmonic.ai/en?q=API+MCP+integration",
+   "https://support.harmonic.ai/en?q=API+permissions+access",
+   "https://support.harmonic.ai/en?q=security",
+   "https://support.harmonic.ai/en/articles/16400174-connect-harmonic-mcp-to-copilot-studio",
+   "https://support.harmonic.ai/en?q=connect+salesforce",
+   "https://portable.io/connectors/harmonic/bigquery",
+   "https://blackmatter.vc/lab/harmonic-api-mcp-hooks-that-actually-work-in-claude",
+   "https://mcpservers.org/servers/blue-yard/harmonic-mcp-server",
+   "https://docs.polytomic.com/docs/harmonic-connections"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21957
+ },
+ "slug": "harmonic",
+ "sources": [
+  "https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide",
+  "https://support.harmonic.ai/en?q=developer+api",
+  "https://support.harmonic.ai/en?q=API+MCP+integration",
+  "https://support.harmonic.ai/en/articles/16400174-connect-harmonic-mcp-to-copilot-studio"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "harmonic.ai"
+}

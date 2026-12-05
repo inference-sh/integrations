@@ -1,0 +1,56 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "compare documents, generate comparison viewer links",
+ "docs_url": "https://api.draftable.com",
+ "key": "draftable",
+ "leave_out_reason": "Pages show clients use an account id plus auth token pair (two credentials) and sign viewer URLs. The pages do not state how requests are authenticated, and the API hosts are not stated. Not enough to define a single-key entry.",
+ "mcp": null,
+ "name": "Draftable",
+ "notes": "The .NET client takes two credential values, and the pages don't name them. The client supports regional endpoints and a self-hosted endpoint (example https://draftable.example.com/api/v1). The Lofty, 1Password and Quran Foundation pages supplied belong to other vendors and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Free API account sign-up at api.draftable.com; credentials at api.draftable.com/account/credentials.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.draftable.com",
+   "https://github.com/draftable/compare-api-net-client",
+   "https://pypi.org/project/draftable-compare-api",
+   "https://api.draftable.com/api-explorer",
+   "https://help.draftable.com/hc/en-us/articles/7132291227289-API-documentation",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://www.1password.dev/users-api/authorization",
+   "https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/o-auth-2-authorize",
+   "https://datatracker.ietf.org/doc/draft-parecki-oauth-refresh-token-scope-response"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20500
+ },
+ "slug": "draftable",
+ "sources": [
+  "https://api.draftable.com",
+  "https://github.com/draftable/compare-api-net-client",
+  "https://api.draftable.com/api-explorer",
+  "https://help.draftable.com/hc/en-us/articles/7132291227289-API-documentation"
+ ],
+ "sources_dropped": [
+  "https://pypi.org/project/draftable-compare-api"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "draftable.com"
+}

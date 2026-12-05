@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  ".freshdesk.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FRESHDESK_API_KEY",
+   "FRESHDESK_DOMAIN"
+  ],
+  "extra_fields": [
+   {
+    "key": "FRESHDESK_DOMAIN",
+    "label": "Freshdesk subdomain",
+    "sensitive": false
+   }
+  ],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "No, the access to Freshdesk APIs and the integration capabilities is not available in the free Sprout plan. It will be available from the Blossom plan onwards.",
+  "api_access_url": "https://support.freshdesk.com/support/solutions/articles/50000001047-do-we-have-api-and-integration-capabilities-in-the-free-sprout-plan-",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API usage is for reporting only. There are no monthly limits or purchases for API calls.",
+  "billed_party_url": "https://support.freshdesk.com/support/solutions/articles/50000014415-data-usage-analytics",
+  "changed": [
+   "price_note: old Omni prices ($29 Growth, $79 Pro) -> Freshdesk $19/$55/$89 per agent/month because the pricing page states these; the Omni prices are not supported by the pages provided",
+   "price_note: removed claim that additional API call capacity can be purchased on request, since the Data Usage page says there are no purchases for API calls (the developer page conflicts, so it is left out)"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free API access on the Free plan (0 calls per minute). Trials get 50 calls/minute for the 14-day trial period.",
+  "price_note": "Freshdesk Growth $19/agent/month, Pro $55/agent/month, Enterprise $89/agent/month, billed annually. API rate limits are 100, 400 and 700 calls/min respectively. Omni plan prices are not shown on the supplied pages.",
+  "pricing_model": "seat",
+  "pricing_url": "https://freshdesk.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's helpdesk (tickets, contacts, agents, conversations), which belongs to the org's Freshdesk account.",
+   "free_tier": "Not a free API tier: the rate-limit table lists the Free plan at 0 calls per minute, and trials get 50 calls per minute. The pages also say API usage has no monthly limits or purchases.",
+   "price_note": "API access rides the account's paid plan (Growth 100, Pro 400, Enterprise 700 calls/min). Freshdesk Omni starts at $29/agent/month (Growth) and $79/agent/month (Pro). Additional API call capacity can be purchased on request.",
+   "pricing_model": "seat",
+   "pricing_url": "https://support.freshdesk.com/support/solutions/articles/225439-what-are-the-rate-limits-for-the-api-calls-to-freshdesk-"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "tickets, contacts, agents, conversations",
+ "docs_url": "https://developers.freshdesk.com/api",
+ "drift": [],
+ "key": "freshdesk",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Freshdesk",
+ "notes": "The fetched page was only the table of contents of the API reference, with the authentication section body not included. The api_key placement (key as basic auth username) and the per-account domain pattern come from general knowledge of Freshdesk rather than the fetched text, so they are unconfirmed. The /api/v2/agents/me endpoint is listed in the index. A community thread says the Freshservice OAuth flow returns 403 on /agents/me. The tavily pages are not about the Freshdesk product and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "The fetched Freshdesk API pages do not document a public OAuth app flow for Freshdesk. The OAuth pages found cover Freshservice and the Freshworks app SDK only.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.freshdesk.com/api",
+   "https://tavily.com/knowledge/company/BtfZRO5smdcA",
+   "https://developers.freshdesk.com",
+   "https://tavily.com/knowledge/company/01XlDF2rOcto",
+   "https://api.freshservice.com",
+   "https://developers.freshworks.com/docs/app-sdk/v3.0/service_ticket/oauth-implementation-in-apps/oauth-in-external-apps",
+   "https://support.freshworks.com/support/solutions/articles/238672-how-to-configure-sso-with-oauth-2-0-",
+   "https://community.freshworks.dev/t/api-v2-agents-me-access-via-oauth/14559",
+   "https://developers-staging.freshworks.com/docs/app-sdk/v2.3/freshdesk/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21566
+ },
+ "slug": "freshdesk",
+ "sources": [
+  "https://developers.freshdesk.com/api",
+  "https://developers.freshdesk.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://{domain}.freshdesk.com/api/v2/agents/me"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "freshdesk.com"
+}

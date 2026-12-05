@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "geocode.search.hereapi.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HERE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.here.com/identity-and-access-management/docs/plat-using-apikeys",
+  "key_prefix": null,
+  "param_name": "apiKey",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Geocoding, search, maps and routing return the same map data for any key; no individual's or organization's account data is read.",
+  "free_tier": "Limited Plan: 1000 free daily requests to HERE Location Services (excludes matrix routing and tour planning), no credit card, with RPS limits. Base Plan: no charge unless usage exceeds the free tier of any Platform Resource.",
+  "price_note": "Base Plan is pay-as-you-grow transaction pricing for all Location Services requests, with no credits purchase required; the pages given state no unit prices (the third-party guide cites e.g. $0.066 per 1,000 vector tile transactions).",
+  "pricing_model": "per_request",
+  "pricing_url": "https://docs.here.com/here-kb/docs/how-is-billing-for-a-developer-here-platform-account"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "geocoding, search, maps, routing",
+ "docs_url": "https://docs.here.com/identity-and-access-management/docs/plat-using-apikeys",
+ "drift": [],
+ "key": "here",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "HERE",
+ "notes": "The page shows only the geocode host. Other HERE services use other hereapi.com hosts, which the page does not list. The key goes in the apiKey query parameter. The docs also mention OAuth app credentials, but the supplied pages don't describe them, so oauth is null. Other pages in the batch (Breeze/idportal, camping.care, Lumin, Upwork) belong to different vendors and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an app in Access Manager on the HERE platform, then generate an API key on its Credentials tab (max two keys per app).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://doc.idportal.no/docs/authentication/oauth-api-authentication",
+   "https://developer.camping.care/docs/api/authentication",
+   "https://docs.here.com/identity-and-access-management/docs/plat-using-apikeys",
+   "https://developers.luminpdf.com/docs/api/authentication/api-key-authentication",
+   "https://apis.io/apis/upwork/upwork-authentication-api",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://help.okta.com/wf/en-us/content/topics/workflows/connector-builder/authentication-oauth2-authcode.htm",
+   "https://api.apis.guru/v2/specs/here.com/positioning/2.1.1/openapi.json",
+   "https://api.apis.guru/v2/specs/here.com/tracking/2.1.191/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21568
+ },
+ "slug": "here",
+ "sources": [
+  "https://docs.here.com/identity-and-access-management/docs/plat-using-apikeys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://geocode.search.hereapi.com/v1/geocode?q=Boston&limit=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "here.com"
+}

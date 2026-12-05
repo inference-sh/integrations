@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.hunter.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "HUNTER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://hunter.io/api-keys",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Hunter's API looks up emails, companies and people from Hunter's own B2B database; the key only identifies the account for billing, and any key gets the same answers. It also manages the user's own leads and sequences, but the core use is public lookup.",
+  "free_tier": "Free plan: 50 credits per month, renewing monthly, usable for as long as you like at no charge. The API is available with a free API key.",
+  "price_note": "Paid plans start at Starter $49/month ($34/month billed yearly) for 2,000 credits/month. API costs: Email Finder 1 credit per email found, Email Verifier 0.5 credits, Enrichment 0.2 credits, Domain Search 1 credit per 1-10 emails.",
+  "pricing_model": "credits",
+  "pricing_url": "https://hunter.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "find and verify emails, enrich companies",
+ "docs_url": "https://hunter.io/api-documentation/v2",
+ "drift": [],
+ "key": "hunter",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Hunter",
+ "notes": "Key can also be sent as an api_key query parameter or as Authorization: Bearer. The documented test key is test-api-key. The docs say a 403 means the rate limit was hit and a 429 means the usage limit was reached. The OpenAPI spec is at hunter.io/openapi.json. An account-info endpoint exists but its URL is not shown on the fetched pages, so test_endpoint is null. A third-party page lists the MCP server as mcp.hunter.io/mcp, but no vendor page confirms it, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented on the vendor docs; API keys are created on the dashboard at hunter.io/api-keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://hunter.io/api-documentation/v2",
+   "https://hunter.io/api-documentation",
+   "https://apis.io/providers/hunter",
+   "https://legaldatahunter.com/docs/authentication",
+   "https://frontal.so/gtm-apis/enrichment-apis/hunter-api-review",
+   "https://apis.io/scopes/hunter/hunter-scopes",
+   "https://saastr.ai/apireport/hunter-io",
+   "https://www.youtube.com/watch?v=Vpqb0gnPAJs",
+   "https://github.com/cyberark/oauth-hunter",
+   "https://hex.pm/packages/hunter/0.8.0/changelog"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20672
+ },
+ "slug": "hunter",
+ "sources": [
+  "https://hunter.io/api-documentation/v2",
+  "https://hunter.io/api-documentation"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "hunter.io"
+}

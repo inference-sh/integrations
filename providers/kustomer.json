@@ -1,0 +1,113 @@
+{
+ "api_hosts": [
+  ".api.kustomerapp.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "KUSTOMER_API_KEY",
+   "KUSTOMER_ORG"
+  ],
+  "extra_fields": [
+   {
+    "key": "KUSTOMER_ORG",
+    "label": "Org name (subdomain)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Kustomer Settings > Security > API Keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Every organization can use the APIs. Rate limits differ by pricing tier.",
+  "api_access_url": "https://help.kustomer.com/api-introduction-BkwVN42zM",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API request rate limits are based on your current billing subscription plan. The rate limit is applied across all API tokens configured for your organization.",
+  "billed_party_url": "https://help.kustomer.com/en_us/general-platform-limits-SkaxdnHLu",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the API docs say every organization can use the APIs and only rate limits differ by tier, so a paid plan is not required for API access. The label 'free_tier' is imperfect, since Kustomer has no free plan and the API rides the paid subscription; the closest fit is that API access is included, with limits varying by plan.",
+   "price_note: trimmed to what the pages state, with the quote-only pricing quote added; the pricing page shows 2,000 rpm, which conflicts with the help center's Enterprise 1,000 and Ultimate 2,000 figures."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote says every organization can use the APIs and that rate limits vary by pricing tier, but it never mentions a free plan, so it doesn't show that a free plan includes API access.",
+  "price_note": "No price published; Kustomer is sold by quote ('Talk to us for a quote based on your operation'). Seat-based plans (Enterprise, Ultimate) with API rate limits of 1000 and 2000 requests per minute; legacy Professional 300 and Business 500.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.kustomer.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's Kustomer workspace data (customers, conversations, messages, custom objects) via org-level API keys.",
+   "free_tier": null,
+   "price_note": "No base price published; Enterprise and Ultimate are sold by quote on seat-based plans. API rate limits are tied to the plan: Enterprise 1,000 rpm, Ultimate 2,000 rpm, legacy Professional 300 rpm and Business 500 rpm.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.kustomer.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "customers, conversations, messages, custom objects",
+ "docs_url": "https://developer.kustomer.com/kustomer-api-docs/reference/authentication",
+ "drift": [
+  "source gone https://developer.kustomer.com/kustomer-api-docs/reference/authentication"
+ ],
+ "key": "kustomer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Kustomer",
+ "notes": "Base URL is per-org subdomain; regional base URLs exist (regions-and-base-urls page not fetched). Keys carry roles that can't be changed after creation. No official MCP server found.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per org per minute by plan; 300 to 2,000 requests/min, see x-ratelimit headers",
+ "registration": "none",
+ "registration_note": "Admins create API keys in Settings > Security > API Keys; an OAuth option for installable apps is mentioned by a third party but its endpoints are not documented in the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.kustomer.com/kustomer-api-docs/reference/authentication",
+   "https://supergood.ai/api-report-card/kustomer",
+   "https://developer.kustomer.com/docs/get-started/quickstart",
+   "https://developer.kustomer.com/api",
+   "https://docs.cloud.google.com/contact-center/ccai-platform/docs/kustomer-integration-guide",
+   "https://developer.kustomer.com/docs/apps/oauth",
+   "https://help.kustomer.com/en_us/configure-oauth-for-an-mcp-server-SyepKTuRzx",
+   "https://help.kustomer.com/configure-oauth-2-0-for-an-openapi-tool-BkQn532CGg",
+   "https://help.kustomer.com/en_us/set-up-oauth-20-with-an-openapi-tool-HJyKTSftel"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12910
+ },
+ "slug": "kustomer",
+ "sources": [
+  "https://developer.kustomer.com/kustomer-api-docs/reference/authentication",
+  "https://developer.kustomer.com/docs/get-started/quickstart",
+  "https://developer.kustomer.com/api"
+ ],
+ "sources_dropped": [
+  "https://supergood.ai/api-report-card/kustomer"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://{orgname}.api.kustomerapp.com/v1/auth/tokens/current"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "kustomer.com"
+}

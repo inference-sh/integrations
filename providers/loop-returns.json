@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.loopreturns.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LOOP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Loop Admin > Returns Management > Tools & integrations > Developer Tools > Generate API key",
+  "key_prefix": null,
+  "param_name": "X-Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "To check to see if your Loop plan allows access to the Developers page, please review the Pricing page on the Loop Returns website.",
+  "api_access_url": "https://help.loopreturns.com/en/articles/1911681",
+  "billed_party": "connected_account",
+  "billed_party_quote": "If you do not have access and would like to use the API or webhook tools available through Loop, please contact your Merchant Success Manager to make an amendment to your account",
+  "billed_party_url": "https://help.loopreturns.com/en/articles/1911681",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Checkout+ is free software plus return shipping, but not every merchant qualifies: \"Eligibility is based on your order and return volume.\" No free API tier is described.",
+  "price_note": "Returns plan starts at $340 per month (up to 1,000 returns annually); Checkout+ is free for eligible merchants.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.loopreturns.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "API keys are shop-specific and read/manipulate a merchant's own returns data, orders and labels, so the data belongs to the merchant's Loop account.",
+   "free_tier": "Checkout+ is described as 'Free software + return shipping', but 'Not every merchant qualifies. Eligibility is based on your order and return volume.'",
+   "price_note": "Returns plan starts at $340 per month (up to 1,000 returns annually); Checkout+ is free for eligible merchants.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.loopreturns.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "returns, exchanges, return labels, refunds",
+ "docs_url": "https://docs.loopreturns.com/api-reference/authentication",
+ "drift": [],
+ "key": "loop-returns",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Loop Returns",
+ "notes": "API key covers most endpoints. OAuth 2.0 (authorization code, token endpoint oauth.loopreturns.com/oauth/token, 1h access tokens with refresh) is required for Label, Webhooks and Ship by Loop APIs but is partner-gated by form, and authorize endpoint URL was not shown in the pages, so oauth block is null. Keys are scoped per endpoint.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "300 requests per minute per key (third-party report); /api/v1/auth/me OAuth check 20 per minute",
+ "registration": "partner",
+ "registration_note": "OAuth credentials require applying via a partner form (separate for production and staging); API keys are self-serve in Loop Admin.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.loopreturns.com/api-reference/authentication",
+   "https://apis.io/providers/loop-returns",
+   "https://docs.loopreturns.com/api-reference/getting-started",
+   "https://www.getmacha.com/blog/loop-returns-ai-support-agent",
+   "https://github.com/api-evangelist/loop-returns",
+   "https://apis.io/scopes/loop-returns/loop-returns-scopes",
+   "https://ethyca.com/docs/user-guides/integrations/saas-integrations/loop-returns",
+   "https://loopreturns.mintlify.app/mcp/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17598
+ },
+ "slug": "loop-returns",
+ "sources": [
+  "https://docs.loopreturns.com/api-reference/authentication",
+  "https://docs.loopreturns.com/api-reference/getting-started"
+ ],
+ "sources_dropped": [
+  "https://www.getmacha.com/blog/loop-returns-ai-support-agent"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "loopreturns.com"
+}

@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "api.svix.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SVIX_AUTH_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.svix.com/api-access",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Free | $0/ month ... Included messages / month 50,000 ... Message above this number are billed on a per-message basis.",
+  "api_access_url": "https://www.svix.com/pricing",
+  "billed_party": "unknown",
+  "billed_party_quote": "Additional messages (on-demand) Only attempted messages are counted towards usage. ... $0.0001 per msg",
+  "billed_party_url": "https://www.svix.com/pricing",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free plan: $0 per month, up to 50k messages per month, no credit card required, includes Dispatch, Stream and Ingest",
+  "price_note": "Basic from $20/month, Professional from $490/month; 50,000 messages included, additional messages $0.0001 per message; Enterprise custom.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.svix.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=free_tier (quote not on the pages)",
+   "billed_party=key_or_app_owner (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The Svix API manages a company's own webhook apps, endpoints, messages and delivery attempts, using the account's API key. The data belongs to the org that owns the Svix account.",
+   "free_tier": "Free plan: $0 per month, no credit card required, up to 50k messages per month, 50 messages/second, 7-day payload retention, includes Dispatch, Stream and Ingest.",
+   "price_note": "Basic from $20/month, Professional from $490/month; additional messages $0.0001 per message after the 50,000 included each month; Enterprise is custom.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.svix.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "webhook apps, endpoints, messages, delivery attempts",
+ "docs_url": "https://docs.svix.com/api-keys",
+ "drift": [],
+ "key": "svix",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Svix",
+ "notes": "Keys are per environment; multiple keys per environment are supported for rotation. API host api.svix.com is only evidenced by the API reference link on the pages, and regional hosts (e.g. EU, US) are not documented in the fetched pages. Bearer auth confirmed only by a third-party copy of the OpenAPI description, so confidence is medium.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app for the Svix API; API keys are created in the Svix dashboard API Access page",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.svix.com/api-keys",
+   "https://docs.svix.com/quickstart",
+   "https://docs.svix.com/endpoint-authentication",
+   "https://apis.guru/apis/svix.com",
+   "https://mindcloud.co/docs/universal/rest/svix/latest",
+   "https://www.svix.com/enterprise-auth",
+   "https://www.agenticfabriq.com/integrations/svix",
+   "https://slashdot.org/software/comparison/Contact-Form-to-Any-API-vs-Svix",
+   "https://api.apis.guru/v2/specs/svix.com/1.4/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14061
+ },
+ "slug": "svix",
+ "sources": [
+  "https://docs.svix.com/api-keys",
+  "https://docs.svix.com/quickstart"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "svix.com"
+}

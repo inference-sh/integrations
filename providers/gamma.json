@@ -1,0 +1,120 @@
+{
+ "api_hosts": [
+  "public-api.gamma.app"
+ ],
+ "api_key": {
+  "env_names": [
+   "GAMMA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://gamma.app/settings/api-keys",
+  "key_prefix": "sk-gamma-",
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "mixed",
+  "data_scope_why": "An API key acts on the key owner's own workspace (their gammas, folders, credits), while OAuth lets apps act for individual users; generation itself is not tied to a public dataset.",
+  "free_tier": "API keys are available on all plans, including Free; the Free plan includes 400 starter credits that do not refill (up to 10 cards per generation, 2 concurrent agent jobs).",
+  "price_note": "Credit-based: generations cost 1-3 credits/card plus 2-125 credits/image depending on model; paid plans start at Plus $9/month (billed annually) with 1,500 monthly credits.",
+  "pricing_model": "credits",
+  "pricing_url": "https://developers.gamma.app/get-started/access-and-pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate, edit, export presentations and documents",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developers.gamma.app/get-started/authenticate-with-oauth",
+ "drift": [],
+ "key": "gamma",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.gamma.app/mcp"
+ },
+ "name": "Gamma",
+ "notes": "OAuth has no userinfo endpoint or ID tokens, so no identity lookup is available. It uses dynamic client registration, and the resource param is required. The API key is the simpler path and works on all plans. The token is bound to one user and one workspace. Token endpoint client auth supports basic or post.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://auth.gamma.app/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "gamma:read"
+  ],
+  "extra_authorize_params": {
+   "resource": "https://public-api.gamma.app"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Refresh tokens rotate on each use and last up to 90 days; access token about 1 hour.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://auth.gamma.app/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "full API access: generations, edits, exports, themes, folders; spends credits",
+    "key": "gamma.generate",
+    "name": "Generate and edit",
+    "scopes": [
+     "generate"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "not documented numerically; HTTP 429 possible, contact support",
+ "registration": "self_serve",
+ "registration_note": "Dynamic Client Registration at POST https://auth.gamma.app/oauth/register; no approval needed, credentials issued immediately.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.gamma.app",
+   "https://help.gamma.app/en/articles/11962420-does-gamma-have-an-api",
+   "https://developers.gamma.app/get-started/authenticate-with-oauth",
+   "https://apis.io/security/gamma/gamma-authentication",
+   "https://github.com/gamma-app/gamma-docs",
+   "https://apis.io/scopes/gamma/gamma-scopes",
+   "https://2slides.com/blog/gamma-generate-api-vs-2slides-api",
+   "https://github.com/hivegate-ai/hivegate/issues/201",
+   "https://mcp.gamma.app/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18831
+ },
+ "slug": "gamma",
+ "sources": [
+  "https://developers.gamma.app",
+  "https://help.gamma.app/en/articles/11962420-does-gamma-have-an-api",
+  "https://developers.gamma.app/get-started/authenticate-with-oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://public-api.gamma.app/v1.0/me"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "gamma.app"
+}

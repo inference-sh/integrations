@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  "api.conveyor.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CONVEYOR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.conveyor.com/settings/organization/integrations",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "SSO with SCIM provisioning, public API",
+  "api_access_url": "https://www.conveyor.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Pay for what you use, with volume discounts",
+  "billed_party_url": "https://www.conveyor.com/pricing",
+  "changed": [
+   "api_access: plan_gated -> unknown because the pricing page only lists \"public API\" inside a garbled feature table. It never says the API needs a paid plan, and the changelog says only \"Available now with your existing API key\". Nothing decides plan_gated.",
+   "billed_party: kept connected_account. API keys are issued inside the customer's own Conveyor account and the customer pays Conveyor under its own usage-based contract. Nothing shows API calls billed to an app owner."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote lists 'public API' as a feature but doesn't say which plan includes it or that a free plan exists. It sits alongside SSO/SCIM, which are typically enterprise-tier features, so the quote alone doesn't show free-plan API access.",
+  "price_note": "Enterprise is custom-priced: \"Pay for what you use, with volume discounts\", with no per-user fees and no charges for integrations. A 2025 blog post cites a Professional plan from $4,800 with 10 questionnaire credits (1 credit = 100 questions). The blog is dated, and the current pricing page shows only Enterprise.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.conveyor.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key is created by an org admin in Conveyor's Settings > Integrations and acts on the company's questionnaires, knowledge base and trust center.",
+   "free_tier": null,
+   "price_note": "Enterprise is custom-priced: \"Pay for what you use, with volume discounts\", with no per-user fees. A 2025 blog post cites a Professional plan from $4,800, with 10 questionnaire credits at 100 questions each.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.conveyor.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "questionnaires, knowledge base, trust center",
+ "docs_url": "https://docs.conveyor.com/reference/api-token",
+ "drift": [],
+ "key": "conveyor",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.conveyor.com/mcp"
+ },
+ "name": "Conveyor",
+ "notes": "api.conveyor.com host is confirmed by the Salesforce package page (Named Credential URL https://api.conveyor.com). The API reference says the token goes in request headers but does not state the header name; the MCP page says Bearer for the MCP server, so bearer placement is inferred for the REST API. Invalid keys return 403 with no body. API paths are under /api/v2/. Keys can be scoped to resources and actions.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "2000 requests per 5 minutes",
+ "registration": "none",
+ "registration_note": "OAuth 2.1 exists only for the hosted MCP server; no documented OAuth app registration for the REST API. API keys are created by admins in Settings > Integrations > Add Integration > Conveyor API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.conveyor.com/reference/api-token",
+   "https://docs.conveyor.com/docs/ai-connector",
+   "https://www.conveyor.com/changelog",
+   "https://docs.conveyor.com/docs/bring-your-own-auth",
+   "https://docs.conveyor.com/docs/installing-salesforce-managed-package",
+   "https://www.conveyor.com/blog/may-2026-product-updates",
+   "https://docs.conveyor.com/docs/setting-up-the-salesforce-oauth-integration",
+   "https://mindcloud.co/docs/universal/rest/conveyor/0.0.2",
+   "https://apis.io/providers/conveyor",
+   "https://conveyor.hydraulic.dev/22.3.1/configs/keys-and-certificates",
+   "https://www.conveyormaven.com/api-developers.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20364
+ },
+ "slug": "conveyor",
+ "sources": [
+  "https://docs.conveyor.com/reference/api-token",
+  "https://docs.conveyor.com/docs/ai-connector",
+  "https://docs.conveyor.com/docs/installing-salesforce-managed-package",
+  "https://www.conveyor.com/blog/may-2026-product-updates"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "conveyor.com"
+}

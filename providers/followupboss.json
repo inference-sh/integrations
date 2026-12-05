@@ -1,0 +1,131 @@
+{
+ "api_hosts": [
+  "api.followupboss.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FOLLOWUPBOSS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.followupboss.com/ (Admin -> API)",
+  "key_prefix": "fka_",
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key",
+  "basic"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because no page states that API access requires a paid plan or is free; the API docs index describes endpoints only, and the pricing and plan pages never mention the API",
+   "billed_party: connected_account -> unknown because no quote decides who pays for API calls; the pages show per-seat CRM pricing and no per-call charges, but never state that the API rides the customer's plan",
+   "pricing_model: seat kept because the pricing page bills Grow per user and Pro and Platform as bundles with per-user add-ons",
+   "price_note: corrected the trial wording to the page's \"Free trial, no contract, cancel any time\" (no 14-day figure in the pages); the Pro and Platform prices differ between page versions ($499/$1000 vs $416/$833 annual)"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial is not stated in the supplied pages; the pricing page only says \"Free trial, no contract, cancel any time\"",
+  "price_note": "Grow $69/user/month ($58 billed annually); Pro $499/month incl. 10 users; Platform $1000/month incl. 30 users. The pages list no separate API charge.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.followupboss.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a real estate team's CRM data (leads, contacts, deals, tasks) in its Follow Up Boss account.",
+   "free_tier": null,
+   "price_note": "Grow $69/user/month monthly ($58 billed annually); Pro $499/month for 10 users; Platform $1000/month for 30 users. The pages list no separate API charge. A 14-day free trial is offered.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.followupboss.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "real estate leads, contacts, deals, tasks",
+ "docs_url": "https://docs.followupboss.com/reference/authentication",
+ "drift": [],
+ "key": "followupboss",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Follow Up Boss",
+ "notes": "API key sent as Basic auth username with blank password; OAuth tokens use Bearer. Every request should also carry X-System and X-System-Key headers (register the system for free). Keys carry the full rights of the creating user. Revoke endpoint is DELETE api.followupboss.com/v1/oauthApps/revokeAccess, not a standard one. Auth code response_type is 'auth_code'. Webhooks require a registered system.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.followupboss.com/oauth/authorize",
+  "callback_params": [
+   "response",
+   "code",
+   "state"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [],
+  "extra_authorize_params": {
+   "response_type": "auth_code"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access tokens are short-lived; refresh via grant_type=refresh_token at the token endpoint. Lifetimes are on a separate page, not seen.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.followupboss.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "1,000 requests per 10 minutes per API key (third-party source); 429 on breach",
+ "registration": "self_serve",
+ "registration_note": "OAuth client app creation is described in the OAuth guide; the pages don't say how the app is registered or whether approval is needed. Systems register at apps.followupboss.com/system-registration to get X-System and X-System-Key headers.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://followupace.com/blog/follow-up-boss-api-integration-guide",
+   "https://docs.followupboss.com/reference/authentication",
+   "https://www.stitchflow.com/user-management/follow-up-boss/api",
+   "https://docs.followupboss.com/docs/oauth-authentication-and-authorization",
+   "https://docs.followupboss.com/docs/start-here-brand-new-integration",
+   "https://www.peterlohmann.com/api-grader/follow-up-boss",
+   "https://supergood.ai/api-report-card/follow-up-boss",
+   "https://docs.followupboss.com/docs/getting-started-with-oauth",
+   "https://topsuperboss.com/developer-portal"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20294
+ },
+ "slug": "followupboss",
+ "sources": [
+  "https://docs.followupboss.com/reference/authentication",
+  "https://docs.followupboss.com/docs/oauth-authentication-and-authorization",
+  "https://docs.followupboss.com/docs/start-here-brand-new-integration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.followupboss.com/v1/me"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "followupboss.com"
+}

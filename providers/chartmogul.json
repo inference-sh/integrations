@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "api.chartmogul.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CHARTMOGUL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.chartmogul.com/#/settings/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a company's own subscription data (customers, invoices, plans, MRR) from its connected billing systems.",
+  "free_tier": "Free plan: $0, up to $10K MRR (up to $120K ARR tracked). The comparison table lists API, MCP, and standard CSV exports as a feature row, but the page text does not show which plans include it.",
+  "price_note": "Paid plans are priced by MRR tier; Starter runs $69/mo down to $57/mo billed annually at the entry tier. Pro starts at $119/mo ($99 annual). Enterprise is from $19,900 per year.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://chartmogul.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscription metrics, customers, invoices, plans",
+ "docs_url": "https://dev.chartmogul.com/docs/authentication",
+ "drift": [],
+ "key": "chartmogul",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.chartmogul.com"
+ },
+ "name": "ChartMogul",
+ "notes": "API key is sent as the Basic Auth username with an empty password (or the same key). Read-only keys return 403 on writes. The API key settings path is given in the docs (Settings > Your Account > API Keys), but the exact app URL in issued_at is inferred and not stated on the fetched pages. The base URL in the docs text is truncated; api.chartmogul.com is taken from the ping curl example. The official MCP server uses OAuth 2.0 with read-only access, but its OAuth endpoints are not documented in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; the API uses account API keys created in Settings > Your Account > API Keys. OAuth is only used by the MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dev.chartmogul.com/docs/authentication",
+   "https://apis.io/apis/chartmogul/chartmogul-account-api",
+   "https://leadsbridge.com/documentation/chartmogul/klaviyo-oauth-beta",
+   "https://apis.io/providers/chartmogul",
+   "https://help.chartmogul.com/article/170-getting-started-with-our-api",
+   "https://help.chartmogul.com/article/348-chartmogul-mcp-server",
+   "https://www.chargebee.com/docs/billing/2.0/site-configuration/oauth-apps",
+   "https://portable.io/connectors/chartmogul/snowflake",
+   "https://dev.chartmogul.com/docs/chartmogul-mcp-server",
+   "https://mcp.chartmogul.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19700
+ },
+ "slug": "chartmogul",
+ "sources": [
+  "https://dev.chartmogul.com/docs/authentication",
+  "https://help.chartmogul.com/article/170-getting-started-with-our-api",
+  "https://help.chartmogul.com/article/348-chartmogul-mcp-server",
+  "https://dev.chartmogul.com/docs/chartmogul-mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.chartmogul.com/v1/ping"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "chartmogul.com"
+}

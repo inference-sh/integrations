@@ -1,0 +1,53 @@
+{
+ "api_hosts": [
+  "public-api.shiphero.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange"
+ ],
+ "category": "commerce",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "orders, products, inventory, shipments",
+ "docs_url": "https://developer.shiphero.com/getting-started",
+ "key": "shiphero",
+ "leave_out_reason": "No public self-serve OAuth app registration is documented in the fetched pages. The API uses a JWT access token (28-day expiry) plus a refresh token, and the user's credentials are traded for these at /auth/token, which is being retired. Tokens come from a developer user and must be refreshed via /auth/refresh, so this is a key-exchange flow rather than a fixed key.",
+ "mcp": null,
+ "name": "ShipHero",
+ "notes": "GraphQL API at public-api.shiphero.com/graphql. Token endpoints are /auth/token (username and password, being retired, MFA supported) and /auth/refresh. Access tokens last 28 days; refresh tokens are revoked after 90 days unused. Scopes (view:*, change:*) apply only to tokens from the OAuth flow, and the OAuth endpoints were not on the fetched pages. A ShipHero MCP and AI toolkit exist, but their URL and auth were not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "4,004 credit pool refilling at 60 credits per second; max 7,000 requests per 5 minutes (HTTP 429)",
+ "registration": "none",
+ "registration_note": "The pages mention an OAuth flow for scoped tokens but give no app-registration steps or endpoints. Developer users are created in the app under My Account > Developer Users.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.shiphero.com/getting-started",
+   "https://developer.shiphero.com/scopes",
+   "https://software-help.shiphero.com/hc/en-us/articles/4419362224781-How-to-Obtain-API-Access-and-Refresh-Tokens",
+   "https://support.ipaas.com/en/articles/16097786-shiphero-api-endpoints",
+   "https://prowork.ai/docs/product/integration/api",
+   "https://community.shiphero.com/t/partner-oauth-client-registration-custom-redirect-uri-for-hosted-integrations/3790",
+   "https://developer.shiphero.com/troubleshooting/error-glossary",
+   "https://developer.shiphero.com/experimental"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20136
+ },
+ "slug": "shiphero",
+ "sources": [
+  "https://developer.shiphero.com/getting-started",
+  "https://developer.shiphero.com/scopes",
+  "https://software-help.shiphero.com/hc/en-us/articles/4419362224781-How-to-Obtain-API-Access-and-Refresh-Tokens"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "shiphero.com"
+}

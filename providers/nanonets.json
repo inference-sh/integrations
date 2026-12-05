@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "app.nanonets.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "NANONETS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.nanonets.com/#/keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API runs document extraction workflows on the customer's own documents and workspace (models, workflows, shared team credits), so the data belongs to the customer's org, not to a public dataset.",
+  "free_tier": "Starter plan: \"$50 in free credits, no card required\"; API access is listed in Starter. Then \"$100/month for 100 credits.\"",
+  "price_note": "Pay per block run: $0.02 simple, $0.10 standard AI, $0.30 complex AI (data extraction, generative AI); volume discounts up to 40%.",
+  "pricing_model": "credits",
+  "pricing_url": "https://nanonets.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "document ocr, data extraction, workflows",
+ "docs_url": "https://docs.nanonets.com/reference/authentication",
+ "drift": [],
+ "key": "nanonets",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Nanonets",
+ "notes": "Docs show the key sent as HTTP Basic auth username with an empty password (the page also mentions an Authorization header with the raw key). A newer agents.nanonets.com product uses workspace-scoped API keys from Settings > API Keys; its API host is not stated in the fetched pages, so only app.nanonets.com is listed. No key prefix documented.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; API keys are created in the Nanonets dashboard (Account Info > API Keys).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nanonets.com/reference/authentication",
+   "https://apis.io/security/nanonets/nanonets-authentication",
+   "https://www.npmjs.com/nanonets",
+   "https://agents.nanonets.com/docs/tools/python_code_tool",
+   "https://agents.nanonets.com/docs/authentication",
+   "https://nanonets.com/integrations",
+   "https://github.com/api-evangelist/nanonets"
+  ],
+  "pipeline": "research.py",
+  "tokens": 11855
+ },
+ "slug": "nanonets",
+ "sources": [
+  "https://docs.nanonets.com/reference/authentication",
+  "https://agents.nanonets.com/docs/authentication",
+  "https://nanonets.com/integrations"
+ ],
+ "sources_dropped": [
+  "https://www.npmjs.com/nanonets"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "nanonets.com"
+}

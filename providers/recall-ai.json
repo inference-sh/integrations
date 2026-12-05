@@ -1,0 +1,116 @@
+{
+ "api_hosts": [
+  "us-east-1.recall.ai",
+  "us-west-2.recall.ai",
+  "eu-central-1.recall.ai",
+  "ap-northeast-1.recall.ai",
+  "api.recall.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "RECALLAI_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "RECALLAI_REGION",
+    "label": "Region (us-west-2, us-east-1, eu-central-1, ap-northeast-1)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://us-west-2.recall.ai/dashboard/developers/api-keys",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "5 hours of free recordings, then $0.50/hour. Enjoy volume discounts as you scale.",
+  "api_access_url": "https://www.recall.ai",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Users on Recall.ai's Pay As You Go plan are automatically billed $0.50 for every recording hour, and only pay for exactly what they use.",
+  "billed_party_url": "https://www.recall.ai/recall-ai-vs-meetingbaas",
+  "changed": [
+   "data_scope: organization -> organization (unchanged; the API reads meeting recordings and transcripts for the customer's product, and the customer's workspace owns the data, though it also touches individual users' calendars and meetings, so medium confidence)"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "5 hours of free recordings, then $0.50/hour (complimentary credits to every user who signs up). Calendar API is free to use. Storage free for up to 7 days.",
+  "price_note": "Pay As You Go is $0.50/hr of recording, prorated to the second. Built-in transcription is $0.15/hr. Storage beyond 7 days is $0.05 per recording media hour per additional 30 days. Launch and Enterprise are custom priced. No platform fee.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.recall.ai/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API runs bots that record meetings and returns recordings, transcripts and metadata under the customer's own API key and workspace. It does not read one person's personal account.",
+   "free_tier": "Your first 5 hours of recording are free on the Pay As You Go plan. The Calendar API is free to use. Each recording also gets 7 days of free storage.",
+   "price_note": "Pay As You Go is $0.50/hr of recording, prorated to the second. Built-in transcription is $0.15/hr. Storage after 7 days is $0.05 per recording hour per 30 days. Launch and Enterprise are custom priced.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.recall.ai/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "meeting bots, recordings, transcripts",
+ "docs_url": "https://docs.recall.ai/reference/authentication",
+ "drift": [],
+ "key": "recall-ai",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://us-east-1.recall.ai/mcp"
+ },
+ "name": "Recall.ai",
+ "notes": "Key is sent as 'Authorization: Token <key>' (Token prefix optional). API keys don't expire, are workspace-scoped, and calls go to the region host of the account. Separate MCP API keys (Bearer) work only on the MCP endpoint, not the REST API. The dashboard key URL is inferred from the docs' reference to the dashboard and is not stated explicitly, so it may be wrong.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app for the REST API; API keys are created in the Recall dashboard. OAuth exists only for the MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.recall.ai/reference/authentication",
+   "https://docs.recall.ai/docs/mcp",
+   "https://www.recall.ai/about",
+   "https://docs.recall.ai/docs/quickstart",
+   "https://www.recall.ai/blog/recall-ai-and-rev-partner-to-empower-developers-to-work-with-meeting-data",
+   "https://docs.recall.ai/docs/calendar-v1-google-calendar",
+   "https://www.recall.ai/blog/calendar-api-custom-sync-logic",
+   "https://www.recall.ai/blog/how-to-resolve-permissions-errors-with-the-zoom-users-api",
+   "https://www.recall.ai/blog/zoom-obf",
+   "https://apis.io/apis/recall-ai/recall-ai-zoom-oauth-credentials-api",
+   "https://www.verslay.com/connection-guides/recallai",
+   "https://aiagentstore.ai/services-for-ai-agents/recall-ai",
+   "https://docs.recall.ai/page/build-with-ai-agents"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22614
+ },
+ "slug": "recall-ai",
+ "sources": [
+  "https://docs.recall.ai/reference/authentication",
+  "https://docs.recall.ai/docs/mcp",
+  "https://docs.recall.ai/docs/quickstart",
+  "https://www.recall.ai/about"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "recall.ai"
+}

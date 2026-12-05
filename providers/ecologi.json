@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "public.ecologi.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ECOLOGI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.ecologi.com/integrations",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "none"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "paid_only",
+  "api_access_quote": "You only pay for the climate impact you fund through the API. There's no separate platform fee to use it, and the Reporting API (which reads your impact totals) is free.",
+  "api_access_url": "https://help.ecologi.com/ecologi-api-and-integration-pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Purchases are billed monthly, on the 1st. Impact shows as pending on your profile until the payment succeeds.",
+  "billed_party_url": "https://help.ecologi.com/ecologi-api-and-integration-pricing",
+  "changed": [
+   "data_scope: mixed -> organization because the Impact API funds purchases billed to the key owner's business account and profile, and the Reporting API only reads that account's public impact totals; it is not a mix of personal and org data. Personal subscription plans are a separate consumer product, not what the API reaches.",
+   "api_access: free_tier -> paid_only because every Impact API purchase is charged. Only the Reporting API is free, and test mode is a sandbox, not a free allowance. The free Reporting API is a minor read-only part, so I treat the API as paid_only, though a free_tier reading is arguable."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Reporting API (reads impact totals) is free and needs no key; test mode (test: true) lets you trial purchases without being charged. No free purchase allowance.",
+  "price_note": "Impact API is pay-per-unit, billed monthly with a \u00a33 minimum invoice: trees \u00a30.60 each, carbon avoidance \u00a39.45/tCO2e, carbon removals \u00a3150/tCO2e, habitat restoration \u00a35.55/m\u00b2.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docs.ecologi.com",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "mixed",
+   "data_scope_why": "The Impact API acts on the key owner's own Ecologi account by purchasing impact for it, while the Reporting API reads public impact totals for any public account by username with no auth.",
+   "free_tier": "The Reporting API is free, and test mode (test: true) lets purchase requests be trialled without being charged. There is no separate platform fee.",
+   "price_note": "Impact API is pay-per-unit, billed monthly with a \u00a33 minimum invoice: trees from \u00a30.60 each, carbon avoidance \u00a39.45/tCO2e, carbon removals \u00a3150/tCO2e, habitat restoration \u00a35.55/m\u00b2.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://help.ecologi.com/ecologi-api-and-integration-pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "fund trees, carbon, habitat restoration",
+ "docs_url": "https://docs.ecologi.com",
+ "drift": [],
+ "key": "ecologi",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Ecologi",
+ "notes": "Impact API (POST purchases) needs the Bearer key; Reporting API is public with no auth. Purchasing requests accept test:true to avoid charges and an Idempotency-Key header. Purchases are billed monthly. Reporting API host and paths were not shown in the fetched pages, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "No OAuth app; create an API key in the Ecologi app under Integrations > API keys after creating an account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.ecologi.com",
+   "https://help.ecologi.com/api-automation-overview",
+   "https://apis.io/providers/ecologi",
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/e/ecologi/universal-api/actions/purchase-carbon-avoidance.md",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://mcp.ai/ecologi",
+   "https://mindcloud.co/apps/hubspot/integrations/ecologi",
+   "https://www.scalekit.com/connectors/ecologi"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15404
+ },
+ "slug": "ecologi",
+ "sources": [
+  "https://docs.ecologi.com",
+  "https://help.ecologi.com/api-automation-overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ecologi.com"
+}

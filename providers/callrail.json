@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.callrail.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CALLRAIL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token token=\""
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "CallRail API keys are scoped to a user and return the same call, text, form and tracker data that user can see in the company's CallRail account.",
+  "free_tier": "Free API Tier (0-1,500 API calls/month): No charge",
+  "price_note": "Premium API Tier (1,501-12,000 calls/month) $80/month; Platinum API Tier (12,001-300,000 calls/month) $200/month",
+  "pricing_model": "tiered_placeholder",
+  "pricing_url": "https://www.callrail.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "calls, texts, form submissions, trackers",
+ "docs_url": "https://apidocs.callrail.com",
+ "drift": [],
+ "key": "callrail",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.callrail.com/mcp"
+ },
+ "name": "CallRail",
+ "notes": "Header format is Authorization: Token token=\"YOUR_API_KEY\" (value needs closing quote). Keys are scoped to the user who created them. Third-party integrations should send a Request-From header. The test endpoint is inferred from the documented /v3/a/{account_id} path pattern and the Maton skill's /v3/a.json; the vendor page fetched here did not show it. The MCP URL comes from a third-party page, not a vendor page. Access can be disabled or limited to admins via CallRail support.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "1000 requests/hour, 10000/day; SMS send 150/hour",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented in API docs; API keys are created per user in CallRail account. OAuth exists only for the vendor's hosted MCP server, with no endpoints documented in the fetched vendor pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apidocs.callrail.com",
+   "https://apis.io/providers/callrail",
+   "https://digitaloperationsinstitute.com/tools/callrail",
+   "https://supergood.ai/api-report-card/callrail",
+   "https://www.ghlexperts.com/integrations/integrate-callrail-with-gohighlevel",
+   "https://clawhub.ai/byungkyu/callrail",
+   "https://pathfix.com/integrations/callrail-server",
+   "https://ottermind.ai/skills/callrail",
+   "https://apis.io/apis/callrail/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21708
+ },
+ "slug": "callrail",
+ "sources": [
+  "https://apidocs.callrail.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.callrail.com/v3/a.json"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "callrail.com"
+}

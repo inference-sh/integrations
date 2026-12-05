@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.similarweb.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SIMILARWEB_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Similarweb platform: Settings > Account > API (Generate a new API key; key must be activated)",
+  "key_prefix": null,
+  "param_name": "api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Returns market-level third-party estimates (website traffic, keywords, app analytics) about any domain or app; it does not read the key owner's own account data, so any key gets the same answers for a given query.",
+  "free_tier": null,
+  "price_note": "API usage is metered in data credits (e.g. Traffic & Engagement 1 credit per result, Keywords 0.01 credits per result); no API entry price is stated. Only the /capabilities and /describe endpoints and webhooks are free, and errors or no-data responses are not charged.",
+  "pricing_model": "credits",
+  "pricing_url": "https://docs.similarweb.com/api-v5/guides/data-credits-calculations"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "website traffic, keywords, app analytics",
+ "docs_url": "https://developers.similarweb.com/docs/authentication",
+ "drift": [],
+ "key": "similarweb",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Similarweb",
+ "notes": "The key can also be sent as an api_key query parameter. A single key covers REST and Batch in V5. The hosted MCP server at mcp.similarweb.com accepts the api-key header or OAuth via mcp-auth.similarweb.com, but the MCP page itself was not fetched, so the mcp field is left null. Legacy v1-v4 endpoints are scheduled to sunset on 2026-10-06 per a third-party page. Test endpoint not confirmed from vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "REST API: 10 requests per second per account; Batch API: 20 pending requests per user",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; account admins or users generate API keys in Settings > Account > API. The API requires an enterprise subscription.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/similarweb/similarweb-authentication",
+   "https://pipeline.zoominfo.com/sales/similarweb-api",
+   "https://docs.similarweb.com/api-v5/support-and-faq/faq",
+   "https://developers.similarweb.com/docs/authentication",
+   "https://support.similarweb.com/hc/en-us/articles/22469174026397-API-Keys-Creation-and-Management",
+   "https://apis.io/scopes/similarweb/similarweb-scopes",
+   "https://apis.io/providers/similarweb",
+   "https://www.facebook.com/fb-answers/how-to-connect-similarweb-api-to-hubspot",
+   "https://mcp.similarweb.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17109
+ },
+ "slug": "similarweb",
+ "sources": [
+  "https://developers.similarweb.com/docs/authentication",
+  "https://docs.similarweb.com/api-v5/support-and-faq/faq",
+  "https://support.similarweb.com/hc/en-us/articles/22469174026397-API-Keys-Creation-and-Management"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "similarweb.com"
+}

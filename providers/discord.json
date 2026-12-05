@@ -1,0 +1,66 @@
+{
+ "api_hosts": [
+  "discord.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DISCORD_BOT_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://discord.com/developers/applications",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Bot "
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "communication",
+ "confidence": "medium",
+ "covered_by": "discord",
+ "decision": "covered_by",
+ "description": "servers, channels, messages, members",
+ "docs_url": "https://docs.discord.com/developers/reference",
+ "key": "discord-bot",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Discord Bot",
+ "notes": "We already have a 'discord' slug, so this is covered by it. The docs show the bot token sent as 'Authorization: Bot <token>' against the base URL https://discord.com/api (versioned, e.g. /api/v10). The same Discord API also takes OAuth2 bearer tokens, which the existing discord slug presumably handles.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an application in the Discord Developer Portal, add a bot user, and copy the bot token from the Bot page. The bot token is a fixed credential and is not a separate OAuth app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.discord.com/developers/reference",
+   "https://github.com/cpike5/discordbot",
+   "https://apis.apievangelist.com/store/discord-gateway-api",
+   "https://docs.discord.com/developers/topics/oauth2",
+   "https://docs.discord.com/developers/bots/overview",
+   "https://docs.discord.com/developers/platform/oauth2-and-permissions",
+   "https://docs.discord.food/topics/oauth2",
+   "https://github.com/discordjs/discord-api-types/blob/master/rest/v10/oauth2.ts",
+   "https://medium.com/@esteban210301/aspnet-discord-oauth-2-0-8e10fd9de5e4"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20490
+ },
+ "slug": "discord",
+ "sources": [
+  "https://docs.discord.com/developers/reference",
+  "https://docs.discord.com/developers/topics/oauth2",
+  "https://docs.discord.com/developers/bots/overview",
+  "https://docs.discord.com/developers/platform/oauth2-and-permissions"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "discord.com"
+}

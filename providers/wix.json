@@ -1,0 +1,132 @@
+{
+ "api_hosts": [
+  "www.wixapis.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WIX_API_KEY",
+   "WIX_SITE_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "WIX_SITE_ID",
+    "label": "Site ID (sent as wix-site-id header)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://manage.wix.com/account/api-keys",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "No API fees: Calling Wix APIs doesn't cost extra regardless of how often you use them.",
+  "api_access_url": "https://www.wix.com/blog/how-much-does-wix-headless-cost",
+  "billed_party": "connected_account",
+  "billed_party_quote": "There's no separate tier for headless users. You pay exactly what any other Wix user pays.",
+  "billed_party_url": "https://www.wix.com/blog/how-much-does-wix-headless-cost",
+  "changed": [
+   "billed_party: none -> connected_account because API calls are free but the site owner's ordinary Wix plan carries the cost (Premium to accept payments), so the API rides the customer's account",
+   "price_note: removed the 'Core $29/mo on yearly billing' figure because none of the pages state that price"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Connecting to Wix Headless costs nothing: \"Wire any frontend to the full Wix backend at zero cost. No credit card required, no time limit.\" API calls have no metered billing.",
+  "price_note": "No per-call API fees. The site owner pays only for ordinary Wix plans, e.g. a Premium plan to accept payments; the page states no price.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.wix.com/blog/how-much-does-wix-headless-cost",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a Wix site's business data (store, orders, bookings, contacts, pricing plans), which belongs to the site owner's business.",
+   "free_tier": "\"Connecting to Wix Headless costs nothing\" with no credit card and no time limit. \"There's no metered billing for calling Wix APIs\" and \"API call fees: None, calling Wix APIs carries no additional charge.\"",
+   "price_note": "No per-call API fees. The site owner pays only for ordinary Wix plans, such as Premium to accept payments (Core $29/mo on yearly billing).",
+   "pricing_model": "free",
+   "pricing_url": "https://www.wix.com/blog/how-much-does-wix-headless-cost"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sites, stores, orders, bookings, contacts",
+ "docs_url": "https://dev.wix.com/docs/overview/auth-permissions/authentication-methods",
+ "drift": [],
+ "key": "wix",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.wix.com/mcp"
+ },
+ "name": "Wix",
+ "notes": "API keys are not available to third-party Wix apps. Each key call must send a wix-site-id or wix-account-id header. Wix-user calls via REST are unsupported. The OAuth install flow is app-based, with the authorization URL taken from an OpenAPI-derived index rather than a vendor page. API keys do not work for every endpoint, since some require an app or user identity.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://www.wix.com/installer/install",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access tokens are valid for 4 hours. Refresh with the refresh_token grant for visitor and member tokens. App tokens are re-created via client_credentials.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://www.wixapis.com/oauth2/token",
+  "token_request": "json",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Apps are registered in the Wix App Dashboard; API keys are created in the Wix account settings by account owners or co-owners.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/wix-orders-api",
+   "https://dev.wix.com/docs/api-reference/articles/rest-authentication/rest-api-authentication",
+   "https://apis.io/apis/wix/rest-api",
+   "https://dev.wix.com/docs/overview/auth-permissions/authentication-methods",
+   "https://forum.wixstudio.com/t/wix-api-key-for-ecommerce/69502",
+   "https://apis.io/scopes/wix/wix-scopes",
+   "https://supergood.ai/api-report-card/wix",
+   "https://forum.wixstudio.com/t/oauth-token-missing-v3-catalog-write-scope-http-404-on-catalog-v3-products/76698",
+   "https://dev.wix.com/docs/build-apps/develop-your-app/auth/authenticate-using-oauth",
+   "https://mcp.wix.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15677
+ },
+ "slug": "wix",
+ "sources": [
+  "https://dev.wix.com/docs/api-reference/articles/rest-authentication/rest-api-authentication",
+  "https://dev.wix.com/docs/overview/auth-permissions/authentication-methods",
+  "https://dev.wix.com/docs/build-apps/develop-your-app/auth/authenticate-using-oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "wix.com"
+}

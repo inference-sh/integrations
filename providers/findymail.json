@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "app.findymail.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FINDYMAIL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.findymail.com/docs/#authenticating-requests",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Findymail looks up work emails, phones and company data about third-party prospects; the API key's results don't depend on whose account it is, and it doesn't read the key owner's own mailbox or workspace data.",
+  "free_tier": "Sign up for a free account and get 10 credits to test Findymail. No credit card required.",
+  "price_note": "Individual plan $99/month; credit-based: 1 email = 1 credit, 1 phone = 10 credits (finder credits charged only when a result is found); verifier costs 1 credit per verification.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.findymail.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "find and verify work emails, phones",
+ "docs_url": "https://app.findymail.com/docs/#authenticating-requests",
+ "drift": [],
+ "key": "findymail",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Findymail",
+ "notes": "Base URL is https://app.findymail.com (no separate API host). Docs state the key is sent as Authorization: Bearer. The docs page text cut off before the exact dashboard path where the key is retrieved. The test endpoint is left null because the fetched pages did not give a documented URL for the credits endpoint (GET /api/credits is listed in the nav only).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Concurrency-based: up to 25-150 simultaneous requests by plan; over-limit requests get 429.",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key from the account dashboard, sent as a bearer token.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/findymail/latest",
+   "https://app.findymail.com/docs",
+   "https://www.findymail.com/api",
+   "https://mindcloud.co/docs/universal/rest/findymail/latest/introduction/authentication",
+   "https://emelia.io/software/findymail",
+   "https://github.com/tomba-io/email-finder-api-comparison",
+   "https://www.firecrawl.dev/blog/best-email-finder-apis",
+   "https://www.agenticfabriq.com/integrations/findymail",
+   "https://mcp.ai/findymail"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22589
+ },
+ "slug": "findymail",
+ "sources": [
+  "https://app.findymail.com/docs",
+  "https://www.findymail.com/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "findymail.com"
+}

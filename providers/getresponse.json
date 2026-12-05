@@ -1,0 +1,89 @@
+{
+ "api_hosts": [
+  "api.getresponse.com",
+  "api3.getresponse360.com",
+  "api3.getresponse360.pl"
+ ],
+ "api_key": {
+  "env_names": [
+   "GETRESPONSE_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "GETRESPONSE_DOMAIN",
+    "label": "MAX domain (X-Domain header, GetResponse MAX only)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://app.getresponse.com/api",
+  "key_prefix": null,
+  "param_name": "X-Auth-Token",
+  "placement": "header",
+  "value_prefix": "api-key "
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on the customer's own GetResponse account (contacts, lists, campaigns). The Terms of Service say the service is business-to-business only and the account belongs to the customer company.",
+  "free_tier": "Free plan: $0 for up to 500 contacts, up to 2500 messages per month. The 14-day trial includes premium features.",
+  "price_note": "Starter from $15 per month for 1,000 contacts, billed annually. Pricing scales by list size, not by messages sent.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.getresponse.com/blog/free-or-paid-getresponse-plan"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, campaigns, newsletters, autoresponders",
+ "docs_url": "https://apidocs.getresponse.com/v3/authentication",
+ "drift": [],
+ "key": "getresponse",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "GetResponse",
+ "notes": "The X-Auth-Token value must be prefixed with 'api-key '. Unused keys expire after 90 days. GetResponse MAX customers use regional hosts (api3.getresponse360.com or .pl) and must also send an X-Domain header. The docs list OAuth 2.0 flows (authorization code, client credentials, implicit, refresh token), but the OAuth endpoints were not on the fetched pages, so the oauth block is left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key is the primary method, generated in the panel at app.getresponse.com/api. OAuth 2.0 exists but the pages don't say where apps are registered.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apidocs.getresponse.com/v3/authentication",
+   "https://apis.apievangelist.com/store/getresponse-legacy-forms-api",
+   "https://apis.apievangelist.com/store/getresponse-custom-fields-api",
+   "https://apis.io/providers/getresponse",
+   "https://apidocs.getresponse.com/v3",
+   "https://apis.io/scopes/getresponse/getresponse-scopes",
+   "https://docs.kinde.com/developer-tools/kinde-api/access-token-for-api",
+   "https://developers.boldsign.com/authentication/oauth-2-0",
+   "https://builder.aws.com/content/2z5qud0OtpoqFyqfSMxHbW9UjdH/oauth2-scope-authorization-with-amazon-verified-permissions",
+   "https://apidocs.getresponse.com/v3/case-study/oauth2-authorization-code"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20455
+ },
+ "slug": "getresponse",
+ "sources": [
+  "https://apidocs.getresponse.com/v3/authentication",
+  "https://apidocs.getresponse.com/v3"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.getresponse.com/v3/accounts"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "getresponse.com"
+}

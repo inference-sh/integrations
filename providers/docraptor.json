@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.docraptor.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCRAPTOR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.docraptor.com",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "DocRaptor converts HTML or URLs the caller supplies into PDF/Excel; it reads no personal or organizational account data, and any API key gets the same conversion service.",
+  "free_tier": "Free plan with 5 document conversions per month, plus unlimited free watermarked test documents on every plan; no overage allowed on the Free plan.",
+  "price_note": "Paid plans start at $15/mo (Basic, 125 documents); overage is a per-document price by plan, ranging from 12\u00a2 down to 2.5\u00a2 per document.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docraptor.com/signup"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "convert html to pdf and excel",
+ "docs_url": "https://docraptor.com/documentation/api/making_documents",
+ "drift": [],
+ "key": "docraptor",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DocRaptor",
+ "notes": "HTTP Basic with API key as username and blank password (preferred); alternatively query parameter user_credentials. Synchronous creation has a 60 second limit. A test endpoint is not documented on the fetched pages. Zapier guide uses docraptor.com/docs, but the API overview says POST to api.docraptor.com/docs. DocRaptor joined Artifex in Oct 2025.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key found on the account dashboard after signup",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docraptor.com/documentation/api/making_documents",
+   "https://apis.io/security/docraptor/docraptor-authentication",
+   "https://help.keragon.com/hc/en-us/articles/22872457911442-How-to-find-your-API-key-in-DocRaptor",
+   "https://docraptor.com/documentation/article/4322985-making-pdf-documents-with-zapier",
+   "https://stackshare.io/stackups/docraptor-vs-docspring",
+   "https://docspring.com/comparisons/docraptor",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://docraptor.com/about"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13109
+ },
+ "slug": "docraptor",
+ "sources": [
+  "https://docraptor.com/documentation/api/making_documents",
+  "https://docraptor.com/documentation/article/4322985-making-pdf-documents-with-zapier",
+  "https://docraptor.com/about"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "docraptor.com"
+}

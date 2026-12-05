@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.pandadoc.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PANDADOC_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.pandadoc.com/a/#/api-dashboard/configuration",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "API-Key "
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API creates, sends and retrieves documents, templates and recipients in a PandaDoc workspace account that belongs to a business, so the data is the org's.",
+  "free_tier": "Free plan with API access: sandbox key and production key, 5 documents sent/month (60/year), 2 recipients per document, 5 templates. 'Send your first 60 documents free. No credit card required.'",
+  "price_note": "API Developer Plan is $40 / month after a 14-day free trial (40 documents/month); Enterprise is custom pricing.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.pandadoc.com/developer-api/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "documents, templates, recipients, e-signatures",
+ "docs_url": "https://developers.pandadoc.com/reference/api-key-authentication-process",
+ "drift": [],
+ "key": "pandadoc",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.pandadoc.eu/v1/mcp"
+ },
+ "name": "PandaDoc",
+ "notes": "The batch item is the EU MCP server. The vendor docs list two MCP regions: global mcp.pandadoc.com/v1/mcp and EU mcp.pandadoc.eu/v1/mcp. Sign-in fails if the region does not match the account. The API base https://api.pandadoc.com/public/v1 was seen only on non-vendor pages, so it is lower confidence. The api.pandadoc.eu host is a guess, not found on any fetched page; verify before use. The sources list holds only the one vendor page fetched. The Authorization: API-Key {key} header comes from third-party pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "MCP tool calls inherit PandaDoc Public API rate limits and document limits; specific numbers not stated.",
+ "registration": "review",
+ "registration_note": "OAuth 2.0 authorization code exists per vendor docs, but the OAuth endpoints are not on the fetched vendor pages. Production API keys require PandaDoc approval; sandbox keys come from the Developer Dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://getknit.dev/blog/pandadoc-api-integration-guide-in-depth",
+   "https://www.scalekit.com/blog/pandadoc-mcp-vs-api",
+   "https://docs.nexla.com/user-guides/connectors/panda_doc_api",
+   "https://developers.pandadoc.com/docs/getting-started-with-mcp",
+   "https://goodsign.io/blog/docusign-mcp-server",
+   "https://apis.io/scopes/pandadoc/pandadoc-scopes",
+   "https://apis.apievangelist.com/store/pandadoc-documents-api",
+   "https://documenter.getpostman.com/view/3967924/RW1Yq1C7",
+   "https://pathfix.com/integrations/pandadoc",
+   "https://mcp.pandadoc.com/v1/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19810
+ },
+ "slug": "pandadoc",
+ "sources": [
+  "https://developers.pandadoc.com/docs/getting-started-with-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [
+  "host=api.pandadoc.eu"
+ ],
+ "website": "pandadoc.com"
+}

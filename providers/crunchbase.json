@@ -1,0 +1,110 @@
+{
+ "api_hosts": [
+  "api.crunchbase.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CRUNCHBASE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.crunchbase.com/account/integrations/crunchbase-api",
+  "key_prefix": null,
+  "param_name": "X-cb-user-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Crunchbase's company, funding, investor and people dataset is the same for any licensed key; it reads no individual account's own data.",
+  "free_tier": null,
+  "price_note": "Custom pricing based on use case, customer volume and type of data licensed; contact sales. No public price.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://support.crunchbase.com/hc/en-us/articles/32319290128019-Crunchbase-API-FAQ"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "company, funding, investor and people data",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://data.crunchbase.com/docs/api-essentials",
+ "drift": [],
+ "key": "crunchbase",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.crunchbase.com"
+ },
+ "name": "Crunchbase",
+ "notes": "REST API is read-only, base https://api.crunchbase.com/v4/data/. Key also accepted as user_key query param. OAuth applies only to the MCP server (mcp.crunchbase.com) and is not a REST API sign-in; no scopes documented, DCR unsupported. A REST key is not the MCP sign-in method.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://www.crunchbase.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "refresh tokens supported via the token endpoint; lifetime and rotation not documented",
+  "required_scopes": [],
+  "revocation_endpoint": "https://oauth.crunchbase.com/revoke",
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://oauth.crunchbase.com/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "200 requests/min and 3 concurrent requests per key",
+ "registration": "partner",
+ "registration_note": "REST API key is provisioned by Crunchbase sales/CSM, not self-generated; MCP OAuth client can be created under Account Settings > Integrations > MCP (needs MCP seat).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://data.crunchbase.com/docs/api-essentials",
+   "https://data.crunchbase.com/docs/building-a-crunchbase-mcp-integration",
+   "https://data.crunchbase.com/docs/welcome-to-crunchbase-data",
+   "https://support.crunchbase.com/hc/en-us/articles/32159485516691-API-User-Key-Access",
+   "https://data.crunchbase.com",
+   "https://www.crunchbase.com/organization/syntegrity-networks",
+   "https://www.crunchbase.com/organization/oautho-io",
+   "https://data.crunchbase.com/docs/mcp-developer-reference",
+   "https://pipeline.zoominfo.com/sales/crunchbase-api",
+   "https://github.com/api-evangelist/crunchbase"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21087
+ },
+ "slug": "crunchbase",
+ "sources": [
+  "https://data.crunchbase.com/docs/api-essentials",
+  "https://data.crunchbase.com/docs/building-a-crunchbase-mcp-integration",
+  "https://data.crunchbase.com/docs/welcome-to-crunchbase-data",
+  "https://support.crunchbase.com/hc/en-us/articles/32159485516691-API-User-Key-Access",
+  "https://data.crunchbase.com/docs/mcp-developer-reference"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.crunchbase.com/v4/data/entities/organizations/crunchbase"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "crunchbase.com"
+}

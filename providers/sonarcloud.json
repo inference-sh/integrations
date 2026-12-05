@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "api.sonarcloud.io",
+  "sonarcloud.io",
+  "sonarqube.us",
+  "sonarqube.au"
+ ],
+ "api_key": {
+  "env_names": [
+   "SONAR_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.sonarsource.com/sonarqube-cloud/managing-your-account/managing-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads projects, issues and quality gates belonging to a SonarQube Cloud organization, which maps one-to-one to a DevOps group and carries its own subscription plan.",
+  "free_tier": "Free plan: analyze private projects up to 50k LOC (max 5 organization members); analysis of public projects is unlimited, and an OSS plan is free for open source organizations.",
+  "price_note": "Team plan starts at Euro 30 monthly for analysis of up to 100k LOC.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://sonarcloud.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "code quality issues, projects, quality gates",
+ "docs_url": "https://docs.sonarcloud.io/advanced-setup/web-api",
+ "drift": [],
+ "key": "sonarcloud",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "SonarQube Cloud (SonarCloud)",
+ "notes": "Regional instances: EU sonarcloud.io, US sonarqube.us, AU sonarqube.au. Web API v2 is served at api.sonarcloud.io (the page shows the api. prefix for each region, but only the EU host is stated explicitly); v1 is served at /api/* on the instance host. The Authorization: Bearer token scheme applies to both. The test endpoint is the docs sample request, which may need extra query parameters.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Some APIs are rate-limited; 429 returned when the limit is hit, wait a few minutes before retrying.",
+ "registration": "none",
+ "registration_note": "No OAuth app documented; users generate personal access tokens in the SonarQube Cloud UI.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.sonarcloud.io/advanced-setup/web-api",
+   "https://docs.sonarcloud.io/sonarqube-cloud/advanced-setup/web-api",
+   "https://docs.sonarcloud.io/sonarqube-cloud/administering-sonarcloud/advanced-administration",
+   "https://docs.sonarcloud.io/advanced-setup/bound-vs-unbound",
+   "https://docs.sonarcloud.io",
+   "https://docs.sonarcloud.io/appendices/pricing",
+   "https://docs.sonarcloud.io/organizations/managing-permissions",
+   "http://sonarcloud.io",
+   "https://docs.sonarsource.com/sonarqube-cloud/appendices/web-api",
+   "https://community.sonarsource.com/t/sonarcloud-api-authentication-using-token/2235",
+   "https://community.sonarsource.com/t/authentication-for-web-api-v2/172669",
+   "https://apis.io/providers/sonar",
+   "https://www.stitchflow.com/user-management/sonarqube/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20499
+ },
+ "slug": "sonarcloud",
+ "sources": [
+  "https://docs.sonarcloud.io/advanced-setup/web-api",
+  "https://docs.sonarcloud.io/sonarqube-cloud/advanced-setup/web-api",
+  "https://docs.sonarcloud.io/sonarqube-cloud/administering-sonarcloud/advanced-administration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.sonarcloud.io/organizations/organizations"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "sonarcloud.io"
+}

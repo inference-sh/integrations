@@ -1,0 +1,56 @@
+{
+ "api_hosts": [
+  "api.calendarhero.com"
+ ],
+ "api_key": null,
+ "auth_options": [],
+ "category": "productivity",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "meetings, contacts, scheduling, webhooks",
+ "docs_url": "https://api.calendarhero.com/documentation",
+ "key": "calendarhero",
+ "leave_out_reason": "The vendor's own pages do not document the API's auth scheme, key placement, or key-creation path. The API docs page (api.calendarhero.com/documentation) failed to load its swagger definition. The only mentions of an API token come from third-party sites, which are not allowed as sources. The vendor's OAuth pages describe CalendarHero as a client of Google/Microsoft, not a provider.",
+ "mcp": null,
+ "name": "CalendarHero",
+ "notes": "The API host api.calendarhero.com is confirmed only by the docs URL. Non-vendor sites say an API token is available under My Account > My Profile Settings > API, which suggests the earlier api_key decision may be right. It could be redone once the vendor swagger or auth docs are readable. The company is now part of Vendasta.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No vendor-documented OAuth app registration for third parties.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "http://calendarhero.com/security",
+   "https://calendarhero.com/security",
+   "https://support.calendarhero.com/hc/en-us/articles/14077908214551-Microsoft-Office-365-Azure-Active-Directory-Setup",
+   "https://support.calendarhero.com/hc/en-us/articles/14078031576087-Can-I-import-Calendly-or-x-ai-settings",
+   "https://api.calendarhero.com/documentation",
+   "https://calendarhero.com/hubspot",
+   "https://calendarhero.com/slack",
+   "https://calendarhero.com/zoomus",
+   "https://mindcloud.co/docs/universal/rest/calendarhero/latest",
+   "https://www.verslay.com/connection-guides/calendarhero",
+   "https://gravityextra.com/docs/gravity-forms-calendarhero-integration-add-on",
+   "https://docs.scalekit.com/agentkit/connectors/calendarhero",
+   "https://happycapy.ai/skills/calendarhero-automation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22473
+ },
+ "slug": "calendarhero",
+ "sources": [
+  "https://calendarhero.com/security",
+  "https://api.calendarhero.com/documentation",
+  "https://support.calendarhero.com/hc/en-us/articles/14077908214551-Microsoft-Office-365-Azure-Active-Directory-Setup"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "calendarhero.com"
+}

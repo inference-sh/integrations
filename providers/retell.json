@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "api.retellai.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RETELL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.retellai.com (API Keys tab)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Retell AI gives you $10 in free credits at signup with full platform access and no contract, which covers building an agent, simulation testing, and live test calls, along with 20 free concurrent calls.",
+  "api_access_url": "https://www.retellai.com",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "After the credits run out you pay per minute with no commitment.",
+  "billed_party_url": "https://www.retellai.com",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "$10 in free credits at signup with full platform access and no contract, plus 20 free concurrent calls and 10 free knowledge bases (the comparison page also cites 60 free minutes).",
+  "price_note": "Voice agents $0.07 to $0.31 per minute depending on models, voice and add-ons; telephony $0.015/min; chat agents from $0.002 per message; no platform fee, no annual contract.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.retellai.com",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "An API key accesses the key owner's own workspace: their agents, phone numbers, calls and transcripts. It is not one person's personal account and not public data.",
+   "free_tier": "$10 in free credits at signup with full platform access and no contract, plus 20 free concurrent calls (60 free minutes per the comparison blog)",
+   "price_note": "Pay-as-you-go voice agents from $0.07 to $0.31 per minute depending on model and voice; telephony about $0.015/min on a Retell number; chat agents from $0.002 per message; no platform fee or minimum.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.retellai.com"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "voice agents, phone calls, call transcripts",
+ "docs_url": "https://docs.retellai.com/accounts/api-keys-overview",
+ "drift": [],
+ "key": "retell-ai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Retell AI",
+ "notes": "Keys have full access by default; optional restricted permissions per group (No Access/Read/Edit). One key is designated for webhook signing (x-retell-signature). Audio WebSocket uses a separate host not named in the pages. An MCP pointer exists (chatgpt-app.retellai.com/mcp, oauth) but it is not confirmed as an official general MCP, so left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in the dashboard API Keys tab; no OAuth app registration documented for the public API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.retellai.com/accounts/api-keys-overview",
+   "https://docs.retellai.com/api-references/overview",
+   "https://www.retellai.com/features/voice-ai-api",
+   "https://docs.gitguardian.com/secrets-detection/secrets-detection-engine/detectors/specifics/retell_api_key",
+   "https://docs.retellai.com/accounts/manage-api-keys",
+   "https://integrations.retellai.com/privacy-policy",
+   "https://docs.retellai.com/integrations/hubspot",
+   "https://cybrlink.dev/integrations/retell-ai",
+   "https://www.flows360.co/docs/retell_ai",
+   "https://chatgpt-app.retellai.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17279
+ },
+ "slug": "retell",
+ "sources": [
+  "https://docs.retellai.com/accounts/api-keys-overview",
+  "https://docs.retellai.com/api-references/overview",
+  "https://www.retellai.com/features/voice-ai-api",
+  "https://docs.retellai.com/accounts/manage-api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "retellai.com"
+}

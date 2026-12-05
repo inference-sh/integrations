@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.onesignal.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ONESIGNAL_REST_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "ONESIGNAL_APP_ID",
+    "label": "App ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://documentation.onesignal.com/docs/en/keys-and-ids",
+  "key_prefix": "os_v2_app_",
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Key "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on an app's own push subscribers, messages, segments and journeys within the customer's OneSignal organization, not on any one person's account.",
+  "free_tier": "Free plan, $0/mo: 'API Send Access: Unlimited' on every plan; 10,000 emails/month; unlimited web push subscribers (10,000 per send); mobile push and in-app messaging up to 1,000 MAU; 3 Journeys",
+  "price_note": "Growth plan starts at $19/mo plus usage ($0.012 per mobile MAU, $0.004 per web push subscriber, email $2 per 1,000 beyond the free allowance); Professional and Enterprise are custom. The blog says API calls and data updates are unlimited with no extra fees.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://onesignal.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "push notifications, users, messages",
+ "docs_url": "https://documentation.onesignal.com/docs/en/keys-and-ids",
+ "drift": [],
+ "key": "onesignal",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "OneSignal",
+ "notes": "App API key for per-app calls; Organization API key (Bearer) for org-level endpoints like creating apps. Most requests also need app_id in the request. Legacy REST keys still accepted on old onesignal.com/api/v1 base. The apis.io page mentions oauth2 but no OAuth endpoints documented. A hosted first-party MCP exists per the agent plugin but its URL was not visible.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app; create App API key in dashboard Settings > Keys & IDs",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://documentation.onesignal.com/docs/en/generate-an-amazon-api-key",
+   "https://documentation.onesignal.com/reference/quick-start-api-guide",
+   "https://documentation.onesignal.com/reference/create-api-key",
+   "https://documentation.onesignal.com/docs/en/keys-and-ids",
+   "https://github.com/OneSignal/onesignal-python-api",
+   "https://apis.io/security/onesignal/onesignal-authentication",
+   "https://github.com/OneSignal/onesignal-agent-plugin",
+   "https://felgo.com/doc/plugin-onesignal",
+   "https://hoop.dev/blog/rest-api-key-onesignal",
+   "https://documentation.onesignal.com/docs/en/model-context-protocol"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22197
+ },
+ "slug": "onesignal",
+ "sources": [
+  "https://documentation.onesignal.com/reference/quick-start-api-guide",
+  "https://documentation.onesignal.com/docs/en/keys-and-ids",
+  "https://documentation.onesignal.com/reference/create-api-key",
+  "https://github.com/OneSignal/onesignal-python-api",
+  "https://github.com/OneSignal/onesignal-agent-plugin"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "onesignal.com"
+}

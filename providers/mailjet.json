@@ -1,0 +1,54 @@
+{
+ "api_hosts": [
+  "api.mailjet.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "marketing",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "send email, contacts, templates, statistics",
+ "docs_url": "https://dev.mailjet.com/docs/email-api/email-api-overview/authentication",
+ "key": "mailjet",
+ "leave_out_reason": "Two credentials per call: API key as username and secret key as password (HTTP Basic). No OAuth is documented. The Content API also offers bearer tokens, but they are created with Basic auth.",
+ "mcp": null,
+ "name": "Mailjet",
+ "notes": "Basic auth with key:secret on every call. The Email API (/v3) accepts only Basic auth. The Content API (/v1) accepts Basic auth or a Bearer token created via POST /v1/REST/tokens. The secret is shown only once at creation. Single base URL: https://api.mailjet.com.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app. Keys and secrets are created at app.mailjet.com/account/apikeys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dev.mailjet.com/docs/content-api/authentication/basic-auth",
+   "https://dev.mailjet.com/docs/api-reference",
+   "https://dev.mailjet.com/docs/email-api/email-api-overview/authentication",
+   "https://www.youtube.com/watch?v=uOuCsVWUUTI",
+   "https://github.com/mailjet/mailjet-apiv3-dotnet",
+   "https://dev.mailjet.com/docs/content-api/tokens/tokens-overview",
+   "https://dev.mailjet.com/openapi/openapi-passport/tokens",
+   "https://dev.mailjet.com/openapi/openapi-passport/tokens/post_v1_tokens",
+   "https://dev.mailjet.com/openapi/openapi-passport"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13156
+ },
+ "slug": "mailjet",
+ "sources": [
+  "https://dev.mailjet.com/docs/content-api/authentication/basic-auth",
+  "https://dev.mailjet.com/docs/api-reference",
+  "https://dev.mailjet.com/docs/email-api/email-api-overview/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mailjet.com"
+}

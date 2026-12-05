@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "app.launchdarkly.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LAUNCHDARKLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.launchdarkly.com/settings/authorization",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The REST API manages an organization's feature flags, projects, environments and members, authenticated by personal or service access tokens on the account.",
+  "free_tier": "Developer plan: \"$0 per mo, forever\", no credit card required, with limited monthly entitlements for MAU, service connections, AI runs, observability and Experimentation.",
+  "price_note": "Foundation is pay as you go: $10 / mo per 1K client-side MAU, $5 / 1000 AI runs overage; Enterprise is custom pricing. No separate charge for REST API calls is stated.",
+  "pricing_model": "usage",
+  "pricing_url": "https://launchdarkly.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "feature flags, projects, environments, members",
+ "docs_url": "https://launchdarkly.com/docs/api/overview",
+ "drift": [],
+ "key": "launchdarkly",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "LaunchDarkly",
+ "notes": "Authorization header carries the raw access token with no Bearer prefix. Personal and service tokens are scoped by role (Reader, Writer, Admin, Owner or custom). SDK keys cannot call the REST API. OAuth endpoints were not on the fetched pages, so oauth is null. A third-party scope index lists reader, writer, observability and offline_access, but this is not vendor-confirmed. Osano's page says to select API version 20220603; base URL https://app.launchdarkly.com/api/v2/ comes from that page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth clients can be created via the OAuth2 Clients API (Admin privileges required); endpoints not stated on fetched pages. Personal or service access tokens are created at Organization settings > Authorization.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.osano.com/integrations/data-discovery-integrations/launchdarkly",
+   "https://apis.io/apis/launchdarkly/launchdarkly-oauth2-clients-api",
+   "https://launchdarkly.com/docs/guides/api/comparing-sdk-rest-api",
+   "https://launchdarkly.com/docs/api/overview",
+   "https://github.com/launchdarkly/api-client-go/blob/main/client.go",
+   "https://apis.io/scopes/launchdarkly/launchdarkly-scopes",
+   "https://docs.fastn.ai/connectors/catalog/developer-tools/launchdarkly",
+   "https://launchdarkly.com/docs/home/account/api",
+   "https://launchdarkly.com/blog/launched-support-for-oauth-2-0",
+   "https://api.apis.guru/v2/specs/launchdarkly.com/5.3.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20748
+ },
+ "slug": "launchdarkly",
+ "sources": [
+  "https://launchdarkly.com/docs/api/overview",
+  "https://launchdarkly.com/docs/home/account/api",
+  "https://launchdarkly.com/docs/guides/api/comparing-sdk-rest-api"
+ ],
+ "sources_dropped": [
+  "https://developers.osano.com/integrations/data-discovery-integrations/launchdarkly"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "launchdarkly.com"
+}

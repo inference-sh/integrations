@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "pro-api.coinmarketcap.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CMC_PRO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://pro.coinmarketcap.com/signup",
+  "key_prefix": null,
+  "param_name": "X-CMC_PRO_API_KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "none"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Crypto prices, listings, exchanges and DEX market data; any key gets the same answers and there is no per-user account data.",
+  "free_tier": "Basic plan is free with 15,000 call credits/month and 50 requests per minute, with commercial use rights and no time limit. A Keyless Public API also works with no account or key, for evaluation only.",
+  "price_note": "Paid plans: Builder $29/mo (150K credits), Startup $79/mo (450K, billed yearly rate), Growth $299/mo (2M), Professional $699/mo (5M), Enterprise custom.",
+  "pricing_model": "credits",
+  "pricing_url": "https://coinmarketcap.com/api/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "crypto prices, listings, exchanges, market data",
+ "docs_url": "https://coinmarketcap.com/api/documentation/guides/authentication",
+ "drift": [],
+ "key": "coinmarketcap",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CoinMarketCap",
+ "notes": "Key can also be sent as query param CMC_PRO_API_KEY (header preferred). A keyless public API for a limited endpoint set and x402 pay-per-request access also exist. A sandbox host, sandbox-api.coinmarketcap.com, returns mock data. The /key/info test endpoint is named in the authentication page, but its full path was not shown, so the v1 prefix is inferred.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "daily and monthly call-credit caps per plan; free Basic tier resets daily and monthly at UTC midnight",
+ "registration": "none",
+ "registration_note": "no OAuth; API key from free Developer Portal signup at pro.coinmarketcap.com/signup",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://coinmarketcap.com/api/documentation/guides/authentication",
+   "https://coinmarketcap.com/api/documentation/guides/quick-start",
+   "https://coinmarketcap.com/api/documentation",
+   "https://coinmarketcap.com/api",
+   "https://qveris.ai/providers/coinmarketcap?tools_cursor=20",
+   "https://mixedanalytics.com/knowledge-base/import-coinmarketcap-data-to-google-sheets",
+   "https://coinmarketcap.com/academy/article/best-cryptocurrency-apis-of-2026",
+   "https://coinmarketcap.com/api/documentation/pro-api-reference/tools",
+   "https://apipheny.io/coinmarketcap-api-google-sheets"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24906
+ },
+ "slug": "coinmarketcap",
+ "sources": [
+  "https://coinmarketcap.com/api/documentation/guides/authentication",
+  "https://coinmarketcap.com/api/documentation/guides/quick-start",
+  "https://coinmarketcap.com/api/documentation"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://pro-api.coinmarketcap.com/v1/key/info"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "coinmarketcap.com"
+}

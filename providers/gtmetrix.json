@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "gtmetrix.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GTMETRIX_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://gtmetrix.com/dashboard/account#us-api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API runs performance tests on any submitted URL and returns reports; the answers don't depend on whose account reads a mailbox or workspace data. Reports are saved to the key owner's account, but the tested data is public web pages.",
+  "free_tier": "5 trial API credits when you first generate an API key (including Basic/Free users), with no refills after they are used up; Basic users get 0 daily API credits.",
+  "price_note": "Micro plan is $5/month or $51/year and includes 10 Daily API Credits; a Lighthouse report costs 1 credit, a PageSpeed/YSlow report 0.7 credits.",
+  "pricing_model": "credits",
+  "pricing_url": "https://gtmetrix.com/blog/important-changes-to-gtmetrix"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "website performance tests and reports",
+ "docs_url": "https://gtmetrix.com/api/docs/2.0",
+ "drift": [],
+ "key": "gtmetrix",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "GTmetrix",
+ "notes": "API v2.0 uses HTTP Basic auth with the API key as username and a blank password. Legacy v0.1 used email as username and API key as password. Base URL is https://gtmetrix.com/api/2.0/ and responses follow JSON:API. An OpenAPI spec is at /api/gtmetrix-openapi-v2.0.json. GTmetrix has an official MCP server, but its URL is not on the fetched pages, so it is left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "v0.1: 240 requests/60s on Basic, 960 for most PRO users; the v2.0 limits were cut off in the fetched page. Test runs use daily API credits, and Basic accounts have limited concurrency.",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; users generate an API key in GTmetrix Account Settings. The MCP server mentions OAuth but its endpoints are not documented in the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://gtmetrix.com/api/docs/0.1",
+   "https://gtmetrix.com/api/docs/2.0",
+   "https://apipheny.io/gtmetrix-api",
+   "https://gtmetrix.com/blog/api-v2-0-and-custom-plans-now-available",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://stackshare.io/stackups/certping-vs-gtmetrix",
+   "https://mindcloud.co/apps/gtmetrix/integrations/hubspot",
+   "https://gtmetrix.com/blog/gtmetrix-mcp",
+   "https://arxiv.org/html/1508.01707v1"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20572
+ },
+ "slug": "gtmetrix",
+ "sources": [
+  "https://gtmetrix.com/api/docs/2.0",
+  "https://gtmetrix.com/api/docs/0.1",
+  "https://gtmetrix.com/blog/api-v2-0-and-custom-plans-now-available",
+  "https://gtmetrix.com/blog/gtmetrix-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://gtmetrix.com/api/2.0/status"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "gtmetrix.com"
+}

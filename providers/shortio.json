@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.short.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "SHORTIO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.short.io/settings/integrations/api-key",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key manages the account's own branded links, custom domains and click statistics; the data belongs to the workspace or account that owns the key, not to the public.",
+  "free_tier": "Free forever plan with up to 1,000 branded links, custom domains, analytics, QR codes, and API access; no credit card required. API link automation is capped at 1,000 on Free.",
+  "price_note": "Flat monthly fee per plan: Free $0, Hobby $5, Pro $18, Team $48, Enterprise $148 (monthly billing). No per-link, per-click or per-redirect charges.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.short.io/articles/pricing/shortio-pricing-plans-limits-how-to-keep-costs-down"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "short links, domains, click statistics",
+ "docs_url": "https://docs.short.io/articles/api-reference/Technical%20questions/how-to-use-the-short.io-api",
+ "drift": [],
+ "key": "short",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Short.io",
+ "notes": "Key sent raw in Authorization header with no Bearer prefix. Keys are private (full access) or public (create links only), and can be restricted to a team or domain. Other API hosts (e.g. statistics) are not confirmed in the pages, so only api.short.io is listed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "20-50 requests per second; 1000 links per bulk call, 1 call per 5 seconds",
+ "registration": "none",
+ "registration_note": "No OAuth app; users create a private API key in Short.io dashboard under Integrations & API > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nexla.com/user-guides/connectors/shortio_api",
+   "https://docs.short.io/articles/api-reference/Technical%20questions/how-to-use-the-short.io-api",
+   "https://apis.io/providers/short-io",
+   "https://developers.short.io/docs/creating-an-api-key",
+   "https://apis.apievangelist.com/store/short-io-link-management-api",
+   "https://developer.productboard.com/reference/oauth-server-to-server",
+   "https://www.gamut.so/mcp/other/short-io",
+   "https://developers.short.io/docs/creating-your-first-short-link",
+   "https://short.io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21555
+ },
+ "slug": "shortio",
+ "sources": [
+  "https://docs.short.io/articles/api-reference/Technical%20questions/how-to-use-the-short.io-api",
+  "https://developers.short.io/docs/creating-an-api-key",
+  "https://developers.short.io/docs/creating-your-first-short-link"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "short.io"
+}

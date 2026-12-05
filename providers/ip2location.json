@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.ip2location.io",
+  "domains.ip2whois.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "IP2LOCATION_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.ip2location.io/sign-up",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "none"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "IP geolocation and domain WHOIS lookups return the same public reference data for any key; no account's private data is read.",
+  "free_tier": "Keyless API: 1,000 queries per day with no registration; Free Plan with API key: 50,000 queries per month.",
+  "price_note": "Paid plans are Starter, Plus and Security. Overage charges are $10, $50 and $100 per block on Starter, Plus and Security respectively; the Free plan has no overage charges. Base plan prices are not shown on the page.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.ip2location.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ip geolocation and domain whois lookups",
+ "docs_url": "https://www.ip2location.io/ip2location-documentation",
+ "drift": [],
+ "key": "ip2location",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "IP2Location.io",
+ "notes": "Key can be sent as Bearer token or as 'key' URL parameter. Host api.ip2location.io is taken from the demo page and docs examples. Hosted domain API runs on domains.ip2whois.com. The keyless limit is stated as 1,000/day in the docs, though a LinkedIn post says 500.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "keyless 1,000 queries/day; free plan 50,000 queries/month",
+ "registration": "none",
+ "registration_note": "No OAuth; free account sign-up at ip2location.io/sign-up issues an API key. Keyless use allowed up to a daily limit.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://public-api.org/api/1634/ip2location-io",
+   "https://www.ip2location.io/ip2location-documentation",
+   "https://www.ip2location.io/ip2whois-domains-documentation",
+   "https://www.ip2location.io/demo",
+   "https://docs.ubby.ai/en/connectors/ip2location_io",
+   "https://mindcloud.co/apps/ip2location-io/integrations/hubspot",
+   "https://mindcloud.co/docs/universal/rest/ip2location-io/latest",
+   "https://www.linkedin.com/pulse/seamless-ip2locationio-launch-keyless-api-solution-ip-geolocation-ed6le",
+   "https://api.apis.guru/v2/specs/ip2location.com/geolocation/1.0/openapi.json",
+   "https://api.apis.guru/v2/specs/ip2location.io/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13896
+ },
+ "slug": "ip2location",
+ "sources": [
+  "https://www.ip2location.io/ip2location-documentation",
+  "https://www.ip2location.io/ip2whois-domains-documentation",
+  "https://www.ip2location.io/demo"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.ip2location.io/?ip=8.8.8.8"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "ip2location.io"
+}

@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.kickbox.com",
+  "api.kickbox.io",
+  "api.eu.kickbox.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "KICKBOX_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.kickbox.com/settings/keys",
+  "key_prefix": "live_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Verifies whatever email address is submitted; it reads no account's data, and any key gets the same answers.",
+  "free_tier": "Test the accuracy with 100 free email validations. Sandbox-mode API keys return mock results without deducting credits.",
+  "price_note": "Prepaid pay-as-you-go credit packs starting at $5 (the first tier is free), with auto-recharge for API use. No monthly commitment. Unknown results are refunded.",
+  "pricing_model": "credits",
+  "pricing_url": "https://kickbox.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email address verification, batch list cleaning",
+ "docs_url": "https://docs.kickbox.com/docs/using-the-api",
+ "drift": [
+  "host api.eu.kickbox.com unreachable"
+ ],
+ "key": "kickbox",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Kickbox",
+ "notes": "Key may be sent as Bearer header or apikey query parameter. Production keys start with live_, sandbox keys with test_ (sandbox returns mock results, no credits used). EU-only accounts must use api.eu.kickbox.com. Verification endpoints do not allow CORS, so call them server-side. The docs show both api.kickbox.com and api.kickbox.io hosts. The Kick (kick.com streaming) OAuth pages in the fetched set are a different product and were ignored. The test endpoint is left null because the verify endpoint costs credits and needs an email parameter.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "25 parallel requests per IP; 8,000 requests per clock minute",
+ "registration": "none",
+ "registration_note": "No OAuth; API keys are created in the Kickbox dashboard under API > Manage Keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.kickbox.com/docs/using-the-api",
+   "https://github.com/inverse-inc/packetfence/blob/devel/docs/installation/authentication_mechanisms_OAuth2_Authentication.asciidoc",
+   "https://mindcloud.co/docs/universal/rest/kickbox/0.0.6/introduction/authentication",
+   "https://openconnector.dev/docs/tools/kickbox",
+   "https://www.usebouncer.com/kickbox-api",
+   "https://repostit.io/kick-api-guide",
+   "https://github.com/KickEngineering/KickDevDocs/blob/main/getting-started/generating-tokens-oauth2-flow.md",
+   "https://publicapi.dev/kickbox-api",
+   "https://stream-rise.com/blog/kick-api-oauth-2-1-pkce-guide"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18634
+ },
+ "slug": "kickbox",
+ "sources": [
+  "https://docs.kickbox.com/docs/using-the-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "kickbox.com"
+}

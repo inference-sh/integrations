@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.pexels.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PEXELS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.pexels.com/api/new/",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "none",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Searches Pexels' public stock photo and video library; any API key gets the same content, with no user account data involved.",
+  "free_tier": "\"Yes, the Pexels API is completely free to use.\" Default limits are 200 requests per hour and 20,000 requests per month per key. Higher or unlimited limits are free with attribution, though limit increases and new API key issuance are currently paused.",
+  "price_note": "Free of charge; no paid tier. Unlimited requests are free for eligible apps that credit Pexels.",
+  "pricing_model": "free",
+  "pricing_url": "https://help.pexels.com/hc/en-us/articles/47677890260761-Is-the-Pexels-API-free-to-use"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "stock photos, videos, collections search",
+ "docs_url": "https://www.pexels.com/api/documentation",
+ "drift": [],
+ "key": "pexels",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Pexels",
+ "notes": "Authorization header carries the raw key with no Bearer prefix. Video endpoints are at /v1/videos/ (old /videos/ path to be deprecated). Rate limit headers X-Ratelimit-* only on 2xx responses. Attribution to Pexels required.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "200 requests/hour and 20,000 requests/month by default; higher on request",
+ "registration": "none",
+ "registration_note": "no OAuth; any Pexels account can request an API key instantly at pexels.com/api",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nexla.com/user-guides/connectors/pexels_api_api",
+   "https://www.pexels.com/api/documentation",
+   "https://apis.io/providers/pexels",
+   "https://github.com/devscast/pexels",
+   "https://www.buildstudio.com.ng/compare/unsplash-api-vs-pexels-api",
+   "https://webflow.com/integrations/pexels?7e04a5d8_page=2",
+   "https://github.com/api-evangelist/pexels",
+   "https://stackoverflow.com/questions/41611203/pexels-api-http-authorization-header"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23089
+ },
+ "slug": "pexels",
+ "sources": [
+  "https://www.pexels.com/api/documentation"
+ ],
+ "sources_dropped": [
+  "https://docs.nexla.com/user-guides/connectors/pexels_api_api"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.pexels.com/v1/curated?per_page=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "pexels.com"
+}

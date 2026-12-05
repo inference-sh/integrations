@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.contentful.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CONTENTFUL_MANAGEMENT_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.contentful.com (Settings > CMA tokens for personal access tokens; Settings > API keys for delivery/preview tokens)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "Content entries, assets, content types and spaces belong to a company's Contentful organization and spaces, not to an individual's personal account.",
+  "free_tier": "Free plan: $0 forever, 100,000 API calls per month, 50 GB monthly CDN bandwidth, 10 users, one Starter Space, with hard caps and no overages. The Free plan is for testing and learning, not commercial use.",
+  "price_note": "Lite plan overages: $5 per additional 1M API calls and $0.15 per additional GB of bandwidth per month; an optional Lite Space is $850/month; Enterprise is custom pricing.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.contentful.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "content entries, assets, spaces, content types",
+ "docs_url": "https://www.contentful.com/developers/docs/references/authentication",
+ "drift": [],
+ "key": "contentful",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Contentful",
+ "notes": "Personal access token (CMA token) is a bearer token for the Content Management API at api.contentful.com (the host appears on the PAT page). Delivery and Preview APIs use separate per-space API keys, sent as Bearer or access_token query param. Their hosts (cdn.contentful.com, preview.contentful.com) are not stated in the provided pages, so they are not listed. OAuth authorize and token endpoints are not stated on the pages, so the oauth block is null. The OAuth flow returns the token in the URI hash fragment, which is implicit-style, and the scopes are content_management_read and content_management_manage. The users/me test endpoint is inferred from the users/me/access_tokens path.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth app created at app.contentful.com/account/profile/developers/applications; no approval stated. Pages describe an implicit-style flow with token in the URI hash fragment.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://contentful.com/developers/docs/references/authentication",
+   "http://contentful.com/developers/docs/references/authentication",
+   "https://www.contentful.com/developers/docs/references/authentication#the-management-api",
+   "https://www.contentful.com/developers/docs/references/authentication#the-delivery-and-preview-api",
+   "https://www.contentful.com/guides/api/api-key",
+   "https://www.contentful.com/developers/docs/extensibility/oauth",
+   "https://www.contentful.com/help/token-management/personal-access-tokens",
+   "https://www.contentful.com/developers/docs/references/content-delivery-api/overview",
+   "https://www.contentful.com/developers/docs/references/authentication",
+   "https://www.contentful.com/developers/docs/references/content-management-api/oauth-applications/create-an-o-auth-application",
+   "https://packagist.org/packages/contentful/contentful"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21151
+ },
+ "slug": "contentful",
+ "sources": [
+  "https://www.contentful.com/developers/docs/references/authentication",
+  "https://www.contentful.com/developers/docs/extensibility/oauth",
+  "https://www.contentful.com/help/token-management/personal-access-tokens"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.contentful.com/users/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "contentful.com"
+}

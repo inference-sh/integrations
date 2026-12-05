@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api.workiz.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WORKIZ_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.workiz.com/root/developer",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "billed_party: connected_account -> unknown because no page quote says who pays for API use; the pages only say the Developer API add-on is enabled in the account's Feature center, and its price is not stated",
+   "pricing_model: seat -> unknown because seat prices cover the product, not the API, and no pricing page in the set states them",
+   "price_note: removed the extra-member prices because the pages provided do not support them"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Pages do not state API pricing. The help article only says the Developer API add-on must be enabled from the Feature center, without stating whether it costs extra or needs a particular plan. Seat pricing for extra members is not confirmed by the pages provided.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://help.workiz.com/hc/en-us/articles/50737427251473-Accessing-your-Workiz-API-credentials",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a field service company's jobs, leads, clients and invoices in its Workiz workspace.",
+   "free_tier": null,
+   "price_note": "Extra members cost $46/mo (Standard, annual) or $55/mo monthly; $54/mo (Pro, annual) or $65/mo monthly. The pages do not state API pricing or whether API access is plan-gated.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.workiz.com/developers"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "jobs, leads, clients, invoices",
+ "docs_url": "https://help.workiz.com/hc/en-us/articles/50737427251473-Accessing-your-Workiz-API-credentials",
+ "drift": [],
+ "key": "workiz",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Workiz",
+ "notes": "Two API versions. v2 uses named API keys with per-resource Read/Read & Write permissions and optional expiry; the pages fetched do not state the v2 base URL or how the key is sent, so bearer placement is an assumption. v1 uses an API token plus an API secret (two credentials) at https://api.workiz.com/api/v1/; a third-party page says the token goes in the URL path and the secret in the request body, which is not confirmed by Workiz pages. The v2 OpenAPI spec is at developer.workiz.com/api.json. The Workiz MCP at help.workiz.com/mcp is for help docs only, so it is not recorded as an API MCP.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; enable Developer API add-on in Feature center, then create keys under Settings > Integrations > Developer",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.workiz.com/hc/en-us/articles/50737427251473-Accessing-your-Workiz-API-credentials",
+   "https://www.workiz.com/developers",
+   "https://help.workiz.com/hc/en-us/articles/18053137531409-Accessing-your-Workiz-API-credentials",
+   "https://help.workiz.com/hc/en-us/articles/23853020135697-Automatically-getting-new-leads-into-Workiz-using-Zapier",
+   "https://help.workiz.com/hc/en-us/articles/18053047361297-Troubleshooting-common-Zapier-errors",
+   "https://developer.workiz.com",
+   "https://help.workiz.com/hc/en-us/articles/18055850346129-Connecting-Workiz-to-other-apps-using-Zapier",
+   "https://mindcloud.co/docs/universal/rest/workiz/latest/introduction/authentication",
+   "https://dlthub.com/context/source/workiz",
+   "https://elevenlabs.io/docs/reception-ai/integrations/workiz"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20933
+ },
+ "slug": "workiz",
+ "sources": [
+  "https://help.workiz.com/hc/en-us/articles/50737427251473-Accessing-your-Workiz-API-credentials",
+  "https://www.workiz.com/developers",
+  "https://help.workiz.com/hc/en-us/articles/18053137531409-Accessing-your-Workiz-API-credentials",
+  "https://developer.workiz.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "workiz.com"
+}

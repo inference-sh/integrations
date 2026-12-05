@@ -1,0 +1,144 @@
+{
+ "api_hosts": [
+  "api.livechatinc.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LIVECHAT_LOGIN",
+   "LIVECHAT_PAT"
+  ],
+  "extra_fields": [
+   {
+    "key": "LIVECHAT_LOGIN",
+    "label": "LiveChat login (email), used as basic auth username",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://developers.livechatinc.com/console/tools/personal-access-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "basic"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API calls are included in your plan and reset each billing cycle: 10,000 a month on Essential, 20,000 on Growth.",
+  "api_access_url": "https://www.livechat.com/features/chat-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API calls are included in your plan and reset each billing cycle: 10,000 a month on Essential, 20,000 on Growth. An extra 100,000 calls cost $29.50.",
+  "billed_party_url": "https://www.livechat.com/features/chat-api",
+  "changed": [
+   "api_access: free_tier -> plan_gated because the API allowance comes only with paid plans (Essential/Growth); the only free element is a 14-day trial, not an ongoing free API tier. The legacy pricing page mentions 1,000 free requests, but that is old and unclear, so I did not rely on it.",
+   "billed_party: key_or_app_owner -> connected_account because call allowances are part of the customer's own subscription and overage packages are bought by the customer's account, not by the API key or app owner.",
+   "pricing_model: per_request -> subscription because API calls are an allowance within per-seat plans, with add-on packages for more.",
+   "confidence note: the new Text plans and the legacy LiveChat plans differ, so some ambiguity remains."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free API tier. Only a 14-day free trial (no credit card required); API calls are included in paid plans (10,000/month on Essential, 20,000 on Growth).",
+  "price_note": "Essential $19/user/month billed annually, includes 10,000 API calls a month; extra 100,000 calls package $29.50.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.livechat.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "LiveChat API reads and acts on a company's licence data (chats, agents, customers, reports); the org owns it and it is billed to the organization.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "per_request",
+   "pricing_url": null,
+   "unverified": "api_access=free_tier billed_party=key_or_app_owner"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "chats, agents, customers, reports",
+ "docs_url": "https://developers.livechat.com/docs/authorization/authorizing-api-calls",
+ "drift": [],
+ "key": "livechat",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.text.com"
+ },
+ "name": "LiveChat",
+ "notes": "LiveChat is now Text by LiveChat; docs moved to platform.text.com. Token endpoint, scopes, and userinfo not on the fetched pages, so left null. The authorization-code flow and PKCE are documented only at a high level. Personal Access Token is used via basic auth (login as username, PAT as password) against api.livechatinc.com. MCP host mcp.text.com is mentioned on the marketing page without a full path, so the URL is a guess at the host only.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://accounts.livechat.com/",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Authorization code grant returns an access token and a refresh token; new access tokens can be regenerated without user action. Limit of 25 access and 25 refresh tokens per client per user.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "API calls per plan per month: 10,000 Essential, 20,000 Growth; extra 100,000 for $29.50. OAuth: max 3 redirects per 30 seconds per client per user.",
+ "registration": "self_serve",
+ "registration_note": "Create an app in Developer Console (platform.text.com/console), configure the Authorization building block with redirect URI whitelist and scopes; no approval stated for own use.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.livechat.com/docs/authorization/sign-in-with-livechat",
+   "https://developers.livechat.com/docs/authorization/authorization-in-practice",
+   "https://developers.livechat.com/docs/authorization/authorizing-api-calls",
+   "https://www.livechat.com/features/chat-api",
+   "https://www.livechat.com/help/introduction-to-livechats-api",
+   "https://developers.livechat.com/docs/extending-chat-widget/customer-sdk",
+   "https://heroguides.livechat.com/docs/LiveChat_Guides/PAT_authorisation_and_List_archives",
+   "https://heroguides.livechat.com/docs/LiveChat_Guides/Bearer_token",
+   "https://www.stitchflow.com/user-management/livechat/api",
+   "https://documenter.getpostman.com/view/758169/livechat-rest-api/RVnPL46o",
+   "https://apis.io/security/livechat/livechat-authentication",
+   "https://platform.text.com/building-apps-crash-course/livechat-apis",
+   "https://platform.text.com/resource-center/updates/postman-livechat-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21202
+ },
+ "slug": "livechat",
+ "sources": [
+  "https://developers.livechat.com/docs/authorization/sign-in-with-livechat",
+  "https://developers.livechat.com/docs/authorization/authorization-in-practice",
+  "https://developers.livechat.com/docs/authorization/authorizing-api-calls",
+  "https://www.livechat.com/features/chat-api",
+  "https://www.livechat.com/help/introduction-to-livechats-api",
+  "https://developers.livechat.com/docs/extending-chat-widget/customer-sdk"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "livechat.com"
+}

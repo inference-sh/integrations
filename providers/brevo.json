@@ -1,0 +1,151 @@
+{
+ "api_hosts": [
+  "api.brevo.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BREVO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.brevo.com/settings/keys/api",
+  "key_prefix": null,
+  "param_name": "api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a Brevo account and reads and acts on that company's contacts, campaigns and transactional sending, not on a single person's data.",
+  "free_tier": "Free plan: 300 emails per day (9,000/month), forever free, no credit card required, with full API access",
+  "price_note": "Starter from $9/month for 5,000 emails/month; Standard from $18/month for 5,000 emails/month; Professional from $499/month for 150,000 emails/month; Enterprise is custom.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.brevo.com/products/transactional-email"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, email campaigns, transactional messaging",
+ "docs_url": "https://developers.brevo.com/docs/authentication-schemes",
+ "drift": [],
+ "key": "brevo",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.brevo.com/v1/brevo/mcp"
+ },
+ "name": "Brevo",
+ "notes": "Token endpoint not stated on fetched pages. Public OAuth apps use PKCE and need review; M2M OAuth (brevo app create --m2m) gives ~1h tokens with no refresh. API key is shown once and is all-access.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://oauth.brevo.com/realms/partner/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "account:read",
+   "contacts:read",
+   "crm:read",
+   "campaigns.email:read",
+   "transactional.email:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "access token 1 hour; refresh token valid 30 days; replace stored refresh token if a new one is returned",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, modify or delete contacts, lists and segments",
+    "key": "brevo.contacts",
+    "name": "Contacts write",
+    "scopes": [
+     "contacts:write"
+    ]
+   },
+   {
+    "description": "send transactional emails and manage templates",
+    "key": "brevo.transactional",
+    "name": "Send transactional email",
+    "scopes": [
+     "transactional.email:write"
+    ]
+   },
+   {
+    "description": "modify companies, deals, tasks and notes",
+    "key": "brevo.crm",
+    "name": "CRM write",
+    "scopes": [
+     "crm:write"
+    ]
+   },
+   {
+    "description": "create, modify and send email campaigns",
+    "key": "brevo.campaigns",
+    "name": "Email campaigns write",
+    "scopes": [
+     "campaigns.email:write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "varies by endpoint and plan; CRM and campaign endpoints 100/hour on base tier, contacts 36,000/hour",
+ "registration": "review",
+ "registration_note": "OAuth apps are created with the Brevo CLI (brevo app create); private apps work instantly, public apps need Brevo review. API key is the simpler path.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.brevo.com/docs/authentication-schemes",
+   "https://developers.brevo.com/docs/oauth",
+   "https://pipeline.zoominfo.com/sales/brevo-api-review",
+   "https://www.scalekit.com/blog/brevo-mcp-vs-api",
+   "https://developers.brevo.com/docs/api-key-authentication",
+   "https://developers.brevo.com/docs/oauth-scopes",
+   "https://developers.brevo.com/docs/oauth-integration-guide",
+   "https://developers.brevo.com/docs/oauth-quickstart",
+   "https://developers.brevo.com/changelog/2026/6/3",
+   "https://mcp.brevo.com/v1/brevo/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20741
+ },
+ "slug": "brevo",
+ "sources": [
+  "https://developers.brevo.com/docs/authentication-schemes",
+  "https://developers.brevo.com/docs/oauth",
+  "https://developers.brevo.com/docs/api-key-authentication",
+  "https://developers.brevo.com/docs/oauth-scopes",
+  "https://developers.brevo.com/docs/oauth-integration-guide",
+  "https://developers.brevo.com/docs/oauth-quickstart"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.brevo.com/v3/account"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "brevo.com"
+}

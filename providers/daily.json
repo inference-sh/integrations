@@ -1,0 +1,95 @@
+{
+ "api_hosts": [
+  "api.daily.co"
+ ],
+ "api_key": {
+  "env_names": [
+   "DAILY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.daily.co/ (Developers section)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Finally, so developers can test with ease, we offer a free tier, which doesn\u2019t require a credit card.",
+  "api_access_url": "https://www.daily.co/blog/introducing-the-daily-co-api-for-video-calls",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "An API plan is a paid tier of service, billed monthly, that allows a team to use our API calls to create, configure, and use rooms, recordings, and other Daily.co features.",
+  "billed_party_url": "https://www.daily.co/blog/implementing-api-billing-with-stripe",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free plan to test and prototype with no credit card needed; 50 rooms at a time. An older post says the free API tier was limited to 2,000 video call minutes per month. Daily Bots offers $10 in starter credits.",
+  "price_note": "Video API pricing is per participant-minute (N x minutes), with an audio rate of $0.00099/min, plus tiers (Free, Launch, Scale $199 plan) as of an older post. Daily Bots lists $0.02/min for Daily and $0.025/min for PSTN.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.daily.co/blog/pricing-our-video-calling-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a developer's Daily account and manages that account's rooms, meeting tokens and recordings, so the data belongs to the customer's organization.",
+   "free_tier": "Free plan: up to 50 created (and not yet deleted) rooms at any time, with a base number of included minutes. No credit card needed. Beyond the monthly limit, additional minutes are charged.",
+   "price_note": "Pricing is based on participant-minutes, with separate video and audio per-minute rates, plus room-count limits per tier (Free 50, Launch 1,000, Scale 10,000). The pages give no dollar prices for the core video API. Daily Bots lists $0.02/min for Daily services and $0.025/min for PSTN.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.daily.co/blog/pricing-our-video-calling-api"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "video rooms, meeting tokens, recordings",
+ "docs_url": "https://docs.daily.co/docs/rest-api",
+ "drift": [],
+ "key": "daily",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Daily",
+ "notes": "Item 'daily' is ambiguous: Daily (daily.co video API) chosen over daily.dev (which has its own PAT and OAuth apps at api.daily.dev/public/v1). Bearer API key per team; staging requires a separate account. The api.daily.co host is taken from the vendor blog examples. OpenAPI spec at https://docs.daily.co/openapi.json.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "most endpoints 99 req/5s; analytics/data endpoints 49 req/30s; dial-out/dial-in/live stream 4 req/5s; recording start 4 req/5s; batch room create/delete 9 req/30s",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key found under Developers in the Daily dashboard (admins only).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.daily.dev/public-api",
+   "https://docs.daily.co/docs/rest-api",
+   "https://www.daily.co/blog/get-started-with-the-daily-api",
+   "https://stackoverflow.blog/2022/12/22/the-complete-guide-to-protecting-your-apis-with-oauth2",
+   "https://developer.digikey.com/documentation",
+   "https://medium.com/@iamprovidence/oauth-2-0-and-openid-in-simple-terms-7196089a1b29",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://docs.x.com/fundamentals/authentication/oauth-2-0/user-access-token",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html",
+   "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18768
+ },
+ "slug": "daily",
+ "sources": [
+  "https://docs.daily.co/docs/rest-api",
+  "https://www.daily.co/blog/get-started-with-the-daily-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "daily.co"
+}

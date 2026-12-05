@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "www.bugherd.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BUGHERD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://support.bugherd.com/en/articles/11430572-bugherd-and-testmu-ai-integration-formerly-lambdatest",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "billed_party: connected_account -> unknown because no page says whether API calls are billed or ride the customer's plan; the pages cover only seat-based product plans, so no quote decides it",
+   "api_access: unknown -> unknown (unchanged) because no page mentions the API, its access conditions, or whether it is gated by plan"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No permanent free plan; a 7-day free trial (\"A free version of BugHerd is available via its 7-day free trial\"), no credit card required.",
+  "price_note": "Standard $50/mo monthly or $42/mo billed yearly for 5 members; extra members $8/user monthly ($6.60 annually). The pages do not state API pricing.",
+  "pricing_model": "seat",
+  "pricing_url": "https://bugherd.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a team's BugHerd projects, tasks, comments and attachments, which belong to the agency or company workspace.",
+   "free_tier": "No free tier. The pages mention only a 7-day free trial with no credit card required.",
+   "price_note": "Standard $50/mo monthly or $42/mo billed yearly for 5 members; extra members $8/user monthly. The pages do not state API pricing.",
+   "pricing_model": "seat",
+   "pricing_url": "https://bugherd.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "projects, tasks, comments, attachments",
+ "docs_url": "https://dlthub.com/context/source/bugherd",
+ "drift": [],
+ "key": "bugherd",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BugHerd",
+ "notes": "API key is sent as the HTTP Basic username with the literal password 'x'. Base URL is https://www.bugherd.com/api_v2. The base URL and the Basic auth scheme come from a third-party page (dltHub), while the official support pages confirm the key location (Settings > General). An official BugHerd MCP server exists (OAuth, no API key), but its URL is not given on the fetched page, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "BugHerd REST API uses a per-account API key from Settings > General; no OAuth app registration documented. The MCP server uses its own OAuth sign-in but no endpoints are published on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/bugherd",
+   "https://docs.nexla.com/user-guides/connectors/bugherd_api/bugherd_api_auth",
+   "https://support.bugherd.com/en/articles/11430572-bugherd-and-testmu-ai-integration-formerly-lambdatest",
+   "https://www.cdata.com/kb/tech/bugherd-ssis-setup.rst",
+   "https://flymy.ai/mcp/bugherd",
+   "https://support.bugherd.com/en/articles/11430618-bugherd-and-productive-integration",
+   "https://casdoor.ai/docs/how-to-connect/oauth",
+   "https://support.bugherd.com/en/articles/14835206-getting-started-with-the-bugherd-mcp-server",
+   "https://docs.bugsee.com/integrations/providers/bugherd"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18940
+ },
+ "slug": "bugherd",
+ "sources": [
+  "https://support.bugherd.com/en/articles/11430572-bugherd-and-testmu-ai-integration-formerly-lambdatest",
+  "https://support.bugherd.com/en/articles/14835206-getting-started-with-the-bugherd-mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://www.bugherd.com/api_v2/projects.json"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "bugherd.com"
+}

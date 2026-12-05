@@ -1,0 +1,109 @@
+{
+ "api_hosts": [
+  "api-ssl.bitly.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BITLY_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.bitly.com/settings/api/",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on a Bitly account's links, QR Codes, groups (group_guid) and click analytics, which are the connected account's own workspace data; the pages describe team groups, custom domains and enterprise controls.",
+  "free_tier": "Free plan includes 1,000 API requests per month, 5 links and 2 QR Codes per month, with unlimited clicks and scans; Bitly describes the open API as available on the free tier.",
+  "price_note": "Core $10/month billed annually, Growth $29/month, Premium $199/month, Enterprise custom; API requests per month: 1,000 Free, 5,000 Core, 25,000 Growth, 50,000 Premium.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://bitly.com/blog/bitly-vs-the-qr-code-generator"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "short links, qr codes, click analytics",
+ "docs_url": "https://dev.bitly.com/docs/getting-started/authentication",
+ "drift": [],
+ "identity_pass": "https://api-ssl.bitly.com/v4/user",
+ "key": "bitly",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api-ssl.bitly.com/v4/mcp"
+ },
+ "name": "Bitly",
+ "notes": "Generic access token also works as Bearer. Token endpoint host api-ssl.bitly.com is from the docs examples; the API base host is inferred from the MCP URL and token host. The userinfo endpoint is not on the fetched pages, so identifier is null. No scopes are published. MCP server accepts OAuth 2.1 with DCR or an API token. Password grant is also supported but not used.",
+ "oauth": {
+  "account_id": "{{user.login}}",
+  "authorization_endpoint": "https://bitly.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": "{{user.login}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Documented response has only access_token and login; no refresh token or expiry documented. Send Accept: application/json to get JSON.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://api-ssl.bitly.com/oauth/access_token",
+  "token_request": "form",
+  "userinfo_url": "https://api-ssl.bitly.com/v4/user",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "Per-endpoint hourly caps, per-minute cap of one tenth of hourly, max 5 concurrent connections per IP, plus monthly plan limits; 429 on exceed.",
+ "registration": "self_serve",
+ "registration_note": "Bitly Developer settings (app.bitly.com/settings/api) > Register new app; registration link is emailed, then client_id and client_secret are assigned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/bitly/0.0.6/introduction/authentication",
+   "https://dev.bitly.com/docs/getting-started/authentication",
+   "https://github.com/philnash/bitly/blob/main/docs/authentication.md",
+   "https://mindcloud.co/docs/universal/rest/bitly/latest/introduction/authentication",
+   "http://dev.bitly.com/docs/getting-started/authentication",
+   "https://apis.io/scopes/bitly/bitly-scopes",
+   "https://www.scalekit.com/blog/bitly-mcp-vs-api",
+   "https://bitly.com/blog/rebrandly-api",
+   "https://dev.bitly.com/docs/tutorials/create-a-webhook",
+   "https://api-ssl.bitly.com/v4/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19859
+ },
+ "slug": "bitly",
+ "sources": [
+  "https://dev.bitly.com/docs/getting-started/authentication",
+  "http://dev.bitly.com/docs/getting-started/authentication",
+  "https://bitly.com/blog/rebrandly-api",
+  "https://dev.bitly.com/api-reference"
+ ],
+ "sources_dropped": [
+  "https://www.scalekit.com/blog/bitly-mcp-vs-api"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "bitly.com"
+}

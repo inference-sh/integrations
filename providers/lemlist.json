@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "api.lemlist.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LEMLIST_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.lemlist.com (Settings > Integrations > Generate a new API key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "lemlist API key & documentation",
+  "api_access_url": "https://www.lemlist.com/black-friday",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Your entire workspace shares one credit balance, and only Admins can purchase additional credits.",
+  "billed_party_url": "https://www.lemlist.com/blog/how-much-do-leads-cost-in-lemlist",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the comparison table lists 'lemlist API key & documentation' under 'Included in all plans', and the trial lists 'API access for custom integrations'. The API is not locked behind a paid plan (only 'Advanced API' is a higher-tier extra).",
+   "billed_party: connected_account -> connected_account (unchanged). API access rides the customer's workspace plan and credit balance; no per-call charge lands on the key or app owner.",
+   "price_note: corrected the claim that the pages don't say which plan includes the API; the pricing page says the API key is in all plans. The Email plan price is also tied to sending volume ($69 for 50,000 emails/month), per the leads-cost blog."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial of the Multichannel plan with API access, no credit card required, 200 one-time free credits; afterwards a Freemium plan with limited features.",
+  "judged": "The quote only mentions 'lemlist API key & documentation' with no indication of which plan (free, trial, or paid) includes it, so it doesn't show a free plan with API access.",
+  "price_note": "Email plan from $69/month ($55 annual) for unlimited users; Multichannel from $109/user/month ($87 annual); extra enrichment credits $0.01 each.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.lemlist.com/black-friday",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "lemlist's API acts on a team's workspace: campaigns, leads, sequences and enrichment belong to the company account that owns the API key.",
+   "free_tier": null,
+   "price_note": "lemlist's Email plan is $69/month ($55/month billed annually) for the whole team. Multichannel is $109 per user per month ($87 annual). The 14-day free trial needs no credit card. These figures come from lemlist's own blog; the pages do not say which plan includes the API, only that 'API access' is listed among lemlist features.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.lemlist.com/blog/email-mailing-service"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "campaigns, leads, sequences, enrichment",
+ "docs_url": "https://developer.lemlist.com/api-reference/getting-started/authentication",
+ "drift": [],
+ "key": "lemlist",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://app.lemlist.com/mcp"
+ },
+ "name": "lemlist",
+ "notes": "HTTP Basic with empty username and the API key as password (Authorization: Basic base64(':KEY')). One key resolves to exactly one account. The key is shown once. The MCP server also accepts the key in an X-API-Key header. OAuth endpoints for the REST API were not confirmed on vendor pages, so the oauth block is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "REST API uses a per-account API key; OAuth is documented for the MCP server (dynamic client registration) and CLI, with no documented self-serve app registration for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.lemlist.com/api-reference/getting-started/multiple-accounts",
+   "https://pipeline.zoominfo.com/sales/lemlist-api",
+   "https://developer.lemlist.com/mcp/setup",
+   "https://developer.lemlist.com/cli/overview",
+   "https://developer.lemlist.com/api-reference/getting-started/authentication",
+   "https://apis.io/scopes/lemlist/lemlist-scopes",
+   "https://www.scalekit.com/blog/lemlist-mcp-vs-api",
+   "https://mcpservers.org/servers/help-lemlist-com-en-articles-13728466-set-up-the-lemlist-mcp-server-in-your-llm-client-oauth-or-api-key",
+   "https://help.lemlist.com/en/articles/13728466-set-up-the-lemlist-mcp-server-in-your-llm-client-oauth-or-api-key",
+   "http://help.lemlist.com/en/articles/13728466-set-up-the-lemlist-mcp-server-in-your-llm-client-oauth-or-api-key",
+   "https://app.lemlist.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22305
+ },
+ "slug": "lemlist",
+ "sources": [
+  "https://developer.lemlist.com/api-reference/getting-started/authentication",
+  "https://developer.lemlist.com/api-reference/getting-started/multiple-accounts",
+  "https://developer.lemlist.com/mcp/setup",
+  "https://developer.lemlist.com/cli/overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.lemlist.com/api/team"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "lemlist.com"
+}

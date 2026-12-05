@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.cloud.hume.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "HUME_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://cloud.hume.ai/settings/organization/api-keys",
+  "key_prefix": null,
+  "param_name": "X-Hume-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The Audio Decisions API analyzes audio files the caller sends and answers questions about them; it reads no account's stored data, so any key gets the same kind of model answers.",
+  "free_tier": "An organization gets a trial credit of 1M input tokens once it is granted access.",
+  "price_note": "$0.47 / 1M input tokens, with no commitment; volume pricing via Enterprise plan.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://dev.hume.ai/audio-decisions/docs/billing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "voice ai, text-to-speech, expression measurement",
+ "docs_url": "https://dev.hume.ai/expression-measurement/docs/authentication",
+ "drift": [],
+ "key": "hume",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Hume",
+ "notes": "API host api.cloud.hume.ai is confirmed only by the Audio Decisions page curl example (/v0/decisions/run). Other Hume APIs (TTS, EVI realtime websocket) may use other hosts such as api.hume.ai, which the fetched pages do not state. Keys expire and expiry cannot be extended. Keys must not be used client-side. Realtime WebSocket sends the key in the handshake header.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API keys are created in the Hume Platform at cloud.hume.ai/settings/organization/api-keys, with chosen permissions and expiry.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dev.hume.ai/expression-measurement/docs/authentication",
+   "https://dev.hume.ai/audio-decisions/docs/authentication",
+   "https://mindcloud.co/docs/universal/rest/hume/latest",
+   "https://www.hume.ai/blog/tutorials-hume-api",
+   "https://ai-sdk.dev/providers/ai-sdk-providers/hume",
+   "https://deanhume.com/a-modern-guide-to-using-oauth-2-0-with-c",
+   "https://deanhume.com/oauth-2-0-vs-openid-connect",
+   "https://huma.rocks/how-to/oauth2-jwt",
+   "https://www.activepieces.com/mcp/hume-ai",
+   "https://deanhume.com/a-simple-guide-to-using-oauth-with-c"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20557
+ },
+ "slug": "hume",
+ "sources": [
+  "https://dev.hume.ai/expression-measurement/docs/authentication",
+  "https://dev.hume.ai/audio-decisions/docs/authentication"
+ ],
+ "sources_dropped": [
+  "https://ai-sdk.dev/providers/ai-sdk-providers/hume"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "hume.ai"
+}

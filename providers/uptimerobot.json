@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.uptimerobot.com",
+  "mcp.uptimerobot.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "UPTIMEROBOT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.uptimerobot.com/integrations",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and manages the account's own monitors, alert contacts, status pages and maintenance windows, which are typically a team's or company's uptime setup.",
+  "free_tier": "The Free plan includes up to 50 monitors with 5-minute checks. The API is \"included across all plans, from Free to Enterprise.\"",
+  "price_note": "API costs nothing extra. Paid plans start at $9/month (Solo, 10 monitors), with $19/month for 50 monitors, $35/month for 100 and $65/month for 200, per the comparison page.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://uptimerobot.com/api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "monitors, incidents, status pages, maintenance windows",
+ "docs_url": "https://uptimerobot.com/api/v3",
+ "drift": [],
+ "key": "uptimerobot",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.uptimerobot.com/mcp"
+ },
+ "name": "UptimeRobot",
+ "notes": "v3 API at api.uptimerobot.com/v3 (default per Terraform provider); v2 is legacy and takes api_key in the POST body. The v3 page says HTTP Basic auth, but the MCP guide uses a Bearer token with the API key; the v3 REST placement is not confirmed on the fetched pages. Three key types exist: main, read-only, monitor-specific. The MCP server supports OAuth, but no authorize/token endpoints are documented.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free plan 10 req/min; paid plans monitor limit x2 req/min, max 5000 req/min; HTTP 429 with Retry-After",
+ "registration": "none",
+ "registration_note": "OAuth is only offered through the MCP server with client-discovered endpoints; no public app registration is documented. API keys come from Integrations & API in the dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.uptimerobot.com/en/articles/12928342-uptimerobot-mcp-integration-guide",
+   "https://registry.terraform.io/providers/uptimerobot/uptimerobot/latest/docs",
+   "https://help.uptimerobot.com/en/articles/13628553-uptimerobot-api-monitoring",
+   "https://uptimerobot.com/api/legacy",
+   "https://uptimerobot.com/api/v3",
+   "https://github.com/uptimerobot/ai",
+   "https://uptimerobot.com/mcp",
+   "https://uptimerobot.com/api",
+   "https://mcp.uptimerobot.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21323
+ },
+ "slug": "uptimerobot",
+ "sources": [
+  "https://help.uptimerobot.com/en/articles/12928342-uptimerobot-mcp-integration-guide",
+  "https://uptimerobot.com/api/v3",
+  "https://uptimerobot.com/api/legacy",
+  "https://github.com/uptimerobot/ai"
+ ],
+ "sources_dropped": [
+  "https://registry.terraform.io/providers/uptimerobot/uptimerobot/latest/docs"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "uptimerobot.com"
+}

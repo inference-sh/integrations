@@ -1,0 +1,87 @@
+{
+ "api_hosts": [
+  "api.newrelic.com",
+  "api.eu.newrelic.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "NEW_RELIC_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://one.newrelic.com/api-keys",
+  "key_prefix": "NRAK-",
+  "param_name": "Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on an organization's own telemetry (entities, dashboards, alerts, NRQL queries) in its New Relic account, which is shared among its users.",
+  "free_tier": "100 GB of data ingest per month, one full platform user, unlimited basic users, no credit card required, perpetual (not a trial)",
+  "price_note": "Beyond the free 100 GB: $0.40/GB for original data or $0.60/GB for Data Plus; full platform users start at $10 on Standard, core users $49.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://newrelic.com/info/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "telemetry queries, alerts, entities, dashboards",
+ "docs_url": "https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys",
+ "drift": [],
+ "key": "new-relic",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "New Relic",
+ "notes": "User API key (NRAK-...) works for NerdGraph and REST v2 (api.newrelic.com/v2, EU api.eu.newrelic.com/v2) via Api-Key header. Ingest uses separate license keys and other hosts (not listed since not stated on fetched pages). NerdGraph URL not stated on fetched pages. A JP data center exists (one.jp.newrelic.com) but its API host is not stated. Official hosted MCP server has OAuth (auth https://oauth2.service.newrelic.com/oauth2/auth, token https://oauth2.service.newrelic.com/oauth2/token, scopes observability:read, offline, offline_access) with a fixed pre-configured client, not for customer-registered apps; MCP URL not stated on fetched vendor pages (regional endpoints exist). Some MCP tools require OAuth rather than a key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "OAuth endpoints are pre-configured for the MCP server only (fixed client ID); no public app registration documented. Users create User API keys at one.newrelic.com/api-keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys",
+   "https://apis.io/providers/new-relic",
+   "https://docs.newrelic.com/docs/apis/rest-api-v2/api-explorer-v2/use-api-explorer",
+   "https://docs.newrelic.com/docs/apis/rest-api-v2/get-started/introduction-new-relic-rest-api-v2",
+   "https://docs.newrelic.com/whats-new/2025/01/whats-new-03-01-rest-api-keys-eol",
+   "https://docs.newrelic.com/docs/agentic-ai/mcp/overview",
+   "https://www.oodle.ai/guides/mcp/new-relic",
+   "https://github.com/danny-avila/LibreChat/discussions/11576",
+   "https://webeyez.com/insights/guides/new-relic-oauth-guide",
+   "https://docs.newrelic.com/docs/agentic-ai/autopilot/connect-to-github",
+   "https://mcp.newrelic.com/mcp/",
+   "https://api.newrelic.com/graphql"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20690
+ },
+ "slug": "new-relic",
+ "sources": [
+  "https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys",
+  "https://docs.newrelic.com/docs/apis/rest-api-v2/api-explorer-v2/use-api-explorer",
+  "https://docs.newrelic.com/docs/apis/rest-api-v2/get-started/introduction-new-relic-rest-api-v2",
+  "https://docs.newrelic.com/whats-new/2025/01/whats-new-03-01-rest-api-keys-eol",
+  "https://docs.newrelic.com/docs/agentic-ai/mcp/overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "newrelic.com"
+}

@@ -1,0 +1,95 @@
+{
+ "api_hosts": [
+  "aivoov.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AIVOOV_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://aivoov.com/user/my_profile",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Everything in Ultimate - Language Translation - Upto 50 Audiobooks - Integrations: Zapier, Pabbly, n8n, Make, etc.. - API Access*",
+  "api_access_url": "https://aivoov.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API Access: Applied Rate limits. For more information, refer to the API document by clicking here.",
+  "billed_party_url": "https://aivoov.com/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "public",
+  "free_tier": null,
+  "price_note": "API Access is listed only on the Premier plan: $149.90/month ($119.92/month billed yearly at $1,439.04), 4.5M characters per month. Rate limits apply.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://aivoov.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "public",
+   "data_scope_why": "Text-to-speech generation: any API key gets the same voices and synthesis, with no reading of an account's own data.",
+   "free_tier": "Registration is free and you can try all features in a trial account before buying a plan; the pages do not say the API is included in the trial.",
+   "price_note": "API Access is listed only on the Premier plan: $149.90/month ($119.92/month billed yearly at $1,439.04), 4.5M characters per month. Rate limits apply.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://aivoov.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "text-to-speech voices and audio generation",
+ "docs_url": "https://github.com/AiVOOV/aivoov-api",
+ "drift": [],
+ "key": "aivoov",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "AiVOOV",
+ "notes": "Base URL https://aivoov.com/api/v8/. Requests are form-data/urlencoded. The voices endpoint is limited to 20 calls a day, so a test call against it spends that quota. Create returns base64 audio and uses character credits.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "v8/create 75 RPM; GET endpoints 100 RPM; 5000 requests/day; voices endpoint 20 calls/day",
+ "registration": "none",
+ "registration_note": "No OAuth; API key is created in the aivoov.com account under Profile -> API. Requires an account with character credits.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://toolkit-sdk.dev/docs/tools/aivoov",
+   "https://github.com/AiVOOV/aivoov-api",
+   "https://github.com/membranedev/application-skills/blob/main/skills/aivoov/SKILL.md",
+   "https://www.skillsdirectory.com/skills/membranedev-aivoov",
+   "https://mindcloud.co/docs/universal/rest/aivoov/latest",
+   "https://reinforcedx.com/integrations/aivoov",
+   "https://docs.scalekit.com/agentkit/connectors/aivoov",
+   "https://slashdot.org/software/ai-agent-builders/for-aivoov"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12695
+ },
+ "slug": "aivoov",
+ "sources": [
+  "https://github.com/AiVOOV/aivoov-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://aivoov.com/api/v8/voices"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "aivoov.com"
+}

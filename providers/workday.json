@@ -1,0 +1,140 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "signed_jwt"
+ ],
+ "category": "hr",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "The integration platform supports open-standards-based connectivity to virtually all types of business applications and data, and is provided as a native part of Workday at no additional cost.",
+  "api_access_url": "https://www.workday.com/content/dam/web/en-us/documents/datasheets/datasheet-workday-cloud-connect-platform.pdf",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API requests are displayed for informational purposes before you sign the Flex Credits and Platform Entitlement Policy. Flex Credits are not charged unless you have signed the policy.",
+  "billed_party_url": "https://doc.workday.com/admin-guide/en-us/workday-ai/platform-consumption-console/concept--product-consumption-console.html",
+  "changed": [
+   "api_access: plan_gated -> unknown because the pages say the integration platform comes at no additional cost, but none states that API access needs a particular paid plan or is available without one. No quote decides plan_gated, free, or free_tier.",
+   "billed_party: connected_account kept, because the API rides the customer's tenant and API requests are not charged unless the customer signs the Flex Credits policy. Charges land on the customer's own agreement, not on the app owner.",
+   "price_note: reworded to cite the 'no additional cost' statement and the informational-only API request counting. The per-tenant request caps (e.g. 75,000 per 24 hours) do not appear in the pages given, so they were dropped."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote says the integration platform is included at no additional cost with Workday, but that is bundled with a paid product. It does not mention a free plan or API access on one, so it doesn't show a free tier.",
+  "price_note": "No price is stated for core Workday web service or REST API access; the datasheet says the integration platform is included at no additional cost. Flex Credits are an annual subscription purchase for AI agents and platform features, and API requests are shown for information until the Flex Credits policy is signed.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://doc.workday.com/admin-guide/en-us/workday-ai/platform-consumption-console/concept--product-consumption-console.html",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "Workday APIs read and act on a customer tenant's workers, organizations, HR and finance data; the data belongs to the employer, not an individual.",
+   "free_tier": null,
+   "price_note": "The pages state no price for core Workday web service or REST API access. They give per-tenant request caps by customer size, e.g. 75,000 requests per 24 hours for fewer than 3,500 workers. Flex Credits, a separate usage-based model for AI agents and platform features, is an annual subscription. For example, the Self-Service Agent's information retrieval skill uses 1 credit per action.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/it-administrator-resources/limitations-and-availability/dan1370797408285.html"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "workers, organizations, hr and finance data",
+ "docs_url": "https://doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/integration/managing-data-integration/api-documentation/understanding-the-adaptive-planning-rest-api/bit1623710301264.html",
+ "drift": [
+  "host {host} unreachable"
+ ],
+ "key": "workday",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Workday",
+ "notes": "Host is tenant-specific (e.g. wd2-impl-services1.workday.com). The docs show the authorize URL as https://{host}/{tenant}/authorize in some places and the token URL as https://{host}/ccx/oauth2/{tenant}/token. The authorize path here is not confirmed. Scopes are functional areas set at registration, and no userinfo endpoint is documented in the fetched pages. A JWT bearer grant is also supported. The Extend gateway is https://api.workday.com/{service}/{version}/{resource}.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://{host}/auth/authorize/{tenant}",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Workday tenant name",
+   "placeholder": "acme",
+   "var": "tenant",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Refresh token timeout set at API client registration; scopes are functional areas chosen at registration.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://{host}/ccx/oauth2/{tenant}/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [
+  "no identity (identifier)",
+  "no api hosts",
+  "hand check 2026-12-04: identity endpoint response not documented on vendor pages (Outreach root /api/v2 fields; eBay identity reference empty; Workday docs behind customer login)"
+ ],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Customer admin creates the API client in their own tenant via the Register API Client task; no vendor approval.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://doc.workday.com/workday-education/en-us/course-manuals/creating-integrations-using-workday-orchestrate/web-services-and-api-integrations.html",
+   "https://community.workday.com/sites/default/files/file-hosting/restapi",
+   "https://developer.workday.com/documentation/GUID-0df5cd55-e578-43d3-b58f-ae98825d1df0-enHYPHENus/EventsRESTAPIs",
+   "https://developer.workday.com/documentation/gya1560920237072/CallWorkdayRESTAPIsinExtendApps",
+   "https://developer.workday.com/documentation/GUID-9aff133a-0b94-42f1-87f6-57477e8ea4ac-enHYPHENus/IntegrationInsightsRESTAPI",
+   "https://stage.doc.workday.com/admin-guide/en-us/reporting-and-analytics/custom-reports-and-analytics/workday-query-language-wql-/srr1614364076622.html",
+   "https://doc.workday.com/admin-guide/en-us/human-capital-management/hcm-innovation-services/workday-everywhere/set-up-sana-from-workday-for-gemini-enterprise.html",
+   "https://developer.workday.com/documentation/dlh1653340161856/ReferenceWorkdayExtendAPIGatewaysandAuthorizationBaseURLs",
+   "https://doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/integration/rest-apis-json-/xng1644865893966.html?toc=13.3.0",
+   "https://developer.workday.com/documentation/GUID-0e88e0d5-7dfa-423c-8d14-c5ccefe8eafd/ReferenceSendWorkdayAPIRequest",
+   "https://doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/integration/managing-data-integration/api-documentation/understanding-the-adaptive-planning-rest-api/bit1623710301264.html",
+   "https://stage.doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/integration/managing-data-integration/api-documentation/understanding-the-adaptive-planning-rest-api/bit1623710301264.html",
+   "https://doc.workday.com/admin-guide/en-us/workday-studio/integration-design/common-components/the-prismanalytics-subassembly/qjw1533213809425.html?toc=2.10.12.2",
+   "https://doc.workday.com/admin-guide/en-us/workday-studio/integration-design/common-components/the-prismanalytics-subassembly/qjw1533213809425.html",
+   "https://doc.workday.com/admin-guide/en-us/workday-ai/agents/external-agents/connect-an-external-agent-with-workday-mcp.html",
+   "https://doc.workday.com/peakon/en-us/workday-peakon-employee-voice/integrations/workday-integration/nfa1667304944189.html",
+   "https://doc.workday.com/admin-guide/en-us/workday-studio/integration-deployment/multifactor-authentication-in-workday-studio/kuh1623937418623.html",
+   "https://developer.workday.com/documentation/jzx1537909761291/ReferenceOAuth2AuthorizationCode",
+   "https://developer.workday.com/llms.txt",
+   "https://developer.workday.com/documentation/GUID-6c598444-ce67-40d5-bd95-267ecfe439b8-enHYPHENus/RESTAPIAuthentication",
+   "https://developer.workday.com/documentation/yai1528997518068/AuthenticateUsingtheAuthorizationCodeGrantType",
+   "https://developer.workday.com/documentation/GUID-8b37afd9-22d7-42ba-b150-e979466f1525-enHYPHENus/WorkdayGraphAPIAuthenticationandSecurity",
+   "https://doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/integration/managing-data-integration/design-integrations/data-sources/set-up-salesforce-oauth2-credentials.html",
+   "https://stage.doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/integration/managing-data-integration/design-integrations/custom-cloud-data-source-ccds-/introduction-to-ccds/xab1623709262931.html",
+   "https://getknit.dev/blog/workday-api-authentication",
+   "https://www.reco.ai/hub/workday-rest-api-integration-security",
+   "https://stackoverflow.com/questions/78207028/workday-rest-api-authentication",
+   "https://docs.visier.com/developer/Studio/data/data%20connectors/workday/workday-reqs.htm",
+   "https://developer.interactsoftware.com/workday"
+  ],
+  "pipeline": "research.py",
+  "tokens": 26062
+ },
+ "slug": "workday",
+ "sources": [
+  "https://doc.workday.com/admin-guide/en-us/human-capital-management/hcm-innovation-services/workday-everywhere/set-up-sana-from-workday-for-gemini-enterprise.html",
+  "https://doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/integration/managing-data-integration/api-documentation/understanding-the-adaptive-planning-rest-api/bit1623710301264.html",
+  "https://stage.doc.workday.com/admin-guide/en-us/reporting-and-analytics/custom-reports-and-analytics/workday-query-language-wql-/srr1614364076622.html"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "workday.com"
+}

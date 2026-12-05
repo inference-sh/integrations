@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.pdf.co"
+ ],
+ "api_key": {
+  "env_names": [
+   "PDFCO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.pdf.co/",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "PDF.co processes whatever documents the caller submits (conversion, OCR, parsing, barcodes). It reads no account's own data, and any API key gets the same service.",
+  "free_tier": "10,000 trial credits advertised, no credit card required (per the pdfFiller comparison page; trial terms may change). It is a trial, not a permanent free plan.",
+  "price_note": "Basic is $9.99/month ($8.99/month billed annually) for 16,500 credits. Higher plans run up to Business 3 at $299.99/month ($270 billed annually) for 483,000 credits. Enterprise is custom. Credits per call vary by endpoint and page count.",
+  "pricing_model": "credits",
+  "pricing_url": "https://pdf.co/resources/comparisons/pdffiller-pricing-plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "pdf conversion, parsing, editing, barcodes",
+ "docs_url": "https://developer.pdf.co/api",
+ "drift": [],
+ "key": "pdf-co",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PDF.co",
+ "notes": "Base URL https://api.pdf.co/v1. Calls consume account credits. The products page mentions MCP support, but no URL was given, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Power Automate connector throttles at 100 calls per 60 seconds per connection; API limits not stated.",
+ "registration": "none",
+ "registration_note": "No OAuth; API key from the PDF.co dashboard after signup.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.pdf.co/api",
+   "https://learn.microsoft.com/en-us/connectors/pdfco",
+   "https://pdf.co/resources/comparisons/pdfco-vs-adobe-pdf-services-api",
+   "https://www.reddit.com/r/getCredentials/comments/1lxg4cg/how_to_generate_pdfco_api_key_stepbystep_setup",
+   "https://pdf.co/products",
+   "https://pathfix.com/integrations/pdf-co",
+   "https://oauth.net/books/The%20Little%20Book%20of%20OAuth%202.0%20RFCs.pdf",
+   "https://www.pabbly.com/connect/integrations/bexio-oauth-2-0/pdf-co",
+   "https://pdf.co/integrations",
+   "https://www.scribd.com/document/895178527/OAuth-2-0-for-Client-side-Web-Applications-Google-for-Developers"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15554
+ },
+ "slug": "pdf-co",
+ "sources": [
+  "https://developer.pdf.co/api",
+  "https://learn.microsoft.com/en-us/connectors/pdfco",
+  "https://pdf.co/products",
+  "https://pdf.co/integrations"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "pdf.co"
+}

@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.fal.ai",
+  "queue.fal.run"
+ ],
+ "api_key": {
+  "env_names": [
+   "FAL_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://fal.ai/dashboard/keys",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Key "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Model inference API: any API key gets the same model outputs; no personal or organization account data is read, only the caller's own generations.",
+  "free_tier": null,
+  "price_note": "Billed per output (per image, megapixel, video second, or request), priced per model from prepaid credits; e.g. fal-ai/flux/dev is $0.025 per image.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://fal.ai/docs/documentation/model-apis/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "image, video, audio model inference",
+ "docs_url": "https://fal.ai/docs/documentation/setting-up/authentication",
+ "drift": [],
+ "key": "falai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "fal.ai",
+ "notes": "Header format is 'Authorization: Key <key>'. Keys have permission presets (API, SERVERLESS, READONLY, FULL), optional expiry and model allowlist. The CLI uses Auth0 device flow but it is not a public OAuth app flow. queue.fal.run is from the api-evangelist profile, a third-party source, and the platform API host api.fal.ai is from vendor docs. Other fal run hosts (fal.run) are not confirmed in the pages, so they are omitted. No vendor-confirmed MCP URL, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration; users create API keys at fal.ai/dashboard/keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://deepwiki.com/fal-ai/fal/4.4-authentication-and-configuration",
+   "https://apidog.com/blog/fal-ai-api",
+   "https://docs.premierecopilot.com/getting-started/fal-api-key",
+   "https://fal.ai/docs/documentation/setting-up/authentication",
+   "https://fal.ai/docs/documentation/model-apis/authentication/key-based",
+   "https://mcp.ai/fal_ai/zh",
+   "https://fal.ai/docs/platform-apis/v1/models/requests/by-endpoint",
+   "https://github.com/api-evangelist/fal-ai",
+   "https://mcp.fal.ai/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20473
+ },
+ "slug": "fal",
+ "sources": [
+  "https://fal.ai/docs/documentation/setting-up/authentication",
+  "https://fal.ai/docs/documentation/model-apis/authentication/key-based",
+  "https://fal.ai/docs/platform-apis/v1/models/requests/by-endpoint"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "fal.ai"
+}

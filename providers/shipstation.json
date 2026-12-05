@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.shipstation.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SHIPSTATION_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://ship.shipstation.com/#/settings/api",
+  "key_prefix": null,
+  "param_name": "API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key acts on a merchant's ShipStation account: its shipments, labels, carriers, inventory warehouses and account settings.",
+  "free_tier": "A 'ShipStation API Free Plan' exists (docs.shipstation.com/plans/shipstation-api-free) listing the endpoints included. The pricing page also offers a 30-day free trial with no credit card required.",
+  "price_note": "Pricing page shows subscription plans: Starter from $14.99/month for 50 shipments, Standard from $29.99/month. The Shipping API is listed under the Standard tier's features. Separate API pricing is linked ('Looking for API Pricing? Learn More') but not shown.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.shipstation.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "shipments, labels, rates, inventory",
+ "docs_url": "https://docs.shipstation.com/authentication",
+ "drift": [],
+ "key": "shipstation",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ShipStation (v2)",
+ "notes": "V2 key from the platform API Settings page; ShipStation API (formerly ShipEngine) customers can use their existing key (sandbox keys prefixed TEST_) against api.shipstation.com/v2. The standalone ShipEngine API uses the same API-Key header at api.shipengine.com and api.eu.shipengine.com. V1 (ssapi.shipstation.com) uses Basic auth with key and secret and is deprecated. The V2 platform key is available only on Standard or higher plans.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "200 requests/minute by default for V2; 429 with Retry-After above that",
+ "registration": "none",
+ "registration_note": "no public OAuth app registration for the API; the key is generated in ship.shipstation.com API Settings (V2 key shown once) or in the ShipStation API dashboard",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.shipstation.com/getting-started",
+   "https://docs.shipstation.com/authentication",
+   "https://sellenvo.com/glossary/shipstation-api",
+   "https://docs.shipstation.com/apis/shipengine/docs/guides/auth",
+   "https://connect.shipengine.com/orders/authentication",
+   "https://help.shipstation.com/hc/en-us/articles/360025856212-ShipStation-API",
+   "https://docs.shipstation.com/apis/openapi/tokens",
+   "https://www.stitchflow.com/user-management/shipstation/api",
+   "https://api.apis.guru/v2/specs/shipstation.com/1.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20604
+ },
+ "slug": "shipstation",
+ "sources": [
+  "https://docs.shipstation.com/getting-started",
+  "https://docs.shipstation.com/authentication",
+  "https://docs.shipstation.com/apis/shipengine/docs/guides/auth",
+  "https://help.shipstation.com/hc/en-us/articles/360025856212-ShipStation-API"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "shipstation.com"
+}

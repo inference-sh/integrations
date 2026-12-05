@@ -1,0 +1,154 @@
+{
+ "api_hosts": [
+  "api.boldsign.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BOLDSIGN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developers.boldsign.com/authentication/api-key?region=us",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "The sandbox is for testing only. Documents sent from it carry a \u201cThis is a test document\u201d watermark, and we delete them after 14 days. Sending real documents through the API needs a paid API plan",
+  "api_access_url": "https://boldsign.com/blogs/boldsign-plans-billing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "The Enterprise API plan costs $30 a month with 40 envelopes, then $0.75 per envelope. It includes 2 users, and each extra user costs $28 a month.",
+  "billed_party_url": "https://boldsign.com/blogs/boldsign-plans-billing",
+  "changed": [
+   "api_access: free_tier -> paid_only because the free sandbox is test-only (watermarked, deleted after 14 days) and the pages say live sending needs a paid Enterprise API plan; the sandbox is a test environment, not a usable free tier for production. The free web Essential plan does not include API use."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free API sandbox with full API access and no credit card; documents are watermarked as test documents and deleted after 14 days. Not usable for live sending.",
+  "price_note": "Enterprise API plan from $30 a month with 40 API envelopes, then $0.75 per envelope; includes 2 users, extra users $28 a month.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://boldsign.com/blogs/boldsign-plans-billing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API sends and manages signature requests, templates and documents in the customer's BoldSign account or organization workspace, with an API key tied to that account.",
+   "free_tier": "Free API sandbox with full API access and no credit card; test documents carry a watermark and are deleted after 14 days. Sending live documents through the API needs the paid Enterprise API plan.",
+   "price_note": "Enterprise API plan from $30 a month with 40 API envelopes, then $0.75 per envelope; includes 2 users, extra users $28 a month.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://boldsign.com/blogs/boldsign-plans-billing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "e-signature documents, templates, signing requests",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developers.boldsign.com/authentication/oauth-2-0",
+ "drift": [],
+ "key": "boldsign",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BoldSign",
+ "notes": "Pages show regional accounts (region=us param, MCP regional endpoints); non-US regions likely use different hosts, which are not stated here. API keys have all scopes, max 4 (2 per environment), optional expiry. Userinfo endpoint not stated on the pages, so identifier left null. Client credentials flow also supported with same token endpoint. Read-only scope names not documented here, so default scopes are only the OIDC ones. Hosted MCP server exists but its URL is not shown.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://account.boldsign.com/connect/authorize",
+  "callback_params": [
+   "session_state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "openid",
+   "profile",
+   "email",
+   "offline_access"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "offline_access scope returns a refresh token; refresh via grant_type=refresh_token; a new refresh token is returned in the response; access token expires_in 3600.",
+  "required_scopes": [
+   "openid",
+   "profile",
+   "email"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://account.boldsign.com/connect/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "send and manage documents for signature",
+    "key": "boldsign.documents",
+    "name": "Documents",
+    "scopes": [
+     "BoldSign.Documents.All"
+    ]
+   },
+   {
+    "description": "create and manage templates",
+    "key": "boldsign.templates",
+    "name": "Templates",
+    "scopes": [
+     "BoldSign.Templates.All"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Account admin creates an OAuth app under API > OAuth Apps in the BoldSign app; requires a plan that includes API; sandbox and live credentials are separate.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dev.to/boldsign/api-key-vs-oauth-how-to-choose-the-best-authentication-4lec",
+   "https://developers.boldsign.com/authentication/api-key?region=us",
+   "https://developers.boldsign.com/boldsign-mcp-server/authentication",
+   "https://www.youtube.com/watch?v=Dm-mmQJq1d8",
+   "https://eversign.com/blog/boldsign-api-vs-xodo-sign-api-for-embedded-signing",
+   "https://developers.boldsign.com/authentication/oauth-2-0",
+   "https://boldsign.com/blogs/oauth-vs-sender-identities-explained",
+   "https://developers.boldsign.com/how-to-guides/oauth-authentication",
+   "https://developers.boldsign.com/how-to-guides/oauth-authentication-python",
+   "https://boldsign.com/blogs/api-keys-vs-oauth-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20006
+ },
+ "slug": "boldsign",
+ "sources": [
+  "https://developers.boldsign.com/authentication/api-key?region=us",
+  "https://developers.boldsign.com/boldsign-mcp-server/authentication",
+  "https://developers.boldsign.com/authentication/oauth-2-0",
+  "https://boldsign.com/blogs/oauth-vs-sender-identities-explained",
+  "https://developers.boldsign.com/how-to-guides/oauth-authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "boldsign.com"
+}

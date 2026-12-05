@@ -1,0 +1,53 @@
+{
+ "api_hosts": [
+  "hub.docker.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange"
+ ],
+ "category": "devtools",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "repositories, tags, organizations, access tokens",
+ "docs_url": "https://docs.docker.com/reference/api/hub/latest",
+ "key": "docker-hub",
+ "leave_out_reason": "Docker Hub API uses key exchange only: a username plus PAT/password/OAT is traded at the Create access token route for a short-lived bearer JWT. The username is required with the secret, so two credentials are involved. No OAuth authorization-code flow is documented.",
+ "mcp": null,
+ "name": "Docker Hub",
+ "notes": "Per Docker's docs, the Create access token route (/v2/auth/token) takes username and password, PAT or OAT and returns a bearer token. Some endpoints reject tokens issued from PATs (403). OATs only work on the namespace-scoped /v2/namespaces/{namespace}/repositories/ routes. SCIM uses a separate SCIM token. The registry auth at auth.docker.io is a separate Distribution token flow.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per-minute limit; X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers; 429 with Retry-After when exceeded",
+ "registration": "none",
+ "registration_note": "No OAuth app registration; users create personal or organization access tokens in Docker Hub settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.docker.com/reference/api/hub/latest",
+   "https://apis.io/providers/docker-hub",
+   "https://github.com/docker/hub-feedback/issues/2438",
+   "https://docs.docker.com/security/access-tokens",
+   "https://publicapi.dev/docker-hub-api",
+   "https://docs.akeyless.io/docs/docker-hub-dynamic-secrets",
+   "https://distribution.github.io/distribution/spec/auth/oauth",
+   "https://docs.nexla.com/user-guides/connectors/dockerhub_api",
+   "https://docs.docker.com/security/access-tokens/reference"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20285
+ },
+ "slug": "docker-hub",
+ "sources": [
+  "https://docs.docker.com/reference/api/hub/latest",
+  "https://docs.docker.com/security/access-tokens"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "docker.com"
+}

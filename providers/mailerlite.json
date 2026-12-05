@@ -1,0 +1,74 @@
+{
+ "api_hosts": [
+  "connect.mailerlite.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILERLITE_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.mailerlite.com/integrations/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key reads and acts on the customer's own MailerLite account data (subscribers, groups, campaigns, automations), which belongs to the business using it.",
+  "free_tier": "Free plan: $0/month, up to 250 subscribers and 2,500 monthly emails; the pricing page lists MCP and API access as included in the Comfort, Power and Enterprise plans, and the Free plan list shows MCP for Claude, ChatGPT and more.",
+  "price_note": "Paid plans start at $12 per month for up to 500 subscribers (per MailerLite's blog); Comfort and Power are priced by subscriber tier, with a 14-day trial of Power features.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.mailerlite.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscribers, groups, campaigns, automations",
+ "docs_url": "https://developers.mailerlite.com/getting-started",
+ "drift": [],
+ "key": "mailerlite",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "MailerLite",
+ "notes": "API key is bound to the creating user and stops working if that user is removed. Optional X-Version header pins API version. The base URL connect.mailerlite.com/api is not on the vendor pages provided; it appears only in third-party pages, so it is lower confidence. The CLI has OAuth login, but no public OAuth endpoints are documented for third-party apps. A hosted MCP server exists (OAuth) but was not verified from vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "120 requests/min global; imports 5 requests/min",
+ "registration": "none",
+ "registration_note": "No documented self-serve OAuth app registration for third-party REST API; tokens generated in dashboard under Integrations > MailerLite API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.mailerlite.com/cli",
+   "https://mindcloud.co/docs/universal/rest/mailerlite/latest/introduction/authentication",
+   "https://www.scalekit.com/blog/mailerlite-mcp-vs-api",
+   "https://bollardai.com/resources/mailerlite",
+   "https://developers.mailerlite.com/getting-started",
+   "https://advancedformintegration.com/the-events-calendar-to-mailerlite",
+   "https://help.onepagecrm.com/article/869-mailerlite-crm-integration",
+   "https://mcp.mailerlite.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18411
+ },
+ "slug": "mailerlite",
+ "sources": [
+  "https://developers.mailerlite.com/getting-started",
+  "https://developers.mailerlite.com/cli"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "mailerlite.com"
+}

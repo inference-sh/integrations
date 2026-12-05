@@ -1,0 +1,74 @@
+{
+ "api_hosts": [
+  "www.klazify.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "KLAZIFY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.klazify.com/register",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Classifies and enriches any domain or URL (categories, company data, logos, tech stack); the same answers come back for anyone's key, with no user account data involved.",
+  "free_tier": "All paid plans include a 7-day free trial with up to 50 API calls; the web platform gives 100 free searches per day with no credit card (web platform, not the API).",
+  "price_note": "Starter $39.99/month for 500 successful API calls, then $0.128 per extra call (soft limit); rate limit 60 req/min.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.klazify.com/pages/IAB-api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "website categorization, company data, tech stack",
+ "docs_url": "https://www.klazify.com/api-docs",
+ "drift": [],
+ "key": "klazify",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Klazify",
+ "notes": "All endpoints are POST under https://www.klazify.com/api with a Bearer token in the Authorization header. The homepage links to an MCP page (klazify.com/mcp) but its URL and auth were not fetched, so mcp is null. No safe read-only test endpoint documented; every endpoint is a POST that consumes quota.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "call-based monthly plan quotas; refresh=true only on paid plans",
+ "registration": "none",
+ "registration_note": "No OAuth; API key obtained by registering at klazify.com/register (7-day free trial).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.klazify.com/api-docs",
+   "https://definable.ai/apps/klazify",
+   "https://www.klazify.com",
+   "https://mcp.ai/klazify",
+   "https://github.com/alebrega/klazify",
+   "https://www.skillsdirectory.com/skills/membranedev-klazify",
+   "https://github.com/Zyla-Labs/Klazify.com",
+   "https://tomba.io/blog/klazify-pricing-reviews-pros-and-cons"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16899
+ },
+ "slug": "klazify",
+ "sources": [
+  "https://www.klazify.com/api-docs",
+  "https://www.klazify.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "klazify.com"
+}

@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "api.buildkite.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BUILDKITE_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://buildkite.com/user/api-access-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "signed_jwt",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Free Plan For solo developers and small teams $ 0 ... Up to 5 users Up to 10 concurrent jobs Up to 2,000 Linux vCPU minutes per month",
+  "api_access_url": "https://buildkite.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "To find out which plan your organization is on or to manage your subscription, select Settings in the global navigation to access the Organization Settings page.",
+  "billed_party_url": "https://buildkite.com/docs/platform/pricing-and-plans",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the pages show a $0 Free plan with usage limits and no stated paid-plan requirement for API access; paid plans only raise limits and add features."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free Plan, $0: up to 5 users, up to 10 concurrent jobs, up to 2,000 Linux vCPU minutes per month, up to 250k test executions per month, plus a 30-day all-access trial with no credit card.",
+  "judged": "The quote describes a free plan's limits (users, concurrent jobs, vCPU minutes) but never mentions API access, so it doesn't show the free plan includes the API.",
+  "price_note": "Pro is $30 per active user/month, 10 agents included then $3.50 agent/month; Enterprise is custom. Hosted Linux agents are $0.004 per vCPU minute.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://buildkite.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=free_tier (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The REST and GraphQL APIs act on a Buildkite organization's pipelines, builds, agents and artifacts, with rate limits applied per organization and per user.",
+   "free_tier": "Free plan: $0, up to 5 users, 10 concurrent jobs, up to 2,000 Linux vCPU minutes per month, up to 250k test executions per month",
+   "price_note": "Pro is $30 per active user/month, with 10 self-hosted agents included and $3.50 per agent/month after; Enterprise is custom. Hosted Linux compute is $0.004 per vCPU minute.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://buildkite.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "pipelines, builds, agents, artifacts",
+ "docs_url": "https://buildkite.com/docs/apis",
+ "drift": [],
+ "key": "buildkite",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Buildkite",
+ "notes": "The user API access token is created in Personal Settings, scoped per organization (read_*/write_* scopes) with optional expiry and IP allowlist. The GraphQL API needs a token with the GraphQL scope. Token Exchange (Enterprise, signed JWT to https://buildkite.com/oauth/token) mints short-lived bktx_ tokens. The remote MCP server URL is not stated in the fetched pages, so it is null. The OAuth endpoints for the CLI and MCP are not documented in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No public self-serve OAuth app registration documented; OAuth is only described for Buildkite's own CLI and remote MCP. Token Exchange apps are Enterprise-only and must be enabled by Buildkite.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://buildkite.com/docs/apis/oauth-token-exchange",
+   "https://buildkite.com/docs/apis",
+   "https://buildkite.com/docs/platform/cli/configuration",
+   "https://buildkite.com/docs/platform/security/oauth",
+   "https://buildkite.com/docs/apis/rest-api",
+   "https://buildkite.com/docs/apis/managing-api-tokens",
+   "https://github.com/buildkite/buildkite-token-exchange-example",
+   "https://safeguard.sh/resources/blog/buildkite-api-and-agent-tokens-least-privilege",
+   "https://graphql.buildkite.com/v1"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22661
+ },
+ "slug": "buildkite",
+ "sources": [
+  "https://buildkite.com/docs/apis",
+  "https://buildkite.com/docs/apis/managing-api-tokens",
+  "https://buildkite.com/docs/apis/rest-api",
+  "https://buildkite.com/docs/apis/oauth-token-exchange",
+  "https://buildkite.com/docs/platform/security/oauth",
+  "https://buildkite.com/docs/platform/cli/configuration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.buildkite.com/v2/user"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "buildkite.com"
+}

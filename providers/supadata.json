@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.supadata.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "SUPADATA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dash.supadata.ai",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Reads public videos and web pages (transcripts, metadata, scraping); any API key gets the same answers and no user account data is accessed.",
+  "free_tier": "Free plan includes 100 credits/month, no credit card required",
+  "price_note": "Paid plans from $5/mo (300 credits, billed annually), $17/mo for 3,000 credits; 1 credit per transcript or scraped page; auto recharge from $10 per 1,000 credits",
+  "pricing_model": "credits",
+  "pricing_url": "https://supadata.ai/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "video transcripts, metadata, web scraping",
+ "docs_url": "https://docs.supadata.ai/api-reference/introduction",
+ "drift": [],
+ "key": "supadata",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.supadata.ai/mcp"
+ },
+ "name": "Supadata",
+ "notes": "The hosted MCP server uses OAuth, and clients that can't do OAuth can send the x-api-key header instead. The /v1/me endpoint is mentioned in the rate limit docs, but its response fields aren't shown. AI-generated transcripts cost 2 credits per minute. Pricing and plan details come from a third-party comparison page, so treat them as secondary.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "plan-based; free 1 req/s, up to 100 req/s on higher plans; 429 when exceeded; /v1/me exempt",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the API; key is generated on signup at dash.supadata.ai. Hosted MCP uses OAuth sign-in with a Supadata account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://transcriptapi.com/blog/transcriptapi-vs-supadata",
+   "https://docs.supadata.ai",
+   "https://docs.supadata.ai/integrations/mcp",
+   "https://docs.supadata.ai/api-reference/introduction",
+   "https://publicapi.dev/supadata-api",
+   "https://apis.io/providers/supadata-ai",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://transcriptapi.com/blog/youtube-transcript-api-comparison"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20195
+ },
+ "slug": "supadata",
+ "sources": [
+  "https://docs.supadata.ai",
+  "https://docs.supadata.ai/api-reference/introduction",
+  "https://docs.supadata.ai/integrations/mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.supadata.ai/v1/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "supadata.ai"
+}

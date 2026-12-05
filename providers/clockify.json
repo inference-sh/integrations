@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "api.clockify.me",
+  "euc1.clockify.me",
+  "use2.clockify.me",
+  "euw2.clockify.me",
+  "apse2.clockify.me"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLOCKIFY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.clockify.me/user/preferences#advanced",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a workspace's time entries, projects, clients and users, which belong to the organization's workspace; access follows the user's role permissions.",
+  "free_tier": "Free plan workspaces can use the API, limited to 30 API requests per hour for the whole workspace and 3 webhooks; paid plans get 50 requests per second.",
+  "price_note": "Paid plans range from $3.99 (Basic) to $11.99 (Enterprise) per seat/month billed annually; the API rides the workspace's plan.",
+  "pricing_model": "seat",
+  "pricing_url": "https://clockify.me/help/getting-started/webhook-and-api-limitations"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "time entries, projects, clients, workspaces",
+ "docs_url": "https://docs.clockify.me",
+ "drift": [],
+ "key": "clockify",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Clockify",
+ "notes": "Workspaces on a custom subdomain need a key generated on that subdomain. Regional workspaces use a regional host prefix (euc1, use2, euw2, apse2) with /api/v1. Add-on auth via X-Addon-Token also exists. The issued_at URL is inferred from the Profile settings path and is not stated on a fetched page. Page claims about the rate limit conflict (10 req/s per key vs plan-dependent), so the plan-dependent wording is used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "X-Api-Key limit depends on workspace plan, counted per workspace; 50 req/s per addon with X-Addon-Token",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the API; users generate an API key in Profile settings (Preferences > Advanced > Manage API keys).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.stitchflow.com/user-management/clockify/api",
+   "https://docs.clockify.me",
+   "https://support.ipaas.com/en/articles/18317584-clockify-connections-and-settings",
+   "https://apis.io/apis/clockify/rest-api",
+   "https://clockify.me/help/getting-started/single-sign-on-sso",
+   "https://termo.ai/skills/clockify",
+   "https://clockify.me/help/troubleshooting/troubleshooting-sso",
+   "https://lobehub.com/skills/openclaw-skills-clockify",
+   "https://lobehub.com/ja/skills/openclaw-skills-clockify",
+   "https://publicapi.dev/clockify-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24067
+ },
+ "slug": "clockify",
+ "sources": [
+  "https://docs.clockify.me",
+  "https://clockify.me/help/getting-started/single-sign-on-sso"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.clockify.me/api/v1/user"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "clockify.me"
+}

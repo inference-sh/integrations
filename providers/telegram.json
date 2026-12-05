@@ -1,0 +1,94 @@
+{
+ "api_hosts": [
+  "oauth.telegram.org"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "communication",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "telegram login, bot messaging",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://core.telegram.org/widgets/login",
+ "drift": [],
+ "key": "telegram",
+ "leave_out_reason": "Telegram Login Widget signs a user in; the Bot API uses a bot token, not this OAuth token",
+ "mcp": null,
+ "name": "Telegram",
+ "notes": "Sign-in only (OIDC). No userinfo endpoint: user claims (sub, id, name, preferred_username, picture) come in the ID token, which must be validated against https://oauth.telegram.org/.well-known/jwks.json. Discovery doc at https://oauth.telegram.org/.well-known/openid-configuration. Bot API (api.telegram.org, bot token) is a separate API-key-style product not covered by these pages. Token endpoint details beyond Basic auth were truncated in the page, so the token request format is assumed form.",
+ "oauth": {
+  "account_id": "{{user.sub}}",
+  "authorization_endpoint": "https://oauth.telegram.org/auth",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [
+   "openid",
+   "profile"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.preferred_username}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": null,
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://oauth.telegram.org/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "lets your bot send direct messages to the user after login",
+    "key": "telegram.bot_access",
+    "name": "Bot messaging",
+    "scopes": [
+     "telegram:bot_access"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create a bot, then in the @BotFather mini app choose Login Widget, add allowed URLs and get Client ID and Client Secret; no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dev.to/shaggyrec/telegram-oauth-authorization-for-your-site-3f4l",
+   "https://core.telegram.org/widgets/login",
+   "https://github.com/go-pkgz/auth/blob/master/README.md",
+   "https://medium.com/data-science/introduction-to-the-telegram-api-b0cd220dbed2",
+   "https://www.unipile.com/blog",
+   "https://casdoor.ai/blog/steam-telegram-login",
+   "https://github.com/DRSchlaubi/telegram-oauth",
+   "https://habr.com/ru/articles/1033632",
+   "https://pub.dev/packages/telegram_login",
+   "https://api.apis.guru/v2/specs/telegram.org/5.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22354
+ },
+ "slug": "telegram",
+ "sources": [
+  "https://core.telegram.org/widgets/login"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "telegram.org"
+}

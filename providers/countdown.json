@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.countdownapi.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "COUNTDOWN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.countdownapi.com/signup",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Returns web-scraped public eBay product, search, review and seller data; any key gets the same answers and no user account's data is read.",
+  "free_tier": "Free trial gives 100 requests to evaluate Countdown API, no credit card required.",
+  "price_note": "Hobbyist $18/month billed annually for 500 requests (+$0.06 per extra); Starter $66/month for 10,000 requests (+$0.0118 per extra).",
+  "pricing_model": "credits",
+  "pricing_url": "https://trajectdata.com/ecommerce/countdown-api/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "real-time ebay products, search, reviews",
+ "docs_url": "https://docs.trajectdata.com/countdownapi",
+ "drift": [],
+ "key": "countdown",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Countdown API",
+ "notes": "Traject Data's eBay scraping API (Countdown API). Key is sent as the api_key query parameter on every call. The account endpoint is free and does not use credits. The countdownmail.com API is an unrelated product.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key obtained by signing up at app.countdownapi.com/signup",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://trajectdata.com/how-to-scrape-ebay",
+   "https://docs.trajectdata.com/countdownapi/account-api",
+   "https://docs.trajectdata.com/countdownapi/ebay-product-data-api/overview",
+   "https://docs.trajectdata.com/countdownapi",
+   "https://docs.trajectdata.com/countdownapi/response-codes",
+   "https://docs.trajectdata.com/countdownapi/ebay-product-data-api/parameters/common",
+   "https://docs.trajectdata.com/countdownapi/collections-api/overview",
+   "https://countdownmail.com/api-documentation",
+   "https://countdownshare.com/countdown-timer-api/docs",
+   "https://mindcloud.co/docs/universal/rest/mcu-countdown/latest",
+   "https://countdownshare.com/countdown-timer-api",
+   "https://docs.flymy.ai/mcp/apps/countdown_api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20694
+ },
+ "slug": "countdown",
+ "sources": [
+  "https://trajectdata.com/how-to-scrape-ebay",
+  "https://docs.trajectdata.com/countdownapi",
+  "https://docs.trajectdata.com/countdownapi/account-api",
+  "https://docs.trajectdata.com/countdownapi/ebay-product-data-api/overview",
+  "https://docs.trajectdata.com/countdownapi/ebay-product-data-api/parameters/common",
+  "https://docs.trajectdata.com/countdownapi/collections-api/overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.countdownapi.com/account"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "trajectdata.com"
+}

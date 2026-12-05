@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api.kit.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "KIT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.kit.com/account_settings/developer_settings",
+  "key_prefix": null,
+  "param_name": "X-Kit-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a creator's or business's Kit account and reads and acts on that account's subscribers, tags, forms, broadcasts and sequences.",
+  "free_tier": "Free plan: $0/mo for up to 10,000 subscribers, with unlimited forms, landing pages and email broadcasts, and API access.",
+  "price_note": "API access is included on every plan, Free included. Paid plans are priced by subscriber count: Creator from $39/mo and Pro from $79/mo at 1,000 subscribers. Sequences and automations need a paid plan.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscribers, tags, broadcasts, sequences, forms",
+ "docs_url": "https://developers.kit.com/api-reference/authentication",
+ "drift": [],
+ "key": "kit",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Kit",
+ "notes": "Formerly ConvertKit. V4 API. API key is for own-account automation; bulk and purchase-creation endpoints require OAuth. OAuth authorize/token endpoints are not stated on the fetched pages (they are on separate OAuth flow pages), so left null. Key is shown only once at creation. V3 API deprecated.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "refresh token flow for web servers; PKCE flow for SPA/mobile (when Secure application is unchecked)",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "API key: 120 requests per rolling 60s; OAuth: 600 per 60s",
+ "registration": "self_serve",
+ "registration_note": "create an app in Kit account and turn on API access to get OAuth client; Authorization URL, Redirect URIs and Secure application settings are configured there; app-store listing for public apps",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.kit.com/api-reference/authentication",
+   "https://developers.kit.com/api-reference/subscribers/create-a-subscriber",
+   "https://apis.io/providers/convertkit",
+   "https://docs.redoxengine.com/api-reference/redox-data-model-api/authenticate-an-oauth-api-key",
+   "https://boldsign.com/blogs/api-keys-vs-oauth-authentication",
+   "https://developers.snap.com/snap-kit/login-kit/overview",
+   "https://www.scalekit.com/oauth-authentication",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://kitploit.com/en/tools/gitlab/kit-lang/packages/kit-oauth",
+   "https://developers.kit.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20892
+ },
+ "slug": "kit",
+ "sources": [
+  "https://developers.kit.com/api-reference/authentication",
+  "https://developers.kit.com/api-reference/subscribers/create-a-subscriber"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.kit.com/v4/account"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "kit.com"
+}

@@ -1,0 +1,53 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "signed_jwt",
+  "oauth_user"
+ ],
+ "category": "communication",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "realtime video, audio, voice agents",
+ "docs_url": "https://docs.livekit.io/reference/developer-tools/livekit-cli/auth",
+ "key": "livekit",
+ "leave_out_reason": "API key and secret are used to sign short-lived JWT access tokens per call (signed_jwt, two credentials). The only user sign-in is a CLI device flow with 30-day non-refreshing sessions, not a public OAuth app flow.",
+ "mcp": null,
+ "name": "LiveKit",
+ "notes": "Credentials are an API key plus secret per project. Tokens are JWTs signed with the secret (see tokens and grants). The server URL is per project (LIVEKIT_URL), so hosts are not fixed. The CLI user auth is a device-style browser confirmation with 30-day sessions that don't refresh. The API key and secret pair means two credentials per call.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key and secret are created per project in the LiveKit Cloud dashboard or with lk CLI; no OAuth app registration documented in the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.livekit.io/reference/developer-tools/livekit-cli/auth",
+   "https://mindcloud.co/docs/universal/rest/livekit/latest",
+   "https://docs.livekit.io/frontends/build/authentication",
+   "https://docs.livekit.io/agents/integrations/realtime/azure-openai",
+   "https://docs.livekit.io/agents/models/realtime/plugins/azure-openai",
+   "https://docs.livekit.io/frontends/build/authentication/endpoint",
+   "https://pkg.go.dev/github.com/livekit/livekit-server/pkg/service",
+   "https://docs.coval.ai/concepts/agents/connections/livekit",
+   "https://docs.scalekit.com/cookbooks/livekit-agentkit-voice-tool-calling"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20053
+ },
+ "slug": "livekit",
+ "sources": [
+  "https://docs.livekit.io/reference/developer-tools/livekit-cli/auth",
+  "https://docs.livekit.io/frontends/build/authentication",
+  "https://docs.livekit.io/frontends/build/authentication/endpoint"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "livekit.io"
+}

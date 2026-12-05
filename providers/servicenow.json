@@ -1,0 +1,136 @@
+{
+ "api_hosts": [
+  ".service-now.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SERVICENOW_API_KEY",
+   "SERVICENOW_INSTANCE"
+  ],
+  "extra_fields": [
+   {
+    "key": "SERVICENOW_INSTANCE",
+    "label": "Instance name",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "ServiceNow instance: System Web Services > API Access Policies > REST API Key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key",
+  "basic"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "The Native REST API and SOAP are included with standard licenses and can be used at no extra cost, as long as the system you\u2019re integrating with supports them.",
+  "api_access_url": "https://www.servicenow.com/community/developer-forum/question-about-api-limits-and-pricing/m-p/2625758",
+  "billed_party": "connected_account",
+  "billed_party_quote": "ServiceNow typically does not charge directly for using REST API integrations within your instance, as the functionality is included with your subscription.",
+  "billed_party_url": "https://www.servicenow.com/community/itom-forum/rest-api-integration-queries/m-p/2470567",
+  "changed": [
+   "api_access: plan_gated -> free because the native REST API is included with standard licenses at no extra cost, and the pages show no API access that depends on a particular paid plan. Rate limits and some IntegrationHub features are separate matters."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote says REST/SOAP APIs come with standard (paid) licenses at no extra cost, but it doesn't describe a free plan; it shows no free-tier access.",
+  "price_note": "No API price is stated. The native REST API is included with the instance subscription at no extra cost. Integration Hub and Webhooks need extra licensing. Inbound calls have no hard quotas and are limited only by rate limit rules and semaphores.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.servicenow.com/community/developer-forum/question-about-api-limits-and-pricing/m-p/2625758",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's own ServiceNow instance (incidents, users, groups, change requests), and access is governed by that instance's integration users and rate limit rules.",
+   "free_tier": null,
+   "price_note": "No API price is stated. The pages say inbound REST calls have no hard quotas and are limited only by rate limit rules and semaphores. ServiceNow itself is licensed per instance as an annual subscription, with pricing set by contract (user types, infrastructure elements, subscription units, usage).",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.servicenow.com/community/architect-articles/servicenow-licensing-fundamentals-that-shape-cost-and-design/ta-p/3521055"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "incidents, users, groups, change requests",
+ "docs_url": "https://www.servicenow.com/docs/bundle/yokohama-platform-security/page/integrate/authentication/concept/oauth-inbound.html",
+ "drift": [],
+ "key": "servicenow",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ServiceNow",
+ "notes": "Every customer has its own instance subdomain, so OAuth endpoints are per instance. Client credentials grant is available from the Washington DC release and needs a system property enabled. The API key header name is set in the customer's auth profile parameter, so it is not fixed. Scope useraccount is shown in a community example; no userinfo endpoint was confirmed, so identifier is null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://{instance}.service-now.com/oauth_auth.do",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "useraccount"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Instance name",
+   "placeholder": "mycompany",
+   "var": "instance",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Access tokens expire after 30 minutes by default (admin configurable); refresh_token grant returns a new access token and refresh token.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://{instance}.service-now.com/oauth_token.do",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Each customer admin creates an OAuth API endpoint for external clients in System OAuth > Application Registry on their own instance; no approval needed.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://webkul.com/blog/servicenow-rest-api-developer-guide",
+   "https://getknit.dev/blog/servicenow-rest-api-integration-guide",
+   "https://help.bindtuning.com/en/articles/361833-configure-api-key-authentication-in-servicenow",
+   "https://www.servicenow.com/community/developer-articles/api-key-credentials-a-practical-guide-to-outbound-rest/ta-p/3292002",
+   "https://www.servicenow.com/community/developer-articles/video-how-to-authenticate-to-servicenow-rest-apis-using-oauth/ta-p/2330464",
+   "https://www.servicenow.com/community/developer-blog/up-your-oauth2-0-game-inbound-client-credentials-with-washington/ba-p/2816891",
+   "https://community.experianaperture.io/discussion/1334/connecting-to-the-servicenow-rest-api-using-oauth2",
+   "https://www.streyda.eu/blog/setting-up-oauth-for-servicenow-table-api-in-postman",
+   "https://www.youtube.com/watch?v=uxmJpjpNq_Y"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22470
+ },
+ "slug": "servicenow",
+ "sources": [
+  "https://www.servicenow.com/community/developer-articles/video-how-to-authenticate-to-servicenow-rest-apis-using-oauth/ta-p/2330464",
+  "https://www.servicenow.com/community/developer-blog/up-your-oauth2-0-game-inbound-client-credentials-with-washington/ba-p/2816891",
+  "https://www.servicenow.com/community/developer-articles/api-key-credentials-a-practical-guide-to-outbound-rest/ta-p/3292002"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "servicenow.com"
+}

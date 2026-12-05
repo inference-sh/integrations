@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "thrivecart.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "THRIVECART_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "ThriveCart account Settings > API & webhooks > API tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Advanced API Access Full API access for custom integrations and automation.",
+  "api_access_url": "https://thrivecart.com/features",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Standard license \u2013 $37/month (billed annually) or $47/month (monthly billing), including a ThriveCart Academy 'Starter' plan",
+  "billed_party_url": "https://thrivecart.com/blog/new-monthly-pricing-model",
+  "changed": [
+   "api_access: plan_gated -> unknown because the features page lists 'Advanced API Access' but the plan-tier labels (Standard/Pro+) are not attributable to that item in the extracted text. The pages never say that API access is unavailable without a paid plan, so the quote does not decide plan gating.",
+   "billed_party: connected_account -> unknown because no page states that API calls are charged to anyone. The quote only shows that the customer pays a subscription for the product, which does not settle who is billed for API use."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "30-day free trial on new plans; no free API tier stated",
+  "price_note": "Standard $37/month billed annually or $47/month monthly; Pro+ $67/month annually or $87/month monthly; Enterprise custom pricing. No API-specific pricing is stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://thrivecart.com/blog/new-monthly-pricing-model",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads a seller's own ThriveCart account (products, customers, transactions, subscriptions), which is the business's store data.",
+   "free_tier": null,
+   "price_note": "ThriveCart Standard $37/month billed annually or $47/month billed monthly; Pro+ $67/month annually or $87/month monthly; 30-day free trial. The pages do not state any API-specific pricing or plan requirement.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://thrivecart.com/blog/new-monthly-pricing-model"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "products, customers, transactions, subscriptions",
+ "docs_url": "https://developers.thrivecart.com/documentation/intro/authentication-via-oauth",
+ "drift": [],
+ "key": "thrivecart",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ThriveCart",
+ "notes": "The API key (bearer) is the normal way to access your own account. OAuth is for public apps, but the authorization and token URLs are not on the fetched vendor pages, so they are left null. Access tokens do not need refreshing. The base URL https://thrivecart.com/api/external comes from a third-party profile, so the host is unconfirmed by vendor pages. The ping endpoint is POST-only and was not confirmed on vendor pages, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "60 requests per minute per account",
+ "registration": "self_serve",
+ "registration_note": "public OAuth apps are created via the developer site; the pages fetched do not state the OAuth endpoints, so oauth is left null",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.thrivecart.com",
+   "https://developers.thrivecart.com/documentation/event_subscription/order_rebill",
+   "https://developers.thrivecart.com/documentation/intro/authentication-via-oauth",
+   "https://apidocs.thrivecart.com",
+   "https://support.thrivecart.com/help/convertkit",
+   "https://developers.thrivecart.com/documentation/event_subscription/intro",
+   "https://support.thrivecart.com/help/authorize-net-integration",
+   "https://apis.apievangelist.com/store/thrivecart-learn-api",
+   "https://github.com/thrivecart/api-demo",
+   "https://jentic.com/apis/thrivecart.com/thrivecart"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15042
+ },
+ "slug": "thrivecart",
+ "sources": [
+  "https://developers.thrivecart.com",
+  "https://developers.thrivecart.com/documentation/intro/authentication-via-oauth",
+  "https://apidocs.thrivecart.com",
+  "https://github.com/thrivecart/api-demo"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "thrivecart.com"
+}

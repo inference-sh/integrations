@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.sendgrid.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SENDGRID_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.sendgrid.com/settings/api_keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a SendGrid account, which is usually a company's sending account. It covers that account's email sending, templates, suppressions and stats.",
+  "free_tier": "Free Trial: 'Send 100 emails/day for 60 days', no credit card required. After the 60 days, sending stops unless a paid plan is chosen.",
+  "price_note": "Essentials starts at $19.95/mo and Pro at $89.95/mo. Premier is custom. Overages may apply.",
+  "pricing_model": "tier",
+  "pricing_url": "https://sendgrid.com/en-us/solutions/add-ons/additional-dedicated-ip-address"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send email, templates, suppressions, stats",
+ "docs_url": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication",
+ "drift": [],
+ "key": "sendgrid",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "SendGrid",
+ "notes": "Bearer API key in Authorization header. Basic auth (username 'apikey', key as password) is supported for some services only. Docs-page sources only cover api.sendgrid.com; an EU host (api.eu.sendgrid.com) appears only on non-vendor pages so it is not listed. Key prefix and the GET /v3/scopes test endpoint were stated only on non-vendor pages, so they are left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app flow documented; users create API keys in Settings > API Keys in the SendGrid console.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.scalekit.com/blog/sendgrid-mcp-vs-api",
+   "https://www.twilio.com/docs/sendgrid/for-developers/sending-email/authentication",
+   "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication",
+   "https://pathfix.com/integrations/sendgrid",
+   "https://apis.io/providers/sendgrid",
+   "https://apis.io/scopes/sendgrid/sendgrid-scopes",
+   "https://email-sdk.dev/blog/sendgrid-api-nodejs-typescript",
+   "https://apis.io/apis/sendgrid/sendgrid-scopes-api",
+   "https://app.beeceptor.com/mock-server/sendgrid-v3-api",
+   "https://www.twilio.com/docs/sendgrid/for-developers/tracking-events/getting-started-event-webhook-security-features",
+   "https://api.apis.guru/v2/specs/sendgrid.com/1.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24481
+ },
+ "slug": "sendgrid",
+ "sources": [
+  "https://www.twilio.com/docs/sendgrid/for-developers/sending-email/authentication",
+  "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "sendgrid.com"
+}

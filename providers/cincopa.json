@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.cincopa.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CINCOPA_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developer.cincopa.com/guides/general/permissions-in-api-token",
+  "key_prefix": null,
+  "param_name": "api_token",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Everything in Starter, plus VideoGPT insights Advanced analytics and reporting Advanced access control Advanced branding controls API and webhooks Priority onboarding and support",
+  "api_access_url": "https://www.cincopa.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Customers usually move to Growth when they need more videos, more documents, more admins, more pages, more Tube environments, or features like VideoGPT insights, advanced reporting, stronger access control, and API workflows.",
+  "billed_party_url": "https://www.cincopa.com/cincopamanager/paypal/plans.aspx",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Growth plan, which lists API and webhooks, is $350/mo; Starter is $99/mo without API; Enterprise is custom. 14-day full-feature trial.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.cincopa.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key acts on the customer's own Cincopa account (galleries, assets, uploads), which is a team or company media library.",
+   "free_tier": "No permanent free plan. The pricing page offers a 14-day full-feature trial, and the legal page says new accounts are not offered a permanent free plan.",
+   "price_note": "The Growth plan, which lists API and webhooks, is $350/mo. Starter is $99/mo and does not list the API. Enterprise is custom-priced.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.cincopa.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "media galleries, assets, uploads",
+ "docs_url": "https://developer.cincopa.com/apis",
+ "drift": [],
+ "key": "cincopa",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Cincopa",
+ "notes": "Docs say authentication is by a simple api_token, sent as a parameter (ping.json is called with api_token). Tokens are per-app with permission levels (read-only through write/delete). A temporary-token endpoint (token.get_temp.json) exists for client-side use. Issuing location is inferred from the permissions guide link, not the page content. Third-party pages mention OAuth, but no vendor page confirms it.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; api_token is created per app in the Cincopa account, with a permission level set at creation.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://flymy.ai/mcp/cincopa",
+   "https://developer.cincopa.com/apis/general",
+   "https://portable.io/connectors/cincopa/snowflake",
+   "https://developer.cincopa.com",
+   "https://developer.cincopa.com/apis",
+   "https://fastn.ai/integrations/cincopa",
+   "https://shogo.ai/integrations/composio-cincopa"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10233
+ },
+ "slug": "cincopa",
+ "sources": [
+  "https://developer.cincopa.com/apis",
+  "https://developer.cincopa.com/apis/general",
+  "https://developer.cincopa.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.cincopa.com/v2/ping.json"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "cincopa.com"
+}

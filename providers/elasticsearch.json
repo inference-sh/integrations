@@ -1,0 +1,91 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "ELASTICSEARCH_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "ELASTICSEARCH_URL",
+    "label": "Elasticsearch endpoint URL",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-api-key",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "self_hosted": true,
+  "url_field": "ELASTICSEARCH_URL",
+  "value_prefix": "ApiKey "
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "key_exchange"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a deployment's or project's own indices, documents and cluster data, which belong to the customer's organization, not to one person or the public.",
+  "free_tier": "Free 14-day trial of Elastic Cloud (cluster with 8GB RAM and 240GB storage). Self-managed Elasticsearch is free to download with Basic features. Serverless: 10,000 Workflow executions and 1,000 Agent Builder executions free, and vector profiles receive 50 GB free.",
+  "price_note": "Serverless Elasticsearch: as low as $0.14 per Ingest VCU-hour, $0.09 per Search VCU-hour, $0.07 per ML VCU-hour, $0.047 per GB retained per month. Elastic Cloud Hosted is charged per GB of RAM per hour. REST API calls are rate-limited but have no request cap.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.elastic.co/pricing/serverless-search"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "search indices, documents, cluster data",
+ "docs_url": "https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/token-based-authentication-services",
+ "drift": [],
+ "key": "elasticsearch",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Elasticsearch",
+ "notes": "Self-managed or Elastic Cloud deployments each have their own endpoint URL, so there is no fixed host; the URL comes from the user. The Authorization header value is 'ApiKey ' followed by base64(id:api_key). The Elastic Cloud API (api.elastic-cloud.com) uses separate Cloud API keys with the same header format. Bearer tokens from the token service expire after 20 minutes by default. The Agent Builder MCP server on Serverless supports OAuth 2.1 (Kibana URL, not the Elasticsearch REST API).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app for the Elasticsearch REST API; OAuth clients exist only for the Agent Builder MCP server on Serverless. API keys are created via the create API key API or in Kibana.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-get-token",
+   "https://www.elastic.co/docs/deploy-manage/api-keys/elastic-cloud-api-keys",
+   "https://www.elastic.co/search-labs/blog/elasticsearch-mcp-server-oauth-authentication",
+   "https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/token-based-authentication-services",
+   "https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-api-key",
+   "https://www.elastic.co/search-labs/blog/amazon-bedrock-agentcore-elasticsearch-mcp-oauth",
+   "https://www.elastic.co/blog/how-to-set-up-openid-connect-on-elastic-cloud-with-azure-google-okta",
+   "https://www.elastic.co/guide/en/elasticsearch/reference/8.19/oidc-guide.html",
+   "https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/openid-connect",
+   "https://www.elastic.co/guide/en/app-search/current/authentication.html",
+   "https://docs.synqly.com/guides/provider-configuration/elastic-setup",
+   "https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys",
+   "https://apis.io/providers/elasticsearch",
+   "https://xsoar.pan.dev/docs/reference/integrations/elasticsearch-v2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23190
+ },
+ "slug": "elasticsearch",
+ "sources": [
+  "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-get-token",
+  "https://www.elastic.co/docs/deploy-manage/api-keys/elastic-cloud-api-keys",
+  "https://www.elastic.co/search-labs/blog/elasticsearch-mcp-server-oauth-authentication",
+  "https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/token-based-authentication-services",
+  "https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-api-key"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "elastic.co"
+}

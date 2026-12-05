@@ -1,0 +1,56 @@
+{
+ "api_hosts": [
+  "api.wise.com",
+  "api.wise-sandbox.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "payments",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "transfers, balances, recipients, quotes",
+ "docs_url": "https://docs.wise.com/guides/developer/auth-and-security",
+ "key": "wise",
+ "leave_out_reason": "OAuth requires a partnership agreement and mTLS setup (partner-only, no self-serve app registration). Personal API tokens exist for business accounts, but the pages fetched do not document their placement, prefix or creation path.",
+ "mcp": null,
+ "name": "Wise",
+ "notes": "Token endpoint POST https://api.wise.com/oauth/token (basic client auth, form body). Access tokens last 12 hours and only one is valid at a time; refresh tokens last up to 20 years. The authorization endpoint is not stated in the fetched pages. Personal API tokens for SMB business accounts are mentioned (guide: /guides/developer/auth-and-security/personal-api-token) but that page was not fetched, so the api_key block was left null. Revisit it as an api_key record if that page confirms bearer placement. Not to be confused with Wise Agent CRM (wiseagent.com), a different vendor.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Client ID/secret issued by Wise during partner onboarding via Developer Hub; redirect URL supplied to Wise; partnership agreement and mTLS required.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/apis/wise/wise-oauth-token-api",
+   "https://docs.wise.com/guides/developer/auth-and-security",
+   "https://wiseagent.com/docs/api.asp",
+   "https://apis.io/providers/wise",
+   "https://docs.wise.com/api-reference/oauth-token",
+   "https://docs.wise.com/guides/developer/auth-and-security/oauth-2-setup",
+   "https://docs.wise.com/guides/developer/auth-and-security/user-access-token"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20189
+ },
+ "slug": "wise",
+ "sources": [
+  "https://docs.wise.com/guides/developer/auth-and-security",
+  "https://docs.wise.com/api-reference/oauth-token",
+  "https://docs.wise.com/guides/developer/auth-and-security/oauth-2-setup",
+  "https://docs.wise.com/guides/developer/auth-and-security/user-access-token"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "wise.com"
+}

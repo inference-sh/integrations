@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.docsbot.ai",
+  "docsbot.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCSBOT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docsbot.ai/app/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on a team's own bots, sources and conversations, reached through a team ID and bot ID. The data belongs to the customer's DocsBot workspace.",
+  "free_tier": "Free plan: 1 DocsBot, 50 Source Pages, 100 monthly AI credit limit, 1 team user, basic source types. No credit card required.",
+  "price_note": "Standard $149/month, Business $499/month. The Personal price is not shown. Add-ons: $49/month per 5k extra AI credits, $19/month per extra bot.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docsbot.ai/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "chatbots, bot sources, conversations",
+ "docs_url": "https://docsbot.ai/documentation/developer/authentication",
+ "drift": [],
+ "key": "docsbot-ai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DocsBot.ai",
+ "notes": "Two hosts: chat APIs at api.docsbot.ai, admin APIs at docsbot.ai/api/. Both accept the user API key as Bearer. Private bots can alternatively use signed JWT (HS256) or legacy HMAC with a per-bot signature key. Changing the key invalidates the old one. Admin host is the marketing domain, so scope the key to the /api/ path if possible.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; user API key created in dashboard at docsbot.ai/app/api, shown once, tied to user account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docsbot.ai/documentation/developer/authentication",
+   "https://docsbot.ai/documentation/developer/chat-agent",
+   "https://docs.fastn.ai/connectors/catalog/ai-ml",
+   "https://apis.io/providers/docsbot-ai",
+   "https://mcp.ai/docsbot_ai",
+   "https://docsbot.ai/prompts/technical/api-security-migration-to-oauth2",
+   "https://docsbot.ai"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19691
+ },
+ "slug": "docsbot",
+ "sources": [
+  "https://docsbot.ai/documentation/developer/authentication",
+  "https://docsbot.ai/documentation/developer/chat-agent"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://docsbot.ai/api/teams/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "docsbot.ai"
+}

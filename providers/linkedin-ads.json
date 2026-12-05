@@ -1,0 +1,49 @@
+{
+ "api_hosts": [
+  "api.linkedin.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "confidence": "low",
+ "covered_by": "linkedin",
+ "decision": "covered_by",
+ "description": "ad accounts, campaigns, creatives, reporting",
+ "docs_url": null,
+ "key": "linkedin-ads",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "LinkedIn Ads",
+ "notes": "LinkedIn Ads is the LinkedIn Marketing API, which uses the same 3-legged OAuth as the existing linkedin provider. It needs the scopes r_ads, rw_ads, and r_ads_reporting, plus the LinkedIn-Version (YYYYMM) and X-Restli-Protocol-Version: 2.0.0 headers. All pages fetched were third-party, so sources is empty and the OAuth endpoint details are left null. One of those pages (Stitchflow) cites https://www.linkedin.com/oauth/v2/authorization and https://www.linkedin.com/oauth/v2/accessToken. Those would be covered by the linkedin slug.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "Create an app in the LinkedIn Developer Portal and request the Advertising API product under Products. Review is required, and a Development tier is available before the Standard tier upgrade.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/linkedin-ads",
+   "https://zenabm.com/blog/linkedin-ads-api",
+   "https://docs.nexla.com/user-guides/connectors/li_ads_api/overview",
+   "https://notfair.co/linkedin-ads-mcp-oauth",
+   "https://www.activepieces.com/blog/linkedin-api-access-limits-and-errors-in-2026",
+   "https://www.stitchflow.com/user-management/linkedin-ads/api",
+   "https://docs.owox.com/packages/connectors/src/sources/linked-in-ads/credentials",
+   "https://github.com/thephpleague/oauth2-linkedin"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21114
+ },
+ "slug": "linkedin-ads",
+ "sources": [],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "linkedin.com"
+}

@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.easypost.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "EASYPOST_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.easypost.com/account/settings?tab=api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on the customer's own EasyPost account (shipments, labels, carrier accounts, wallet), which is a business shipping account, not public data.",
+  "free_tier": "Free Access Plan (Wallet Carriers): no platform fee, and the first 3,000 labels per month are free (postage not included).",
+  "price_note": "Beyond 3,000 labels, $0.08 per label on Wallet; BYOCA is $20/month plus $0.08 per label; carrier postage is billed separately.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://support.easypost.com/hc/en-us/articles/360042414212-Billing-Payments"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "shipping labels, rates, tracking",
+ "docs_url": "https://docs.easypost.com/docs/authentication",
+ "drift": [],
+ "key": "easypost",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "EasyPost",
+ "notes": "The key is the Basic Auth username with an empty password. Test and Production keys exist. The separate EasyPost Connect API (EU, api.connect.easypost.eu) needs mTLS, an x-api-key header and a client-credentials Bearer token, so it is out of scope for this record. The test endpoint URL comes from a third-party page, so confirm it against the vendor's own docs.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "not publicly documented; HTTP 429 on excess",
+ "registration": "none",
+ "registration_note": "No OAuth app; API keys are created in the dashboard. Requires EasyPost Wallet setup and a ship-from address.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://doc.connect.easypost.eu/authentication",
+   "https://docs.easypost.com/docs/authentication",
+   "https://medium.com/@silverskytechnology/mastering-the-easypost-shipping-api-a-practical-guide-part-1-of-2-11abb12c7a16",
+   "https://www.stitchflow.com/user-management/easypost/api",
+   "https://support.easypost.com/hc/en-us/articles/360004588571-API-Keys",
+   "https://developer.sku.io/docs/api/get-api-easypost-carrier-accounts",
+   "https://developer.sku.io/docs/api/delete-api-easypost-instances-integrationinstance",
+   "https://support.easypost.com/hc/en-us/articles/360049041412-UPS-Ground-Saver-SurePost-Account-Setup"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15105
+ },
+ "slug": "easypost",
+ "sources": [
+  "https://docs.easypost.com/docs/authentication",
+  "https://support.easypost.com/hc/en-us/articles/360004588571-API-Keys",
+  "https://doc.connect.easypost.eu/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.easypost.com/v2/users"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "easypost.com"
+}

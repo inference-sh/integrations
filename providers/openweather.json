@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.openweathermap.org"
+ ],
+ "api_key": {
+  "env_names": [
+   "OPENWEATHER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://home.openweathermap.org/api_keys",
+  "key_prefix": null,
+  "param_name": "appid",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Weather, forecast and air quality data for any location; any API key gets the same answers and no personal or org account data is involved.",
+  "free_tier": "Free Weather API access: 60 API calls/minute, 1,000,000 calls/month (Current Weather, 3-hour Forecast 5 days, Air Pollution, Weather Maps, Geocoding). One Call API: first 1,000 API calls per day are free.",
+  "price_note": "One Call API is pay-per-call: first 1,000 calls/day free, each additional call costs 0.0012 GBP; fixed subscription plans start at 30 GBP/month (Startup, 10M calls/month).",
+  "pricing_model": "per_request",
+  "pricing_url": "https://openweathermap.org/price"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "current weather, forecasts, historical weather data",
+ "docs_url": "https://openweathermap.org/appid",
+ "drift": [],
+ "key": "openweather",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "OpenWeather API",
+ "notes": "Key is sent as the appid query parameter. Free plan uses api.openweathermap.org only; paid plans may use a different endpoint given in the confirmation email. One Call 2.5 is deprecated (use 4.0). The issued_at URL is inferred from the account page mention and not stated verbatim, and the test endpoint is adapted from the vendor-doc-cited weather example.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Account-level per-minute and daily caps depending on plan; combined across all keys; suggested max one call per location every 10 minutes.",
+ "registration": "none",
+ "registration_note": "No OAuth; API key (APPID) issued instantly on signup, no approval needed.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.weatherapi.com/",
+   "https://openweathermap.org/appid",
+   "https://openweathermap.org/api/one-call-api",
+   "https://openweathermap.org/guide",
+   "https://docs.redhuntlabs.com/docs/exposure-risks/credentials/openweathermap_api_key",
+   "https://developers.google.com/maps/documentation/weather/get-api-key",
+   "https://www.okta.com/blog/product-innovation/workflows-connector-builder-oauth-tutorial"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21438
+ },
+ "slug": "openweather",
+ "sources": [
+  "https://openweathermap.org/appid",
+  "https://openweathermap.org/guide",
+  "https://openweathermap.org/api/one-call-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.openweathermap.org/data/2.5/weather?q=London"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "openweathermap.org"
+}

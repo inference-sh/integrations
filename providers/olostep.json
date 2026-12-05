@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.olostep.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "OLOSTEP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.olostep.com/dashboard/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Olostep scrapes, crawls, searches and answers from the open web; any API key gets the same kind of public web data, with no user account data involved.",
+  "free_tier": "Trial: $0, no credit card required, 500 successful requests, all JS rendered with residential IPs, low rate limits",
+  "price_note": "Starter $9/month (5,000 successful requests, 20 concurrent); Standard $99/month (200K requests, ~$0.50 per 1K); Scale $399/month (1M requests, ~$0.40 per 1K); top-up credit packs valid 6 months; Enterprise custom. The Starter price appears as $8 on some pages and $9 on others.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.olostep.com"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping, crawling, search, answers",
+ "docs_url": "https://docs.olostep.com/get-started/authentication",
+ "drift": [],
+ "key": "olostep",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.olostep.com/mcp"
+ },
+ "name": "Olostep",
+ "notes": "Base URL https://api.olostep.com/v1 comes from a third-party page (publicapi.dev) and is not stated on the vendor pages fetched, so it is not cited in sources. The quickstart says a free credit-balance request checks the key, but the endpoint was not shown, so test_endpoint is null. The hosted MCP accepts a Bearer API key, and the Cursor plugin page says it also supports OAuth sign-in, but no OAuth endpoints are documented.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; users copy an API key from the Olostep dashboard. OAuth exists only for the hosted MCP server sign-in.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.olostep.com/get-started/quickstart",
+   "https://mindcloud.co/docs/universal/rest/olostep/0.0.6",
+   "https://docs.olostep.com/get-started/authentication",
+   "https://docs.olostep.com/integrations/mcp-server",
+   "https://publicapi.dev/olostep-api",
+   "https://github.com/olostep/olostep-cursor-plugin",
+   "https://medium.com/@robert.broeckelmann/oauth2-access-token-usage-strategies-for-multiple-resources-apis-part-2-304bab2570a9",
+   "https://mcpservers.org/servers/olostep/olostep-mcp-server",
+   "https://discuss.ai.google.dev/t/mcp-store-listing-request-olostep-web-search-scraping-crawling-via-oauth-mcp-copy-title/191563"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18089
+ },
+ "slug": "olostep",
+ "sources": [
+  "https://docs.olostep.com/get-started/quickstart",
+  "https://docs.olostep.com/get-started/authentication",
+  "https://docs.olostep.com/integrations/mcp-server",
+  "https://github.com/olostep/olostep-cursor-plugin"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "olostep.com"
+}

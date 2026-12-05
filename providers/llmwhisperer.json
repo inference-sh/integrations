@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "llmwhisperer-api.us-central.unstract.com",
+  "llmwhisperer-api.eu-west.unstract.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LLMWHISPERER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://unstract.com/start-for-free/",
+  "key_prefix": null,
+  "param_name": "unstract-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API only processes documents the caller uploads and returns extracted text; it reads no personal or organization account data, and any API key gets the same extraction service.",
+  "free_tier": "100 free pages daily at no cost (forever-free plan, no credit card required)",
+  "price_note": "Pay-as-you-go per page by mode: Native Text $1, Low Cost $5, High Quality $10, High Quality + Form/Table $15 per 1,000 pages.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://unstract.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "pdf and scan text extraction",
+ "docs_url": "https://docs.unstract.com/llmwhisperer/llm_whisperer/apis/llm_whisperer_apis_intro",
+ "drift": [],
+ "key": "llmwhisperer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "LLMWhisperer",
+ "notes": "v2 API has US and EU regional hosts (base path /api/v2). Legacy v1 host llmwhisperer-api.unstract.com/v1 also documented. Metered per page by mode. Key issued from the Unstract dashboard API section; exact settings URL not given in docs.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key obtained by signing up for LLMWhisperer",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.unstract.com/llmwhisperer/1.0.0/llm_whisperer/apis/llm_whisperer_apis_intro",
+   "https://docs.unstract.com/llmwhisperer/llm_whisperer/apis/llm_whisperer_apis_intro",
+   "https://docs.unstract.com/llmwhisperer/llm_whisperer/python_client/llm_whisperer_python_client_documentation",
+   "https://docs.unstract.com/llmwhisperer/llm_whisperer/javascript_client/llm_whisperer_javascript_client_documentation",
+   "https://unstract.com/blog/llmwhisperer-document-scanner-ocr-api",
+   "https://claw-link.dev/openclaw/llmwhisperer",
+   "https://www.youtube.com/watch?v=tG-ikI5_do0",
+   "https://www.youtube.com/watch?v=mvLFi8ea04s"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22650
+ },
+ "slug": "llmwhisperer",
+ "sources": [
+  "https://docs.unstract.com/llmwhisperer/llm_whisperer/apis/llm_whisperer_apis_intro",
+  "https://docs.unstract.com/llmwhisperer/1.0.0/llm_whisperer/apis/llm_whisperer_apis_intro",
+  "https://docs.unstract.com/llmwhisperer/llm_whisperer/python_client/llm_whisperer_python_client_documentation",
+  "https://docs.unstract.com/llmwhisperer/llm_whisperer/javascript_client/llm_whisperer_javascript_client_documentation"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://llmwhisperer-api.us-central.unstract.com/api/v2/get-usage-info"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "unstract.com"
+}

@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "cloudapi.mailercloud.com",
+  "email-api.mailercloud.com",
+  "verify.mailercloud.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILERCLOUD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.mailercloud.com/login",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a Mailercloud account (a business's contacts, lists, campaigns and transactional sending), so the data is the account owner's workspace, not a single person's mailbox.",
+  "free_tier": "Marketing Platform Free plan: \"free forever with 12,000 emails a month to 1,000 contacts, and no credit card is required to start.\" The Email API has a 14-day free trial with no card, and each signup includes 100 test emails.",
+  "price_note": "Marketing Platform Premium is $10/month (5,000 contacts, unlimited sends). The Email API is billed separately as a subscription by monthly volume: Basic $10/month from 50K emails, Pro $72/month from 200K, Platform $524/month from 1.5M.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.mailercloud.com/pricing/api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, lists, campaigns, transactional email",
+ "docs_url": "https://apidoc.mailercloud.com/authentication",
+ "drift": [],
+ "key": "mailercloud",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mailercloud",
+ "notes": "Authorization header carries the raw API key (no Bearer prefix shown in the curl example). Three API products with separate hosts. A Mailercloud MCP server reportedly supports OAuth with API-key fallback, but the OAuth endpoints are not documented in the fetched pages. The exact API-key creation path was not stated, so issued_at points to the login page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "rate-limited; specific numbers not stated on fetched pages",
+ "registration": "none",
+ "registration_note": "API key generated in the Mailercloud account; no OAuth app registration documented for the public API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apidoc.mailercloud.com",
+   "https://apidoc.mailercloud.com/authentication",
+   "https://docs.webengage.com/docs/mailercloud",
+   "https://www.skillsdirectory.com/skills/membranedev-mailercloud",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://help.mailercloud.com/en/articles/240-how-to-connect-mailercloud-to-microsoft-copilot-studio",
+   "https://emailexpert.com/products-services/mailercloud-2",
+   "https://nitrosend.com/compare/vs-mailercloud",
+   "https://apis.io/providers/mailercloud-com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14223
+ },
+ "slug": "mailercloud",
+ "sources": [
+  "https://apidoc.mailercloud.com",
+  "https://apidoc.mailercloud.com/authentication",
+  "https://help.mailercloud.com/en/articles/240-how-to-connect-mailercloud-to-microsoft-copilot-studio"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mailercloud.com"
+}

@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "agent.tinyfish.ai",
+  "api.search.tinyfish.ai",
+  "api.fetch.tinyfish.ai",
+  "api.browser.tinyfish.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "TINYFISH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://agent.tinyfish.ai/api-keys",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "TinyFish's search, fetch, browser and agent APIs work on the live public web; any API key gets the same results, and no one's personal or organizational account data is read.",
+  "free_tier": "TinySearch and TinyFetch are free ($0.00): TinySearch at 30 requests/min and 500/hour, TinyFetch at 150 urls/min and 1,000 urls/day. New accounts also start with $8 in Wallet funds.",
+  "price_note": "TinyAgent $0.016 per step; TinyBrowser $0.002 per minute; TinyMonitor $0.005 per check; TinyResearch $2.00 per run; TinySets $0.10 per row. Prepaid Wallet, $10 minimum deposit, no subscription.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.tinyfish.ai/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web agents, search, fetch, browser",
+ "docs_url": "https://docs.tinyfish.ai/authentication",
+ "drift": [],
+ "key": "tinyfish",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "TinyFish",
+ "notes": "Hosts come from the canonical endpoints table in the docs index. The MCP endpoint uses OAuth 2.1, but its URL is not stated in the fetched pages, so mcp is null. GET /v1/wallet exists but returns 404 for legacy accounts, so it is a weak test endpoint. The base host for that call is assumed to be agent.tinyfish.ai.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration; users create an API key on the API Keys page. OAuth 2.1 is used only for the MCP endpoint.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "http://docs.tinyfish.ai/authentication",
+   "https://docs.tinyfish.ai/authentication",
+   "https://docs.tinyfish.ai/faq",
+   "https://docs.tinyfish.ai/index.md",
+   "https://docs.tinyfish.ai",
+   "https://www.tinyfish.ai/blog/a2a-protocol",
+   "https://www.tinyfish.ai/blog/ai-agent-tools-platforms",
+   "https://current.tinyfish.ai/issue/22/echoes/article/12030/who-clicks-authorize",
+   "https://www.tinyfish.ai/blog/best-tool-connectivity-platforms",
+   "https://apis.apievangelist.com/store/tinyfish-tinyfish-browser-api-api",
+   "https://apis.io/providers/tinyfish",
+   "https://github.com/api-evangelist/tinyfish"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23236
+ },
+ "slug": "tinyfish",
+ "sources": [
+  "https://docs.tinyfish.ai/authentication",
+  "https://docs.tinyfish.ai/faq",
+  "https://docs.tinyfish.ai/index.md",
+  "https://docs.tinyfish.ai"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://agent.tinyfish.ai/v1/wallet"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "tinyfish.ai"
+}

@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.neverbounce.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "NEVERBOUNCE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.neverbounce.com/apps/custom-integration/new",
+  "key_prefix": "secret_",
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API verifies whatever email addresses are submitted and reads no account's own data; any key gets the same answers for the same address.",
+  "free_tier": "Upon registration, every user of NeverBounce receives 10 credits for free. These credits can be used for Clean and Verify, as well as through the API.",
+  "price_note": "Pay as you go starts at $8 per 1,000 credits (1 credit = 1 email verification); Growth subscription is $49/month for up to 10,000; Enterprise is custom.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.neverbounce.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email verification, bulk list cleaning",
+ "docs_url": "https://www.neverbounce.com/help/where-can-i-find-my-api-key",
+ "drift": [],
+ "key": "neverbounce",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "NeverBounce",
+ "notes": "Key sent as 'key' parameter; Python SDK page confirms secret_ format and V4 keys from Custom Integration app. Base URL v4.2 and query placement come from third-party pages (not vendor-owned), so confidence is medium. Errors may return HTTP 200 with a status field. V3 credentials do not work.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key created by making a Custom Integration app in the NeverBounce dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pipeline.zoominfo.com/sales/neverbounce-api",
+   "https://frontal.so/gtm-apis/verification-apis/neverbounce-api-review",
+   "https://emasterlabs.com/neverbounce-api-review",
+   "https://github.com/NeverBounce/NeverBounceApi-Python",
+   "https://www.neverbounce.com/help/where-can-i-find-my-api-key",
+   "https://apis.io/security/neverbounce/neverbounce-authentication",
+   "https://emergent.sh/integrations/neverbounce",
+   "https://github.com/NeverBounce/NeverBounceApi-Java"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20757
+ },
+ "slug": "neverbounce",
+ "sources": [
+  "https://www.neverbounce.com/help/where-can-i-find-my-api-key",
+  "https://github.com/NeverBounce/NeverBounceApi-Python"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.neverbounce.com/v4.2/account/info"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "neverbounce.com"
+}

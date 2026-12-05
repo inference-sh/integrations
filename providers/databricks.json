@@ -1,0 +1,119 @@
+{
+ "api_hosts": [
+  ".cloud.databricks.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DATABRICKS_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "DATABRICKS_HOST",
+    "label": "Workspace host",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://docs.databricks.com/aws/en/dev-tools/auth/pat",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "client_credentials",
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on a Databricks workspace or account (jobs, SQL, clusters, Unity Catalog), which belongs to the customer's organization. Client credentials authenticate a service principal in that workspace.",
+  "free_tier": "Free Edition and trials exist, with daily compute quotas and trial credits, but the pages describe these as limited accounts and not as a free API tier. The pages do not state that the workspace REST API is free.",
+  "price_note": "Pay-as-you-go with no up-front costs, billed per second on consumption (DBUs) for the products used. The page gives no unit price.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.databricks.com/product/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "workspace jobs, sql, clusters, unity catalog",
+ "docs_url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-m2m",
+ "drift": [
+  "host {workspace}.cloud.databricks.com unreachable"
+ ],
+ "key": "databricks",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Databricks",
+ "notes": "Workspace token endpoint is https://<workspace>/oidc/v1/token with grant_type=client_credentials&scope=all-apis, client id/secret via basic auth or body. Account-level token endpoint is per account id (accounts host) and not fully shown in fetched pages. Host varies by cloud (AWS cloud.databricks.com; Azure and GCP use other domains). PAT also supported. U2M authorize endpoint not shown in the pages, so left null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "all-apis"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Workspace host",
+   "placeholder": "dbc-a1b2345c-d6e7",
+   "var": "workspace",
+   "where": "app_key"
+  },
+  "pkce": true,
+  "refresh": "M2M access tokens last 1 hour; request a new one with client credentials. No refresh token.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://{workspace}.cloud.databricks.com/oidc/v1/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Service principal and OAuth secret created by a workspace or account admin in the customer's workspace; U2M apps registered in the account console.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://community.databricks.com/t5/data-engineering/long-lived-authentication-for-databricks-apps-fastapi-when-using/td-p/143423",
+   "https://docs.databricks.com/aws/en/integrations/jdbc/authentication",
+   "https://docs.databricks.com/_extras/documents/partner-oauth-integration-guide.pdf",
+   "https://docs.databricks.com/gcp/en/query-federation/http",
+   "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-m2m",
+   "https://docs.databricks.com/api/account",
+   "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-u2m",
+   "https://docs.databricks.com/api/workspace",
+   "https://docs.databricks.com/gcp/en/dev-tools/databricks-apps/connect-local",
+   "https://docs.databricks.com/aws/en/dev-tools/databricks-apps/connect-local",
+   "https://docs.databricks.com/dev-tools/auth/pat.html",
+   "https://docs.databricks.com/aws/en/dev-tools/auth/pat",
+   "https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-apps/connect-local",
+   "https://community.databricks.com/t5/community-articles/episode-3-hands-on-api-project-learning-databricks-one-brick-at/td-p/135649",
+   "https://apis.io/security/databricks-asset-bundles/databricks-asset-bundles-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21870
+ },
+ "slug": "databricks",
+ "sources": [
+  "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-m2m",
+  "https://docs.databricks.com/aws/en/integrations/jdbc/authentication",
+  "https://docs.databricks.com/_extras/documents/partner-oauth-integration-guide.pdf"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "databricks.com"
+}

@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.adyntel.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ADYNTEL_API_KEY",
+   "ADYNTEL_EMAIL"
+  ],
+  "extra_fields": [
+   {
+    "key": "ADYNTEL_EMAIL",
+    "label": "Account email",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://adyntel.com (Dashboard, profile settings under Integrations)",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "body",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Returns public ad-library data (active Meta, Google, LinkedIn, TikTok ads) for any domain you supply; it reads no connected account's data, and anyone's key gets the same answers.",
+  "free_tier": "Start with 50 free credits. No credit card required. Search in the advertiser database is free; failed lookups and domains with no ads found cost nothing.",
+  "price_note": "Credits from $44 (5,000 credits); $321 for 50,000 credits; database export costs 5 credits per company; TikTok API is 1 credit per call. Credits never expire.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.adyntel.com/advertiser-database"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "competitor google, meta, linkedin ads",
+ "docs_url": "https://docs.adyntel.com/authorization",
+ "drift": [],
+ "key": "adyntel",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Adyntel",
+ "notes": "Every call needs both api_key and account email. Docs example shows the key in the query string, but the endpoint reference shows POST JSON bodies with api_key and email, so placement is ambiguous. Calls are credit-based (one page = one credit). Endpoints: POST /facebook, /google, /linkedin.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key copied from the Adyntel dashboard, sent together with account email.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.adyntel.com/authorization",
+   "https://truto.one/integrations/detail/adyntel",
+   "https://docs.getcargo.ai/integration/adyntel",
+   "https://happycapy.ai/skills/adyntel-automation",
+   "https://mindcloud.co/docs/universal/rest/adyntel/latest",
+   "https://www.siftree.com/integrations/adyntel",
+   "https://docs.adyntel.com/integrations/using-adyntel-in-hubspot",
+   "https://docs.adyntel.com/openapi-docs/existing-endpoints",
+   "https://developer.lofty.com/authentication/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 11006
+ },
+ "slug": "adyntel",
+ "sources": [
+  "https://docs.adyntel.com/authorization",
+  "https://docs.adyntel.com/openapi-docs/existing-endpoints"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "adyntel.com"
+}

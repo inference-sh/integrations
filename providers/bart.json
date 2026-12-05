@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.bart.gov"
+ ],
+ "api_key": {
+  "env_names": [
+   "BART_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api.bart.gov/api/register.aspx",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "none",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Transit schedules, real-time departures, stations, routes and advisories are public data; any key returns the same answers and no personal or organizational account is involved.",
+  "free_tier": "\"BART supports a thriving network of developers. And it's all free of charge.\" A public key is offered with no registration, or you can register for your own key.",
+  "price_note": "No charge for API use; the license agreement asks users not to hog community resources.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.bart.gov/about/developers"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "transit departures, stations, routes, advisories",
+ "docs_url": "https://www.bart.gov/schedules/developers/api",
+ "drift": [],
+ "key": "bart",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BART",
+ "notes": "Legacy API; BART recommends GTFS and GTFS-RT feeds for newer supported standards. Responses are XML by default; add json=y for JSON. Key passed as the 'key' query parameter. Test endpoint is the version call, which is listed in the docs but not confirmed to need a key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Register for a personal key at api.bart.gov/api/register.aspx; a shared public key is also published on the developer page. No OAuth.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/bart",
+   "https://publicapi.dev/bay-area-rapid-transit-api",
+   "https://flymy.ai/mcp/bart",
+   "https://www.bart.gov/schedules/developers/api",
+   "https://jentic.com/apis/api.bart.gov/bart",
+   "https://arxiv.org/html/1508.01707v1",
+   "https://finlyinsights.com/what-is-oauth-2-0-in-api",
+   "https://developers.google.com/identity/protocols/oauth2/native-app",
+   "https://devopedia.org/oauth",
+   "https://help.alteryx.com/aac/en/platform/connections/configure-connectivity/enable-oauth-2-0-authentication/oauth-2-0-for-rest-api.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21593
+ },
+ "slug": "bart",
+ "sources": [
+  "https://www.bart.gov/schedules/developers/api"
+ ],
+ "sources_dropped": [
+  "https://dlthub.com/context/source/bart"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.bart.gov/api/version.aspx"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "bart.gov"
+}

@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "webapi.mymarketing.co.il"
+ ],
+ "api_key": {
+  "env_names": [
+   "ACTIVETRAIL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://webapi.mymarketing.co.il/api/docs/guides/GetView/about-api-keys (Account > Settings > API apps > New)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Automation, dynamic segmentation, A/B testing, surveys and full API access sit on the entry plan rather than behind an upgrade, and every plan includes unlimited email sending.",
+  "api_access_url": "https://www.activetrail.com/marketing_blog/email_marketing_articles/top-7-best-email-marketing-software-solutions",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Full API integration",
+  "billed_party_url": "https://activetrail.com/pricing",
+  "changed": [
+   "api_access: unknown -> free_tier because the pricing page lists \"Full API integration\" in the entry (Basic) plan, and there is a 30-day free demo account. There is no free permanent plan, so the API is reached through a paid subscription or the trial. Strictly this is closer to a trial than a free tier, so confidence is medium.",
+   "pricing_model: unknown -> subscription because plans (Basic, Plus, Premium) are priced by contact count",
+   "billed_party: connected_account kept; the API rides the customer's own plan and is not charged per call. The quote only shows that the API is part of the plan, not who is billed."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free plan. A 30-day free demo account, no credit card needed (\"You can open a demo account and use it for 30 days \u2013 free of charge\").",
+  "price_note": "Basic, Plus and Premium plans priced by contact count; API access is included in Basic (\"Full API integration\"). A comparison page lists \"APIs Starts at $49/mo\", but the context is unclear. SMS is bought in separate packages.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://activetrail.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API key reads and acts on the customer's own ActiveTrail marketing account: its contacts, groups, campaigns, automations and reports.",
+   "free_tier": "A 30-day demo account, free of charge, no credit card needed. This is for the product, not specifically the API.",
+   "price_note": "Pricing pages show plans (Basic, Plus, Premium) priced by contact count, plus SMS at about 0.111 per SMS. No page states whether API access is free, paid or gated by plan. A third-party comparison quotes Basic at $65/mo for 10,000 contacts.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://www.activetrail.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, groups, campaigns, automations, reports",
+ "docs_url": "https://www.activetrail.com/learn/articles/api-get-started",
+ "drift": [],
+ "key": "activetrail",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ActiveTrail",
+ "notes": "API lives on webapi.mymarketing.co.il, not activetrail.com. Token is sent as a bare Authorization header value with no Bearer prefix. List endpoints default to 20 items, max 100 per page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth documented; managers create an access token in Settings > API apps, optionally with IP restriction and expiry.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/activetrail/latest",
+   "https://webapi.mymarketing.co.il/api/docs/guides/GetView/about-api-keys",
+   "https://documenter.getpostman.com/view/6188007/S1TVYJLo",
+   "https://www.activetrail.com/integrations/restful-api-integration",
+   "https://www.activetrail.com/marketing_blog/email_marketing_articles/the-access-guide-to-restful-api",
+   "https://www.agenticfabriq.com/integrations/activetrail",
+   "https://www.cdata.com/kb/tech/activetrail-jdbc-snaplogic.rst",
+   "https://www.activetrail.com/learn/articles/api-get-started",
+   "https://mindcloud.co/apps/activetrail/integrations/hubspot"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16227
+ },
+ "slug": "activetrail",
+ "sources": [
+  "https://webapi.mymarketing.co.il/api/docs/guides/GetView/about-api-keys",
+  "https://www.activetrail.com/integrations/restful-api-integration",
+  "https://www.activetrail.com/learn/articles/api-get-started"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://webapi.mymarketing.co.il/api/groups"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "activetrail.com"
+}

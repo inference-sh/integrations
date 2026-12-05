@@ -1,0 +1,116 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "SHIPDAY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dispatch.shipday.com (Integrations > API Credentials > Show API Key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Sign Up for a Free Shipday Account: If you don't already have a Shipday account, sign up for free here.",
+  "api_access_url": "https://www.shipday.com/integrations/gotab",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Add your Shipday API key (on the Integrations page of your dashboard) to each ordering platform account, and all their orders come into one Shipday account.",
+  "billed_party_url": "https://www.shipday.com/faq",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the GoTab integration page says to sign up for a free account and then take the API key from Integrations. A free $0 plan with up to 300 orders exists, and no page says the API needs a paid plan.",
+   "billed_party: unchanged (connected_account). API calls carry no separate charge, and the customer's own Shipday plan pays through its subscription and per-order overage.",
+   "price_note: replaced the Supergood-derived claim with figures from Shipday's own pages. The free plan, $29 Lite and $49 Professional come from the features page, and $99 Branded Elite from the pricing page. The $39 figure appears only in a blog post."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free $0/mo plan: \"Maximum 300 orders per month.\" Core tools to start: driver app, tracking & POD. Also a 14-day free trial, no credit card required.",
+  "judged": "The quote only says signing up for a Shipday account is free; it says nothing about API access or which plan includes it, so it doesn't show a free plan with API access.",
+  "price_note": "Paid plans on the features page: Lite from $29/mo ($0.06 per extra order), Professional from $49/mo ($0.10 per extra order), Branded Elite from $99/mo (300 orders, $0.20 per extra order). A blog post says $39/mo, so the entry price is inconsistent across pages.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.shipday.com/features/reports-and-ai-insights",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a business's own delivery orders, drivers and dispatch data in its Shipday account, using a key issued from the dispatch dashboard.",
+   "free_tier": "Free plan: maximum 300 orders per month, with core tools to start (driver app, tracking & POD). Per the Supergood report, the free plan has no API access.",
+   "price_note": "Shipday's own pricing page lists Professional from $49/mo (300 orders, $0.10 per extra order). Supergood says API and webhooks start on Professional, which it prices at $39/mo. Other pages quote $29/mo or $39/mo, so the entry price is inconsistent across sources.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.shipday.com/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "delivery orders, drivers, dispatch tracking",
+ "docs_url": "https://docs.shipday.com",
+ "drift": [],
+ "key": "shipday",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Shipday",
+ "notes": "The fetched pages do not state the API host or the header format used to send the key. Docs reference is at docs.shipday.com/reference but its content was not fetched, so api_hosts is left empty and placement is unverified. The official MCP connector at shipday.com/mcp uses OAuth, but no URL or OAuth endpoints are given. API and webhooks are plan-gated per a third-party report.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; API key is issued per account from the dispatch dashboard (API access may require a paid plan).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.shipday.com/post/local-delivery-api-ideas-and-inspiration-for-taking-your-goods-the-last-mile",
+   "https://docs.shipday.com",
+   "https://www.shipday.com/integrations/menufy",
+   "https://docs.shipday.com/reference/order-status-update-2",
+   "https://www.shipday.com/integrations/ehungry",
+   "https://docs.shipday.com/reference/on-demand-delivery",
+   "https://docs.shipday.com/reference/driver-location-update",
+   "https://www.shipday.com/integrations/gloriafood",
+   "https://www.shipday.com/integrations/cloudwaitress",
+   "https://www.shipday.com/integrations/gotab",
+   "https://www.shipday.com/integrations/zuppler",
+   "https://www.shipday.com/mcp",
+   "https://www.shipday.com/integrations/flipdish",
+   "https://www.shipday.com/integrations/menu2order",
+   "https://dlthub.com/context/source/shipday",
+   "https://supergood.ai/api-report-card/shipday",
+   "https://apis.apievangelist.com/store/shipday-assignment-api",
+   "https://github.com/victorycodedev/shipday",
+   "https://www.shipday.com/integrations/order-tiger"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22793
+ },
+ "slug": "shipday",
+ "sources": [
+  "https://docs.shipday.com",
+  "https://www.shipday.com/integrations/gloriafood",
+  "https://www.shipday.com/integrations/cloudwaitress",
+  "https://www.shipday.com/integrations/gotab",
+  "https://www.shipday.com/mcp"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "shipday.com"
+}

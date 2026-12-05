@@ -1,0 +1,111 @@
+{
+ "api_hosts": [
+  "api.fidel.uk"
+ ],
+ "api_key": {
+  "env_names": [
+   "FIDEL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.fidel.uk",
+  "key_prefix": null,
+  "param_name": "Fidel-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "billed_party: key_or_app_owner -> unknown because no page states that API calls are charged to the key owner; the FAQ quote ('the charge will still be applicable to you') is about transaction volume charged to the client under a sales contract, with no stated plan or price, so it does not decide the billed party for API calls",
+   "pricing_model: per_unit -> unknown because no page gives a price or unit, only a statement that transactions are charged, and billing is handled by Sales",
+   "api_access: unknown -> unknown because the pages don't say whether any usage is free; a free sandbox exists, but production pricing is not stated (the blog's 'Getting started is easy and free' is vague)"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No prices published. FAQ says Fidel is charged per transaction sent by card schemes and the charge applies to the client; billing questions go to Sales or a Client Success Manager. Sandbox registration needs no activation.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.fidelapi.com/faq",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "key_or_app_owner",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a developer/program account; it manages that company's card-linked programs, locations, linked cards and transactions, not one person's own account.",
+   "free_tier": "Sandbox with test API keys is available on sign-up with no activation required; the pages call getting started 'easy and free' but state no free production quota.",
+   "price_note": "No prices shown. The FAQ says Fidel is charged for each transaction sent by the card schemes whether or not it qualified, and the charge applies to the client; billing questions go to Sales or a Client Success Manager.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.fidelapi.com/faq"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "card-linked programs, locations, transactions, webhooks",
+ "docs_url": "https://docs.fidelapi.com/docs/select",
+ "drift": [],
+ "key": "fidel",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fidel API",
+ "notes": "Select API calls at https://api.fidel.uk/v1/... use the Fidel-Key header (programs, brands, locations, hooks). Test and live keys select the environment. The Web SDK v4 uses a separate host, api.single.id, with Basic auth (PUBLISHER_IDENTIFIER:PUBLISHER_API_KEY) for the session bootstrap only; it is not included in api_hosts. The OaaS API auth and base URL pages were not fetched, so its host is unconfirmed. The previous header name 'fidel-key' is the same header, case-insensitive. The exact key location in the dashboard is not stated in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "API keys are issued in the Fidel dashboard at dashboard.fidel.uk; test and live keys exist.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.fidelapi.com/docs/select/sdks/web/v4",
+   "https://reference.fidel.uk/oaas",
+   "https://docs.fidelapi.com/docs/select/webhooks",
+   "https://docs.fidelapi.com/docs/select/locations",
+   "https://docs.fidelapi.com/docs/select",
+   "https://docs.fidelapi.com/docs/select/brands",
+   "https://docs.fidelapi.com/docs/select/programs",
+   "https://docs.fidelapi.com/docs/oaas/webhooks",
+   "https://docs.fidelapi.com/docs/select/getting-started",
+   "https://docs.fidelapi.com/docs/oaas/getting-started",
+   "https://docs.fidelapi.com/docs/select/sdks/react-native/guide-v1",
+   "https://docs.fidelapi.com/docs/select/sdks/android/migration-guide",
+   "https://docs.fidelapi.com/docs/select/sdks/react-native/guide-v2",
+   "https://docs.fidelapi.com/docs/select/sdks/web/v2",
+   "https://kbase.whitelabel-loyalty.com/developer/resources/campaigns-api-reference/fidel/get-fidel-cards-for-the-current-user",
+   "https://www.agenticfabriq.com/integrations/fidel",
+   "https://kbase.whitelabel-loyalty.com/developer/resources/campaigns-api-reference/fidel/sync-venues-from-fidel"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20283
+ },
+ "slug": "fidel",
+ "sources": [
+  "https://docs.fidelapi.com/docs/select",
+  "https://docs.fidelapi.com/docs/select/programs",
+  "https://docs.fidelapi.com/docs/select/brands",
+  "https://docs.fidelapi.com/docs/select/locations",
+  "https://docs.fidelapi.com/docs/select/webhooks",
+  "https://docs.fidelapi.com/docs/select/sdks/web/v4",
+  "https://reference.fidel.uk/oaas"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "fidelapi.com"
+}

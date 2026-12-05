@@ -1,0 +1,89 @@
+{
+ "api_hosts": [
+  ".files.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FILES_API_KEY",
+   "FILES_SUBDOMAIN"
+  ],
+  "extra_fields": [
+   {
+    "key": "FILES_SUBDOMAIN",
+    "label": "Site subdomain",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://www.files.com/docs/security/authentication-and-credentials/api-keys",
+  "key_prefix": null,
+  "param_name": "X-FilesAPI-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "storage",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages a company's Files.com site (files, folders, users, permissions, share links); API keys belong to a user and Workspace within the customer's site.",
+  "free_tier": "No free API tier. Only a 7-day free trial with no credit card required is offered.",
+  "price_note": "Starter from $199/month ($2,099/year) includes API, CLI, and SDKs; overages are billed, e.g. $0.10/GB storage+transfer, $12/Full User, $4/System User.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.files.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "files, folders, users, share links",
+ "docs_url": "https://developers.files.com/rest/overview/authentication",
+ "drift": [],
+ "key": "files",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Files.com",
+ "notes": "Per-tenant host SUBDOMAIN.files.com/api/rest/v1. The key can also be sent as the HTTP Basic username with a blank or placeholder password. Session auth (username and password) is also available. Keys can be Full Access or Files Only, and can be user keys or site-wide keys. A hosted MCP server supports OAuth 2.0, but its URL is not given in these pages, so mcp is left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Power Automate connector: 100 calls per 60 seconds per connection; REST API limits not stated",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for the REST API; users create API keys in the web interface. OAuth 2.0 is documented only for the hosted MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.files.com/rest/overview/authentication",
+   "https://www.files.com/docs/security/authentication-and-credentials/authentication-methods",
+   "https://www.files.com/docs/security/authentication-and-credentials/api-keys",
+   "https://learn.microsoft.com/en-us/connectors/filescom",
+   "https://www.files.com/whats-new/june-2026",
+   "https://www.files.com/docs/users-and-groups/single-sign-on-sso/okta-sso/okta-oauth",
+   "https://developers.files.com/rest/overview/introduction",
+   "https://frontegg.com/blog/oauth-scopes",
+   "https://developers.files.com/javascript/files/files",
+   "https://api.apis.guru/v2/specs/files.com/0.0.1/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19361
+ },
+ "slug": "files",
+ "sources": [
+  "https://developers.files.com/rest/overview/authentication",
+  "https://www.files.com/docs/security/authentication-and-credentials/api-keys",
+  "https://learn.microsoft.com/en-us/connectors/filescom",
+  "https://developers.files.com/rest/overview/introduction"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://SUBDOMAIN.files.com/api/rest/v1/users.json"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "files.com"
+}

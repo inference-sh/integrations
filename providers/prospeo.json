@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.prospeo.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "PROSPEO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.prospeo.io/api",
+  "key_prefix": null,
+  "param_name": "X-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "B2B contact and company enrichment/search over Prospeo's own database; any key gets the same answers and no customer account data is read.",
+  "free_tier": "Free plan: 100 credits per month with limited API access (rate limits of 1/sec, 20/min, 50/day); the plan is available forever.",
+  "price_note": "Paid plans are priced per user and the help pages give no price; Starter gives 2,000 credits/user/month. Enrichment costs 1 credit per matched record, search costs 1 credit per request that returns results.",
+  "pricing_model": "credits",
+  "pricing_url": "https://help.prospeo.io/en/article/plans-and-pricing-overview-cdloq9"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "b2b email, phone, company enrichment",
+ "docs_url": "https://prospeo.io/api-docs/authentication",
+ "drift": [],
+ "key": "prospeo",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.prospeo.io"
+ },
+ "name": "Prospeo",
+ "notes": "The account info endpoint uses GET, but its exact URL is not given on the fetched pages, so test_endpoint is null. All other endpoints use POST. Requests need Content-Type: application/json. Responses carry an error boolean, and an invalid key returns 400 with INVALID_API_KEY. A third-party review says the free plan has no API access; the sources disagree on this. The hosted MCP server accepts either OAuth or the X-KEY header.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Varies by plan; enrich 5/s on Starter and Growth, 30/s on Pro; search 1-5/s; search suggestions 15 req/s.",
+ "registration": "none",
+ "registration_note": "The REST API uses an API key from app.prospeo.io/api. OAuth exists only on the hosted MCP server, where clients register dynamically or you create an OAuth client in app.prospeo.io/integration. No public OAuth endpoints are documented for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://prospeo.io/api-docs/mcp-authentication",
+   "https://github.com/prospeo-v2/prospeo-mcp-server",
+   "https://prospeo.io/api-docs/authentication",
+   "https://frontal.so/gtm-apis/enrichment-apis/prospeo-api-review",
+   "https://lobehub.com/mcp/prospeo-v2-prospeo-mcp-server",
+   "https://leadocean.io/blog/leadmagic-vs-prospeo",
+   "https://prospeo.io/api-docs/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20978
+ },
+ "slug": "prospeo",
+ "sources": [
+  "https://prospeo.io/api-docs/authentication",
+  "https://prospeo.io/api-docs/mcp-authentication",
+  "https://github.com/prospeo-v2/prospeo-mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "prospeo.io"
+}

@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "api.rudderstack.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RUDDERSTACK_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.rudderstack.com/ (Settings > Your Profile > Personal Access Tokens; service access tokens are in the access management docs)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages a company's RudderStack workspace (sources, destinations, connections) and event data the company sends in, with billing at the organization level.",
+  "free_tier": "Free forever plan with 250K events/month (\"free forever\"); data processing stops after a second consecutive overage.",
+  "price_note": "Growth starts at $265/month for 1M events/month (15% discount on annual billing); Enterprise is custom priced.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.rudderstack.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sources, destinations, connections, event tracking",
+ "docs_url": "https://www.rudderstack.com/docs/access-management/personal-access-tokens",
+ "drift": [],
+ "key": "rudderstack",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.rudderstack.com/mcp"
+ },
+ "name": "RudderStack",
+ "notes": "The Config API base https://api.rudderstack.com comes from the Terraform provider docs. Bearer placement is assumed for the access token (the pages do not state it). The event ingestion HTTP API is separate: it uses Basic auth with the source write key as the password and an empty username, sent to a per-workspace data plane URL. Personal Access Tokens are recommended for dev/testing only; Service Access Tokens are recommended for production.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No customer-registrable OAuth app documented; the hosted MCP uses OAuth with dynamic client registration. The public API uses personal or service access tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.rudderstack.com/docs/destinations/reverse-etl-destinations/custom-activation/connect-retl-source",
+   "https://apis.io/providers/rudderstack",
+   "https://www.rudderstack.com/docs/api/http-api",
+   "https://documentation.sailpoint.com/entro/help/supported-secrets/specific-secrets/rudderstack-api-key.html",
+   "https://registry.terraform.io/providers/rudderlabs/rudderstack/latest/docs",
+   "https://apis.io/scopes/rudderstack/rudderstack-scopes",
+   "https://www.rudderstack.com/docs/access-management/personal-access-tokens",
+   "https://www.rudderstack.com/docs/ai-features/rudderstack-mcp/connect",
+   "https://glama.ai/mcp/servers/rudderlabs/rudderstack-mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22046
+ },
+ "slug": "rudderstack",
+ "sources": [
+  "https://www.rudderstack.com/docs/access-management/personal-access-tokens",
+  "https://www.rudderstack.com/docs/api/http-api",
+  "https://www.rudderstack.com/docs/ai-features/rudderstack-mcp/connect"
+ ],
+ "sources_dropped": [
+  "https://registry.terraform.io/providers/rudderlabs/rudderstack/latest/docs"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "rudderstack.com"
+}

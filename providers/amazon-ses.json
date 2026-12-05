@@ -1,0 +1,52 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "signed_jwt",
+  "basic"
+ ],
+ "category": "communication",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "send email, manage identities, templates",
+ "docs_url": "https://docs.aws.amazon.com/ses/latest/dg/send-email-concepts-credentials.html",
+ "key": "amazon-ses",
+ "leave_out_reason": "AWS Signature V4 request signing with access key ID plus secret access key (two credentials per call, signed per request); SMTP uses separate IAM-derived username/password. No OAuth flow and no single fixed key. Our existing aws-style providers do not cover SES.",
+ "mcp": null,
+ "name": "Amazon SES",
+ "notes": "SES v2 API (2019-09-27) uses SigV4 at regional endpoints; SMTP interface on ports 25/465/587/2465/2587 uses SMTP credentials (a type of IAM credentials). Regional endpoint hostnames were not stated in the fetched pages, so api_hosts is left empty. The apis.io page was a secondary aggregator and was not cited.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Credentials are IAM access keys created in the AWS console; no OAuth app registration.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/amazon-ses",
+   "https://docs.aws.amazon.com/ses/latest/dg/send-email-concepts-credentials.html",
+   "https://www.agentmail.to/blog/5-best-email-api-for-developers-compared-2026",
+   "https://logto.io/oauth-providers-explorer/amazon",
+   "https://github.com/aws-samples/sample-amazon-connect-social-integration/blob/main/x_setup.md",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html",
+   "https://builder.aws.com/content/2z5qud0OtpoqFyqfSMxHbW9UjdH/oauth2-scope-authorization-with-amazon-verified-permissions",
+   "https://developers.onelogin.com/docs/api-authorization/authorizing-aws-api-gateway-requests-with-onelogin-oauth-access-tokens",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20361
+ },
+ "slug": "amazon-ses",
+ "sources": [
+  "https://docs.aws.amazon.com/ses/latest/dg/send-email-concepts-credentials.html"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "aws.amazon.com"
+}

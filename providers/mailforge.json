@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.mailforge.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILFORGE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Mailforge account: Settings > API",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages the customer's own account infrastructure (domains, mailboxes, DNS, forwarding), which is a business's sending workspace rather than public data or one person's personal mailbox.",
+  "free_tier": null,
+  "price_note": "Pricing page: mailbox slots $3/month billed yearly ($60/mo for 25 slots) or $75/mo billed monthly, minimum 10 slots; .com domains $14/year. No free trial. The pages do not state separate API pricing.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.mailforge.ai/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cold email domains, mailboxes, dns",
+ "docs_url": "https://help.salesforge.ai/en/articles/10333644-how-to-use-the-mailforge-api",
+ "drift": [],
+ "key": "mailforge",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mailforge",
+ "notes": "Raw key in Authorization header with no Bearer prefix. Keys are per Forge product (Salesforge and Warmforge keys don't work). Base path /public. Manages infrastructure only, not sequences. API-key management endpoints (/api-keys) need account-session auth.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API key created in Mailforge Settings > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.salesforge.ai/en/articles/10333644-how-to-use-the-mailforge-api",
+   "https://www.mailforge.ai/blog/mailforge-api",
+   "https://www.vanderbuild.co/sales-tools-database/tool/mailforge",
+   "https://www.mailforge.ai/blog/secure-email-api-integration-best-practices",
+   "https://warminboxes.com/compare/primeforge-mailforge-infraforge",
+   "https://nitrosend.com/compare/vs-mailforge",
+   "https://www.infraforge.ai/blog/mailforge-alternatives",
+   "https://www.primeforge.ai/blog/mailforge-alternatives",
+   "https://hothawk.ai/compare/mailforge-alternatives"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20643
+ },
+ "slug": "mailforge",
+ "sources": [
+  "https://www.mailforge.ai/blog/mailforge-api"
+ ],
+ "sources_dropped": [
+  "https://help.salesforge.ai/en/articles/10333644-how-to-use-the-mailforge-api"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mailforge.ai/public/workspaces"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mailforge.ai"
+}

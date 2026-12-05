@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.remove.bg"
+ ],
+ "api_key": {
+  "env_names": [
+   "REMOVE_BG_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.remove.bg/dashboard#api-key",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API processes images the caller submits and returns a cutout; it reads no account's stored data, so any key gets the same service.",
+  "free_tier": "50 free low-res (preview resolution) API calls per month",
+  "price_note": "Paid via subscription plans or pay-as-you-go credits; the vendor's blog cites prices as low as $0.07 per image at its highest subscription tier (75,000 credits).",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.remove.bg/i/api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "remove image backgrounds, transparent png cutouts",
+ "docs_url": "https://www.remove.bg/api",
+ "drift": [],
+ "key": "remove-bg",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "remove.bg",
+ "notes": "Vendor page says background removal moves to Leonardo.Ai starting December 1, 2026; third-party reports say the remove.bg API will then stop working. Removebg.bd is an unrelated service and was not used. Key prefix and account-info endpoint are not stated in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API keys created in remove.bg dashboard (API Keys tab), up to 2 on self-service/free plans, 10 enterprise.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://removebg.bd/api-docs",
+   "https://www.remove.bg/api",
+   "https://batchbg.com/blog/remove-bg-shutting-down-migration",
+   "https://www.remove.bg/b/remove-bg-multiple-api-keys",
+   "https://www.remove.bg/a/api-docs",
+   "https://developerdocs.instructure.com/services/canvas/oauth2/file.oauth_endpoints",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://docs.x.com/fundamentals/authentication/oauth-2-0/user-access-token",
+   "https://developers.google.com/identity/protocols/oauth2/scopes",
+   "https://frontegg.com/blog/oauth-scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20506
+ },
+ "slug": "remove-bg",
+ "sources": [
+  "https://www.remove.bg/api",
+  "https://www.remove.bg/a/api-docs",
+  "https://www.remove.bg/b/remove-bg-multiple-api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "remove.bg"
+}

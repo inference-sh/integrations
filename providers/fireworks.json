@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.fireworks.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "FIREWORKS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.fireworks.ai/settings/users/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Hosted LLM, image and embedding inference; any account's key gets the same model answers and no one's personal or org data is read.",
+  "free_tier": "No free tier is stated on Fireworks' own pages. Its account-quota docs say accounts with no payment method or no credits are limited to 10 RPM, and prepaid credits unlock 6,000 RPM. The blog's \"$1 in free credits\" claim is a third-party-comparison table entry and conflicts with the other free-tier claims on that page, which belong to other providers.",
+  "price_note": "Serverless is priced per 1M tokens: $0.10 for models under 4B parameters, $0.20 for 4B-16B, $0.90 for over 16B. Embeddings start at $0.008 per 1M input tokens. Batch inference is 50% of serverless pricing.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docs.fireworks.ai/serverless/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "hosted llm, image, embedding model inference",
+ "docs_url": "https://docs.fireworks.ai/api-reference/introduction",
+ "drift": [],
+ "key": "fireworks-ai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fireworks AI",
+ "notes": "Authorization: Bearer <key> with content-type application/json. Third-party dlthub page mentions an X-Fireworks-Api-Key header alternative, not confirmed on vendor docs. Inference base path is /inference/v1; account management under /v1/accounts/{account_id}.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API keys created in dashboard or via firectl.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/fireworks-ai",
+   "https://www.lonti.com/integrations/fireworks-ai",
+   "https://docs.fireworks.ai/api-reference/introduction",
+   "https://docs.fireworks.ai/api-reference/create-api-key",
+   "https://docs.fireworks.ai/tools-sdks/firectl/commands/authentication",
+   "https://auth0.com/blog/build-an-ai-wellbeing-app-with-fireworks-fitbit-via-auth0-token-vault",
+   "https://skycloak.io/blog/cursor-supply-chain-attack-fireworks-key",
+   "https://docs.firework.com/firework-for-developers/api/authentication",
+   "https://safeguard.sh/resources/blog/inventory-replicate-together-ai-fireworks-ai-and-openrouter-usage-with-safeguard",
+   "https://apis.io/scopes/firework/firework-scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23319
+ },
+ "slug": "fireworks",
+ "sources": [
+  "https://docs.fireworks.ai/api-reference/introduction",
+  "https://docs.fireworks.ai/api-reference/create-api-key",
+  "https://docs.fireworks.ai/tools-sdks/firectl/commands/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "fireworks.ai"
+}

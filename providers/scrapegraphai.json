@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "v2-api.scrapegraphai.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SGAI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": "SGAI-APIKEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API scrapes, searches and crawls public web pages for any caller; it reads no connected user's or organization's account data, so any key gets the same answers for the same URL.",
+  "free_tier": "Free plan: 500 API credits, one-time, 10 requests/min, 1 monitor, 1 concurrent crawl",
+  "price_note": "Starter $20/month for 10,000 credits; Growth $100/month for 100,000; Pro $500/month for 750,000; top-up packs from $5 per 1,000 credits. Extract costs 5 credits per call, and scrape to markdown costs 1 credit.",
+  "pricing_model": "credits",
+  "pricing_url": "https://scrapegraphai.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "scrape, extract, search, crawl webpages",
+ "docs_url": "https://docs.scrapegraphai.com/introduction",
+ "drift": [],
+ "key": "scrapegraphai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ScrapeGraphAI",
+ "notes": "Pages show the v2 API at v2-api.scrapegraphai.com with the SGAI-APIKEY header; the key creation page was not in the fetched pages, so issued_at is null. An MCP server exists (smithery listing, scrapegraph-mcp repo) but its URL and auth were not confirmed. The open-source scrapegraphai library is self-hosted and uses the user's own LLM keys, so it is not a connection target. The scalekit, dzone and scrapfly pages are not vendor sources and were not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API key (SGAI_API_KEY) is used on every call.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://github.com/scrapegraphai/scrapegraph-ai",
+   "https://scrapegraphai.com",
+   "https://www.scalekit.com/blog/migrating-from-api-keys-to-oauth-mcp-servers",
+   "https://dzone.com/articles/getting-access-token-for-microsoft-graph-using-oau",
+   "https://scrapfly.io/blog/posts/best-social-media-data-apis",
+   "https://www.agenticfabriq.com/integrations/scrapegraphai",
+   "https://www.youtube.com/watch?v=4_PBPoaoYKA",
+   "https://www.scalekit.com/blog/oauth-2-1-upgrade-ai-integration",
+   "https://github.com/microsoft/microsoft-graph-docs-1/blob/main/concepts/auth-v2-user.md"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22081
+ },
+ "slug": "scrapegraphai",
+ "sources": [
+  "https://github.com/scrapegraphai/scrapegraph-ai",
+  "https://scrapegraphai.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "scrapegraphai.com"
+}

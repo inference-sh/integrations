@@ -1,0 +1,140 @@
+{
+ "api_hosts": [
+  "api.mailshake.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILSHAKE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://mailshake.com/app/#/redirect/extensions/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "each application has its own quota limits based on your Mailshake subscription.",
+  "api_access_url": "https://api-docs.mailshake.com",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Mailshake is paid for by your team or by yourself if you're the account owner.",
+  "billed_party_url": "https://docs.mailshake.com/article/56-pricing-explained",
+  "changed": [
+   "api_access: plan_gated -> unknown because the pages show API quotas tied to the subscription, but none says the API is unavailable without a paid plan or available on a free plan. Mailshake has no free plan listed, so every account is on a paid subscription, but the pages never say whether API access is included on all plans, so no quote decides it."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote only says API quota limits depend on the Mailshake subscription; it does not mention a free plan or show that any free plan includes API access.",
+  "price_note": "No separate API charge. Plans: Starter $29/mo ($25/mo yearly), Email Outreach $49/mo, Sales Engagement $99/mo. API quota units per hour and new recipients per month scale with plan and are multiplied by user seats.",
+  "pricing_model": "seat",
+  "pricing_url": "https://mailshake.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key is created per team and reads and acts on that team's campaigns, recipients, leads and activity; the docs say most apps can only access their own team's data.",
+   "free_tier": null,
+   "price_note": "No separate API charge. Plans start at Starter $29/mo ($25/mo billed yearly), Email Outreach $49/mo and Sales Engagement $99/mo. API quota (units per hour, new recipients per month) scales with the plan and is multiplied by the number of user seats.",
+   "pricing_model": "seat",
+   "pricing_url": "https://docs.mailshake.com/article/260-api-limits"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "campaigns, recipients, leads, email activity",
+ "docs_url": "https://api-docs.mailshake.com/v2/index.html",
+ "drift": [],
+ "key": "mailshake",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.mailshake.com/mcp"
+ },
+ "name": "Mailshake",
+ "notes": "API key also accepted as Basic auth (key as username), apiKey query param or body. Key acts as team admin. OAuth is limited to approved 3rd-party apps. Official MCP also accepts API key bearer.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.mailshake.com/oauth/",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "campaign-read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "refresh_token grant at token endpoint; refresh response returns new access_token; expiry not documented",
+  "required_scopes": [
+   "campaign-read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": "https://api.mailshake.com/2017-04-01/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.mailshake.com/2017-04-01/me",
+  "write_capabilities": [
+   {
+    "description": "write access to all operations",
+    "key": "mailshake.write",
+    "name": "Write access",
+    "scopes": [
+     "campaign-write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "hourly quota units per subscription; 429 on excess; higher limits on request",
+ "registration": "partner",
+ "registration_note": "OAuth only for approved 3rd-party apps; consumer key and secret delivered manually by Mailshake",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api-docs.mailshake.com",
+   "https://api-docs.mailshake.com/v2/index.html",
+   "https://truto.one/integrations/detail/mailshake",
+   "https://mailshake.com/blog/cold-email-mcp",
+   "https://mailshake.com/ai-agents",
+   "https://pathfix.com/integrations/mailshake",
+   "https://truto.one/blog/connect-mailshake-to-ai-agents-orchestrate-outreach-and-lead-flow",
+   "https://docs.mailshake.com/article/203-connect-google-account-w-smtp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19863
+ },
+ "slug": "mailshake",
+ "sources": [
+  "https://api-docs.mailshake.com",
+  "https://api-docs.mailshake.com/v2/index.html",
+  "https://mailshake.com/blog/cold-email-mcp",
+  "https://mailshake.com/ai-agents"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mailshake.com/2017-04-01/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mailshake.com"
+}

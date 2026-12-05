@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.moz.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MOZ_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://moz.com/products/api/keys",
+  "key_prefix": null,
+  "param_name": "x-moz-token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Moz API returns SEO metrics, backlinks and keyword data from Moz's own index; any API key gets the same answers and no user account data is read.",
+  "free_tier": "Free access allows for one request every ten seconds, up to 50 rows per month (a valid credit card is required)",
+  "price_note": "Paid plans from $20/mo for 3,000 rows (Starter); higher tiers up to $2,000/mo for 4 million rows; overages e.g. $25 / 10,000 rows on Growth Small.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://moz.com/products/api/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "seo metrics, backlinks, keywords, rankings",
+ "docs_url": "https://moz.com/api/docs/guides/getting-started",
+ "drift": [],
+ "key": "moz",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.moz.com/mcp/v1/data"
+ },
+ "name": "Moz",
+ "notes": "JSON-RPC 2.0 over POST to https://api.moz.com/jsonrpc; the method is chosen in the request body, so a test call would be POST with method quota.lookup (not a GET). A second MCP server, Moz Local, is at https://api.moz.com/mcp/v1/local. The MCP servers also accept the API token as a Bearer header. Legacy v1 used Access ID and Secret Key and is superseded.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Row-based monthly quota (free plan 50 rows/month); rate limiting is described in the docs but specifics were not in the fetched pages.",
+ "registration": "self_serve",
+ "registration_note": "No public OAuth app registration documented; OAuth is only used for sign-in to the MCP servers. API token is generated on the Moz API dashboard (free plan requires a credit card).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/moz",
+   "https://moz.com/help/links-api/getting-started/overview",
+   "https://moz.com/api/docs/guides/getting-started",
+   "https://moz.com/products/api/keys",
+   "https://moz.com/help/links-api/getting-started/get-a-key",
+   "https://apis.io/scopes/moz/moz-scopes",
+   "https://moz.com/api/docs/guides/mcp-servers",
+   "https://community.genesys.com/discussion/can-oauth-client-redirect-to-moz-extension"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21655
+ },
+ "slug": "moz",
+ "sources": [
+  "https://moz.com/api/docs/guides/getting-started",
+  "https://moz.com/help/links-api/getting-started/get-a-key",
+  "https://moz.com/api/docs/guides/mcp-servers"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "moz.com"
+}

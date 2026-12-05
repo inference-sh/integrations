@@ -1,0 +1,141 @@
+{
+ "api_hosts": [
+  ".workable.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WORKABLE_ACCESS_TOKEN",
+   "WORKABLE_SUBDOMAIN"
+  ],
+  "extra_fields": [
+   {
+    "key": "WORKABLE_SUBDOMAIN",
+    "label": "Account subdomain",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Workable account Settings > Integrations > Access Tokens (admin only)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "recruiting",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "If you're on a PRO plan, you can use the API to:",
+  "api_access_url": "https://resources.workable.com/hiring-with-workable/workable-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Workable's API enables the software applications used by your organization to interact with data from your Workable account.",
+  "billed_party_url": "https://resources.workable.com/hiring-with-workable/workable-api",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free API tier. A 15-day free trial of the full platform with no credit card is offered. Every paid account starts with 3,000 free AI credits, which are not API credits.",
+  "price_note": "Recruiting plans for 1-20 employees: Standard $299/mo, Premier $599/mo, Enterprise $719/mo. No separate API charge is stated. AI credits for Workable Agent are metered separately, from $0.12 to $0.095 per credit.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.workable.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API uses an account-level access token tied to a customer's Workable subdomain and reads its jobs, candidates and pipeline stages, which are the company's hiring data.",
+   "free_tier": null,
+   "price_note": "The page lists API access under the plan features (the listing sits in the Premier/Enterprise-style tier, not clearly Standard). Recruiting plans start at $299/mo for 1-20 employees (Standard), $599 (Premier), $719 (Enterprise), per the vendor's resources site. There is no separate API charge. Only the optional AI credits are metered.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.workable.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "jobs, candidates, hiring stages, recruiters",
+ "docs_url": "https://workable.readme.io/page/oauth",
+ "drift": [],
+ "key": "workable",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Workable",
+ "notes": "Base URL is per-account: https://{subdomain}.workable.com/spi/v3. Tokens are shown once, expire 30 days to 2 years, and have selectable scopes. Server-to-server only (no browser calls). OAuth is partner-only, so the account token is the normal route.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://www.workable.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "r_jobs",
+   "r_candidates"
+  ],
+  "extra_authorize_params": {
+   "resource": "user"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires in 7200s; a new access/refresh token pair is returned on each refresh, so the refresh token rotates.",
+  "required_scopes": [],
+  "revocation_endpoint": "https://www.workable.com/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://www.workable.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update candidates",
+    "key": "workable.candidates",
+    "name": "Write candidates",
+    "scopes": [
+     "w_candidates"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "Account tokens 10 requests per 10 seconds; OAuth and partner tokens 50 per 10 seconds; HTTP 429 when exceeded",
+ "registration": "partner",
+ "registration_note": "OAuth 2.0 is only for official partners authorized by Workable, who receive a client_id and client_secret; apply via the partner program. Account access tokens are self-serve for admins.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://jobspipe.dev/sources/workable",
+   "https://docs.nexla.com/user-guides/connectors/workable_api",
+   "https://workable.readme.io/page/oauth",
+   "https://www.activepieces.com/blog/workable-api-access-tokens-for-integrations-2026",
+   "https://help.workable.com/hc/en-us/articles/21453337746327-Integrating-with-Workable-via-Unified-to-API",
+   "https://100hires.com/workable-api.html",
+   "https://help.workable.com/hc/en-us/articles/115015785428-Generating-revoking-access-tokens-for-Workable-s-API",
+   "https://www.workable.com/",
+   "https://www.workable.com/.well-known/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21164
+ },
+ "slug": "workable",
+ "sources": [
+  "https://workable.readme.io/page/oauth"
+ ],
+ "sources_dropped": [
+  "https://docs.nexla.com/user-guides/connectors/workable_api",
+  "https://100hires.com/workable-api.html"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://www.workable.com/spi/v3/accounts"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "workable.com"
+}

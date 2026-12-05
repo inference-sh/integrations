@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.webscraping.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "WEBSCRAPING_AI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://webscraping.ai/auth/sign_up",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API fetches and extracts data from any public web page a caller supplies; it reads no account's own data, and any key gets the same results.",
+  "free_tier": "Sign up for a free account to get 2,000 API credits per month (max 2 concurrent connections), no credit card required.",
+  "price_note": "Plans from $29/mo (250k credits), $99/mo (1M), $249/mo (3M); pay-as-you-go $0.0002 per credit with a $20 minimum top-up (100k credits). Plain request is 1 credit, JS rendering 5, AI extraction +5.",
+  "pricing_model": "credits",
+  "pricing_url": "https://webscraping.ai"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "scrape pages, extract fields, ask questions",
+ "docs_url": "https://webscraping.ai/docs",
+ "drift": [],
+ "key": "webscraping-ai",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.webscraping.ai/mcp"
+ },
+ "name": "WebScraping.AI",
+ "notes": "Key is sent as the api_key query-string parameter. Docs list an Account Info endpoint, but its path is not shown in the fetched pages, so test_endpoint is null. The hosted MCP server uses its own OAuth sign-in rather than the API key; this was not confirmed on a vendor page. Proxy mode (proxy.webscraping.ai:8888) is also available and uses the API key as the basic-auth username, per a third-party summary.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Sign up at webscraping.ai to get an API key (2,000 free credits); no OAuth app registration for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/webscraping-ai/webscraping-ai-authentication",
+   "https://webscraping.ai/faq/curl/how-do-i-handle-authentication-with-curl",
+   "https://public-api.org/api/393/webscraping-ai",
+   "https://webscraping.ai/docs",
+   "https://mindcloud.co/docs/universal/rest/webscraping-ai/0.0.6",
+   "https://webscraping.ai/use-cases/rag-knowledge-base",
+   "https://webscraping.ai/docs#section/SDK/Python",
+   "https://webscraping.ai/ai-web-scraping",
+   "https://api.apis.guru/v2/specs/webscraping.ai/2.0.7/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21676
+ },
+ "slug": "webscraping-ai",
+ "sources": [
+  "https://webscraping.ai/docs",
+  "https://webscraping.ai/ai-web-scraping"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "webscraping.ai"
+}

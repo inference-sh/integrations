@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.census.gov"
+ ],
+ "api_key": {
+  "env_names": [
+   "CENSUS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api.census.gov/data/key_signup.html",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "none",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Serves U.S. Census Bureau statistical datasets (demographic and economic); any registered key gets the same answers and no account's private data is involved.",
+  "free_tier": "API key can be registered \"free of charge\"; the EITS guide also says the API allows 500 calls daily without a key.",
+  "price_note": "No charge for API keys or use; the key is described as a security measure, not a billing mechanism.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.census.gov/data/developers/guidance/api-user-guide.API_Key.html"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "us demographic and economic statistics",
+ "docs_url": "https://www.census.gov/data/developers/guidance/api-user-guide.API_Key.html",
+ "drift": [],
+ "key": "census",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Census Data API",
+ "notes": "Key is passed as &key= query parameter. Metadata resources such as the discovery tool (api.census.gov/data.html) work with or without a key. Geocoder and TIGERweb are separate services, not covered here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "up to 50 variables per query; key required for all data queries (metadata queries need no key)",
+ "registration": "self_serve",
+ "registration_note": "free key requested via the Request a Key form on census.gov developers site (api.census.gov/data/key_signup.html); key emailed and must be activated via link; email must end in .com, .net, .org, .gov or .edu",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www2.census.gov/data/api-documentation/api-user-guide.pdf",
+   "https://www.census.gov/data/developers/guidance/api-user-guide.API_Key.html",
+   "https://content.govdelivery.com/accounts/USCENSUS/bulletins/41aaf23",
+   "https://www.census.gov/data/developers/guidance/microdata-api-user-guide/api-key.html",
+   "https://www.youtube.com/watch?v=d-FJ2IyVfdk",
+   "https://twitterapi.io/blog/twitter-access-token",
+   "https://bollardai.com/resources/census",
+   "https://dev.to/mechcloud_academy/a-developers-guide-to-oauth-and-oidc-endpoints-3o74",
+   "https://www.youtube.com/watch?v=0hkrraNyWAk",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18896
+ },
+ "slug": "census",
+ "sources": [
+  "https://www2.census.gov/data/api-documentation/api-user-guide.pdf",
+  "https://www.census.gov/data/developers/guidance/api-user-guide.API_Key.html",
+  "https://www.census.gov/data/developers/guidance/microdata-api-user-guide/api-key.html"
+ ],
+ "sources_dropped": [
+  "https://content.govdelivery.com/accounts/USCENSUS/bulletins/41aaf23"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.census.gov/data/2014/pep/natstprc?get=STNAME,POP&DATE_=7&for=state:*"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "census.gov"
+}

@@ -1,0 +1,95 @@
+{
+ "api_hosts": [
+  "felt.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FELT_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://felt.com/maps/latest/developers",
+  "key_prefix": "felt_pat_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Requires Business or Enterprise, and included in the free trial.",
+  "api_access_url": "https://developers.felt.com/rest-api/getting-started",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Business includes the REST API, webhooks, a database connection, and five seats. If you can do without those, Team is $249 a month.",
+  "billed_party_url": "https://felt.com/blog/build-maps-into-your-product",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Personal/Free plan is free forever, but it has no data uploads and no API. The REST API is included in the free trial (7 days on the pricing page). Platform add-on is free for the first three months on any paid plan.",
+  "price_note": "REST API requires Business, $749/mo billed monthly (Team $249/mo has no API). Platform add-on for JS SDK and authenticated embeds is $1,000/mo annual after 3 free months. Extra usage is $5 per GB of processing or per 1,000 map views, and Felt never charges automatically for overage.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://felt.com/blog/build-maps-into-your-product",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a workspace's maps, layers, data sources and projects, which belong to the customer's Felt workspace. Users sign in, but the data is the team's.",
+   "free_tier": "Free plan has no time limit: create and annotate maps, collaborate in real time, add Global Library layers, and share maps for viewing and comments. It does not include the REST API, uploads, embeds, or exports.",
+   "price_note": "The REST API is included from the Business plan, which is $749/mo billed monthly. Team is $249/mo monthly and has no API. Extra seats are $49/mo on annual plans and $59 on monthly. The Platform add-on for the JS SDK and authenticated embeds is $1,000/mo annual after 3 free months. Extra usage is $5 per GB of processing or per 1,000 map views.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://felt.com/blog/felts-new-pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "maps, layers, annotations, projects",
+ "docs_url": "https://developers.felt.com/rest-api/getting-started",
+ "drift": [],
+ "key": "felt",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Felt",
+ "notes": "Base URL https://felt.com/api/v2. Token shown once at creation. Docs mention an AI agents and MCP page but no MCP URL was in the fetched pages. Rate limits are on a separate page not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app documented; API tokens are created in Workspace Settings > Developers tab (requires Business or Enterprise plan, included in free trial).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.felt.com/rest-api/getting-started",
+   "https://christophertkenny.com/feltr",
+   "https://www.youtube.com/watch?v=bphRs1DcAs8",
+   "https://github.com/felt/felt-python",
+   "https://www.realtyapi.io/blog/whats-an-api-key",
+   "https://netapinotes.com/eran-hammers-oauth-20-road-to-hell",
+   "https://medium.com/@iamprovidence/oauth-2-0-and-openid-in-simple-terms-7196089a1b29",
+   "https://github.com/king-millez/babys-first-oauth-app",
+   "https://developers.asana.com/docs/oauth",
+   "https://pragmaticwebsecurity.com/courses/mastering-oauth-oidc"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22079
+ },
+ "slug": "felt",
+ "sources": [
+  "https://developers.felt.com/rest-api/getting-started",
+  "https://github.com/felt/felt-python"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "felt.com"
+}

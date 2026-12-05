@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.nextdns.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "NEXTDNS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://my.nextdns.io/account",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "The API manages the key owner's own NextDNS account: its profiles, settings, logs and analytics. The same account can be a personal, business or education plan, but the data belongs to whoever holds the key.",
+  "free_tier": "Free plan: 300,000 queries/month, unlimited devices, unlimited configurations, access to all features. Past the quota, NextDNS keeps answering DNS queries like a classic non-blocking DNS service.",
+  "price_note": "Pro $1.99/month or $19.90/year (unlimited queries); Business $19.90/month or $199/year per 50 employees; Education $19.90/month or $199/year per 250 students.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://nextdns.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "dns profiles, settings, logs, analytics",
+ "docs_url": "https://nextdns.github.io/api",
+ "drift": [],
+ "key": "nextdns",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "NextDNS",
+ "notes": "API is documented as beta. A 4-year-old help-center post said access was close beta for business/school plans; current docs say the key is on the account page. Test endpoint GET /profiles is inferred from the documented POST /profiles and the array-endpoint rules, so it is not shown verbatim.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key found at the bottom of the account page at my.nextdns.io/account",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://context7.com/websites/nextdns_github_io_api",
+   "https://nextdns.github.io/api",
+   "https://claw-link.dev/hermes/nextdns",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/n/nextDNS/universal-api/actions/get-analytics-devices.md",
+   "https://mcp.ai/nextdns",
+   "https://help.nextdns.io/t/p8htx3s/official-api",
+   "https://www.netdata.cloud/integrations/data-collection/networking/nextdns",
+   "https://www.scalekit.com/connectors/nextdns"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21977
+ },
+ "slug": "nextdns",
+ "sources": [
+  "https://nextdns.github.io/api",
+  "https://help.nextdns.io/t/p8htx3s/official-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.nextdns.io/profiles"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "nextdns.io"
+}

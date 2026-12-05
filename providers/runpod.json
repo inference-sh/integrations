@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "api.runpod.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "RUNPOD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.runpod.io/user/credentials",
+  "key_prefix": "rpa_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "cloud",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key manages the account's own Pods, Serverless endpoints, network volumes, templates and billing, so the data belongs to the account or team workspace.",
+  "free_tier": null,
+  "price_note": "Pay-as-you-go, billed per second from prepaid credits. For example, H100 PCIe is $2.89/hr on Secure Cloud or from $1.99/hr on Community Cloud. Storage starts at $0.05/GB/mo. You can start with as little as $10.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.runpod.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "gpu pods, serverless endpoints, volumes",
+ "docs_url": "https://docs.runpod.io/get-started/credentials",
+ "drift": [],
+ "key": "runpod",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.runpod.io/"
+ },
+ "name": "Runpod",
+ "notes": "REST API v2 base URL is https://api.runpod.io/v2; v1 retired Nov 15, 2026. Keys have scoped permissions (All/Restricted/Read Only). New keys use the rpa_ prefix; legacy keys have no prefix. The Bearer header is documented for the MCP and as an example for direct API calls. Serverless endpoint inference hosts (e.g. api.runpod.ai) and the S3 API (s3api-<dc>.runpod.io, separate S3 keys) are not confirmed by these pages, so they are not listed in api_hosts. The test endpoint is unconfirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per-minute, hour and day limits per user; RateLimit headers returned; 429 when exceeded.",
+ "registration": "none",
+ "registration_note": "API keys are created in the console Credentials page; OAuth exists only for the hosted MCP (Sign in with Runpod), with no documented app registration for third parties.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://github.com/runpod/runpod-plugins-official/blob/main/plugins/runpod/skills/runpod-usage/reference/getting-started.md",
+   "https://github.com/runpod/runpod-plugins-official/blob/main/README.md",
+   "https://docs.runpod.io/agent-setup",
+   "https://docs.runpod.io/get-started/credentials",
+   "https://docs.runpod.io/api-reference-v2/overview",
+   "https://github.com/runpod/utm_builder_v2/blob/main/docs/api.md",
+   "https://www.runpod.io/blog/scoped-api-keys-runpod",
+   "https://docs.runpod.io/release-notes",
+   "https://docs.runpod.io/api-reference-v2/catalog/get-a-data-center",
+   "https://docs.runpod.io/api-reference-v2/migrate-from-v1",
+   "https://api.runpod.io/graphql"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21864
+ },
+ "slug": "runpod",
+ "sources": [
+  "https://docs.runpod.io/get-started/credentials",
+  "https://docs.runpod.io/api-reference-v2/overview",
+  "https://docs.runpod.io/agent-setup",
+  "https://github.com/runpod/runpod-plugins-official/blob/main/plugins/runpod/skills/runpod-usage/reference/getting-started.md",
+  "https://www.runpod.io/blog/scoped-api-keys-runpod",
+  "https://docs.runpod.io/release-notes"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "runpod.io"
+}

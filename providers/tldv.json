@@ -1,0 +1,98 @@
+{
+ "api_hosts": [
+  "pasta.tldv.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "TLDV_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://tldv.io/app/settings/personal-settings/api-keys",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is available on the Pro or Business plans only.",
+  "api_access_url": "https://support.tldv.io/en/articles/11583137-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "With tl;dv, every organizer whose calls you want to export needs a paid seat, not just the developer building the integration.",
+  "billed_party_url": "https://tldv.io/blog/meeting-notetaker-apis-compared",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Free plan covers unlimited recording and transcription in 40+ languages but not programmatic access (API access: No for Free organizers).",
+  "price_note": "API, webhooks and MCP start on Pro at $18 per seat/month billed annually; Business is $29/month annually. Every organizer whose calls you export needs a paid seat.",
+  "pricing_model": "seat",
+  "pricing_url": "https://tldv.io/blog/video-meeting-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API returns a workspace's meetings, recordings, transcripts and AI notes, and access follows the meeting organizer's paid seat, so the data belongs to the team or org account.",
+   "free_tier": "Free plan: unlimited recordings and transcription, AI notes on 10 meetings, 10 Ask AI queries. API, webhooks and MCP are not included; they start on Pro.",
+   "price_note": "API, webhooks and MCP start on Pro at $18 per seat/month billed annually ($29 billed monthly). Every organizer whose calls you export needs a paid seat.",
+   "pricing_model": "seat",
+   "pricing_url": "https://tldv.io/blog/meeting-notetaker-apis-compared"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "meetings, transcripts, ai notes, recordings",
+ "docs_url": "https://doc.tldv.io/index.html",
+ "drift": [],
+ "key": "tldv",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "tl;dv",
+ "notes": "API is alpha (v1alpha1). Requests must send a custom User-Agent; default library user agents (e.g. Python-urllib) get HTTP 403. Production only, no sandbox. Meeting access depends on the organizer's plan; Free-plan organizers' meetings are not available via API. Webhooks: MeetingReady, TranscriptReady. Hosted MCP at mcp.tldv.io/mcp is OAuth-protected but is only mentioned on third-party pages, so not recorded here. The key issue URL comes from a third-party OpenAPI profile and was not confirmed on a vendor page, hence medium confidence.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; API key created in tl;dv personal settings. API access needs the meeting organizer on a paid plan (Pro/Business/Enterprise).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/tl-dv-notes-api",
+   "https://github.com/api-evangelist/tl-dv",
+   "https://tldv.io/blog/meeting-notetaker-apis-compared",
+   "https://doc.tldv.io/index.html",
+   "https://livecontext.ai/integrations/tldv",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://www.vaadata.com/en/blog/understanding-oauth-2-0-and-its-common-vulnerabilities",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://developer.zendesk.com/api-reference/sales-crm/authentication/reference",
+   "https://auth0.com/intro-to-iam/what-is-oauth-2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20363
+ },
+ "slug": "tldv",
+ "sources": [
+  "https://doc.tldv.io/index.html",
+  "https://tldv.io/blog/meeting-notetaker-apis-compared"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://pasta.tldv.io/v1alpha1/meetings"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "tldv.io"
+}

@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.coinmarketcal.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "COINMARKETCAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://coinmarketcal.com/developer",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Crypto events calendar data; any API key gets the same event, coin and category answers, with no personal or org account data involved.",
+  "free_tier": "Free plan, $0/mo, no credit card: next 7 days, top 100 coins, 24h delayed, 1 key, 3k requests/mo, internal use only",
+  "price_note": "Paid plans: Standard $99/mo, Pro $299/mo, Elite $429/mo (billed annually); Enterprise custom",
+  "pricing_model": "subscription",
+  "pricing_url": "https://coinmarketcal.com/developer"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "crypto events, coins, categories",
+ "docs_url": "https://coinmarketcal.com/developer/docs",
+ "drift": [],
+ "key": "coinmarketcal",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://coinmarketcal.com/mcp"
+ },
+ "name": "CoinMarketCal",
+ "notes": "The MCP server accepts the x-api-key header or OAuth 2.1. The usage endpoint path /v2/usage is inferred from the docs page link and the v2 base path, not confirmed. Events are plan-gated: impact scores and proof links need Pro+. Webhooks are signed with the CMC-Signature header.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "monthly request quota per key, depends on plan; readable via the usage endpoint",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; the key is created at coinmarketcal.com/developer (free tier). OAuth 2.1 is mentioned only for the MCP server (ChatGPT, claude.ai) and its endpoints are not documented in the provided pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://coinmarketcal.com/developer/docs",
+   "https://github.com/CoinMarketCal/coinmarketcal-api",
+   "https://coinmarketcal.com",
+   "https://happycapy.ai/skills/coinmarketcal-automation",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://ceven.io/docs/integrations/coinmarketcal",
+   "https://coinmarketcal.com/event/oauth-sign-in-for-apps-75312328-1",
+   "https://coinmarketcal.com?form%5Bsort_by%5D=popular_events&form%5Bsubmit%5D=&page=8"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10822
+ },
+ "slug": "coinmarketcal",
+ "sources": [
+  "https://coinmarketcal.com/developer/docs",
+  "https://github.com/CoinMarketCal/coinmarketcal-api",
+  "https://coinmarketcal.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.coinmarketcal.com/v2/usage"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "coinmarketcal.com"
+}

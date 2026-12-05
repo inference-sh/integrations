@@ -1,0 +1,115 @@
+{
+ "api_hosts": [
+  "api.kajabi.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "The Public API is included with the current Pro plan. If you're on a legacy Pro plan (an older Pro subscription), API access is not included by default",
+  "api_access_url": "https://help.kajabi.com/en/articles/17175718-use-kajabi-s-public-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "The $25 monthly charge for the Public API add-on is applied immediately once the account owner approves the purchase.",
+  "billed_party_url": "https://help.kajabi.com/en/articles/18440115-kajabi-paid-extras",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Public API is included with the Pro plan ($499/mo monthly, $4,788/yr); legacy Pro plans can add it for $25/mo. The pricing page lists API as 'Included ($25/mo value)'.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://help.kajabi.com/en/articles/17175718-use-kajabi-s-public-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The Kajabi Public API reads and writes a creator business's account data (contacts, courses, offers, purchases, products), and keys are created by account Owners or Subowners.",
+   "free_tier": null,
+   "price_note": "Public API is included with the current Pro plan ($499/mo monthly, $4,788/yr). Legacy Pro plans can add the $25/month Public API add-on. The pricing page lists API as 'Included ($25/mo value)'.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://help.kajabi.com/en/articles/17175718-use-kajabi-s-public-api"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "contacts, courses, offers, purchases, products",
+ "docs_url": "https://developers.kajabi.com/api-reference/authentication",
+ "drift": [
+  "source gone https://help.kajabi.com/api-reference/authentication/get-access-token"
+ ],
+ "key": "kajabi",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Kajabi",
+ "notes": "Token endpoint POST https://api.kajabi.com/v1/oauth/token, form-encoded with client_id, client_secret, grant_type=client_credentials. Permissions are chosen when creating the key (not per-request scopes). Kajabi Zapier API key/secret are different credentials. No authorization-code flow documented.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Token response includes refresh_token and expires_in; refresh_token grant accepts an unexpired refresh token from a prior client credentials grant.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.kajabi.com/v1/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.kajabi.com/v1/me",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Owners/Subowners create a User API Key (client id + secret) at Settings > Public API in the Kajabi dashboard; Pro plan or $25/mo add-on required.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.kajabi.com/api-reference/authentication",
+   "https://help.kajabi.com/en/articles/17175718-use-kajabi-s-public-api",
+   "https://developers.kajabi.com/api-reference/authentication/get-access-token",
+   "https://app.kajabi.com/developers",
+   "https://help.kajabi.com/api-reference/changelog",
+   "https://help.kajabi.com/api-reference/authentication/get-access-token",
+   "https://help.kajabi.com/en/articles/12696419-using-kajabi-s-api",
+   "https://help.kajabi.com/en/articles/12696419-getting-started-with-the-kajabi-public-api",
+   "https://help.kajabi.com/articles/api-integrations/public-api/using-kajabis-public-api",
+   "https://www.theeduassist.com/blog/kajabi-api-complete-guide-api-access-integration",
+   "https://apis.apievangelist.com/store/kajabi-me-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20368
+ },
+ "slug": "kajabi",
+ "sources": [
+  "https://developers.kajabi.com/api-reference/authentication",
+  "https://developers.kajabi.com/api-reference/authentication/get-access-token",
+  "https://help.kajabi.com/en/articles/17175718-use-kajabi-s-public-api",
+  "https://help.kajabi.com/api-reference/authentication/get-access-token"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.kajabi.com/v1/me"
+ },
+ "tier": 2,
+ "unverified": [
+  "oauth.revocation_endpoint=https://api.kajabi.com/v1/oauth/revoke"
+ ],
+ "website": "kajabi.com"
+}

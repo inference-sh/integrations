@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.screenshotone.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SCREENSHOTONE_ACCESS_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dash.screenshotone.com/access",
+  "key_prefix": null,
+  "param_name": "X-Access-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "It renders whatever public URL, HTML or Markdown the caller submits; it reads no account's own data, and any key gets the same results for the same input.",
+  "free_tier": "100 free screenshots per month without a credit card (\"Try all the features with 100 free screenshots\")",
+  "price_note": "Basic $17/month for 2,000 screenshots, with extra screenshots at $0.009 each. Growth is $79 for 10,000 and Scale is $259 for 50,000. Prices exclude VAT.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://screenshotone.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "website screenshots, pdfs, page markdown",
+ "docs_url": "https://screenshotone.com/docs/api-keys",
+ "drift": [],
+ "key": "screenshotone",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.screenshotone.com"
+ },
+ "name": "ScreenshotOne",
+ "notes": "Access key can also go in the query string (access_key) or in a POST JSON body. A separate secret key is used only for signing links and webhooks, not sent as a request parameter. MCP OAuth endpoints are not documented on the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Request starts per minute by plan: Basic 40, Growth 80, Scale 150; 100 free screenshots per month",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; key created on the dashboard access page. OAuth exists only for the hosted MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://screenshotone.com/docs/api-keys",
+   "https://screenshotone.com/docs/options",
+   "https://screenshotone.com/docs/mcp",
+   "https://screenshotone.com/docs/getting-started",
+   "https://apis.io/providers/screenshotone",
+   "https://screenshotone.com/ai-information",
+   "https://screenshotone.com/docs/mcp/openclaw"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18840
+ },
+ "slug": "screenshotone",
+ "sources": [
+  "https://screenshotone.com/docs/api-keys",
+  "https://screenshotone.com/docs/options",
+  "https://screenshotone.com/docs/mcp",
+  "https://screenshotone.com/docs/getting-started"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "screenshotone.com"
+}

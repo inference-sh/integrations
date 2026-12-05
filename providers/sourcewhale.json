@@ -1,0 +1,55 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "recruiting",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "recruitment outreach, contacts, campaigns",
+ "docs_url": "https://sourcewhale.com/sourcewhale-api-terms-and-conditions",
+ "key": "sourcewhale",
+ "leave_out_reason": "The API is gated behind a signed API agreement and Order Form, and the API Key is issued by SourceWhale under that agreement. The fetched pages do not state the key placement, header name, key format or API host, and the docs at public.sourcewhale.app/v2/docs were not fetched. The API terms also treat the API specifications as confidential. The only OAuth mentioned is end-user sign-in via Google and Microsoft, not a public developer flow.",
+ "mcp": null,
+ "name": "SourceWhale",
+ "notes": "Terms refer to docs at public.sourcewhale.app/v2/docs and a sandbox. The API key is the sole means of access (clause 7.1). Placement and host were not confirmed from the fetched pages, so none are guessed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "API limits are set per customer in the Order Form",
+ "registration": "partner",
+ "registration_note": "API access needs an Order Form and agreement with SourceWhale; the API Key is issued by SourceWhale.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://sourcewhale.com/sourcewhale-api-terms-and-conditions",
+   "https://sourcewhale.com/plg-terms-of-service",
+   "https://sourcewhale.com/privacy-policy",
+   "https://help.sourcewhale.com/en/articles/4542068-setting-up-the-vincere-integration",
+   "https://help.sourcewhale.com/en/articles/6225768-setting-up-the-pcrecruiter-integration",
+   "https://sourcewhale.com/sourcing",
+   "https://sourcewhale.com/integrate",
+   "https://sourcewhale.com/ats-crm",
+   "https://stacker.ai/docs/data/data-sync/connectors",
+   "https://support.greenhouse.io/hc/en-us/articles/4402836592027-SourceWhale-integration-legacy",
+   "https://getknit.dev/ipaas-connectors/sourcewhale",
+   "https://docs.lusha.com/user-guide/lusha-partners/sourcewhale-integration",
+   "https://sourcewhale.app/public-api/docs"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22717
+ },
+ "slug": "sourcewhale",
+ "sources": [
+  "https://sourcewhale.com/sourcewhale-api-terms-and-conditions",
+  "https://sourcewhale.com/integrate"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "sourcewhale.com"
+}

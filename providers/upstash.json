@@ -1,0 +1,88 @@
+{
+ "api_hosts": [
+  "api.upstash.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "UPSTASH_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "UPSTASH_EMAIL",
+    "label": "Upstash account email (basic auth username)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://console.upstash.com (Account > Developer API tab > Create API Key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic",
+  "api_key"
+ ],
+ "category": "cloud",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "An API key accesses the account's own Redis, QStash and Vector databases and teams, which are the customer's resources; Upstash's API returns no one else's data.",
+  "free_tier": "Every account starts with a free database, no credit card required: 250 MB data, 500K monthly commands, 10 GB monthly bandwidth, 1 database. QStash Free: $0/month, 1,000 messages/day.",
+  "price_note": "Redis PAYG $0.20 per 100K commands plus $0.25/GB storage; Fixed plans from $10/month for 250 MB; QStash PAYG $1 per 100K messages.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://upstash.com/docs/redis/overall/billing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "redis, qstash, vector databases, teams",
+ "docs_url": "https://upstash.com/docs/devops/developer-api/authentication",
+ "drift": [],
+ "key": "upstash",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.upstash.com/mcp"
+ },
+ "name": "Upstash",
+ "notes": "Pages show HTTP Basic auth with EMAIL as username and API_KEY as password, but do not state the host; api.upstash.com is inferred from general knowledge and not on the fetched pages, so confidence is medium. Keys can be Read/Write or Read Only with expiry. Developer API is not available to accounts created via Vercel or Fly.io. Per-database Redis REST (Bearer token, per-database host like us1-xxx.upstash.io) and QStash (Bearer QSTASH_TOKEN, regional) are separate credentials and are not covered by this record. The MCP server also accepts 'Authorization: Bearer email:API_KEY'.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No public OAuth app registration; OAuth only exists for the hosted MCP server via dynamic client registration. Developer API keys are created in console under Account > Developer API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://upstash.com/docs/devops/developer-api/authentication",
+   "https://upstash.com/docs/devops/developer-api/introduction",
+   "https://upstash.com/blog/upstash-has-a-remote-mcp-server-now",
+   "https://upstash.com/docs/redis/features/restapi",
+   "https://upstash.com/docs/qstash/api/authentication",
+   "https://upstash.com/blog/mcp-oauth-implementation",
+   "https://upstash.com/docs/qstash/features/security",
+   "https://upstash.com/blog/tweet-scheduler",
+   "http://upstash.com/docs/devops/developer-api/authentication",
+   "https://apis.io/apis/upstash/developer-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21105
+ },
+ "slug": "upstash",
+ "sources": [
+  "https://upstash.com/docs/devops/developer-api/authentication",
+  "https://upstash.com/docs/devops/developer-api/introduction",
+  "https://upstash.com/blog/upstash-has-a-remote-mcp-server-now"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "upstash.com"
+}

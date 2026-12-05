@@ -1,0 +1,98 @@
+{
+ "api_hosts": [
+  "www.mydatascope.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DATASCOPE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.mydatascope.com/integrations",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "| API | No | Yes | Yes |",
+  "api_access_url": "http://help.mydatascope.com/en/articles/3344907-how-much-does-a-datascope-subscription-costs-what-are-the-available-plans",
+  "billed_party": "connected_account",
+  "billed_party_quote": "if you exceed the number of actions/credits included in your plan, you can continue operating by paying a fee for each additional action/credit.",
+  "billed_party_url": "http://help.mydatascope.com/en/articles/3344907-how-much-does-a-datascope-subscription-costs-what-are-the-available-plans",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Basic (Free) plan: up to 100 form actions/credits per month, max 3 forms, 5 assets, responses stored 30 days; no integrations (API is not on the free or Starter plan).",
+  "judged": "The quote is a bare table row (API | No | Yes | Yes) with no column headers, so it doesn't show which plans the columns are or that any free plan has API access. If the first column is the free plan, it says No; either way it doesn't show a free plan including the API.",
+  "price_note": "No prices stated; pricing is by quote. Plans are sized by action/credit packages (750 to 50,000+), and each extra credit is charged at the rate set in the quote.",
+  "pricing_model": "credits",
+  "pricing_url": "https://help.mydatascope.com/en/articles/3344907-how-much-does-a-datascope-subscription-costs-what-are-the-available-plans",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=plan_gated (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key reads a company's DataScope account: its forms, answers, assets and signatures collected by the team's users.",
+   "free_tier": "Basic (Free) plan: up to 100 actions/credits per month, up to 10 users, maximum of 3 forms, responses stored for 30 days. The help pages say API access is not part of Starter and is included from Professional.",
+   "price_note": "No price is stated on these pages. Plans are sized by action/credit packages (750 to 50,000 or more), and each extra action/credit over the plan is charged a fee that varies by package.",
+   "pricing_model": "credits",
+   "pricing_url": "http://help.mydatascope.com/en/articles/3344907-how-much-does-a-datascope-subscription-costs-what-are-the-available-plans"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forms, answers, assets, signatures",
+ "docs_url": "https://dscope.github.io/docs",
+ "drift": [],
+ "key": "datascope",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DataScope",
+ "notes": "Docs show key in raw Authorization header (no Bearer prefix); older v2/v4 endpoints at www.mydatascope.com/api/external/ accept ?token= query param. API reference is at api-docs.mydatascope.com (not fetched), so the current API host is unconfirmed. Pages for Descope, Refinitiv DataScope Select and others are unrelated vendors and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth documented; API key created in the developer portal under Integrations",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dscope.github.io/docs",
+   "http://help.mydatascope.com/en/articles/9628405-datascope-api",
+   "https://docs.descope.com/api",
+   "https://apis.io/apis/refinitiv/refinitiv-authentication-api",
+   "https://mindcloud.co/docs/universal/rest/datascope-forms/latest",
+   "https://github.com/Kong/kong/issues/1930",
+   "https://apidev.egain.com/developer-portal/get-started/authentication_guide",
+   "https://medium.com/@fadop3/navigating-the-complexity-of-acquiring-multiple-resource-group-scopes-in-oauth-74527886921c",
+   "https://developers.lseg.com/en/api-catalog/datascope-select/datascope-select-rest-api/tutorials"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21626
+ },
+ "slug": "datascope",
+ "sources": [
+  "http://help.mydatascope.com/en/articles/9628405-datascope-api"
+ ],
+ "sources_dropped": [
+  "https://dscope.github.io/docs"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mydatascope.com"
+}

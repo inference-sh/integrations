@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.forms.bytesuite.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "BYTEFORMS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://forms.bytesuite.io/profile?tab=account&action=new_api_key",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "API Access: Access form data via API.",
+  "api_access_url": "https://forms.bytesuite.io/plans",
+  "billed_party": "none",
+  "billed_party_quote": "Build unlimited number of forms in minutes, for Free",
+  "billed_party_url": "https://forms.bytesuite.io/plans",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": "Free plan: unlimited forms, unlimited submissions, unlimited questions, and API Access (\"Access form data via API\").",
+  "price_note": "Free plan shows 0\u20b9 /mo; a Pro plan adds submission limits, email notifications, branding removal, password protection, larger uploads, priority support and custom domains, but no Pro price is stated. The Pro features list does not include API access.",
+  "pricing_model": "free",
+  "pricing_url": "https://forms.bytesuite.io/plans",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "The API lists, reads, creates and deletes forms created by the authenticated user and reads responses to them, so it acts on that user's own ByteForms account.",
+   "free_tier": "Free plan: \"Unlimited Forms\", \"Unlimited submissions\", and \"API Access: Access form data via API.\" The Pro plan adds features such as submission limits, email notifications, branding removal and custom domains, but API access is not among them.",
+   "price_note": "The plans page shows 0\u20b9 /mo for the free plan and lists a Pro plan without stating a price. API Access is listed among the free plan features.",
+   "pricing_model": "free",
+   "pricing_url": "https://forms.bytesuite.io/plans"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forms and form responses",
+ "docs_url": "https://forms.bytesuite.io/docs/api",
+ "drift": [],
+ "key": "byteforms",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Byteforms",
+ "notes": "Docs call it basic authentication, but the raw API key goes in the Authorization header with no Bearer prefix. Endpoints: GET /api/form, /api/form/{formId}, /api/form/responses/{formId}. Responses are paginated with a cursor.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key created from the account page profile tab.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://forms.bytesuite.io/docs/api",
+   "https://mindcloud.co/docs/universal/rest/byteforms/latest",
+   "https://www.verslay.com/connection-guides/byteforms",
+   "https://docs.flymy.ai/mcp/apps/byteforms",
+   "https://corsair.dev/integrations/byteforms",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://happycapy.ai/skills/byteforms-automation",
+   "https://www.1password.dev/users-api/authorization",
+   "https://www.scalekit.com/connectors/byteforms"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13821
+ },
+ "slug": "byteforms",
+ "sources": [
+  "https://forms.bytesuite.io/docs/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.forms.bytesuite.io/api/form"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "forms.bytesuite.io"
+}

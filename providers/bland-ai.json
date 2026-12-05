@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "api.bland.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "BLAND_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.bland.ai/dashboard/settings",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "client_credentials",
+  "oauth_user"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "the Start plan carries $0/month in platform fees, no card required, no fixed cost to begin building.",
+  "api_access_url": "https://www.bland.ai/blog/how-much-does-a-voice-ai-platform-cost",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Bland can be tried for free, and that try covers outbound calls only, from a shared Bland number, with no dedicated number, no texting, and no incoming calls.",
+  "billed_party_url": "https://www.bland.ai/blog/agentphone-vs-dial",
+  "changed": [
+   "price_note: claim's per-minute rates and transfer rate -> only the platform fees ($0/$299/$499) and TTS rate are verifiable from the pages; per-minute figures are unconfirmed here"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Start plan has $0/month platform fee, no card required; a free try covers outbound calls only from a shared Bland number; Bland Speech TTS gives 50,000 characters free once to a new account.",
+  "price_note": "Pages state Start $0/month platform fee, Build $299/month, Scale $499/month, Enterprise custom; Bland Speech TTS is $0.04 per 1,000 characters pay as you go. The per-minute rates in the claim ($0.14/$0.12/$0.11) are not shown in the supplied pages.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.bland.ai/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API places calls, configures agents and pathways, and reads call data inside the customer's own Bland organization account, using an org API key; it is not a public data service.",
+   "free_tier": "Start plan: $0 platform fee, no card required, 2 credits plus an inbound number ($15/mo value), 100 calls/day, 10 concurrent calls",
+   "price_note": "Start $0.14/connected min and $0.05/transfer min with no platform fee; Build $0.12/min with a $299/month platform fee; Scale $0.11/min with a $499/month fee; Enterprise is custom.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://docs.bland.ai/platform/billing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ai phone calls, agents, pathways",
+ "docs_url": "https://docs.bland.ai/api-v1/oauth-client-credentials",
+ "drift": [],
+ "key": "blandai",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.bland.ai/v1/mcp"
+ },
+ "name": "Bland AI",
+ "notes": "REST API uses Authorization: Bearer API key. A client-credentials OAuth page exists (token lasts one hour) but its endpoints were not in the fetched text, so oauth is null. MCP OAuth uses authorization server https://api.bland.ai/authorization with PKCE S256, scopes mcp:read/mcp:write, client ID metadata documents (no DCR yet), revocation at https://api.bland.ai/authorization/oauth2/revoke; tokens only valid on /v1/mcp. MCP also accepts org_ API keys.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "MCP: 120 requests per minute per organization",
+ "registration": "self_serve",
+ "registration_note": "API key from dashboard settings (app.bland.ai/dashboard/settings). OAuth user sign-in works only for the MCP server at /v1/mcp (tokens not valid on REST API); client_credentials OAuth clients exist for REST API, details not in fetched page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.bland.ai/integrations/mcp/oauth",
+   "https://docs.bland.ai/api-v1/oauth-client-credentials",
+   "https://www.verslay.com/connection-guides/bland_ai",
+   "https://apis.io/providers/bland-ai",
+   "https://docs.bland.ai/api-v1/post/calls",
+   "https://docs.bland.ai/enterprise-features/SSO",
+   "https://docs.bland.ai/integrations/mcp/overview",
+   "https://www.bland.ai/integrations/salesforce",
+   "https://www.bland.ai/integrations/custom-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21283
+ },
+ "slug": "bland-ai",
+ "sources": [
+  "https://docs.bland.ai/integrations/mcp/oauth",
+  "https://docs.bland.ai/api-v1/oauth-client-credentials",
+  "https://docs.bland.ai/api-v1/post/calls",
+  "https://docs.bland.ai/integrations/mcp/overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "bland.ai"
+}

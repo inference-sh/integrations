@@ -1,0 +1,65 @@
+{
+ "api_hosts": [
+  "api.mistral.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "MISTRAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.mistral.ai/home?profile_dialog=api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "confidence": "high",
+ "covered_by": "mistral",
+ "decision": "covered_by",
+ "description": "chat, embeddings, ocr, agents",
+ "docs_url": "https://docs.mistral.ai/admin/identity-access/api-keys",
+ "key": "mistral-ai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mistral AI",
+ "notes": "Mistral is already an existing provider slug (mistral), so this item is a duplicate. Admin API (api.mistral.ai/v1/admin) is Enterprise-only and uses an x-api-key header. Workloads can also use a service-account token file (MISTRAL_SA_TOKEN_PATH).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per-workspace quota and rate limits apply to each key",
+ "registration": "none",
+ "registration_note": "No public OAuth for API access; API keys created in Studio or Admin Panel. A device-flow request exists only as an open feature request.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://github.com/mistralai/client-python",
+   "https://www.youtube.com/watch?v=cf2KJQg2gIA",
+   "https://docs.mistral.ai/admin/identity-access/api-keys",
+   "https://docs.mistral.ai/admin/admin-api/authentication",
+   "https://www.stackone.com/connectors/mistral/mcp",
+   "https://docs.mistral.ai/studio/connectors/providers/google",
+   "https://github.com/mistralai/client-python/issues/295",
+   "https://www.youtube.com/watch?v=Y-fk6oHiK7I",
+   "https://community.getgrist.com/t/mcp-server-and-gemini-enterprise-mistral-connection-issue/14090",
+   "https://docs.mistral.ai/studio/connectors/http-connectors"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20658
+ },
+ "slug": "mistral",
+ "sources": [
+  "https://github.com/mistralai/client-python",
+  "https://docs.mistral.ai/admin/identity-access/api-keys",
+  "https://docs.mistral.ai/admin/admin-api/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mistral.ai"
+}

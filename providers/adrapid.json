@@ -1,0 +1,79 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "ADRAPID_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.adrapid.com/account",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API renders banners from the account holder's own template library and banner files, using that account's token.",
+  "free_tier": "Free account/trial: \"Start a free trial with 50 Banners & 10 min video. No credit card required.\"",
+  "price_note": "Silver $39/month (1000 banners, 20 min video); Gold $89/month (3000 banners, 1H video); Enterprise is contact-us and lists REST API and Admin API.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://adrapid.com/pricing"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "banners, images, videos, html5 ads",
+ "docs_url": "https://docs.adrapid.com/api/overview",
+ "drift": [],
+ "key": "adrapid",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Adrapid",
+ "notes": "The vendor pages fetched do not state the API host. The swagger docs at user-api-docs.adrapid.com were not fetched, so api_hosts is left empty rather than guessed. Banner creation is async and needs polling. Token is shown and rotated in account settings.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API token is in the account page, API section; no OAuth app documented. REST API listed on pricing page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.adrapid.com/api/overview",
+   "https://adrapid.com/home",
+   "https://adrapid.com",
+   "https://adrapid.com/pricing",
+   "https://docs.adrapid.com/api/tutorials",
+   "https://docs.adrapid.com/api/faq",
+   "https://adrapid.com/blog/zapier-integration-tutorial",
+   "https://docs.adrapid.com/enterprise/administrative-api",
+   "https://www.verslay.com/connection-guides/adrapid",
+   "https://flymy.ai/mcp/adrapid",
+   "https://mcp.ai/adrapid",
+   "https://mindcloud.co/docs/universal/rest/adrapid/latest/actions/refresh-user-access-token"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16280
+ },
+ "slug": "adrapid",
+ "sources": [
+  "https://docs.adrapid.com/api/overview",
+  "https://docs.adrapid.com/api/faq",
+  "https://adrapid.com/pricing"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "adrapid.com"
+}

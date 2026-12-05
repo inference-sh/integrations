@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.brightdata.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BRIGHTDATA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://brightdata.com/cp/setting/users",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Scraping, unlocker and SERP APIs return public web data; any account's key gets the same answers and no one person's or organization's account data is read.",
+  "free_tier": "Every new account gets 5,000 free credits per month (~$7.50 value), shared across Web Unlocker API, SERP API, Web Scraper API, Scraper Studio and Browser API. No credit card required. Credits renew on the 1st and do not roll over. Proxy products are not included.",
+  "price_note": "Pre-paid wallet; Web Unlocker API and SERP API from $1/1K requests, Scraper APIs from $0.75/1K records, Browser API from $5/GB (5 credits per MB on free tier).",
+  "pricing_model": "credits",
+  "pricing_url": "https://docs.brightdata.com/general/account/billing-and-pricing/free-tier"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping, unlocker, serp, proxies",
+ "docs_url": "https://docs.brightdata.com/api-reference/authentication",
+ "drift": [],
+ "key": "brightdata",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.brightdata.com/mcp"
+ },
+ "name": "Bright Data",
+ "notes": "API key sent as Authorization: Bearer. Keys have permission levels (admin, finance, ops, limit, user) and optional expiry; only admins can create them. Native proxy access (brd.superproxy.io:44445, user brd-customer-ID-zone-NAME) is a separate basic credential that is not covered by api_hosts. MCP server also accepts ?token= query param.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per-account concurrency limits per collector for Scraper Studio; sync scrape has 1 minute timeout",
+ "registration": "none",
+ "registration_note": "OAuth 2.1 with open dynamic client registration exists only for the remote MCP server (scope mcp); the REST API uses account API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.brightdata.com/api-reference/authentication",
+   "https://docs.brightdata.com/api-reference/scrapers/synchronous-requests",
+   "https://docs.brightdata.com/products/web-unlocker/send-your-first-request",
+   "https://docs.brightdata.com/products/serp-api/send-your-first-request",
+   "https://docs.brightdata.com/products/scraper-studio/quickstart",
+   "https://docs.brightdata.com/products/mcp-server/remote/oauth",
+   "https://brightdata.com/blog/ai/digitalocean-mcp-with-bright-data",
+   "https://docs.brightdata.com/general/authentication/How_to_set_up_SSO_with_Google_Workspace_in_Bright_Data",
+   "https://brightdata.com/blog/ai/bright-data-cli"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21210
+ },
+ "slug": "brightdata",
+ "sources": [
+  "https://docs.brightdata.com/api-reference/authentication",
+  "https://docs.brightdata.com/api-reference/scrapers/synchronous-requests",
+  "https://docs.brightdata.com/products/web-unlocker/send-your-first-request",
+  "https://docs.brightdata.com/products/serp-api/send-your-first-request",
+  "https://docs.brightdata.com/products/scraper-studio/quickstart",
+  "https://docs.brightdata.com/products/mcp-server/remote/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "brightdata.com"
+}

@@ -1,0 +1,54 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "signed_jwt",
+  "basic"
+ ],
+ "category": "hr",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "employees, jobs, payroll, talent data",
+ "docs_url": "https://help.sap.com/docs/successfactors-platform/sap-successfactors-api-reference-guide-odata-v2/authentication-using-oauth-2-0",
+ "key": "sap-successfactors",
+ "leave_out_reason": "API auth is OAuth 2.0 SAML bearer assertion: a signed SAML assertion per user, built with a customer-registered X.509 client, traded for a short-lived token, plus a company_id parameter. HTTP Basic is deprecated. There is no user-consent authorization-code flow and no static key.",
+ "mcp": null,
+ "name": "SAP SuccessFactors",
+ "notes": "Per-datacenter API servers (e.g. api12preview.sapsf.eu/oauth/token); the full server list page was not fetched. Basic auth is deprecated and being sunset. The OIDC route via SAP Identity Authentication is documented but not detailed in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Each customer admin registers an OAuth2 client application (X.509 certificate, API key issued) in Manage OAuth2 Client Applications in their SuccessFactors instance.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://tavily.com/knowledge/company/HVRmqjFkEkPk",
+   "https://help.sap.com/docs/successfactors-platform/sap-successfactors-api-reference-guide-odata-v2/authentication-using-oauth-2-0",
+   "https://help.sap.com/docs/successfactors-platform/sap-successfactors-api-reference-guide-odata-v2/about-sap-successfactors-apis",
+   "https://community.sap.com/t5/technology-blog-posts-by-members/successfactors-api-using-oauth-authentication-method-via-sap-offline-saml/ba-p/14217261",
+   "https://help.sap.com/doc/a7c08a422cc14e1eaaffee83610a981d/2611/en-US/SF_HCM_OData_API_DEV.pdf",
+   "https://apis.io/scopes/sap-successfactors/sap-successfactors-scopes",
+   "https://github.com/piejanssens/sf-oauth",
+   "https://community.sap.com/t5/application-development-and-automation-blog-posts/accessing-successfactors-odata-apis-using-oauth-2-0-client-apis/ba-p/13514207",
+   "https://community.sap.com/t5/technology-blog-posts-by-members/end-user-principal-propagation-to-sap-successfactors-via-api-management-and/ba-p/14523538",
+   "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/connect-successfactors-through-oauth-using-postman/ba-p/14365320"
+  ],
+  "pipeline": "research.py",
+  "tokens": 26110
+ },
+ "slug": "sap-successfactors",
+ "sources": [
+  "https://help.sap.com/docs/successfactors-platform/sap-successfactors-api-reference-guide-odata-v2/authentication-using-oauth-2-0",
+  "https://help.sap.com/docs/successfactors-platform/sap-successfactors-api-reference-guide-odata-v2/about-sap-successfactors-apis",
+  "https://help.sap.com/doc/a7c08a422cc14e1eaaffee83610a981d/2611/en-US/SF_HCM_OData_API_DEV.pdf"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "successfactors.com"
+}

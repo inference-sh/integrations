@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.zoominfo.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials",
+  "oauth_user",
+  "signed_jwt",
+  "basic"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "ZoomInfo's API returns B2B contact and company data from its own database (500M contacts, 100M companies); any licensed credential gets the same answers, and no customer account's private data is read.",
+  "free_tier": "ZoomInfo Lite is a permanent free tier with 10 monthly credits (25 with Community Edition). The pages tie it to the platform, not the API, and say direct API access is included at higher capability levels.",
+  "price_note": "No dollar amounts are published; paid plans are custom-quoted and consumption-based, using data credits and AI credits on GTM.ai, with discovery and search free.",
+  "pricing_model": "credits",
+  "pricing_url": "https://pipeline.zoominfo.com/sales/how-much-does-zoominfo-cost"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "b2b contacts, companies, enrichment, intent",
+ "docs_url": "https://docs.zoominfo.com/docs/standard-app",
+ "drift": [],
+ "key": "zoominfo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ZoomInfo",
+ "notes": "Auth code (PKCE) flow is supported but the authorization endpoint is not stated in the fetched pages, so decision is client_credentials. Token endpoint and Basic-auth option are from the client credentials docs. Legacy Enterprise API uses a PKI-signed JWT or username/password for a 1-hour JWT (not detailed here). Docs also live at docs.gtm.ai. Scope names api:data:company, api:data:contact and api:audience:read come from the sample token response.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "api:data:company",
+   "api:data:contact"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Authorization code flow issues rotating refresh tokens; access tokens last about 24 hours per vendor blog. Client credentials tokens expire in the returned expires_in seconds (example 1000).",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.zoominfo.com/gtm/oauth/v1/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "tiered, up to 35 req/sec (vendor blog, unverified on docs page)",
+ "registration": "per_customer",
+ "registration_note": "Create an app in the ZoomInfo Developer Portal (Enterprise) or GTM.ai Developer tab (self-serve); internal-use apps are approved immediately, partner apps for third-party tenants need ZoomInfo review. Requires an API-enabled license.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pipeline.zoominfo.com/sales/consensus-api",
+   "https://docs.zoominfo.com/docs/standard-app",
+   "https://tech-docs.zoominfo.com/enterprise-api-getting-started-guide.pdf",
+   "https://tech-docs-library.zoominfo.com/devportal-admin-guide.pdf",
+   "https://pipeline.zoominfo.com/sales/salesforce-api",
+   "https://docs.zoominfo.com/docs/client-credentials-flow",
+   "https://docs.zoominfo.com/docs/zoominfo-oauth-scopes",
+   "https://docs.zoominfo.com/docs/authorization-code-flow-pkce",
+   "https://pipeline.zoominfo.com/sales/attio-api",
+   "https://www.datamagnet.co/post/zoominfo-api",
+   "https://api-docs.zoominfo.com",
+   "https://www.datalane.com/post/zoominfo-api-documentation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20940
+ },
+ "slug": "zoominfo",
+ "sources": [
+  "https://docs.zoominfo.com/docs/standard-app",
+  "https://docs.zoominfo.com/docs/client-credentials-flow",
+  "https://tech-docs-library.zoominfo.com/devportal-admin-guide.pdf",
+  "https://tech-docs.zoominfo.com/enterprise-api-getting-started-guide.pdf"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "zoominfo.com"
+}

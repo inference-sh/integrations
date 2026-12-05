@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.nasa.gov"
+ ],
+ "api_key": {
+  "env_names": [
+   "NASA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api.nasa.gov",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "none"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "none",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Serves public NASA data (imagery, asteroids, earth events); any key gets the same answers and no personal or org account data is involved.",
+  "free_tier": "No authentication needed to explore; a free NASA developer key is available for heavier use. The DEMO_KEY has much lower rate limits. Contact NASA for higher limits.",
+  "price_note": "No charges stated; the only constraint is rate limits (the default is about 1,000 requests/hour per key, per the portal).",
+  "pricing_model": "free",
+  "pricing_url": "https://api.nasa.gov/assets/html/authentication.html"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "space imagery, asteroids, earth events",
+ "docs_url": "https://api.nasa.gov/assets/html/authentication.html",
+ "drift": [],
+ "key": "nasa",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "NASA Open APIs",
+ "notes": "Key sent as api_key query param (placement per third-party page, not confirmed on vendor pages fetched). Hourly limit rolling; X-RateLimit headers returned. Legacy APOD API to be archived Dec 1 2026; Mars Rover API archived. Other NASA services (TechPort, Earthdata, GCN) use separate auth and are not covered.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "1,000 requests/hour per key; DEMO_KEY 30/hour and 50/day per IP",
+ "registration": "none",
+ "registration_note": "No OAuth app; free api.data.gov API key via the signup form at api.nasa.gov; DEMO_KEY works for light exploration",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.nasa.gov/assets/html/authentication.html",
+   "https://api.nasa.gov?Generate+API+Key=",
+   "https://www.earthdata.nasa.gov/data/alerts-outages/expiring-authentication-tokens",
+   "https://api.nasa.gov?ref=its-foss",
+   "https://techport.nasa.gov/help/api",
+   "https://www.nasa.gov/wp-content/uploads/2024/04/2019-utm-framework-nasa-tm220364-508.pdf?emrc=7d70bf",
+   "https://appeears.earthdatacloud.nasa.gov/api",
+   "https://ntrs.nasa.gov/api/citations/20170011588/downloads/20170011588.pdf",
+   "https://gcn.nasa.gov/docs/internal/auth",
+   "https://freeapihub.com/apis/nasa-apis",
+   "https://dlthub.com/context/source/nasa",
+   "https://dev.to/zuplo/exploring-nasa-api-creating-data-rich-applications-5ffk",
+   "https://apis.io/providers/nasa",
+   "https://github.com/nasa/api-docs"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20839
+ },
+ "slug": "nasa",
+ "sources": [
+  "https://api.nasa.gov/assets/html/authentication.html",
+  "https://api.nasa.gov?Generate+API+Key="
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "nasa.gov"
+}

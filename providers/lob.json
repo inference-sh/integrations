@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api.lob.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LOB_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.lob.com/settings/api-keys",
+  "key_prefix": "live_",
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "You can also get started for free with Lob's Developer tier, which has no subscription fee and gives you access to core features and standard print & postage rates for lower-volume sending.",
+  "api_access_url": "https://www.lob.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Lob's direct mail API is free to use, but there are still costs associated with the mail itself based on factors such as your account type, mail format, print volume, and delivery locations.",
+  "billed_party_url": "https://www.lob.com/apis-and-integrations",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Developer tier: no subscription fee, up to 6,000 mailings, 1 user, standard print & mail rates; US address verification includes 300 API requests/month free.",
+  "price_note": "Startup from $260/month plus per-piece print & postage (postcards from $0.905/piece on Developer); US address verification $0.05 per additional request on Developer (monthly billing).",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.lob.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a company's Lob account; it sends mail and verifies addresses on that account's behalf, with account-level billing, users and webhooks.",
+   "free_tier": "Developer plan: $0/month subscription (up to 6,000 mailings, 1 user, standard print & mail rates); Address Verification Developer tier includes 300 US verification requests/month for $0.",
+   "price_note": "Paid plans start at $260/month (Startup) plus per-piece print & postage, e.g. postcards from $0.905/piece on Developer; US address verification $0.05 per additional request on Developer.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.lob.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "direct mail, postcards, address verification",
+ "docs_url": "https://docs.lob.com",
+ "drift": [],
+ "key": "lob",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Lob",
+ "notes": "HTTP Basic with the API key as username and a blank password. Keys come as live_ or test_ (secret) and [env]_pub (publishable, limited to verification and autocomplete). Regenerating a key invalidates the old one at the account level.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API keys are created in the Lob dashboard under Settings > API Keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/lob",
+   "https://docs.lob.com",
+   "https://github.com/lob/lob-openapi/blob/main/lob-api-public.yml",
+   "https://help.lob.com/account-management/api-keys",
+   "https://help.lob.com/developer-docs/postman-and-similar-tools",
+   "https://developer.schwab.com/user-guides/get-started/authenticate-with-oauth",
+   "https://developers.liveperson.com/oauth-2-0-client-credentials.html",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://developer.carefirst.com/content/html_widgets/qob9q.html",
+   "https://mindcloud.co/apps/hubspot/integrations/lob",
+   "https://raw.githubusercontent.com/lob/lob-openapi/main/lob-api-public.yml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21204
+ },
+ "slug": "lob",
+ "sources": [
+  "https://docs.lob.com",
+  "https://help.lob.com/account-management/api-keys"
+ ],
+ "sources_dropped": [
+  "https://github.com/lob/lob-openapi/blob/main/lob-api-public.yml"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.lob.com/v1/addresses?limit=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "lob.com"
+}

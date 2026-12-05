@@ -1,0 +1,98 @@
+{
+ "api_hosts": [
+  "api.pdfmonkey.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "PDFMONKEY_PRIVATE_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.pdfmonkey.io/account",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Our Free plan gives you 20 documents per month at no cost, forever.",
+  "api_access_url": "https://pdfmonkey.io/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Once you hit 100%, the API will return a \u201cquota exceeded\u201d error and you won\u2019t be able to generate new documents until your quota resets.",
+  "billed_party_url": "https://pdfmonkey.io/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free, forever: 20 documents a month on the same infrastructure. No external images, fonts, CSS or JS, 1 day retention. Also a 30-day trial with 300 documents, no card needed.",
+  "price_note": "Paid plans \u20ac5/month (Starter, 300 docs) to \u20ac300/month (Premium, 60,000 docs), excl. VAT; pay-as-you-go extra documents \u20ac0.005-\u20ac0.008 each, or Boost Pack of 1,000 docs for \u20ac5.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://pdfmonkey.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a PDFMonkey account (with team members) and acts on that account's own templates and generated documents, not on any individual's personal data and not on public data.",
+   "free_tier": "Free plan: 20 documents per month, forever, with 30-second generation time limit and 1 day retention; no external images, fonts, CSS or JS. Also a 30-day trial with 300 documents.",
+   "price_note": "Paid plans from \u20ac5/month (Starter, 300 docs) to \u20ac300/month (Premium, 60,000 docs); optional pay-as-you-go extras \u20ac0.005-\u20ac0.008 per document, or Boost Packs of 1,000 docs for \u20ac5.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://pdfmonkey.io/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate pdfs from templates",
+ "docs_url": "https://pdfmonkey.io/docs/api/authentication",
+ "drift": [],
+ "key": "pdfmonkey",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PDFMonkey",
+ "notes": "Key rotation: the previous key stays valid for 2 days. Third-party pages claim OAuth, but vendor docs show only the Bearer secret key. The API key page is in the dashboard sidebar; the Ruby gem README points to the account URL.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app documented; secret key from the dashboard API Key page",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pdfmonkey.io/docs/api/authentication",
+   "https://pdfmonkey.io/docs/api",
+   "https://pdfmonkey.io/docs/api/documents",
+   "https://docs.ubby.ai/en/connectors/pdfmonkey",
+   "https://github.com/pdfmonkey/pdfmonkey-ruby",
+   "https://www.activepieces.com/mcp/pdfmonkey",
+   "https://docs.uipath.com/integration-service/automation-cloud/latest/user-guide/uipath-pdfmonkey-pdfmonkey",
+   "https://docs.fastn.ai/connectors/catalog/docs-knowledge/pdfmonkey"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16210
+ },
+ "slug": "pdfmonkey",
+ "sources": [
+  "https://pdfmonkey.io/docs/api/authentication",
+  "https://pdfmonkey.io/docs/api",
+  "https://pdfmonkey.io/docs/api/documents",
+  "https://github.com/pdfmonkey/pdfmonkey-ruby"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.pdfmonkey.io/api/v1/current_user"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "pdfmonkey.io"
+}

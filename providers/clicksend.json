@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "rest.clicksend.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLICKSEND_USERNAME",
+   "CLICKSEND_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "CLICKSEND_USERNAME",
+    "label": "API Username",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://dashboard.clicksend.com (API Credentials, top right of the dashboard)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic",
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API sends SMS/MMS from the account holder's own ClickSend account, using its credits, numbers and contacts. This is the customer's business messaging account, not public data.",
+  "free_tier": "14-day free trial with free credits to test the platform; trial credits expire at the end of the trial and do not carry over. Inbound SMS is always free.",
+  "price_note": "Pay-as-you-go prepaid credit top-ups with no subscription: Boost from $20, Growth from $500 (save 7%), Scale from $3,000 (save 14%), Enterprise from $10,000 (save 21%). Per-SMS rates depend on country and tier. Carrier fees are extra.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.clicksend.com/us/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send sms, email, voice, letters",
+ "docs_url": "https://developers.clicksend.com/docs",
+ "drift": [],
+ "key": "clicksend",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ClickSend",
+ "notes": "HTTP Basic auth with the API username as the user and the API key as the password. Two credentials are sent on each call, but the key is long-lived and not exchanged for a token. The Osano page lists oauth, but the official ClickSend docs only describe Basic auth, and the official Perl SDK mentions an oauth access_token without details. No OAuth endpoints are documented in the pages, so oauth is null. The account endpoint path was not shown, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration found on the vendor docs; credentials are the API username and API key from the dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.osano.com/integrations/data-discovery-integrations/clicksend",
+   "https://mindcloud.co/docs/universal/rest/clicksend-sms/0.0.8/introduction/authentication",
+   "https://developers.clicksend.com/docs",
+   "https://apis.apievangelist.com/store/clicksend-account-api",
+   "https://mindcloud.co/docs/universal/rest/clicksend-sms/latest",
+   "https://github.com/ClickSend/clicksend-perl",
+   "https://git.gnunet.org/taler/challenger/file/src/challenger/challenger-send-sms-clicksend.sh.html",
+   "https://developers.docusign.com/docs/click-api/click101/auth",
+   "https://portable.io/connectors/clicksend/snowflake",
+   "https://api.apis.guru/v2/specs/clicksend.com/1.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12293
+ },
+ "slug": "clicksend",
+ "sources": [
+  "https://developers.clicksend.com/docs"
+ ],
+ "sources_dropped": [
+  "https://developers.osano.com/integrations/data-discovery-integrations/clicksend"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "clicksend.com"
+}

@@ -1,0 +1,115 @@
+{
+ "api_hosts": [
+  "api.a-leads.co"
+ ],
+ "api_key": {
+  "env_names": [
+   "ALEADS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://support.a-leads.co/articles/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": null,
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": null,
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because no page says which plans include API access. The pricing table lists an API row with no visible per-plan values. The support pages say every plan has the same features, and the free trial gives full access to the product. That contradicts plan_gating, and nothing positively states the API's free or paid terms.",
+   "billed_party: key_or_app_owner -> unknown because no page states who is billed for API calls. The only evidence is that credits are drawn from the customer's own subscription, which suggests connected_account, but no quote decides it.",
+   "price_note: removed the $60/month and $50/month figures because none of the supplied pages show them. Replaced with what the pages do state.",
+   "data_scope: kept public. The API searches a vendor-owned B2B contact database and does not read the signer's own account data."
+  ],
+  "confidence": "low",
+  "data_scope": "public",
+  "free_tier": "Every new account includes 50 free credits to test the platform (each credit equals one verified contact). The pricing page also advertises a 3-day free trial.",
+  "price_note": "Paid plans Ignite, Boost, Power and Custom; Ignite starts at 5,000 credits per month. The fetched pages show no dollar prices. Credits are only used when valid data is delivered, and unused credits roll over.",
+  "pricing_model": "credits",
+  "pricing_url": "https://a-leads.co/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "key_or_app_owner",
+   "confidence": "low",
+   "data_scope": "public",
+   "data_scope_why": "B2B contact and company search/enrichment over A-Leads' own database; any key gets the same data, not tied to a connected account's own data.",
+   "free_tier": "Every new account includes 50 free credits (each = 1 verified contact) to test the platform.",
+   "price_note": "Paid plans start at $60/month per the support page (other A-Leads pages cite Ignite at $50/month for 5,000 credits); the pricing page's feature table lists API but does not show which plans include it.",
+   "pricing_model": "credits",
+   "pricing_url": "https://a-leads.co/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "b2b contact search, email and phone enrichment",
+ "docs_url": "https://support.a-leads.co/articles/api",
+ "drift": [],
+ "key": "a-leads",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.a-leads.co"
+ },
+ "name": "A-Leads",
+ "notes": "The API key header name is not stated on the fetched pages, so param_name stays null and placement is a guess. The key location is only given as under Settings. The API gateway is at api.a-leads.co/gateway/v1/... A GET /v1/credits endpoint is mentioned in the release notes but its host and path are not confirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "200 RPM mentioned in release notes",
+ "registration": "none",
+ "registration_note": "developer API key is created in the A-Leads dashboard settings; the MCP server uses OAuth with dynamic client setup, no customer-registered app documented",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://a-leads.co/releases",
+   "https://a-leads.co/api",
+   "https://support.a-leads.co/articles/api",
+   "https://a-leads.co/enterprise",
+   "https://docs.a-leads.co/docs/mcp",
+   "https://docs.a-leads.co/reference/post_verify",
+   "https://docs.a-leads.co/reference/post_find-email",
+   "https://docs.a-leads.co/reference/post_",
+   "https://docs.a-leads.co/reference/post_find-email-personal",
+   "https://docs.a-leads.co",
+   "https://support.a-leads.co/integrations",
+   "https://docs.a-leads.co/docs",
+   "https://support.a-leads.co/articles/integrating-a-leads-with-instantly",
+   "https://support.a-leads.co/articles/mcp",
+   "https://www.youtube.com/watch?v=KzpdblINwCE",
+   "https://skode.ai/docs/api-leads",
+   "https://docs.developer.yelp.com/docs/leads-api",
+   "https://yelp-developers.readme.io/docs/leads-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20961
+ },
+ "slug": "a-leads",
+ "sources": [
+  "https://support.a-leads.co/articles/api",
+  "https://docs.a-leads.co/docs/mcp",
+  "https://docs.a-leads.co/reference/post_find-email",
+  "https://docs.a-leads.co/reference/post_verify",
+  "https://a-leads.co/releases"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "a-leads.co"
+}

@@ -1,0 +1,111 @@
+{
+ "api_hosts": [
+  "api.rizamo.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RIZAMO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.rizamo.com/sign-in",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Free for 2 social accounts, with unlimited posts, profiles, seats and agents, and the API and MCP included. No card.",
+  "api_access_url": "https://rizamo.com/guides/free-social-media-api",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Graduated, per connected account per month: accounts 1 to 2 are free, 3 to 10 cost $4 each, 11 to 100 cost $1.75 each, 101 and up cost $0.75 each.",
+  "billed_party_url": "https://rizamo.com/llms.txt",
+  "changed": [
+   "price_note: old -> updated because the claim's 'posts and API calls are not billed' is not stated verbatim, and the graduated tiers (3-10 $4, 11-100 $1.75, 101+ $0.75) are on llms.txt",
+   "data_scope: personal -> personal retained, but it is arguably mixed: users connect their own social accounts, and agencies and SaaS products connect clients' accounts, so organization use is plausible. The pages do not state whose data it is, so personal is kept at low confidence"
+  ],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "per_unit",
+  "pricing_url": null,
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "The API publishes to, reads comments and messages from, and pulls analytics for the social accounts that the key owner or their users connect, each one a person's or brand's own account.",
+   "free_tier": "First 2 accounts free, no card. Free for 2 social accounts, with unlimited posts, profiles, seats and agents, and the API and MCP included.",
+   "price_note": "$4 per connected account a month after the first 2 (10 accounts cost $32, 50 cost $102). Posts and API calls are not billed.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://rizamo.com/for/developers"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "social posts, analytics, comments, messages",
+ "docs_url": "https://docs.rizamo.com/sdks",
+ "drift": [],
+ "key": "rizamo",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.rizamo.com/mcp"
+ },
+ "name": "Rizamo",
+ "notes": "API base https://api.rizamo.com/v1 seen in curl examples on rizamo.com pages. Authorization: Bearer with the API key. POST requests support an Idempotency-Key header. MCP server accepts OAuth or an API key. The exact page for key creation was not fetched, so the issued_at URL is a best guess.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "300 requests per 5 minutes per profile (per a third-party-hosted guide on rizamo.com; not confirmed in the docs)",
+ "registration": "none",
+ "registration_note": "API keys created in the Rizamo web app (app.rizamo.com); keys can be limited to profiles and scopes. OAuth is mentioned for the MCP server only, with no public endpoints documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.rizamo.com/sdks",
+   "https://rizamo.com/legal/privacy",
+   "https://rizamo.com/agents",
+   "https://rizamo.com/legal/terms",
+   "https://rizamo.com/guides/best-social-media-mcp-servers",
+   "https://rizamo.com/legal/dpa",
+   "https://rizamo.com/guides/youtube-api-upload-video",
+   "https://rizamo.com/compare",
+   "https://rizamo.com/guides/best-social-media-apis",
+   "https://rizamo.com/compare/blotato",
+   "https://apis.apievangelist.com/store/rizamo-com-custom-fields-api",
+   "https://apis.apievangelist.com/store/rizamo-com-team-api",
+   "https://rizamo.com/guides/buffer-alternatives-with-api",
+   "https://id.rizoma-tech.com/docs",
+   "https://github.com/driera/rizoma"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23428
+ },
+ "slug": "rizamo",
+ "sources": [
+  "https://docs.rizamo.com/sdks",
+  "https://rizamo.com/agents",
+  "https://rizamo.com/legal/terms",
+  "https://rizamo.com/legal/dpa",
+  "https://rizamo.com/compare/blotato",
+  "https://rizamo.com/guides/best-social-media-mcp-servers"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "rizamo.com"
+}

@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "api.circle.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CIRCLE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.circle.com/",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Free every month",
+  "api_access_url": "https://www.circle.com/blog/understanding-the-power-of-circle-wallets-api",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "You'll be charged per Monthly Active Wallet (MAW) on a pay-as-you-go basis and billed in monthly arrears.",
+  "billed_party_url": "https://www.circle.com/blog/understanding-the-power-of-circle-wallets-api",
+  "changed": [
+   "api_access: unknown -> free_tier because the Wallets page says \"Free to launch, pay-as-you-go pricing\" with free wallets each month and paid usage beyond that",
+   "billed_party: unknown -> key_or_app_owner because the API key owner (developer account) is charged per monthly active wallet, and network fees are invoiced to the API customer",
+   "pricing_model: unknown -> per_unit because pricing is per Monthly Active Wallet",
+   "price_note: null -> per-MAW pay-as-you-go pricing, with rebate and gas fee details"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free to launch; the first 1,000 eligible wallets are free to the customer (\"Rebates are not applied to the first 1,000 eligible wallets as these are free to the customer\"). Free every month tier for wallets.",
+  "price_note": "Wallets billed per Monthly Active Wallet, pay-as-you-go in monthly arrears; $0.01 rebate per monthly active wallet holding at least 10 USDC; Gas Station passes through sponsored gas plus a 5% fee; customers also owe on-chain network fees invoiced monthly.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.circle.com/blog/understanding-the-power-of-circle-wallets-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API key reaches the developer's own Circle account: wallets, transfers, payments and contracts that belong to that business. It is not one person's personal data and it is not public data.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "unknown",
+   "pricing_url": null
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "usdc wallets, transfers, payments, contracts",
+ "docs_url": "https://developers.circle.com/api-reference/keys",
+ "drift": [],
+ "key": "circle",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "none",
+  "official": true,
+  "url": "https://api.circle.com/v1/codegen/mcp"
+ },
+ "name": "Circle",
+ "notes": "Circle (circle.com, USDC issuer) is distinct from CircleCI and Circle.so (community platform); those were ignored. The docs say a bearer token is sent in the Authorization header. The docs pages fetched did not state the exact API host, so api.circle.com is inferred from the MCP URL. Testnet and mainnet use separate keys and may use different base URLs depending on the product. Client keys apply to the frontend modular wallets SDK only. CCTP and Gateway need no key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "API keys are created in the Circle Console; each key is tied to one environment (testnet or mainnet).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.circle.com/api-reference/keys",
+   "https://circleci.com/docs/guides/toolkit/api-developers-guide",
+   "https://developers.circle.com/api-reference",
+   "https://api.circle.so/apis/admin-api/quick-start",
+   "https://apis.io/security/funding-circle/funding-circle-authentication",
+   "https://circleci.com/docs/guides/toolkit/oauth-dynamic-client-registration",
+   "https://www.miniorange.com/iam/integrations/circle-single-sign-on-sso",
+   "https://help.circle.so/p/sso-and-integrations/sso/set-up-custom-sso",
+   "https://www.drupal.org/docs/contributed-modules/oauth-server-sso-setup-guides/circle-as-oauth-client",
+   "https://www.corma.io/integrations/circle-so"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23170
+ },
+ "slug": "circle",
+ "sources": [
+  "https://developers.circle.com/api-reference/keys",
+  "https://developers.circle.com/api-reference"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "circle.com"
+}

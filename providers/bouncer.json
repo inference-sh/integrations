@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.usebouncer.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BOUNCER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Verifies whatever email addresses are submitted; results do not depend on any account's own data, and anyone's key gets the same answers.",
+  "free_tier": "100 free credits to start, no credit card required (also described as free credits to test all API endpoints)",
+  "price_note": "Pay-as-you-go from $8 for 1,000 verifications (minimum purchase 1,000 credits), falling to $2 per 1,000 at 1 million credits; credits never expire; monthly subscription also available.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.usebouncer.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email verification and deliverability checks",
+ "docs_url": "https://docs.usebouncer.com/api-reference/real-time/verify-email",
+ "drift": [],
+ "key": "bouncer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Bouncer",
+ "notes": "Pages show only the real-time verify endpoint (GET /v1.1/email/verify) with x-api-key header. Where the key is created is not stated in the fetched pages. Other fetched pages (maplehilllabs/bouncer, apibouncer.com, PlanetScale PgBouncer) are unrelated.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Real-time verification: 1000 requests per minute by default",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key sent in x-api-key header.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://github.com/maplehilllabs/bouncer/blob/main/docs/AUTHENTICATION.md",
+   "https://apibouncer.com/guides/api-authentication-explained",
+   "https://docs.usebouncer.com/api-reference/real-time/verify-email",
+   "https://rivereditor.com/blogs/write-authentication-flow-paragraph-api",
+   "https://mockserver.in/blog/api-authentication-oauth-api-keys-jwt-explained",
+   "https://planetscale.com/docs/api/reference/update_bouncer_resize_request",
+   "https://github.com/sprigr/sprigr-app-kit/blob/main/examples/harvest/src/lib/oauth.ts",
+   "https://www.tython.co/blog/your-salesforce-org-needs-a-bouncer-how-oauth-token-exchange-checks-ids-at-the-door",
+   "https://dev.to/godofgeeks/oauth-20-flows-authorization-code-with-pkce-4o9l",
+   "https://katiekodes.com/entra-grant-oauth-authz"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20792
+ },
+ "slug": "bouncer",
+ "sources": [
+  "https://docs.usebouncer.com/api-reference/real-time/verify-email"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "usebouncer.com"
+}

@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "api.salesforge.ai",
+  "multichannel-api.salesforge.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "SALESFORGE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.salesforge.ai (Settings > API & MCP > Add new key)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Salesforge API is available on the Growth plan and lets you connect Salesforge with your own tools, automate sales workflows, and move data between systems.",
+  "api_access_url": "https://www.salesforge.ai/blog/linked-api-review",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Salesforge Growth costs $96 per month and includes API access. In practice, that means you get an API built around the sales workflow",
+  "billed_party_url": "https://www.salesforge.ai/blog/linked-api-review",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial, no credit card required (no permanent free plan)",
+  "price_note": "Pro $40/mo and Growth $80/mo billed annually; monthly billing is $48 and $96. API access is included only on Growth.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.salesforge.ai/blog/sales-outreach-tools",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a workspace's outreach data (sequences, contacts, mailboxes, threads); the key is workspace-scoped and belongs to the customer's company.",
+   "free_tier": "No free plan; only a 14-day free trial, no credit card required. Warmforge warmup is free inside every Salesforge subscription.",
+   "price_note": "Pro $40/month and Growth $80/month (billed annually); the Growth plan lists API access and Salesforge MCP & CLI, while the Pro plan's feature list does not. Monthly billing is shown as higher. Note: the comparison page cites $48/mo and a $96 Growth plan, which look like monthly-billing prices.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.salesforge.ai/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cold outreach sequences, contacts, mailboxes, threads",
+ "docs_url": "https://developer.salesforge.ai/authentication",
+ "drift": [],
+ "key": "salesforge",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Salesforge",
+ "notes": "Send the raw key in the Authorization header with NO 'Bearer ' prefix. Keys are workspace-limited by default, or account-wide if the limit option is unticked. Multichannel API is at https://multichannel-api.salesforge.ai/public. Leadsforge, a separate Forge product, uses its own keys; its base URL is not stated in the pages, so it is not included in api_hosts. The page text mentions an MCP server for Salesforge, but no URL was given, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "No rate limit currently enforced",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key created in Salesforge Settings > API & MCP (Growth plan or Agent Frank required).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.salesforge.ai/en/articles/10333607-salesforge-api",
+   "https://developer.salesforge.ai/authentication",
+   "https://developer.salesforge.ai/leadsforge-api/api-endpoints",
+   "https://www.salesforge.ai/blog/salesforge-api",
+   "https://developer.salesforge.ai/llms.txt",
+   "https://developer.salesforge.ai/overview/workspace",
+   "https://www.salesforge.ai/blog/salesforge-reviews",
+   "https://salesforge.mintlify.app/authentication",
+   "https://developer.salesforge.ai/mcp/overview"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21168
+ },
+ "slug": "salesforge",
+ "sources": [
+  "https://help.salesforge.ai/en/articles/10333607-salesforge-api",
+  "https://developer.salesforge.ai/authentication",
+  "https://developer.salesforge.ai/leadsforge-api/api-endpoints",
+  "https://www.salesforge.ai/blog/salesforge-api",
+  "https://developer.salesforge.ai/llms.txt",
+  "https://developer.salesforge.ai/overview/workspace"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.salesforge.ai/public/v2/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "salesforge.ai"
+}

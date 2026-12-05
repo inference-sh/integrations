@@ -1,0 +1,98 @@
+{
+ "api_hosts": [
+  "api.gitbook.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GITBOOK_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.gitbook.com/account/developer",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Platform APIs: included in the Free, Essential, Ultimate, and Enterprise plans.",
+  "api_access_url": "https://www.gitbook.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Your total combines a per-site plan (Essential at $65 per month or Ultimate at $249 per month, when billed annually) with per-user pricing at $12 per user, per month.",
+  "billed_party_url": "https://www.gitbook.com/pricing",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the pricing page says Platform APIs are included in the Free plan, so API access does not need a paid plan. The label is free_tier rather than free because the pricing page lists no API-specific charge but the subscription tiers do gate other features and limits."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "GitBook has a Free plan for individuals; Platform APIs are included in the Free, Essential, Ultimate, and Enterprise plans.",
+  "price_note": "Essential from $65 per site/month and Ultimate from $249 per site/month billed annually, plus $12 per user/month; Enterprise is custom. No separate API charge is stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.gitbook.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "api_access_note": "see billed_party",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and edits an organization's docs spaces, sites, content, change requests and members, using a personal access token or OAuth sign-in. The data belongs to the org's workspace.",
+   "free_tier": "Free plan for individuals; GitBook MCP and the Platform API are included in the Free, Essential, Ultimate and Enterprise plans, with no usage quota by plan, only a 5,000 requests/hour per token rate limit",
+   "price_note": "Essential from $65 per site/month and Ultimate from $249 per site/month billed annually, plus $12 per user/month; Enterprise is custom. There is no separate API charge.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.gitbook.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "docs spaces, content, organizations, users",
+ "docs_url": "https://gitbook.com/docs/developers/gitbook-api/authentication",
+ "drift": [],
+ "key": "gitbook",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "GitBook",
+ "notes": "Token carries the same privileges as the user account that created it. The OIDC and integration OAuth handler pages describe GitBook as an OAuth client for authenticated docs access and integrations, not as a provider for the API.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "personal access tokens are created in the Developer settings of a GitBook user account; the fetched pages do not document a public OAuth flow for API access",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://github.com/vaquarkhan/authorization-recipes-a-free-gitbook/blob/main/README.md",
+   "https://gitbook.com/docs/developers/gitbook-api/authentication",
+   "https://gitbook.com/docs/developers/integrations/development/runtime",
+   "https://gitbook.com/docs/publish/site-audience/authenticated-access/setting-up-oidc",
+   "https://www.linkedin.com/posts/erikadietrick_sponsored-activity-7317517574181695490-zGRh",
+   "https://indigo-iam.github.io/docs/v/current/user-guide/api/oauth-token-exchange.html",
+   "https://apis.apievangelist.com/store/gitbook-team-members-api",
+   "https://api.gitbook.com/openapi.yaml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22390
+ },
+ "slug": "gitbook",
+ "sources": [
+  "https://gitbook.com/docs/developers/gitbook-api/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.gitbook.com/v1/user"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "gitbook.com"
+}

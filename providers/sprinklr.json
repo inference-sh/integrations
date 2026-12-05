@@ -1,0 +1,113 @@
+{
+ "api_hosts": [
+  "api3.sprinklr.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Sprinklr customers with Enterprise licenses are entitled to make use of Sprinklr APIs to export/update the data within Sprinklr.",
+  "api_access_url": "https://www.sprinklr.com/help/articles/platform-modules/the-sprinklr-apis/633c5c2359534970b26f96ae",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Sprinklr uses a subscription-based pricing model customized to each enterprise's requirements. Pricing is structured around product modules selected, number of user licenses, channel and message volume, and contract term length",
+  "billed_party_url": "https://www.sprinklr.com/brand-factsheet",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Quote-based enterprise subscription set by modules, user licenses, channel and message volume, and contract term; no free trial or self-serve sign-up. API access requires an Enterprise license.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.sprinklr.com/brand-factsheet",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a brand's Sprinklr workspace data: cases, profiles, publishing, listening, assets and reporting. Sprinklr describes it as the same surface its modules run on.",
+   "free_tier": null,
+   "price_note": "Sprinklr's factsheet says pricing is quote-based enterprise subscription, set by modules, user licenses, channel and message volume, and contract term. It states there is no free trial or self-serve sign-up. The developer portal says API rate limits scale with your contract.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.sprinklr.com/brand-factsheet"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "social posts, cases, profiles, reporting",
+ "docs_url": "https://developer.sprinklr.com/guides/introduction",
+ "drift": [],
+ "identity_pass": "https://api3.sprinklr.com/{env}/api/v3/me",
+ "key": "sprinklr",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Sprinklr",
+ "notes": "Every API call needs both the Authorization Bearer token and a Key header carrying the API key. Env segment in the URL is omitted for production (app.sprinklr.com). No userinfo endpoint documented, and no scopes documented for the authorization code flow. Client-credentials grant exists but must be enabled separately (page not fetched). Keys and apps from legacy-dev portal are not synced with in-platform Developer Tools.",
+ "oauth": {
+  "account_id": "{{user.data.id}}",
+  "authorization_endpoint": "https://api3.sprinklr.com/{env}/oauth/authorize",
+  "callback_params": [
+   "code"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": "{{user.data.email}}",
+  "name_template": "{{user.data.name}}",
+  "per_tenant": {
+   "label": "Sprinklr environment",
+   "placeholder": "prod2",
+   "var": "env",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Refresh token issued; access token expires_in about 30 days (2591999s). Only one token per API key; generating a new token invalidates the previous access and refresh tokens. Auth code valid 10 minutes.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://api3.sprinklr.com/{env}/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://api3.sprinklr.com/{env}/api/v3/me",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Customer admin creates a Developer App in Sprinklr Developer Tools (needs Configure Developer Apps permission), gets API key and secret; Enterprise license required.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.sprinklr.com/guides/developer-guides-v3/external-auth-credentials-api-v3-developer-guide",
+   "https://legacy-dev.sprinklr.com/oauth-2-0-for-customers",
+   "https://developer.sprinklr.com/guides/introduction",
+   "https://www.stitchflow.com/user-management/sprinklr/api",
+   "https://www.sprinklr.com/help/articles/platform-modules/the-sprinklr-apis/633c5c2359534970b26f96ae",
+   "https://www.lonti.com/integrations/sprinklr"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21918
+ },
+ "slug": "sprinklr",
+ "sources": [
+  "https://developer.sprinklr.com/guides/developer-guides-v3/external-auth-credentials-api-v3-developer-guide",
+  "https://legacy-dev.sprinklr.com/oauth-2-0-for-customers",
+  "https://developer.sprinklr.com/guides/introduction",
+  "https://www.sprinklr.com/help/articles/platform-modules/the-sprinklr-apis/633c5c2359534970b26f96ae",
+  "https://developer.sprinklr.com/guides/developer-guides-v3/me-api-v3"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "sprinklr.com"
+}

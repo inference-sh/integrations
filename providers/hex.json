@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "app.hex.tech",
+  "eu.hex.tech"
+ ],
+ "api_key": {
+  "env_names": [
+   "HEX_API_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "HEX_BASE_URL",
+    "label": "Hex base URL (single tenant, EU or HIPAA only)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://learn.hex.tech/docs/api-integrations/api/overview",
+  "key_prefix": "hxtp_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Admin APIs are available on both the Team and Enterprise plans; certain endpoints are exclusive to the Enterprise plan.",
+  "api_access_url": "https://learn.hex.tech/docs/api-integrations/api/overview",
+  "billed_party": "connected_account",
+  "billed_party_quote": "The token is always bound to a single Hex user's account and requests are executed as that Hex user, meaning the user can only execute requests against projects that are in line with the current permissions for that project.",
+  "billed_party_url": "https://learn.hex.tech/docs/api-integrations/api/overview",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Community plan is free (downgrade target after the 14-day Team trial), but the pages do not say it includes API access. Team plan has a 14-day free trial, no card required.",
+  "price_note": "No per-seat dollar amounts on the pricing page. Team is a 14-day free trial then paid; Enterprise is Contact Sales. Credit packs for AI are $25 per 50 credits, but those cover agent usage, not API calls.",
+  "pricing_model": "seat",
+  "pricing_url": "https://hex.tech/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages a Hex workspace's projects, users, groups, and data connections. Tokens are tied to a workspace user or a workspace-level admin token, but the data belongs to the organization.",
+   "free_tier": null,
+   "price_note": "Admin APIs are available on Team and Enterprise plans, and some endpoints (Observability, credit grants) are Enterprise-only. The pricing page lists no per-seat dollar amounts, and a Community plan is mentioned.",
+   "pricing_model": "seat",
+   "pricing_url": "https://learn.hex.tech/docs/api-integrations/api/overview"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "projects, runs, users, data connections",
+ "docs_url": "https://learn.hex.tech/docs/api-integrations/api/overview",
+ "drift": [],
+ "key": "hex",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Hex",
+ "notes": "Hex (hex.tech) data workspace. Personal tokens use prefix hxtp_, workspace tokens use hxtw_. Base URL https://app.hex.tech/api/v1; single-tenant, EU and HIPAA customers use their own host (e.g. eu.hex.tech, atreides.hex.tech), so api_hosts may need the customer host. Hex.pm (Elixir package registry) is a different product and was ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; users create personal or workspace tokens in Settings > API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/hex-pm-documentation-api",
+   "https://hex.pm/blog/deprecating-basic-auth",
+   "https://apis.apievangelist.com/store/hex-pm-oauth-api",
+   "https://learn.hex.tech/docs/api-integrations/api/overview",
+   "https://github.com/hexpm/specifications/blob/main/endpoints.md",
+   "https://encore.dev/articles/oauth2-client-credentials",
+   "https://docs.datahub.com/docs/generated/ingestion/sources/hex",
+   "https://bolta.ai/docs/developer-app",
+   "https://www.grizzlypeaksoftware.com/library/oauth-application-development-for-azure-devops-d266qm9n",
+   "https://app.hex.tech/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22821
+ },
+ "slug": "hex",
+ "sources": [
+  "https://learn.hex.tech/docs/api-integrations/api/overview"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "hex.tech"
+}

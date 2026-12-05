@@ -1,0 +1,120 @@
+{
+ "api_hosts": [
+  "api.apilio.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "APILIO_USERNAME",
+   "APILIO_PASSWORD"
+  ],
+  "extra_fields": [
+   {
+    "key": "APILIO_PASSWORD",
+    "label": "Password / API secret",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://app.apilio.com/",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "10 logicblocks 50 variables & conditions Everything in Essential REST API access Cron scheduling Execution modes 1-month event logs CSV export 300 emails/month",
+  "api_access_url": "https://www.apilio.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "No, you won\u2019t be charged unless you choose to subscribe to one of the plans. You don\u2019t need to provide a credit card to start your 21-day free trial.",
+  "billed_party_url": "https://www.apilio.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "personal",
+  "free_tier": "21-day free trial, no credit card required; no permanent free plan",
+  "price_note": "REST API is included from the Advanced plan at $2.90/month; Essential is $1.50/month and does not include the REST API.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.apilio.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "personal",
+   "data_scope_why": "The API reads and writes the signed-in user's own Apilio variables, conditions and logicblocks for their smart home, using personal credentials from their profile page.",
+   "free_tier": "21-day free trial, no credit card required. No permanent free tier.",
+   "price_note": "REST API access is listed from the Advanced plan at $2.90/month. Essential costs $1.50/month and does not include the REST API.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.apilio.com/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "smart home variables, logicblocks, conditions",
+ "docs_url": "https://documenter.getpostman.com/view/13480928/TzCHAVD2",
+ "drift": [],
+ "key": "apilio",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Apilio",
+ "notes": "Community posts show curl -u username:password against https://api.apilio.com/api/v1/boolean_variables/ (basic auth). The features page says token-based auth, so the exact credential type is unclear; the Postman docs page itself was not fetched. PUT requests need Content-Type: application/json. The MCP server is mentioned on the integrations page but its URL was not found, and its auth type is not stated, so mcp.auth is a guess.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app registration for the REST API; users authenticate with account credentials via HTTP basic auth",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://community.apilio.com/t/trouble-with-rest-api-put-request/1822/5",
+   "https://www.apilio.com/features",
+   "https://community.apilio.com/t/rest-api-documentation/1651",
+   "https://www.apilio.com/integrations",
+   "https://community.apilio.com/t/rest-api-documentation/1651/4",
+   "https://community.apilio.com/t/trouble-with-rest-api-put-request/1822",
+   "https://community.apilio.com/t/how-to-automatically-create-calendar-events-if-the-weather-is-good/2376",
+   "https://community.apilio.com/t/add-api-to-get-variable-value-via-http-get-request-to-apilio/47",
+   "https://community.apilio.com/t/how-to-connect-apilio-and-ifttt/195/10",
+   "https://community.apilio.com/t/rest-api-documentation/1651/2",
+   "https://community.apilio.com/t/allow-more-than-on-ifttt-key-per-apilio-account-and-be-able-to-reference-them-in-the-apilio-ifttt-calls/564",
+   "https://community.apilio.com/t/add-api-to-get-variable-value-via-http-get-request-to-apilio/47?page=2",
+   "https://community.apilio.com/t/changing-lifx-status-directly-via-http/2425",
+   "https://community.apilio.com/t/webhooks-basic-authorization/2520/2",
+   "https://mindcloud.co/docs/universal/rest/apilio/0.0.8/introduction/authentication",
+   "https://documenter.getpostman.com/view/13480928/TzCHAVD2",
+   "https://dlthub.com/context/source/apilio",
+   "https://www.verslay.com/connection-guides/apilio",
+   "https://mindcloud.co/docs/universal/rest/apilio/0.0.8"
+  ],
+  "pipeline": "research.py",
+  "tokens": 27404
+ },
+ "slug": "apilio",
+ "sources": [
+  "https://www.apilio.com/features",
+  "https://www.apilio.com/integrations",
+  "https://community.apilio.com/t/rest-api-documentation/1651",
+  "https://community.apilio.com/t/trouble-with-rest-api-put-request/1822/5"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.apilio.com/api/v1/boolean_variables/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "apilio.com"
+}

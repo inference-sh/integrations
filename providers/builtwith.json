@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.builtwith.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BUILTWITH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api.builtwith.com/mcp-api",
+  "key_prefix": null,
+  "param_name": "KEY",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Returns technology-usage data about any website domain; any key gets the same answers and no one's account data is read.",
+  "free_tier": "Free API (technology group/category counts per domain) is rate limited to 1 request per second; the MCP registry API is \"free of charge and does not use API credits\"; BuiltWith is \"free to use for individual site lookups forever\" on the website.",
+  "price_note": "API Credits are pay-as-you-go: $99 for 2000 credits, 1 credit per domain lookup, credits do not expire and get cheaper in larger amounts.",
+  "pricing_model": "credits",
+  "pricing_url": "https://builtwith.com/all-products"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "website technology lookups, lists, trends",
+ "docs_url": "https://api.builtwith.com/mcp-api",
+ "drift": [],
+ "key": "builtwith",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://api.builtwith.com/mcp"
+ },
+ "name": "BuiltWith",
+ "notes": "The key can be sent as the KEY query parameter or the header 'Authorization: API <key>'; the MCP endpoint takes 'Authorization: Bearer <key>'. The whoami-api MCP tool checks auth without spending credits. The apis.io page mentions OAuth scopes, but that is not a vendor page and no vendor OAuth docs were found, so it was ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Free API and MCP registry API: 1 request per second per key",
+ "registration": "self_serve",
+ "registration_note": "API key shown after login or signup at builtwith.com; no OAuth app documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.builtwith.com/mcp-api",
+   "https://api.builtwith.com/free-api",
+   "https://api.builtwith.com/lists-api",
+   "https://developer.close.com/api/overview/api-key-authentication",
+   "https://api.builtwith.com",
+   "https://apis.io/scopes/builtwith/builtwith-scopes",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://codeontime.com/products/restful-api/native-app-authorization",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://docs.slack.dev/authentication/installing-with-oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21940
+ },
+ "slug": "builtwith",
+ "sources": [
+  "https://api.builtwith.com/mcp-api",
+  "https://api.builtwith.com/free-api",
+  "https://api.builtwith.com/lists-api",
+  "https://api.builtwith.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "builtwith.com"
+}

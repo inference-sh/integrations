@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.rollbar.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ROLLBAR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.rollbar.com/docs/access-tokens (Project Settings \u2192 Project Access Tokens, or Settings \u2192 API access tokens)",
+  "key_prefix": null,
+  "param_name": "X-Rollbar-Access-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Rollbar projects hold a team's error items, occurrences and deploys; access is via project or account access tokens belonging to the org's account.",
+  "free_tier": "Free plan: $0/month forever, 5,000 occurrences/month and 1,000 session replays/month, 30-day retention, unlimited users, no credit card required. REST API is included on all plans.",
+  "price_note": "Essentials from $9/month at 10,000 occurrences; Advanced from $13/month at 10,000 occurrences; Enterprise custom. Rollbar Analyze (RQL + Metrics API) is a paid add-on on Essentials and included on Advanced.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://rollbar.com/pricing-for-agents"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "error items, occurrences, deploys, projects",
+ "docs_url": "https://docs.rollbar.com/reference/getting-started-1",
+ "drift": [],
+ "key": "rollbar",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Rollbar",
+ "notes": "Token scopes: project tokens read, write, post_server_item, post_client_item; account tokens (service or personal) read, write. Account tokens need project_id for project endpoints. Query-string auth is deprecated. Ping endpoint is unauthenticated, so it does not validate a key. An official npm MCP server (@rollbar/mcp-server) exists but is local with no hosted URL.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "System limit per token; lower per-token limits configurable on paid plans; 429 when exceeded.",
+ "registration": "none",
+ "registration_note": "No OAuth documented; users create project, service or personal access tokens in Rollbar settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/rollbar-access-tokens-api",
+   "https://apis.io/security/rollbar/rollbar-authentication",
+   "https://registry.terraform.io/providers/rollbar/rollbar/latest/docs",
+   "https://apis.io/providers/rollbar",
+   "https://truto.one/integrations/detail/rollbar",
+   "https://docs.rollbar.com/reference/getting-started-1",
+   "https://is-agentic.com/scan/rollbar.com",
+   "https://docs.rollbar.com/docs/access-tokens"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22514
+ },
+ "slug": "rollbar",
+ "sources": [
+  "https://docs.rollbar.com/reference/getting-started-1",
+  "https://docs.rollbar.com/docs/access-tokens"
+ ],
+ "sources_dropped": [
+  "https://registry.terraform.io/providers/rollbar/rollbar/latest/docs"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.rollbar.com/api/1/status/ping"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "rollbar.com"
+}

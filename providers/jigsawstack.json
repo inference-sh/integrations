@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.jigsawstack.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "JIGSAWSTACK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://jigsawstack.com/dashboard",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "AI utility APIs (OCR, translation, scraping, speech, search) process the inputs sent with each request; no personal or org account data is read, and any key gets the same service.",
+  "free_tier": "Free plan: $0/month, all models, 1M tokens free per month, 2-day log retention, 1 project, 1 team member (JigsawStack badge required on website footer)",
+  "price_note": "Pro $27/month includes 10M tokens, then $0.99 per 1M tokens; inference time counts as 1 ms = 1 token.",
+  "pricing_model": "credits",
+  "pricing_url": "https://jigsawstack.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ai apis: ocr, translation, scraping, speech",
+ "docs_url": "https://jigsaw-13.mintlify.app/docs/api-reference/authentication",
+ "drift": [],
+ "key": "jigsawstack",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "JigsawStack",
+ "notes": "Two key types: secret (all APIs, backend) and public (restricted by API and domain whitelist; only public keys may pass x-api-key as query param). Routes are https://api.jigsawstack.com/v1/<service_route>.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no oauth documented; keys created in dashboard Keys tab via '+ Create new key'",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://jigsaw-13.mintlify.app/docs/api-reference/authentication",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://claw-link.dev/hermes/jigsawstack",
+   "https://dev.to/jigsawstack/jigsawstack-10-the-missing-piece-to-your-stack-3iee",
+   "https://oomol.com/integrations/directory?letter=J",
+   "https://shogo.ai/integrations/composio-jigsawstack",
+   "https://claw-link.dev/openclaw/jigsawstack",
+   "https://jigsawstack.com/blog/jigsawstack-v1-the-missing-piece-to-your-stack",
+   "https://www.agenticfabriq.com/docs/tools-custom"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16612
+ },
+ "slug": "jigsawstack",
+ "sources": [
+  "https://jigsawstack.com/blog/jigsawstack-v1-the-missing-piece-to-your-stack"
+ ],
+ "sources_dropped": [
+  "https://jigsaw-13.mintlify.app/docs/api-reference/authentication",
+  "https://dev.to/jigsawstack/jigsawstack-10-the-missing-piece-to-your-stack-3iee"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "jigsawstack.com"
+}

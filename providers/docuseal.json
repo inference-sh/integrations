@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.docuseal.com",
+  "api.docuseal.eu"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCUSEAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.docuseal.com/api",
+  "key_prefix": null,
+  "param_name": "X-Auth-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a DocuSeal account (a company's workspace) and acts on that account's templates, submissions and signers.",
+  "free_tier": "Sandbox: \"Free unlimited API and Embedding for testing\"; production API requires a Pro plan.",
+  "price_note": "Pro seat $20/user/month (required for API keys) plus $0.20 per document signed via API or Embedding.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.docuseal.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "e-signature submissions, templates, signers",
+ "docs_url": "https://www.docuseal.com/docs/api",
+ "drift": [],
+ "key": "docuseal",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DocuSeal",
+ "notes": "Header name X-Auth-Token comes from a third-party page (emergent.sh), not a vendor page, so it is unconfirmed by vendor sources. Global cloud host api.docuseal.com (from the vendor guide), EU cloud api.docuseal.eu (from the npm README). On-premises installs use their own host at /api, so add the customer host if needed. Keys are full-access with no scopes.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth documented; API key from console.docuseal.com/api (requires Pro plan for production, free sandbox)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.npmjs.com/package/@docuseal/api",
+   "https://emergent.sh/integrations/docuseal",
+   "https://posthog.com/docs/data-pipelines/sources/docuseal",
+   "https://www.docuseal.com/developers",
+   "https://www.docuseal.com/signing-api",
+   "https://www.docuseal.com/guides/sign-pdf-with-typescript",
+   "https://www.docuseal.com/guides/sign-pdf-with-c-sharp",
+   "https://www.docuseal.com/guides/sign-pdf-with-java",
+   "https://www.docuseal.com/guides/sign-pdf-with-go",
+   "https://www.docuseal.com/guides/sign-pdf-with-ruby-on-rails",
+   "https://docuseal.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19277
+ },
+ "slug": "docuseal",
+ "sources": [
+  "https://www.docuseal.com/developers",
+  "https://www.docuseal.com/signing-api",
+  "https://www.docuseal.com/guides/sign-pdf-with-typescript",
+  "https://www.docuseal.com/guides/sign-pdf-with-c-sharp"
+ ],
+ "sources_dropped": [
+  "https://www.npmjs.com/package/@docuseal/api"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "docuseal.com"
+}

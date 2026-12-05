@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "statsigapi.net",
+  "api.statsig.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "STATSIG_CONSOLE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.statsig.com/api_keys",
+  "key_prefix": null,
+  "param_name": "statsig-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "you automatically start on Statsig's Developer Tier, which gives you free access to gates, configs, experimentation and analytics. On this plan, you get 2 million Metered Events",
+  "api_access_url": "https://www.statsig.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "5M events included, then $0.05 per 1K events",
+  "billed_party_url": "https://www.statsig.com/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Developer tier: Free (no credit card required), 2M events per month, unlimited flag & config checks, 50,000 session replays per month",
+  "price_note": "Pro is $150/mo with 5M events included, then $0.05 per 1K events; Enterprise is custom. 'API controls' is listed under Pro, so some Console API features may need a paid tier.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.statsig.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages a company's Statsig project (gates, experiments, configs, metrics) and its event data; the key belongs to the org's project, not an individual's account.",
+   "free_tier": "Developer tier: Free (no credit card required), 2M events per month, unlimited flag & config checks, 50,000 session replays per month, unlimited seats",
+   "price_note": "Pro is $150/mo with 5M events included, then $0.05 per 1K events; Enterprise is custom. The pricing page lists 'API controls' under Pro, so some API features may need a paid tier.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.statsig.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "feature gates, experiments, configs, metrics",
+ "docs_url": "https://docs.statsig.com/access-management/api-keys",
+ "drift": [],
+ "key": "statsig",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.statsig.com/v3/mcp"
+ },
+ "name": "Statsig",
+ "notes": "Console API key (CAPI) gives full CRUD via statsigapi.net/console/v1; header is STATSIG-API-KEY. Server secret and client SDK keys are separate and used with the HTTP API (all POST). The host for the HTTP API (api.statsig.com) is not stated on the fetched pages. The console base URL comes from a third-party listing of the vendor OpenAPI spec. The company endpoint is inferred from a third-party action name. MCP OAuth only works with Personal Console API Keys; the legacy v1 MCP URL still appears in the registry.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; OAuth is only offered for the vendor-hosted MCP server, and the pages don't describe a customer-registered flow.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.statsig.com/http-api/overview",
+   "https://docs.statsig.com/access-management/api-keys",
+   "https://www.developersdigest.tech/mcp-servers/statsig",
+   "https://apis.apievangelist.com/store/statsig-keys-api",
+   "https://mindcloud.co/docs/universal/rest/statsig/latest",
+   "https://mcptest.io/servers/statsig",
+   "https://howtoharden.com/guides/statsig",
+   "https://docs.aigateway.cequence.ai/docs/remote-mcp-servers/statsig",
+   "https://www.linkedin.com/posts/markorogge_contact-enforceauth-talk-to-the-team-activity-7513354537647333376-Whx-",
+   "https://docs.statsig.com/guides/ui-based-tool",
+   "https://api.statsig.com/v1/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19896
+ },
+ "slug": "statsig",
+ "sources": [
+  "https://docs.statsig.com/http-api/overview",
+  "https://docs.statsig.com/access-management/api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://statsigapi.net/console/v1/company"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "statsig.com"
+}

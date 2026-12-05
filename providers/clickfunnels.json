@@ -1,0 +1,133 @@
+{
+ "api_hosts": [
+  "accounts.myclickfunnels.com",
+  ".myclickfunnels.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLICKFUNNELS_API_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "CLICKFUNNELS_WORKSPACE_SUBDOMAIN",
+    "label": "Workspace subdomain",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://developers.myclickfunnels.com/docs/getting-started",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Custom Code Editor Webhooks/Full API Access",
+  "api_access_url": "https://www.clickfunnels.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "You can enjoy using ClickFunnels without any extra fees. However, if you\u2019d like us to send your emails, host your videos, or automate your workflows with third-party services, these features are subject to metered billing",
+  "billed_party_url": "https://support.myclickfunnels.com/docs/comparing-legacy-and-current-clickfunnels-pricing-plans",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Launch $97/mo or $970/yr has no Webhooks/Full API Access; Scale $197/mo or $1,970/yr is the entry plan with it. Metered extras such as $0.675 per 1000 emails sent apply to usage.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://support.myclickfunnels.com/docs/clickfunnels-pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "ClickFunnels workspaces hold a business's funnels, contacts, orders and products; the API acts on that workspace's data.",
+   "free_tier": null,
+   "price_note": "Launch $97/mo or $970/yr; Webhooks/Full API Access is listed on Scale ($197/mo or $1,970/yr) and higher plans, not on Launch. Metered extras (e.g. $0.675 per 1000 emails sent) apply to usage.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.clickfunnels.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "funnels, contacts, orders, products",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developers.myclickfunnels.com/docs/oauth-20",
+ "drift": [],
+ "key": "clickfunnels",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://agents.myclickfunnels.com/mcp"
+ },
+ "name": "ClickFunnels",
+ "notes": "A User-Agent header is required on all requests. Workspace calls must use the workspace subdomain (workspace_url from the token response). The token response also returns team_id, workspace_id and workspace_url. The identifier template uses a token-response field, not a redirect param, so it is unconfirmed. API tokens are generated per team.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://accounts.myclickfunnels.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {
+   "grant_type": "authorization_code",
+   "new_installation": "true"
+  },
+  "identifier": "{{callback.workspace_name}}",
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Tokens do not expire per docs; no refresh token system in place; ignore expires_in.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://accounts.myclickfunnels.com/oauth/token",
+  "token_request": "json",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create a platform application in Team Settings > Developer Portal, then click 'Enable public application' to get client_id/secret and set the redirect URI.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.myclickfunnels.com/docs/getting-started",
+   "https://developers.myclickfunnels.com/docs/oauth-20",
+   "https://www.youtube.com/watch?v=gAnNIPDVO_s",
+   "https://apis.apievangelist.com/store/clickfunnels-product-api",
+   "https://www.youtube.com/watch?v=kxcbY6lOgsk",
+   "https://apis.io/scopes/clickfunnels/clickfunnels-scopes",
+   "https://apis.apievangelist.com/store/clickfunnels-site-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16805
+ },
+ "slug": "clickfunnels",
+ "sources": [
+  "https://developers.myclickfunnels.com/docs/getting-started",
+  "https://developers.myclickfunnels.com/docs/oauth-20"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://accounts.myclickfunnels.com/api/v2/teams"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "clickfunnels.com"
+}

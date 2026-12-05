@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.bugsnag.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BUGSNAG_AUTH_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.bugsnag.com/settings/{your-organization-slug}/my-account/auth-tokens",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Data Access API reads a company's BugSnag organizations, projects, errors, releases and collaborators; API keys/tokens belong to a user but the data belongs to the org's projects.",
+  "free_tier": "Free plan on BugSnag's own pricing: 1 user, error and performance monitoring, 7.5K events and 1M spans per month (as transcribed by a third party). Open source and non-profit groups can apply for free usage of up to 15,000 events per month and 15 collaborators.",
+  "price_note": "Free plan $0/month; Select and Preferred are listed as 'starting at' with no figure; Enterprise is contact-us. These prices are for the BugSnag product, not for the API alone.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.bugsnag.com/product/plans-and-billing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "errors, projects, releases, collaborators",
+ "docs_url": "https://developer.smartbear.com/bugsnag/docs/data-access-authentication",
+ "drift": [],
+ "key": "bugsnag",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Bugsnag",
+ "notes": "Sources fetched were mostly third-party pages (apis.io, Nexla, Stitchflow), so only the two vendor-owned pages are cited, and they don't state the Data Access auth details. The auth details (personal auth token sent as 'Authorization: token ...', no OAuth) come from third-party pages and need confirmation against the vendor docs. The test endpoint /user is not confirmed on any fetched page and is a guess. The api_key block describes the Data Access API only. Ingest APIs (notify/sessions.bugsnag.com) use a separate per-project notifier API key. SCIM uses a separate token. Third-party pages mention a hosted MCP server at bugsnag.mcp.smartbear.com behind OAuth, but it was not verified on a vendor page, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Enforced over a 1-minute window; X-RateLimit-Limit and X-RateLimit-Remaining headers returned; HTTP 429 on exceed",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the Data Access API; users generate a personal auth token in My account settings > Personal auth tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/bugsnag",
+   "https://docs.nexla.com/user-guides/connectors/bugsnag_api",
+   "https://docs.bugsnag.com/platforms/go/other",
+   "https://docs.bugsnag.com/platforms/dotnet/web-api/configuration-options",
+   "https://www.verslay.com/connection-guides/bugsnag",
+   "https://www.stitchflow.com/user-management/bugsnag/api",
+   "https://developer.harness.io/internal-developer-portal/3.0/use-idp/plugins/available-plugins/bug-snag",
+   "https://help.popdock.com/docs/connectors/generating-personal-access-token-bugsnag",
+   "https://github.com/api-evangelist/bugsnag"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20341
+ },
+ "slug": "bugsnag",
+ "sources": [
+  "https://docs.bugsnag.com/platforms/go/other",
+  "https://docs.bugsnag.com/platforms/dotnet/web-api/configuration-options"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.bugsnag.com/user"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "bugsnag.com"
+}

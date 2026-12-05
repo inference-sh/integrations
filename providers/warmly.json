@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "opps-api.getwarmly.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WARMLY_API_KEY",
+   "WARMLY_ORGANIZATION_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "WARMLY_ORGANIZATION_ID",
+    "label": "Organization ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Warmly admin UI (same place as organizationId)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key is issued per Warmly organization and reads that org's website visitors, accounts, CRM intersection and credit balance, acting on the org's behalf.",
+  "free_tier": "Free with every Warmly account: 250 credits/month. Paid tiers from $99.",
+  "price_note": "Starter $99/mo for 500 credits ($0.198/credit); Growth $199/mo for 1,000; Pro $499/mo for 2,500; Enterprise via sales.",
+  "pricing_model": "credits",
+  "pricing_url": "https://help.warmly.ai/articles/4646691220-warmly-technical-documentation-mcp-server"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "warm website visitors, intent signals, accounts",
+ "docs_url": "https://help.warmly.ai/articles/9641856032-warmly-technical-documentation-rest-api",
+ "drift": [],
+ "key": "warmly",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Warmly",
+ "notes": "Every request carries organizationId (in body, or query for GET tools listing). Execute returns HTTP 202 even on tool failure; check status/output.success. Credit-based (250 free credits/month). An MCP server with OAuth exists at opps-api.getwarmly.com but its URL was not given on the pages. Salesforce OAuth on the help page is Warmly's own outbound CRM integration, not a Warmly OAuth provider.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "REST API uses per-organization API key issued in the Warmly admin UI; the MCP server uses OAuth but no endpoints are documented on the fetched pages, and no customer OAuth app registration is described.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.warmly.ai/articles/9641856032-warmly-technical-documentation-rest-api",
+   "https://help.warmly.ai/articles/2652560958-salesforce_integration",
+   "https://www.warmly.ai/p/resources/launches",
+   "https://becheetah.com/systems-lab/tools/warmly",
+   "https://www.coffee.ai/articles/warmly-setup-time-vs-coffee",
+   "https://apis.io/scopes/warmly/warmly-scopes",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://logto.io/oauth-providers-explorer/x",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://docs.dapr.io/operations/security/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19480
+ },
+ "slug": "warmly",
+ "sources": [
+  "https://help.warmly.ai/articles/9641856032-warmly-technical-documentation-rest-api",
+  "https://www.warmly.ai/p/resources/launches"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://opps-api.getwarmly.com/api/agent-tools/tools"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "warmly.ai"
+}

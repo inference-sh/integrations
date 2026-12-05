@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "data.fixer.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "FIXER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://fixer.io/signup/free",
+  "key_prefix": null,
+  "param_name": "access_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Currency exchange rates are market data; any API key gets the same answers and no account's personal or organizational data is read.",
+  "free_tier": "Free Plan: 100 API calls / mo, hourly updates, historical data, SSL encryption, non-commercial use only, no hidden costs",
+  "price_note": "Basic $14.99/month ($13.99 if billed yearly) for 10,000 calls, plus $0.005996 per call over quota; Professional $59.99, Professional Plus $99.99; Enterprise custom.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://fixer.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "currency exchange rates, conversion, historical rates",
+ "docs_url": "https://docs.apilayer.com/fixer/docs/api-documentation",
+ "drift": [],
+ "key": "fixer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fixer",
+ "notes": "Key is sent as the access_key query parameter. The data.fixer.io/api host comes from the official GitHub README; the docs pages are hosted on apilayer. The legacy api.fixer.io was deprecated in 2018. Free plan docs state HTTPS support is on all plans per the apilayer page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Free plan: 1000 requests/month, EUR base only; paid plans raise limits.",
+ "registration": "self_serve",
+ "registration_note": "Sign up at fixer.io for a free access key; no OAuth app exists.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://fixer.io/application-programming-interface-key",
+   "https://github.com/fixerapi/fixer",
+   "https://fixer.io/api-key",
+   "https://docs.apilayer.com/fixer/docs/api-documentation",
+   "https://www.youtube.com/watch?v=417wbQdatjM",
+   "https://mcp.ai/fixer",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://truto.one/blog/fixing-oauth-20-errors-a-developers-guide-to-invalidgrant-more",
+   "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "https://docs.slack.dev/authentication/installing-with-oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20409
+ },
+ "slug": "fixer",
+ "sources": [
+  "https://fixer.io/application-programming-interface-key",
+  "https://github.com/fixerapi/fixer"
+ ],
+ "sources_dropped": [
+  "https://docs.apilayer.com/fixer/docs/api-documentation"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://data.fixer.io/api/symbols"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "fixer.io"
+}

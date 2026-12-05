@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.brandfetch.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "BRANDFETCH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developers.brandfetch.com/dashboard/keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Brandfetch returns public brand data (logos, colors, company info) for any brand; the same answers come back for any client ID and no account's private data is involved.",
+  "free_tier": "Free plan: Logo API 1M requests/month, Brand Search API 500K requests/month, and 100 Brand API fetches (one-time). No credit card required.",
+  "price_note": "Paid plan $129/month (or $1188/yearly) includes 2,500 brand fetches shared across Brand API, Brand Context and Transaction API; overage $0.10 per fetch.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://brandfetch.com/developers/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "brand logos, colors, company data",
+ "docs_url": "https://docs.brandfetch.com/reference/brand-api",
+ "drift": [],
+ "key": "brandfetch",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.brandfetch.io/mcp"
+ },
+ "name": "Brandfetch",
+ "notes": "Brand, Brand Context, Transaction and Viewer APIs take a secret key as Bearer. Logo and Brand Search APIs use a public client ID in the c query param. The OAuth token works only on the MCP server, not the REST API. The MCP URL path /mcp is a guess; only the mcp.brandfetch.io host appears in the pages. Per-request payment via x402 or MPP is also supported.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests/sec sustained, 30,000 per rolling 5 minutes; monthly credit quotas per plan",
+ "registration": "self_serve",
+ "registration_note": "OAuth exists only for the hosted MCP server (public clients, dynamic registration, single 'read' scope); the REST API uses dashboard API keys at developers.brandfetch.com/dashboard/keys",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/brandfetch-logo-api",
+   "https://www.scalekit.com/blog/brandfetch-mcp-vs-api",
+   "https://docs.brandfetch.com/mcp/overview",
+   "https://docs.brandfetch.com/reference/brand-api",
+   "https://workos.com/docs/pipes/relay",
+   "https://apis.io/scopes/brand-api/brand-api-scopes",
+   "https://github.com/api-evangelist/brand-api",
+   "https://agentman.ai/agentskills/connections/mcp-server/brandfetch"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23073
+ },
+ "slug": "brandfetch",
+ "sources": [
+  "https://docs.brandfetch.com/mcp/overview",
+  "https://docs.brandfetch.com/reference/brand-api"
+ ],
+ "sources_dropped": [
+  "https://dlthub.com/context/source/brandfetch-logo-api"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "brandfetch.com"
+}

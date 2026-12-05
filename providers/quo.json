@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "api.openphone.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "QUO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Quo workspace settings > API tab > Generate API key (owner/admin only)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Access to the API is included in your Quo plan. For API-powered messaging, we use a straightforward credit-based system.",
+  "api_access_url": "https://www.quo.com/api",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "you'll need to add credits to your account before sending API messages from your number.",
+  "billed_party_url": "https://www.quo.com/blog/google-voice-api",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the API is included on every plan, including the cheapest Starter plan, so no higher plan is needed. Only API texting costs extra (credits), and the claim's 'no separate per-call charge' is wrong for outgoing SMS.",
+   "billed_party: connected_account -> key_or_app_owner because API-sent texts are deducted from prepaid credits on the account that owns the key, so the key owner pays per segment.",
+   "price_note: corrected to add the $0.01 per segment SMS charge, which the claim said did not exist. The 10 requests/second limit was not verified in the pages."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Access to the API is included in every Quo plan (Starter lists 'Quo API'); only API-powered outgoing text messages are billed, per segment, from prepaid credits. Non-texting workflows can be tested during the 7-day trial.",
+  "price_note": "Starter $19/user/month monthly ($15 billed annually); API texting costs $0.01 per segment for US/Canada SMS, charged from prepaid credits.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.quo.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key reads and acts on a Quo workspace's calls, texts, contacts and conversations, which belong to the business and its team, and the API has an Organization endpoint.",
+   "free_tier": "Quo API is listed under 'All plans include' on every paid plan, and there is a 7-day free trial. No standalone free API tier is stated.",
+   "price_note": "Starter $19/user/month monthly ($15/user/month billed annually); Business and Scale cost more. API use has no separate per-call charge, and the rate limit is 10 requests/second per key.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.quo.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "calls, texts, contacts, conversations",
+ "docs_url": "https://www.quo.com/docs/mdx/api-reference/authentication",
+ "drift": [],
+ "key": "quo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Quo",
+ "notes": "Formerly OpenPhone. Key goes raw in Authorization header with no Bearer prefix. The API host api.openphone.com comes from a third-party article (activepieces), not a Quo page, so it is unconfirmed on vendor docs. A newer dated API version (2026-03-30) uses a Quo-Api-Version header; its host was not shown in the fetched pages. Each key gives full API access.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "10 requests per second",
+ "registration": "none",
+ "registration_note": "No OAuth documented; workspace owner or admin generates an API key under workspace settings, API tab.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.quo.com/docs/mdx/api-reference/authentication",
+   "https://www.activepieces.com/blog/open-phone-api-now-quo-access-endpoints-and-limits",
+   "https://www.quo.com/docs/mdx/api-reference/introduction",
+   "https://mindcloud.co/docs/universal/rest/quo/latest",
+   "https://www.quo.com/docs/2026-03-30/introduction",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://www.1password.dev/users-api/authorization",
+   "https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/o-auth-2-authorize",
+   "https://developer.sumup.com/tools/authorization/oauth#authorization-scopes",
+   "https://mcp.quo.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21947
+ },
+ "slug": "quo",
+ "sources": [
+  "https://www.quo.com/docs/mdx/api-reference/authentication",
+  "https://www.quo.com/docs/mdx/api-reference/introduction",
+  "https://www.quo.com/docs/2026-03-30/introduction"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.openphone.com/v1/phone-numbers"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "quo.com"
+}

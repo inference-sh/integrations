@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.coresignal.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CORESIGNAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.coresignal.com/ (API keys section on the home page)",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Reads Coresignal's own database of publicly sourced company, employee and job posting records; any customer's key gets the same data, not tied to a connected account.",
+  "free_tier": "New accounts get a 7-day free trial that includes a 2,000 credit amount and API endpoints access (trial credits expire after 7 days and do not carry over to a paid plan).",
+  "price_note": "Monthly plans start at $49/month (credit-based; e.g. Jobs record 1 credit, full Employee/Company record 20 credits); annual plans get 10% off.",
+  "pricing_model": "credits",
+  "pricing_url": "https://docs.coresignal.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "company, employee, job posting data",
+ "docs_url": "https://docs.coresignal.com/api-introduction/authorization",
+ "drift": [],
+ "key": "coresignal",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.coresignal.com/mcp/v2"
+ },
+ "name": "Coresignal",
+ "notes": "API key is 32 alphanumeric characters, sent in an 'apikey' header; multiple keys can be generated, regenerated and deleted. Base URL is https://api.coresignal.com/cdapi/v2. The MCP v2 endpoint uses OAuth 2.1 via the Coresignal dashboard, and the older MCP endpoint takes the same API key. Credits are charged per request.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "REST API uses a plain API key from the dashboard; the OAuth 2.1 flow only protects the MCP v2 server and resolves the team's key server-side, so it is not a general API OAuth app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/coresignal/coresignal-authentication",
+   "https://docs.coresignal.com/api-introduction/authorization",
+   "https://dlthub.com/context/source/coresignal",
+   "https://docs.coresignal.com/self-service/account-management/authentication-and-api-keys",
+   "https://truto.one/integrations/detail/coresignal",
+   "https://apis.io/scopes/coresignal/coresignal-scopes",
+   "https://github.com/coresignal-com/coresignal-mcp",
+   "https://docs.coresignal.com/integrations/coresignal-mcp",
+   "https://www.linkedin.com/pulse/introducing-new-mcp-oauth-support-coresignal-sjydf"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16915
+ },
+ "slug": "coresignal",
+ "sources": [
+  "https://docs.coresignal.com/api-introduction/authorization",
+  "https://docs.coresignal.com/self-service/account-management/authentication-and-api-keys",
+  "https://docs.coresignal.com/integrations/coresignal-mcp",
+  "https://github.com/coresignal-com/coresignal-mcp"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "coresignal.com"
+}

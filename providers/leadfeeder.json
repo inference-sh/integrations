@@ -1,0 +1,176 @@
+{
+ "api_hosts": [
+  "api.leadfeeder.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LEADFEEDER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.leadfeeder.com (Settings > Personal > API keys)",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Start a free trial and generate an API key in minutes. No credit card needed.",
+  "api_access_url": "https://help.leadfeeder.com/en/articles/14529801-what-is-the-leadfeeder-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "The Leadfeeder API does not have a separate \"API quota.\" Instead, it draws from the same pool of Account Credits used by the Leadfeeder platform.",
+  "billed_party_url": "https://help.leadfeeder.com/en/articles/14533350-how-subscriptions-and-credits-work-for-the-leadfeeder-api",
+  "changed": [
+   "api_access: plan_gated -> free_tier because an API key can be generated during a free trial with no credit card, and a free Lite plan exists. The pages do not say the API is blocked without a paid plan; paid plans mainly add credits and features.",
+   "pricing_model: subscription -> credits because the API draws from the platform's shared credit pool, and top-ups are sold as credit blocks on top of the plan subscription."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Lite: \"access to the platform with the last 100 identified companies and a 7-day history, with unlimited users\"; 14-day free trial with API key, no credit card.",
+  "judged": "The quote only shows API key generation through a free trial, which is not a free plan, so it does not show free-tier API access.",
+  "price_note": "Discover from \u20ac79/month, Activate from \u20ac369, Scale from \u20ac599 (annual billing); extra credits in blocks of 100 to 5,000.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.leadfeeder.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads a company's own Leadfeeder account data (identified website visitor companies, lists, contacts) tied to the tracked sites and an org-wide shared credit pool.",
+   "free_tier": "Lite plan: free, last 100 identified companies with 7-day history, unlimited users; 14-day free trial. API and MCP access is listed under Discover and above, not Lite.",
+   "price_note": "Discover from \u20ac79/month (annual billing; \u20ac113 monthly), Activate from \u20ac369, Scale from \u20ac599; extra credits in blocks of 100 to 5,000.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.leadfeeder.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "website visitor companies, lists, contacts",
+ "docs_url": "https://docs.leadfeeder.com/api/public/authentication-354547m0",
+ "drift": [],
+ "key": "leadfeeder",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.leadfeeder.com/mcp"
+ },
+ "name": "Leadfeeder",
+ "notes": "Rebranded from Dealfront (docs also at docs.dealfront.com). Dedicated service user apps support client_credentials at the same token URL; user OAuth does not. Most endpoints need account_id query param. No userinfo endpoint found, so identifier left null. Legacy Leadfeeder API is separate.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.leadfeeder.com/v1/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "accounts:read",
+   "companies:read",
+   "contacts:read",
+   "lists:read",
+   "web_visits:read",
+   "tags:read",
+   "usage:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Refresh token issued; exchanged at same token endpoint with client credentials in body. Access token expires (service user tokens 3600s).",
+  "required_scopes": [
+   "accounts:read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.leadfeeder.com/v1/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, rename and delete lists",
+    "key": "leadfeeder.lists",
+    "name": "Manage lists",
+    "scopes": [
+     "lists:write"
+    ]
+   },
+   {
+    "description": "add companies to lists, apply tags, run enrichment",
+    "key": "leadfeeder.companies",
+    "name": "Manage companies",
+    "scopes": [
+     "companies:write"
+    ]
+   },
+   {
+    "description": "create, update and delete tags",
+    "key": "leadfeeder.tags",
+    "name": "Manage tags",
+    "scopes": [
+     "tags:write"
+    ]
+   },
+   {
+    "description": "create, update and delete custom feeds",
+    "key": "leadfeeder.feeds",
+    "name": "Manage custom feeds",
+    "scopes": [
+     "web_visits:write"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "10 requests/second, 100,000/month (per third-party guide)",
+ "registration": "self_serve",
+ "registration_note": "Create app in Leadfeeder at Settings > Company > Developer Access > Applications; needs Applications Management permission.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.leadfeeder.com/en/articles/16546081-what-is-oauth-for-the-leadfeeder-api",
+   "https://help.leadfeeder.com/en/articles/14534032-api-key-and-permissions",
+   "https://help.leadfeeder.com/en/collections/19235577-api",
+   "https://docs.dealfront.com/api/public/authentication-354547m0",
+   "https://www.getmacha.com/blog/leadfeeder-guide",
+   "https://help.leadfeeder.com/en/articles/16548140-oauth-endpoints-scopes-and-the-authorization-flow",
+   "https://help.leadfeeder.com/en/articles/16548440-connect-to-the-leadfeeder-api-with-oauth-using-postman",
+   "https://docs.leadfeeder.com/api/public/service-users-374345m0",
+   "https://help.leadfeeder.com/en/collections/19764968-api",
+   "https://docs.leadfeeder.com/api/public/authentication-354547m0"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17631
+ },
+ "slug": "leadfeeder",
+ "sources": [
+  "https://help.leadfeeder.com/en/articles/16546081-what-is-oauth-for-the-leadfeeder-api",
+  "https://help.leadfeeder.com/en/articles/14534032-api-key-and-permissions",
+  "https://help.leadfeeder.com/en/articles/16548140-oauth-endpoints-scopes-and-the-authorization-flow",
+  "https://help.leadfeeder.com/en/articles/16548440-connect-to-the-leadfeeder-api-with-oauth-using-postman",
+  "https://docs.leadfeeder.com/api/public/service-users-374345m0",
+  "https://docs.leadfeeder.com/api/public/authentication-354547m0"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.leadfeeder.com/v1/accounts"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "leadfeeder.com"
+}

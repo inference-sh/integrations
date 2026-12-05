@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "api.float.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FLOAT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developer.float.com/overview_authentication.html (Float Company settings > Integrations > Float API)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "API & integrations access",
+  "api_access_url": "https://www.float.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Float pricing is based on the number of active people. Anyone appearing on the Schedule (so anyone you need to plan for)\u2014whether they need account access or not\u2014is counted as a paid seat.",
+  "billed_party_url": "https://support.float.com/en/articles/8805233-pricing-and-plans",
+  "changed": [
+   "api_access: plan_gated -> unknown is not warranted; kept as plan_gated below"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "30-day free trial with full access to all features and unlimited teammates (trial only, no ongoing free plan)",
+  "judged": "The quote 'API & integrations access' is a bare feature label with no indication of which plan includes it, so it does not show a free plan with API access.",
+  "price_note": "Starter is $7 USD per scheduled person/month and Pro is $12 USD per scheduled person/month; Enterprise pricing on request.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.float.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's Float account: people, projects, allocations, logged time and rate cards. The token comes from the account owner's settings and covers the whole company's data.",
+   "free_tier": "No free API tier. Float offers a 30-day free trial, which defaults to the Pro plan, with no credit card required.",
+   "price_note": "Starter is $7 USD per scheduled person/month and Pro is $12 USD per scheduled person/month. Enterprise pricing is on request. 'API & integrations access' is listed among the Starter highlights.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.float.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "team schedules, projects, allocations, logged time",
+ "docs_url": "https://developer.float.com/overview_authentication.html",
+ "drift": [],
+ "key": "float",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Float",
+ "notes": "One key per team; regenerating invalidates the old key. A User-Agent header with app name and contact email is required. Not to be confused with Float Financial (floatfinancial.com), a separate product with its own API tokens.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "GET 200/min per company, non-GET 100/min; burst 10/s GET and 4/s non-GET; reports 30/min",
+ "registration": "none",
+ "registration_note": "No OAuth app; the account owner or an admin copies the API key from Float company settings, Integrations, Float API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/float/latest",
+   "https://developer.float.com/overview_authentication.html",
+   "https://mindcloud.co/docs/universal/rest/float/latest/introduction/getting-started",
+   "https://docs.oneleet.com/integrations/float",
+   "http://dev.float.com",
+   "https://www.perkville.com/developers/docs/v2",
+   "https://github.com/oauthlib/oauthlib/blob/master/oauthlib/oauth2/rfc6749/parameters.py",
+   "https://help.floatfinancial.com/hc/en-us/articles/38048585600404-Get-Started-with-Float-s-Public-API",
+   "https://www.mapillary.com/developer/api-documentation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21065
+ },
+ "slug": "float",
+ "sources": [
+  "https://developer.float.com/overview_authentication.html",
+  "http://dev.float.com"
+ ],
+ "sources_dropped": [
+  "https://docs.oneleet.com/integrations/float"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.float.com/v3/people"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "float.com"
+}

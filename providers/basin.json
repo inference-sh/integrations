@@ -1,0 +1,95 @@
+{
+ "api_hosts": [
+  "usebasin.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BASIN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://usebasin.com/app/api_settings",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is included on Growth, Pro, and Agency plans.",
+  "api_access_url": "https://docs.usebasin.com/account-management/api-access",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Customers may access their Basin account data via an API (Application Program Interface).",
+  "billed_party_url": "https://usebasin.com/terms",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Free plan: 1 form endpoint, 50 submissions /mo, 30-day data retention, basic spam protection, AJAX support, and Zapier integration. This plan does not include API access.",
+  "price_note": "API access is included from the Growth plan ($24.17/mo billed yearly). Free and Starter do not include it. Submissions over the monthly cap are billed as overages from $5.25 per 1,000.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://usebasin.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and manages the account's own forms, projects, submissions and webhooks. Those belong to the customer's workspace (teams, collaborators, client projects), not to a public dataset.",
+   "free_tier": "Free plan: 1 form endpoint, 50 submissions /mo, 30-day data retention, basic spam protection, AJAX support, and Zapier integration. It does not include API access.",
+   "price_note": "API Access is included from the Growth plan ($24.17/mo billed yearly) and up. Free and Starter plans do not include it. Submissions over the monthly cap are billed as overages, starting at $5.25 per 1,000.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://usebasin.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "form submissions, forms, projects, webhooks",
+ "docs_url": "https://docs.usebasin.com/developer-features/authentication",
+ "drift": [],
+ "key": "basin",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Basin",
+ "notes": "Two REST key types: account key (Account Settings > API Settings) and form-scoped key (Form > Integrations > API). The separate MCP key is not usable for the REST API. Legacy api_token query param is deprecated. Swagger at usebasin.com/api_docs. Test endpoint left null because no documented identity endpoint; /api/v1/submissions needs a form_id and /api/v1/forms is documented only as a resource list.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "rate_limits_note": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API keys are created in the Basin dashboard (account key or per-form key). API access requires Growth, Pro, or Agency plan.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.usebasin.com/developer-features/authentication",
+   "https://docs.usebasin.com/developer-features/api-reference",
+   "https://docs.usebasin.com/account-management/api-access",
+   "https://getknit.dev/ipaas-connectors/basin",
+   "https://docs.onespan.com/docs/managing-api-access-and-authentication-settings",
+   "https://datatracker.ietf.org/doc/draft-ietf-oauth-jwsreq/18",
+   "https://petsymposium.org/popets/2023/popets-2023-0119.pdf",
+   "https://developers.cloudflare.com/fundamentals/api/reference/permissions"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20628
+ },
+ "slug": "basin",
+ "sources": [
+  "https://docs.usebasin.com/developer-features/authentication",
+  "https://docs.usebasin.com/developer-features/api-reference",
+  "https://docs.usebasin.com/account-management/api-access"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "usebasin.com"
+}

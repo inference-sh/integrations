@@ -1,0 +1,103 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "WILLO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.willotalent.com/integrations",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "recruiting",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "50+ native ATS integrations and an open API",
+  "api_access_url": "https://www.willo.video/comparisons/jobma-vs-willo",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Availability and permissions depend on the customer plan and integration configuration.",
+  "billed_party_url": "https://www.willo.video/ai-instructions",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day self-serve trial of Willo Lite; no free API tier stated",
+  "price_note": "No separate API price. Lite is \u00a349 / $59 / \u20ac59 / A$95 per live role; Enterprise starts at \u00a32,999 / $3,799 / \u20ac3,499 / A$5,749 per year.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.willo.video/faqs",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages an organisation's interviews, candidates (participants), responses, users and webhooks; quotas are applied per organisation.",
+   "free_tier": null,
+   "price_note": "No separate API price is stated. The pricing page lists 'Open API' as an Enterprise feature, and Enterprise starts from \u00a32,999 / year ($3,799 / \u20ac3,499 / A$5,749). Lite is \u00a349 per live role.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.willo.video/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "video interviews, candidates, invitations",
+ "docs_url": "https://support.willo.video/article/72-get-my-api-key",
+ "drift": [],
+ "key": "willo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Willo",
+ "notes": "The fetched pages give no API host, header name or key format. The API reference is a Postman doc (documenter.getpostman.com/view/7798010/VUjSEiSn) that was not fetched. Each key carries the permissions of its user, and calls must use HTTPS. Placement is a guess and must be confirmed against the Postman docs. The Workday integration pages describe Workday's own credentials, not Willo's.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": "Restrictions apply to some endpoints; no figures given.",
+ "registration": "none",
+ "registration_note": "No OAuth app; each user creates an API key under Integrations > Developer tools in the Willo app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.willo.video/article/135-workday-integration",
+   "https://www.willo.video/api",
+   "https://support.willo.video/article/234-build-an-ats-integration-with-willo-in-30-minutes",
+   "https://willo.video/api",
+   "https://support.willo.video/article/72-get-my-api-key",
+   "https://www.willo.video/integrations",
+   "https://support.willo.video/article/137-ashby-integration",
+   "https://support.willo.video/article/172-eploy-integration",
+   "https://support.willo.video/article/13-zapier-integration",
+   "https://support.willo.video/article/136-sap-successfactors-integration",
+   "https://support.willo.video/article/75-workable-integration",
+   "https://support.willo.video/article/117-lever-integration",
+   "https://apis.apievangelist.com/store/willo-reference-api",
+   "https://documenter.getpostman.com/view/7798010/VUjSEiSn",
+   "https://github.com/api-evangelist/willo",
+   "https://cyclr.com/integrate/willo"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20645
+ },
+ "slug": "willo",
+ "sources": [
+  "https://support.willo.video/article/72-get-my-api-key",
+  "https://www.willo.video/api",
+  "https://willo.video/api",
+  "https://www.willo.video/integrations"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "willo.video"
+}

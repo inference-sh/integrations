@@ -1,0 +1,114 @@
+{
+ "api_hosts": [
+  "api.e2b.app"
+ ],
+ "api_key": {
+  "env_names": [
+   "E2B_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.e2b.dev/?tab=keys",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "New users receive $100 in free credits to get started.",
+  "api_access_url": "https://docs.e2b.dev/billing#plans",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "You pay per second for compute resources while your sandbox is running.",
+  "billed_party_url": "https://docs.e2b.dev/billing#plans",
+  "changed": [
+   "data_scope: organization -> public because the sandbox runs arbitrary code and reads no account's data; any key gets the same sandbox service. The workspace/project is only a billing container."
+  ],
+  "confidence": "medium",
+  "data_scope": "public",
+  "free_tier": "Hobby plan: $0/month base with $100 one-time usage credit, sessions up to 1 hour, 10 concurrent sandboxes, default sandbox CPU and RAM. Disk is free (10 GiB Hobby, 20 GiB Pro).",
+  "price_note": "Pro is $150/month plus usage. Usage is billed per second: $0.000014/s per vCPU and $0.0000045/s per GiB of RAM (1 GiB). Disk is free.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://e2b.dev/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "An E2B API key belongs to a project in a workspace, and it creates and manages that workspace's own sandboxes, templates and usage. It does not read any individual person's account data or public data.",
+   "free_tier": "Hobby plan: $0 monthly fee, with a one-time $100 in usage credits, 10 concurrent sandboxes and sessions up to 1 hour. No credit card required to start.",
+   "price_note": "Pro is $150/month plus usage. Usage is billed per second: $0.000014 per vCPU-second and $0.0000045 per GiB-second of RAM. Disk is free.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://e2b.dev/pricing.md"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "run code in isolated sandboxes",
+ "docs_url": "https://docs.e2b.dev/api-reference/sandboxes/list-sandboxes",
+ "drift": [],
+ "key": "e2b",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "E2B",
+ "notes": "Control-plane API at api.e2b.app uses X-API-Key. Per-sandbox calls go to sandbox.e2b.app with a separate X-Access-Token (envdAccessToken) returned on create/connect, so that is a second, short-lived credential. Keys and projects are region-bound; other regions use a different E2B_DOMAIN, whose hosts are not stated in the pages. The list sandboxes endpoint is marked deprecated in favor of GET /v2/sandboxes, so the test endpoint may need switching.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in the E2B console per project; no OAuth app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.e2b.dev/api-reference/sandboxes/list-sandboxes",
+   "https://e2b.dev/resources/introducing-e2b-secrets",
+   "https://docs.e2b.dev/client",
+   "https://e2b.dev/resources/introducing-e2b-workload-identity",
+   "https://e2b.dev",
+   "https://docs.e2b.dev/api-reference/process/list",
+   "https://docs.e2b.dev/api-reference/filesystem/download-a-file",
+   "https://docs.e2b.dev/api-reference/filesystem/stat",
+   "https://docs.e2b.dev/api-reference/sandboxes/connect-to-sandbox",
+   "https://docs.e2b.dev/api-reference/templates/get-template",
+   "https://docs.e2b.dev/api-key",
+   "https://docs.e2b.dev/migration/access-token-deprecation",
+   "https://docs.e2b.dev/cli/auth",
+   "https://docs.e2b.dev/agents/codex",
+   "https://docs.e2b.dev",
+   "https://e2b.dev/docs/api-reference/process/connect",
+   "https://docs.e2b.dev/api-reference/filesystem/watchdir",
+   "https://docs.e2b.dev/sandbox/secured-access",
+   "https://mindcloud.co/docs/universal/rest/e2b/latest",
+   "https://docs.nexla.com/user-guides/connectors/e2b_api",
+   "https://jentic.com/apis/e2b.dev/e2b"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24254
+ },
+ "slug": "e2b",
+ "sources": [
+  "https://docs.e2b.dev/api-reference/sandboxes/list-sandboxes",
+  "https://docs.e2b.dev/client",
+  "https://docs.e2b.dev/api-reference/process/list",
+  "https://docs.e2b.dev/api-reference/filesystem/download-a-file",
+  "https://e2b.dev/resources/introducing-e2b-secrets"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.e2b.app/sandboxes"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "e2b.dev"
+}

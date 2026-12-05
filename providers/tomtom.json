@@ -1,0 +1,87 @@
+{
+ "api_hosts": [
+  "api.tomtom.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TOMTOM_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://my.tomtom.com/keys",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Maps, search, routing and traffic data are the same for any API key and are not tied to a person's or organization's account.",
+  "free_tier": "Free evaluation: \"Limited usage for evaluation purposes\", no credit card required. A third-party listing of the pricing page shows free monthly requests per API (e.g. Routing API 20K, Matrix Routing 2.5K, Map Display vector tiles 200K).",
+  "price_note": "Pay as you grow: \"Control expenses as you grow, no commitment\", usage-based with no upfront costs. No unit prices are stated on the pages given.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://docs.tomtom.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "maps, search, routing, traffic",
+ "docs_url": "https://docs.tomtom.com/platform/documentation/my-tomtom/how-to-get-a-tomtom-api-key",
+ "drift": [],
+ "key": "tomtom",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.tomtom.com/maps"
+ },
+ "name": "TomTom",
+ "notes": "Key is sent as ?key= query param on standard APIs; the tomtom-api-key header is used by the MCP server and GEM/private gateway APIs. GEM additionally needs an Azure AD bearer token (two credentials), so it is out of scope. The MCP server accepts the tomtom-api-key header. A connected-services platform mentions OAuth2 but it is not documented here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app needed; API keys are created in my.tomtom.com under API & SDK Keys",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.tomtom.com/global-entity-matcher/api-authentication",
+   "https://public-api.org/api/723/tomtom",
+   "https://github.com/tomtom-international/tomtom-maps-mcp",
+   "https://publicapi.dev/tom-tom-api",
+   "https://docs.tomtom.com/platform/documentation/my-tomtom/how-to-get-a-tomtom-api-key",
+   "https://mcpservers.org/servers/tomtom-international/tomtom-mcp",
+   "https://docs.tomtom.com/connected-services-api/product-information/platform-guide",
+   "https://mcp.ai/tomtom",
+   "https://api.apis.guru/v2/specs/tomtom.com/maps/1.0.0/openapi.json",
+   "https://api.apis.guru/v2/specs/tomtom.com/routing/1.0.0/openapi.json",
+   "https://api.apis.guru/v2/specs/tomtom.com/search/1.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17416
+ },
+ "slug": "tomtom",
+ "sources": [
+  "https://docs.tomtom.com/platform/documentation/my-tomtom/how-to-get-a-tomtom-api-key",
+  "https://docs.tomtom.com/global-entity-matcher/api-authentication",
+  "https://github.com/tomtom-international/tomtom-maps-mcp"
+ ],
+ "sources_dropped": [
+  "https://mcpservers.org/servers/tomtom-international/tomtom-mcp"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.tomtom.com/maps/orbis/display/raster/tile/0/0/0?apiVersion=2&style=street-light"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "tomtom.com"
+}

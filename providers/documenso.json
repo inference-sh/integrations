@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "app.documenso.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCUMENSO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.documenso.com/docs/developers/getting-started/authentication (Team Settings > API Tokens, /t/{teamUrl}/settings/tokens)",
+  "key_prefix": "api_",
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "API tokens are scoped to a team and give full access to that team's documents, templates, recipients and fields within the organisation.",
+  "free_tier": "Free accounts include API access with a limit of 5 documents per month (also 10 total recipients and 3 direct templates).",
+  "price_note": "Paid plans have unlimited documents, recipients and direct templates, but no paid plan prices are stated on the given pages; self-hosted Enterprise license starts at $30k/yr.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.documenso.com/docs/developers/getting-started/authentication"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "documents, templates, recipients, signing fields",
+ "docs_url": "https://docs.documenso.com/docs/developers/getting-started/authentication",
+ "drift": [],
+ "key": "documenso",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Documenso",
+ "notes": "Token sent raw in Authorization header with no Bearer prefix. Tokens are scoped to one team and have full access; expiry 7 days to never. Self-hosted instances use their own domain (https://your-domain.com/api/v2), and staging is stg-app.documenso.com. V1 is deprecated; documents and templates are being replaced by envelopes. OAuth pages found only cover sign-in to Documenso itself, not API access.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Free plan limited to 5 documents per month; Fair Use policy applies",
+ "registration": "none",
+ "registration_note": "No OAuth for the API; users create team-scoped API tokens in Team Settings > API Tokens (any plan, including Free).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.documenso.com/docs/developers/getting-started/authentication",
+   "https://docs.documenso.com/docs/developers/api",
+   "https://docs.documenso.com/docs/self-hosting/configuration/advanced/oauth-providers",
+   "https://docs.documenso.com/docs/developers",
+   "https://docs.documenso.com/docs/self-hosting/configuration/environment",
+   "https://github.com/documenso/documenso/issues/3599",
+   "https://docs.documenso.com/docs/users/settings/api-tokens",
+   "https://docs.documenso.com/docs/developers/api/teams",
+   "https://tools.ietf.org/html/rfc6749"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20691
+ },
+ "slug": "documenso",
+ "sources": [
+  "https://docs.documenso.com/docs/developers/getting-started/authentication",
+  "https://docs.documenso.com/docs/developers/api",
+  "https://docs.documenso.com/docs/developers",
+  "https://docs.documenso.com/docs/developers/api/teams",
+  "https://docs.documenso.com/docs/users/settings/api-tokens"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.documenso.com/api/v2/envelope"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "documenso.com"
+}

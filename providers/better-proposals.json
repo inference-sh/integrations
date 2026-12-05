@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.betterproposals.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "BETTER_PROPOSALS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://betterproposals.io/2/integrations/api/",
+  "key_prefix": null,
+  "param_name": "Bptoken",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Everything in Starter, plus: Custom domain CRM integrations Automatic expiry dates API, Zapier and MCP Server Custom onboarding flows and forms",
+  "api_access_url": "https://betterproposals.io/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Create custom integrations and automations using our API.",
+  "billed_party_url": "https://betterproposals.io/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "14 day free trial, no credit card required (not a free API tier)",
+  "price_note": "API is listed from Premium at $21/user/month (annual billing; $29 monthly). Starter ($13 annual) does not include it. Enterprise is $42.",
+  "pricing_model": "seat",
+  "pricing_url": "https://betterproposals.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's own Better Proposals account data (proposals, templates, companies, document types), which belongs to the business workspace.",
+   "free_tier": null,
+   "price_note": "API is listed from the Premium plan ($21/user/month on the pricing page, billed annually; $29 monthly); Starter ($13) does not include it. The 14-day free trial needs no credit card.",
+   "pricing_model": "seat",
+   "pricing_url": "https://betterproposals.io/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "proposals, templates, companies, document types",
+ "docs_url": "https://betterproposals.io/resources/api",
+ "drift": [],
+ "key": "better-proposals",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Better Proposals",
+ "notes": "Auth via custom header Bptoken. Responses are JSON with status success/error. Create/edit endpoints accept form-encoded bodies. Trial expiry or unsupported plan returns an error.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key generated in account at betterproposals.io/2/integrations/api/; API requires Premium or Enterprise plan (or trial)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://toolkit-sdk.dev/docs/tools/better-proposals",
+   "https://betterproposals.io/resources/api",
+   "https://type.com/integrations/better_proposals",
+   "https://workos.com/docs/pipes/providers",
+   "https://mindcloud.co/docs/universal/rest/better-proposals/latest",
+   "https://www.agenticfabriq.com/integrations/betterproposals",
+   "https://github.com/bluesky-social/proposals/blob/main/0004-oauth/README.md",
+   "https://mindcloud.co/apps/better-proposals/integrations/hubspot",
+   "https://docs.slack.dev/authentication/installing-with-oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20851
+ },
+ "slug": "better-proposals",
+ "sources": [
+  "https://betterproposals.io/resources/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.betterproposals.io/proposal/count"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "betterproposals.io"
+}

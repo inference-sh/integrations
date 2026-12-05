@@ -1,0 +1,143 @@
+{
+ "api_hosts": [
+  "api.producthunt.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PRODUCT_HUNT_DEVELOPER_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.producthunt.com/v2/oauth/applications",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "The Product Hunt API must not be used for commercial purposes. If you would like to use it for your business, please contact us at hello@producthunt.com.",
+  "api_access_url": "https://api.producthunt.com/v2/docs/rate_limits/rate_limits",
+  "billed_party": "none",
+  "billed_party_quote": "Launching costs nothing. You can submit a product, comment, and reach Product of the Day without spending a cent.",
+  "billed_party_url": "https://help.producthunt.com/en/articles/17734306-1-how-product-hunt-works",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "mixed",
+  "free_tier": "API access via a free developer app, with rate limits of 6250 complexity points per 15 minutes on GraphQL and 450 requests per 15 minutes on other endpoints. Non-commercial use only by default.",
+  "price_note": "No API charges are listed. The docs say the API must not be used for commercial purposes by default, and businesses should contact hello@producthunt.com.",
+  "pricing_model": "free",
+  "pricing_url": "https://api.producthunt.com/v2/docs",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "mixed",
+   "data_scope_why": "Default public scope reads public Product Hunt posts, topics, users and collections; the private scope reads and acts on an authenticated user's own account data (e.g. goals, follows).",
+   "free_tier": "No pricing for the API is stated; apps are read-only with public scope by default and can create a free API app in the dashboard. Rate limits apply: 6250 complexity points per 15 minutes on GraphQL, 450 requests per 15 minutes on other endpoints.",
+   "price_note": "No API charges are listed, but the docs say the API must not be used for commercial purposes and that businesses should contact hello@producthunt.com.",
+   "pricing_model": "free",
+   "pricing_url": "https://api.producthunt.com/v2/docs"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "posts, topics, users, collections",
+ "docs_url": "https://api.producthunt.com/v2/docs",
+ "drift": [],
+ "key": "product-hunt",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "none",
+  "official": true,
+  "url": "https://www.producthunt.com/mcp/install"
+ },
+ "name": "Product Hunt",
+ "notes": "GraphQL API at /v2/api/graphql. PKCE (S256) supported for public clients, optional for confidential. Client-credentials tokens are public-only. Docs say API must not be used commercially without contacting Product Hunt. Developer tokens don't expire. Userinfo is a GraphQL viewer query, so identifier is left null. The MCP URL is the install page, not a verified endpoint.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.producthunt.com/v2/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "public",
+   "private"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "no refresh token shown in docs; token response contains only access_token and token_type",
+  "required_scopes": [
+   "public",
+   "private"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.producthunt.com/v2/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.producthunt.com/v2/api/graphql",
+  "write_capabilities": [
+   {
+    "description": "take actions on behalf of the user, e.g. mark goals complete; requires app approval",
+    "key": "product-hunt.write",
+    "name": "Write access",
+    "scopes": [
+     "public",
+     "private",
+     "write"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "fair-use limits; rate limit headers documented",
+ "registration": "self_serve",
+ "registration_note": "create an app in the API dashboard at producthunt.com/v2/oauth/applications; write scope needs approval via hello@producthunt.com",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://producthunt.docs.docsio.co/docs/api/authentication",
+   "https://public-api.org/api/1161/product-hunt",
+   "https://api.producthunt.com/v2/docs",
+   "https://api.producthunt.com/v2/docs/oauth_client_only_authentication/oauth_token_ask_for_client_level_token",
+   "https://api.producthunt.com/v2/docs/oauth_user_authentication/unauthorized_oauth_oauth_test_invalid_access_tokens_will_lead_to_error_messages",
+   "https://api.producthunt.com/v2/docs/oauth_user_authentication/oauth_authorize_ask_for_access_grant_code_on_behalf_of_the_user",
+   "https://api.producthunt.com/v2/docs/oauth_user_authentication/oauth_token_use_the_access_grant_code_you_received_through_the_redirect_to_request_an_access_token",
+   "https://www.producthunt.com/mcp/xAOyN0Bd"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14512
+ },
+ "slug": "product-hunt",
+ "sources": [
+  "https://api.producthunt.com/v2/docs",
+  "https://api.producthunt.com/v2/docs/oauth_user_authentication/oauth_authorize_ask_for_access_grant_code_on_behalf_of_the_user",
+  "https://api.producthunt.com/v2/docs/oauth_user_authentication/oauth_token_use_the_access_grant_code_you_received_through_the_redirect_to_request_an_access_token",
+  "https://api.producthunt.com/v2/docs/oauth_client_only_authentication/oauth_token_ask_for_client_level_token",
+  "https://producthunt.docs.docsio.co/docs/api/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://api.producthunt.com/v2/api/graphql"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "producthunt.com"
+}

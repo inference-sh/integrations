@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "api.unipile.com",
+  ".unipile.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "UNIPILE_API_KEY",
+   "UNIPILE_DSN"
+  ],
+  "extra_fields": [
+   {
+    "key": "UNIPILE_DSN",
+    "label": "API host (DSN, v1 only)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://dashboard.unipile.com",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "7-day free trial No credit card required",
+  "api_access_url": "https://www.unipile.com/pricing-api",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "A user-side integration needs an active Sales Navigator subscription on each user's account, paid by that user or their company, plus an API plan for your app",
+  "billed_party_url": "https://www.unipile.com/sales-navigator-search-api-key-features-editors-need-to-know",
+  "changed": [
+   "api_access: paid_only -> free_tier because the pricing page offers a 7-day free trial with full API access and no credit card. This is a time-limited trial, not a permanent free plan, so this is a judgment call; paid_only could also be defended since there is no ongoing free usage.",
+   "data_scope: kept personal; each linked account is an individual's LinkedIn, mailbox or WhatsApp. Some are business mailboxes, but the API acts on the connected user's own account.",
+   "billed_party: kept key_or_app_owner because the API itself costs money per linked account and the page says it is billed to the app owner (\"Your company\")."
+  ],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": "7-day free trial, no credit card required (full access); no permanent free plan",
+  "price_note": "From 49.00\u20ac/month for up to 10 linked accounts, then 5.00\u20ac per linked account per month, down to 3.00\u20ac at the highest tier; unlimited API calls",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.unipile.com/pricing-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "paid_only",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "personal",
+   "data_scope_why": "Unipile acts on behalf of the end user's own connected accounts (their LinkedIn, WhatsApp, Gmail, calendar), so signing in means signing in as that person.",
+   "free_tier": "7-day free trial, no credit card required (up to 10 accounts during trial); after the trial API access is locked without a subscription",
+   "price_note": "From 49.00\u20ac/month for up to 10 linked accounts, then 5.00\u20ac per linked account per month, down to 3.00\u20ac at the highest tier; unlimited API calls",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.unipile.com/pricing-api"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "linkedin, email, messaging, calendar accounts",
+ "docs_url": "https://developer.unipile.com/docs/api-usage",
+ "drift": [],
+ "key": "unipile",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Unipile",
+ "notes": "v2 base is https://api.unipile.com/v2 with X-API-KEY. v1 uses a per-account DSN base URL (e.g. apiX.unipile.com:PORT/api/v1) copied from the dashboard. Keys have mandatory expiry; types are Service Key, global Account key, scoped Account key. Unipile has an MCP server page (unipile.com/mcp) but its URL and auth were not confirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "API keys created in the Unipile dashboard (API Keys tab) with an expiration date; no OAuth app for the Unipile API itself.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://unapi.so/linkedin/unipile-api-documentation-guide",
+   "https://www.unipile.com/gmail-api-service-account-domain-wide-delegation",
+   "https://dlthub.com/context/source/unipile",
+   "https://developer.unipile.com/docs/api-usage",
+   "https://developer.unipile.com/v2.0/docs/api-keys",
+   "https://www.unipile.com/secure-email-api-for-developers-and-businesses",
+   "https://www.unipile.com/email-api-guide",
+   "https://www.unipile.com/oauth-email-api",
+   "https://developer.unipile.com/v2.0/docs/configure-oauth",
+   "https://www.unipile.com/integrating-google-oauth-2-0-user-authentication-into-your-app"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20850
+ },
+ "slug": "unipile",
+ "sources": [
+  "https://developer.unipile.com/docs/api-usage",
+  "https://developer.unipile.com/v2.0/docs/api-keys",
+  "https://www.unipile.com/gmail-api-service-account-domain-wide-delegation",
+  "https://www.unipile.com/secure-email-api-for-developers-and-businesses"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.unipile.com/v2/accounts"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "unipile.com"
+}

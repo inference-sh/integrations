@@ -1,0 +1,123 @@
+{
+ "api_hosts": [
+  "api.telnyx.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TELNYX_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://portal.telnyx.com/#/app/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "paid_only",
+  "api_access_quote": "Every product on this page at the published rate, with no minimum spend.",
+  "api_access_url": "https://telnyx.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Each row is a line on your invoice. Nothing is bundled into another primitive's rate and nothing turns on unless you call it.",
+  "billed_party_url": "https://telnyx.com/pricing/voice-api",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free API tier on the main products; the $0 per month minimum plan means no commitment but usage is billed at published rates. Email validation is free on every account and sandbox email sends are not billed.",
+  "price_note": "Pay as you go, $0 monthly minimum: Voice API $0.002/min plus SIP trunking, SMS $0.004/part plus carrier fee, Verify $0.03 per successful verification plus delivery, email 10K=$3 (about $0.15-0.30 per 1,000).",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://telnyx.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "paid_only",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "An API key ties to the customer's own Telnyx account, which holds its numbers, SIP trunks, messaging profiles and call traffic. It is a company's telecom workspace, not a person's account and not public data.",
+   "free_tier": null,
+   "price_note": "Pay as you go with $0 monthly minimum: Voice API $0.002/min plus SIP trunking, Verify $0.03 per successful verification plus delivery, numbers from $1/mo, email from $0.30 per 1,000.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://telnyx.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "voice, sms, numbers, sip, ai inference",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developers.telnyx.com/docs/development/api-fundamentals/authentication",
+ "drift": [],
+ "key": "telnyx",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Telnyx",
+ "notes": "The primary auth is a Bearer API key with full v2 access. OAuth 2.0 (authorization code, client credentials, and refresh) is also available at /v2/oauth. The only scope shown is 'admin', in an example. The pages do not confirm a userinfo endpoint, so the identity fields are null. x402 pay-per-call inference is a separate host (x402.telnyx.com).",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.telnyx.com/v2/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "The token response includes a refresh_token; rotation and expiry are not stated.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.telnyx.com/v2/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "Plan-dependent; retry on 429 and respect Retry-After",
+ "registration": "self_serve",
+ "registration_note": "OAuth clients can be created via the API (/v2/oauth/clients) or dynamic registration; the API key is created in Mission Control Portal under API Keys. Approval requirements are not stated on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://telnyx.com?mode=agent",
+   "https://www.stitchflow.com/user-management/telnyx/api",
+   "https://apis.apievangelist.com/store/telnyx-mobile-network-operators-api",
+   "https://developers.telnyx.com/docs/agent-gateway/outbound/api-keys",
+   "https://developers.telnyx.com/docs/development/api-fundamentals/authentication",
+   "https://developers.telnyx.com/api-reference/oauth-protocol/oauth-token-endpoint",
+   "https://developers.telnyx.com/api-reference/oauth-protocol/oauth-authorization-endpoint",
+   "https://developers.telnyx.com/development/llms/other-apis-oauth-llms-full-txt/index",
+   "https://developers.telnyx.com/api-reference/oauth-protocol/token-introspection",
+   "https://api.apis.guru/v2/specs/telnyx.com/2.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19827
+ },
+ "slug": "telnyx",
+ "sources": [
+  "https://telnyx.com?mode=agent",
+  "https://developers.telnyx.com/docs/development/api-fundamentals/authentication",
+  "https://developers.telnyx.com/api-reference/oauth-protocol/oauth-token-endpoint",
+  "https://developers.telnyx.com/api-reference/oauth-protocol/oauth-authorization-endpoint",
+  "https://developers.telnyx.com/development/llms/other-apis-oauth-llms-full-txt/index"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "telnyx.com"
+}

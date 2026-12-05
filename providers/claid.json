@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.claid.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLAID_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://claid.ai/account/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Claid processes images the caller submits and returns edited results; it reads no account's own data, so any key gets the same service.",
+  "free_tier": "Start with 50 free credits; the free trial includes 50 API credits to explore Claid API",
+  "price_note": "Self-serve API plans start at $59 for 1,000 credits; operations cost 1-10+ credits depending on complexity",
+  "pricing_model": "credits",
+  "pricing_url": "https://claid.ai/business"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "image upscaling, background removal, editing",
+ "docs_url": "https://docs.claid.ai/authentication",
+ "drift": [],
+ "key": "claid-ai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Claid.ai",
+ "notes": "Bearer API key with permission scopes (Storage, Image editing, or Admin) set at key creation. Base URL https://api.claid.ai/v1/. Docs call it an OAuth 2.0 bearer token, but it is a static API key. Test endpoint requires a key with Storage scope.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; create an API key in the Claid dashboard (Overview or API keys page) via Create API key.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.claid.ai/storage-connectors/api-reference",
+   "https://docs.claid.ai/authentication",
+   "https://docs.claid.ai/image-editing-api/async-api-reference",
+   "https://jentic.com/apis/claid.ai/claid",
+   "https://apis.io/security/lets-enhance/lets-enhance-authentication",
+   "https://docs.claid.ai/image-editing-api/batch-api-reference",
+   "https://docs.claid.ai/image-editing-api/upload-api-reference"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19957
+ },
+ "slug": "claid",
+ "sources": [
+  "https://docs.claid.ai/authentication",
+  "https://docs.claid.ai/storage-connectors/api-reference",
+  "https://docs.claid.ai/image-editing-api/async-api-reference",
+  "https://docs.claid.ai/image-editing-api/batch-api-reference",
+  "https://docs.claid.ai/image-editing-api/upload-api-reference"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.claid.ai/v1/storage/storages"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "claid.ai"
+}

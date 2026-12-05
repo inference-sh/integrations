@@ -1,0 +1,94 @@
+{
+ "api_hosts": [
+  ".api.sanity.io",
+  "api.sanity.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "SANITY_API_TOKEN",
+   "SANITY_PROJECT_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "SANITY_PROJECT_ID",
+    "label": "Project ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://www.sanity.io/manage (project > Settings > API > Tokens); organization tokens at https://www.sanity.io/manage/org/api/tokens",
+  "key_prefix": "sk",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a project's content lake (documents, assets, datasets) that belongs to the customer's organization and project, not to an individual's personal account.",
+  "free_tier": "Free plan: 250k API requests, 1M API CDN requests, 100GB bandwidth, 100GB assets and 10k documents per month; hard caps with no overage billing, and public API access is blocked once the quota is exceeded.",
+  "price_note": "Growth is $15 per seat/month. Overage: $1 per 25k API requests, $1 per 250k API CDN requests, $0.30/GB bandwidth, $0.50/GB assets.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.sanity.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "content lake documents, GROQ queries, assets",
+ "docs_url": "https://www.sanity.io/docs/content-lake/http-auth",
+ "drift": [],
+ "key": "sanity",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.sanity.io"
+ },
+ "name": "Sanity",
+ "notes": "Robot tokens are project- or org-scoped, last until deleted by default, and can have an expiry set since June 2026. Personal tokens last 1 year. The API path is date-versioned, e.g. https://<projectId>.api.sanity.io/v2021-06-07/data/query/<dataset>. The apicdn.sanity.io host is not confirmed by the fetched pages (the API CDN page was only linked, not fetched). The hosted MCP server uses OAuth with an API token fallback; its OAuth sessions last about 7 days. The key_prefix 'sk' comes from the docs example token and is not a documented guarantee. The stitchflow page is third-party, so I did not cite it.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "The HTTP API's OAuth2 integration is experimental, for technology partners, and needs manually provisioned credentials with no refresh tokens (per the Scalekit article, which is not a vendor page). Not self-serve.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.sanity.io/docs/content-lake/http-auth",
+   "https://www.builder.io/c/docs/fusion-sanity",
+   "https://www.stitchflow.com/user-management/sanity/api",
+   "https://www.scalekit.com/blog/sanity-mcp-vs-api",
+   "https://stackoverflow.com/questions/28431085/sanity-checking-an-oauth2-implementation",
+   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/sanity",
+   "https://www.sanity.io/glossary/oauth",
+   "https://docs.stackone.com/connectors/sanity/guides/connector-profile/oauth-2-0",
+   "https://hyperlocalise.dev/contributing/sanity-studio-plugin-oauth",
+   "https://mcp.sanity.io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21212
+ },
+ "slug": "sanity",
+ "sources": [
+  "https://www.sanity.io/docs/content-lake/http-auth"
+ ],
+ "sources_dropped": [
+  "https://www.builder.io/c/docs/fusion-sanity"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.sanity.io/v2021-06-07/users/me"
+ },
+ "tier": 2,
+ "unverified": [
+  "host=.apicdn.sanity.io"
+ ],
+ "website": "sanity.io"
+}

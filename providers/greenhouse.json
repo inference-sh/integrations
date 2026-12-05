@@ -1,0 +1,115 @@
+{
+ "api_hosts": [
+  "harvest.greenhouse.io",
+  "auth.greenhouse.io"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials",
+  "oauth_user",
+  "basic"
+ ],
+ "category": "recruiting",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Harvest API keys read and write a company's Greenhouse Recruiting data (candidates, jobs, applications), created by an org admin in the Dev Center.",
+  "free_tier": null,
+  "price_note": "Pricing is custom per company across Core, Plus and Pro plans; no prices are listed. The pages don't state a separate API charge, and the developer sandbox is listed only on Pro.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.greenhouse.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "candidates, jobs, applications, hiring data",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://harvestdocs.greenhouse.io/docs/authentication",
+ "drift": [],
+ "key": "greenhouse",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Greenhouse",
+ "notes": "Harvest v3 uses OAuth. Custom integrations use client credentials at https://auth.greenhouse.io/token with HTTP Basic client id:secret and an optional sub (user_id) param. Partner OAuth auth-code needs a partnership agreement, so the oauth block is partner-only. Legacy Harvest v1/v2 uses a Basic-auth API key (key as username, blank password) and is being deprecated. A transition endpoint https://harvest.greenhouse.io/auth/token exchanges a v1/v2 key for a v3 JWT. The older Candidate Ingestion API uses api.greenhouse.io/oauth endpoints. The Greenhouse MCP server uses dynamic client registration at auth.greenhouse.io/register with PKCE; its URL isn't given.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://auth.greenhouse.io/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [
+   "harvest:job_posts:list",
+   "harvest:candidates:list"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token lasts 1 hour, refresh token 14 days; the authorization code expires in 1 minute. Client credentials tokens return expires_in and are renewed by repeating the token request.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://auth.greenhouse.io/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create candidates in Greenhouse",
+    "key": "greenhouse.candidates",
+    "name": "Create candidates",
+    "scopes": [
+     "harvest:candidates:create"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Customer creates Harvest V3 (OAuth) credentials in Greenhouse under API Credentials (Dev Center) to get a client id and secret. The partner auth-code flow requires a signed partnership agreement and credentials issued by Greenhouse partner support.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://harvestdocs.greenhouse.io/docs/authentication",
+   "https://support.greenhouse.io/hc/en-us/articles/202842799-Create-an-API-key-in-Greenhouse-Recruiting",
+   "https://docs.greenhouse.io/candidate-ingestion.html",
+   "https://developers.greenhouse.io/candidate-ingestion.html",
+   "https://harvestdocs.greenhouse.io/docs/harvest-partner-oauth",
+   "https://harvestdocs.greenhouse.io/docs/handling-scope-changes",
+   "https://harvestdocs.greenhouse.io/docs/authentication.md",
+   "https://pipeline.zoominfo.com/sales/greenhouse-api",
+   "https://100hires.com/greenhouse-api.html",
+   "https://github.com/grnhse/greenhouse-api-docs/blob/master/source/includes/harvest/_introduction.md",
+   "https://getknit.dev/blog/greenhouse-api",
+   "https://github.com/grnhse/greenhouse-api-docs/blob/master/source/includes/assessment/_introduction.md"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23824
+ },
+ "slug": "greenhouse",
+ "sources": [
+  "https://harvestdocs.greenhouse.io/docs/authentication",
+  "https://harvestdocs.greenhouse.io/docs/harvest-partner-oauth",
+  "https://support.greenhouse.io/hc/en-us/articles/202842799-Create-an-API-key-in-Greenhouse-Recruiting",
+  "https://developers.greenhouse.io/candidate-ingestion.html",
+  "https://harvestdocs.greenhouse.io/docs/handling-scope-changes"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://harvest.greenhouse.io/v3/job_posts"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "greenhouse.io"
+}

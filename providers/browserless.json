@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "production-sfo.browserless.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "BROWSERLESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://browserless.io/account/",
+  "key_prefix": null,
+  "param_name": "token",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Browserless runs headless browsers against any URL the caller supplies; it reads no vendor-account data, and the API key only meters usage.",
+  "free_tier": "Free plan: 1,000 units/month, 2 concurrent browsers, 2 min max session, no credit card required.",
+  "price_note": "Prototyping $25/mo (20k units), Starter $140/mo (180k units), Scale $350/mo (500k units), billed yearly; overages $0.002 to $0.0015 per unit; Free plan requests pause until next month.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.browserless.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "headless browser screenshots, scraping, automation",
+ "docs_url": "https://docs.browserless.io/overview/api-keys",
+ "drift": [],
+ "key": "browserless",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Browserless",
+ "notes": "Token passed as ?token= query param. Cloud base URL production-sfo.browserless.io; other regional cloud hosts are not stated in the pages. Self-hosted deployments use their own host and a TOKEN env var. Only account owners/admins can manage tokens.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "concurrency limits per plan; up to 20 API tokens per account",
+ "registration": "none",
+ "registration_note": "no OAuth; API token created in the Browserless account dashboard",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.browserless.io/overview/api-keys",
+   "https://apis.apievangelist.com/store/browserless-platform-skills-api",
+   "https://docs.browserless.io/open-api/overview",
+   "https://docs.browserless.io/overview/comparison",
+   "https://docs.browserless.io/rest-apis/intro",
+   "https://datatracker.ietf.org/doc/draft-zehavi-oauth-app2app-browserless/01",
+   "https://www.ietf.org/archive/id/draft-zehavi-oauth-app2app-browserless-03.html",
+   "https://nhimg.org/glossary/browserless-oauth",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://docs.x.com/fundamentals/authentication/oauth-2-0/user-access-token"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19974
+ },
+ "slug": "browserless",
+ "sources": [
+  "https://docs.browserless.io/overview/api-keys",
+  "https://docs.browserless.io/open-api/overview",
+  "https://docs.browserless.io/overview/comparison",
+  "https://docs.browserless.io/rest-apis/intro"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "browserless.io"
+}

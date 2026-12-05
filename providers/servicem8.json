@@ -1,0 +1,125 @@
+{
+ "api_hosts": [
+  "api.servicem8.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SERVICEM8_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developer.servicem8.com/docs/authentication (ServiceM8 Settings > API Keys)",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is included on the Starter, Growing, Premium and Premium Plus plans. It is not included on the Free plan.",
+  "api_access_url": "https://support.servicem8.com/questions/integrations/where-do-i-find-api-keys-and-which-plans-include-api-access",
+  "billed_party": "connected_account",
+  "billed_party_quote": "The plans bundle jobs, SMSs (texts), and ServiceM8 Add-ons into a single monthly price. There are no contracts, setup fees or \u2018per-user\u2019 fees",
+  "billed_party_url": "https://support.servicem8.com/help-center/tips-trick-more/more/what-does-servicem8-cost",
+  "changed": [
+   "api_access: unknown -> plan_gated because the support page states API access is included on Starter and above and not on the Free plan, and API keys stop working on a plan without it, so there is no API access without a paid plan"
+  ],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "The Free plan (1 user, 30 jobs per month) has no API access. A 14-day free trial is offered.",
+  "price_note": "No separate API pricing; API access is included on Starter, Growing, Premium and Premium Plus plans (unlimited users on paid plans). Sending SMS via the Messaging API incurs SMS charges on the customer's account.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.servicem8.com/us/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a business's own ServiceM8 account data (jobs, clients, scheduling, materials, payments), which belongs to the trade or service company.",
+   "free_tier": "Free plan at $0/mo for solo operators: 1 user, 30 jobs per month, 10c per SMS. This is a product plan, and the pages do not say whether it includes API access.",
+   "price_note": "Product plans are Starter $29/mo (50 jobs), Growing $79/mo (150 jobs), Premium $149/mo (500 jobs), Premium Plus $349/mo (1500+ jobs), all in USD with unlimited users. The pages give no separate API pricing.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.servicem8.com/us/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "jobs, clients, scheduling, materials, payments",
+ "docs_url": "https://developer.servicem8.com/docs/authentication",
+ "drift": [
+  "metadata token_endpoint https://api.servicem8.com/oauth/access_token != https://go.servicem8.com/oauth/access_token"
+ ],
+ "key": "servicem8",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ServiceM8",
+ "notes": "Access token is sent as Bearer header or access_token POST param. API-key apps cannot use webhooks, messaging or UI extensions. Scope list is on the docs page but was truncated in the fetch, so only scopes named in examples are listed. No userinfo endpoint was found, so the identifier is null. The pages disagree on whether an MCP server exists, so mcp is left null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://go.servicem8.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_customers",
+   "read_jobs"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token lasts 3600s; refresh_token grant returns a new rotating refresh token.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://go.servicem8.com/oauth/access_token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "180 requests/minute and 20,000/day per app per account",
+ "registration": "self_serve",
+ "registration_note": "Register as a Development Partner at servicem8.com/developer-registration, then Developer menu > Add Item to get an App ID and App Secret; listing is optional.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.fieldproxy.ai/guides/servicem8-api",
+   "https://apis.apievangelist.com/store/servicem8-staff-api",
+   "https://community.servicem8.com/t/where-to-get-my-api-and-api-secret-key/1038",
+   "https://developer.servicem8.com/docs/authentication",
+   "https://dlthub.com/context/source/servicem8",
+   "https://supergood.ai/api-report-card/servicem8",
+   "https://kindraai.dev/integrations/servicem8",
+   "https://community.servicem8.com/t/access-denied-error-for-api-requests/299"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15709
+ },
+ "slug": "servicem8",
+ "sources": [
+  "https://developer.servicem8.com/docs/authentication",
+  "https://community.servicem8.com/t/where-to-get-my-api-and-api-secret-key/1038"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.servicem8.com/api_1.0/company.json"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "servicem8.com"
+}

@@ -1,0 +1,40 @@
+{
+ "api_hosts": [
+  "graph.facebook.com",
+  "graph.instagram.com"
+ ],
+ "category": "social",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "none",
+  "confidence": "medium",
+  "data_scope": "mixed",
+  "data_scope_why": "A person's own profile, and the Pages, Instagram accounts, ad accounts and WhatsApp numbers of businesses they manage.",
+  "free_tier": null,
+  "price_note": "No API fee is stated; rate limits rise with App Review (Limited to Full access). Ad spend is charged to the ad account.",
+  "pricing_model": "free",
+  "pricing_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting",
+  "set_by": "hand 2026-12-05 from the meta-ads commercial pass"
+ },
+ "confidence": "high",
+ "decision": "oauth",
+ "description": "Facebook Pages, Instagram professional accounts, Ads and WhatsApp Business through the Graph API, signed in with Facebook Login",
+ "hand_row": "pipeline/hand/meta.go.txt",
+ "key": "meta",
+ "name": "Meta",
+ "notes": "Hand row 2026-12-04: endpoints, the fb_exchange_token grant and permission names checked on the pages in sources. Covers facebook, facebook-pages, instagram.",
+ "oauth": {
+  "required_scopes": [
+   "public_profile"
+  ]
+ },
+ "problems": [],
+ "slug": "meta",
+ "sources": [
+  "https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow",
+  "https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived",
+  "https://developers.facebook.com/docs/permissions"
+ ],
+ "status": "ready",
+ "website": "meta.com"
+}

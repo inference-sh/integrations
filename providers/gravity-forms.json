@@ -1,0 +1,106 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "GRAVITY_FORMS_CONSUMER_KEY",
+   "GRAVITY_FORMS_CONSUMER_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "GRAVITY_FORMS_CONSUMER_SECRET",
+    "label": "Consumer secret (sent as basic auth password)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "WordPress admin > Forms > Settings > REST API > Add Key",
+  "key_prefix": "ck_",
+  "param_name": null,
+  "placement": "basic_user",
+  "self_hosted": true,
+  "url_field": "GRAVITY_FORMS_URL",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "With Gravity Forms, you can use the PHP API and REST API on any license, including the Basic license. This means that you can use Gravity Forms to build a custom application based on the REST API for as little as $59 per year.",
+  "api_access_url": "https://www.gravityforms.com/blog/formidable-forms-vs-gravity-forms-comparison",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Gravity Forms is a premium plugin, with competitively priced licenses when compared to other premium form plugins. [...] If you\u2019re looking for a free form builder plugin, Gravity Forms isn\u2019t the plugin for you.",
+  "billed_party_url": "https://www.gravityforms.com/blog/gravity-forms-review",
+  "changed": [
+   "api_access: plan_gated -> paid_only because the API is available on every paid license, Basic included. Without the plugin license there is no free version at all. The tiers do not gate the API, so plan_gated does not fit. paid_only is the closest label, since every use requires a paid license, though the charge is a plugin license and not per-call API pricing."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free version or trial; the vendor offers a free, fully functioning demo site and a 30-day refund policy.",
+  "judged": "The quote says API access is included on any paid license, with the Basic license at $59/year as the cheapest. It does not mention a free plan.",
+  "price_note": "Basic $59/year (1 site), Pro $159/year (3 sites), Elite $259/year (unlimited sites); REST API available on every license; the vendor says there is no trial version.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.gravityforms.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The REST API reads and writes forms and entries on the customer's own self-hosted WordPress site, which is the site owner's business data, not public data or one person's account.",
+   "free_tier": null,
+   "price_note": "Basic $59/year (1 site), Pro $159/year (3 sites), Elite $259/year (unlimited sites); the vendor says there is no free version or trial.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.gravityforms.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forms, entries, feeds, notifications",
+ "docs_url": "https://docs.gravityforms.com/rest-api-v2-authentication",
+ "drift": [],
+ "key": "gravity-forms",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Gravity Forms",
+ "notes": "Runs on the customer's WordPress site; base path is {site}/wp-json/gf/v2/. Basic auth uses consumer key as username and consumer secret as password, HTTPS only. OAuth 1.0a (signed) is also supported but is not OAuth 2. WordPress Application Passwords also work (username + app password). Key prefix ck_/cs_ is seen in doc examples only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "self-hosted WordPress plugin; consumer key/secret created in Forms > Settings > REST API, no OAuth 2 app",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.gravityforms.com/rest-api-v2-authentication",
+   "https://docs.gravityforms.com/rest-api-v2",
+   "https://docs.gravityforms.com/rest-api-v2-basic-authentication",
+   "https://docs.gravityforms.com/gravity-forms-rest-api-settings",
+   "https://docs.gravityforms.com/category/developers/rest-api",
+   "https://www.gravityforms.com/add-ons/salesforce-integration-for-gravity-forms",
+   "https://community.gravityforms.com/t/constant-contact-add-on-not-authorizing-resolved/11884",
+   "https://community.gravityforms.com/t/using-oauth-2-0-with-gf/18237"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20914
+ },
+ "slug": "gravity-forms",
+ "sources": [
+  "https://docs.gravityforms.com/rest-api-v2-authentication",
+  "https://docs.gravityforms.com/rest-api-v2",
+  "https://docs.gravityforms.com/rest-api-v2-basic-authentication",
+  "https://docs.gravityforms.com/gravity-forms-rest-api-settings"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "gravityforms.com"
+}

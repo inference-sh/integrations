@@ -1,0 +1,136 @@
+{
+ "api_hosts": [
+  "api.tomba.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "TOMBA_API_KEY",
+   "TOMBA_API_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "TOMBA_API_SECRET",
+    "label": "Account secret (sent as X-Tomba-Secret, starts with ts_)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://app.tomba.io/api",
+  "key_prefix": "ta_",
+  "param_name": "X-Tomba-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Tomba's API looks up emails, companies and phone numbers from its own database and verification checks; any key gets the same answers and none of it reads the key owner's own account data.",
+  "free_tier": "Free plan: 25 search credits a month (tomba.io/pricing); the Free plan also caps domain search at 10 results.",
+  "price_note": "Basic $49/mo for 2,500 search + 2,500 verification credits; Growth $89/mo for 5,000 each; credits are charged per call, e.g. 1 search credit per email-finder hit.",
+  "pricing_model": "credits",
+  "pricing_url": "https://tomba.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "find, verify, enrich emails and companies",
+ "docs_url": "https://docs.tomba.io/authentication",
+ "drift": [],
+ "key": "tomba",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.tomba.io/mcp"
+ },
+ "name": "Tomba",
+ "notes": "Two credentials per call (X-Tomba-Key plus X-Tomba-Secret), so the api_key shape needs an extra secret field. OAuth is the recommended path for apps acting for other users. Endpoints /v1/logs and /v1/usage reject OAuth tokens. Userinfo endpoint not documented; /v1/me is used as test endpoint, taken from the auth page's mention of GET /v1/me. Keys expire at most every 365 days.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.tomba.io/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "read",
+   "search",
+   "verify",
+   "enrich"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access tokens last 15 minutes; refresh tokens last 30 days. Refresh token grant supported.",
+  "required_scopes": [
+   "read"
+  ],
+  "revocation_endpoint": "https://api.tomba.io/v1/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.tomba.io/v1/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "manage leads, lead lists, attributes and bulk jobs",
+    "key": "tomba.leads",
+    "name": "Leads",
+    "scopes": [
+     "leads"
+    ]
+   },
+   {
+    "description": "manage account settings and API keys",
+    "key": "tomba.account",
+    "name": "Account",
+    "scopes": [
+     "account"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "Per plan and per endpoint; 429 with Retry-After; limits shared across all keys of an account",
+ "registration": "self_serve",
+ "registration_note": "OAuth supports dynamic client registration at https://api.tomba.io/v1/oauth/register; no manual app console documented. API key and secret are created at app.tomba.io/api.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.tomba.io/authentication",
+   "https://glama.ai/mcp/servers/tomba-io/agent-plugins",
+   "https://docs.tomba.io/api",
+   "https://public-api.org/api/144/tomba-email-finder",
+   "https://mindcloud.co/docs/universal/rest/tomba/latest",
+   "https://docs.tomba.io/llm/remote-mcp/introduction",
+   "https://github.com/tomba-io/email-finder-api-comparison",
+   "https://www.partneruphq.com/tools/tomba"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16652
+ },
+ "slug": "tomba",
+ "sources": [
+  "https://docs.tomba.io/authentication",
+  "https://docs.tomba.io/api",
+  "https://docs.tomba.io/llm/remote-mcp/introduction"
+ ],
+ "sources_dropped": [
+  "https://glama.ai/mcp/servers/tomba-io/agent-plugins"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.tomba.io/v1/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "tomba.io"
+}

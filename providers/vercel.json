@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "api.vercel.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "VERCEL_ACCESS_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "VERCEL_TEAM_ID",
+    "label": "Team ID (optional, for full-account tokens)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://vercel.com/account/tokens",
+  "key_prefix": "vcp_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "cloud",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages projects, deployments, domains and env vars, which belong to a Vercel team (or personal account converted to a Hobby team) and not to the public.",
+  "free_tier": "The Hobby plan is free and includes a set of features on a per month basis (e.g. 1,000,000 function invocations, 100 GB Fast Data Transfer, 200 projects, 100 deployments per day).",
+  "price_note": "Pro is $20/mo with $20 of included usage credit, then pay-as-you-go; developer seats are $20 per user per month. Hobby accounts cannot buy additional usage.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://vercel.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "projects, deployments, domains, environment variables",
+ "docs_url": "https://vercel.com/docs/rest-api",
+ "drift": [],
+ "key": "vercel",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Vercel",
+ "notes": "Access tokens can be scoped to full account, team, or project and have selectable expiration. Full-account tokens need ?teamId= to target a team's resources. Sign in with Vercel OAuth/OIDC exists (access token 1h, refresh token 30d rotating) but authorize/token URLs were not on the vendor pages provided, so left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Limits signaled via X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset headers; 429 when exceeded",
+ "registration": "self_serve",
+ "registration_note": "Sign in with Vercel apps are configured in the Vercel dashboard; endpoints and scopes are not stated on the fetched pages, so oauth is left null.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://vercel.com/docs/sign-in-with-vercel",
+   "https://www.scalekit.com/blog/vercel-mcp-vs-api",
+   "https://vercel.com/docs/rest-api",
+   "https://vercel.com/docs/accounts/access-tokens",
+   "https://mindcloud.co/docs/universal/rest/vercel/0.0.2",
+   "https://vercel.com/kb/guide/vercel-connect",
+   "https://github.com/vercel-labs/emulate/blob/main/skills/vercel/SKILL.md",
+   "https://www.activepieces.com/blog/vercel-connect-quickstart-and-managed-authorization",
+   "https://mcp.vercel.com",
+   "https://crbonfree-mcp-server.vercel.app/mcp",
+   "https://mentirosa.vercel.app/mcp",
+   "https://tuio-mcp-demo.vercel.app/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20958
+ },
+ "slug": "vercel",
+ "sources": [
+  "https://vercel.com/docs/sign-in-with-vercel",
+  "https://vercel.com/docs/rest-api",
+  "https://vercel.com/docs/accounts/access-tokens"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "vercel.com"
+}

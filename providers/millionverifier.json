@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.millionverifier.com",
+  "bulkapi.millionverifier.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MILLIONVERIFIER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.millionverifier.com/api",
+  "key_prefix": null,
+  "param_name": "api",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Verifies whatever email address is submitted; any account's key gets the same answers and no one's personal or org data is read.",
+  "free_tier": "100 free credits, no credit card needed",
+  "price_note": "Credits never expire; 1 email = 1 credit; $89 plan at $0.00178 per credit, 1 million verifications for $449 (bulk page says plans from $39).",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.millionverifier.com"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email verification, bulk list cleaning",
+ "docs_url": "https://developer.millionverifier.com",
+ "drift": [],
+ "key": "millionverifier",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "MillionVerifier",
+ "notes": "Single API takes the key as query param 'api' (GET https://api.millionverifier.com/api/v3/?api=KEY&email=...); the bulk API (bulkapi.millionverifier.com/bulkapi/v2/upload, /fileinfo) takes it as query param 'key'. No free key-check endpoint; any test call uses a credit. Demo key API_KEY_FOR_TEST returns random results. Multiple keys per account, with optional IP restrictions. The only MCP found is a third-party Activepieces wrapper, so it is not listed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key created in the MillionVerifier dashboard at app.millionverifier.com/api (free account, 100 trial credits).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.makeinfo.co/products/smart-email-verifier-chrome-extension/docs/millionverifier-api-key",
+   "https://developer.millionverifier.com",
+   "https://help.millionverifier.com/email-verification-api/manage-api-keys",
+   "https://www.millionverifier.com/services/email-verifier-api",
+   "https://help.millionverifier.com/email-verification-api/file-upload-api",
+   "https://www.activepieces.com/mcp/millionverifier",
+   "https://help.millionverifier.com/integrations/custom-integration",
+   "https://developer.lofty.com/authentication/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21131
+ },
+ "slug": "millionverifier",
+ "sources": [
+  "https://developer.millionverifier.com",
+  "https://help.millionverifier.com/email-verification-api/manage-api-keys",
+  "https://www.millionverifier.com/services/email-verifier-api",
+  "https://help.millionverifier.com/email-verification-api/file-upload-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "millionverifier.com"
+}

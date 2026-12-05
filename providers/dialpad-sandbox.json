@@ -1,0 +1,127 @@
+{
+ "api_hosts": [
+  "sandbox.dialpad.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DIALPAD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Dialpad Admin Settings > My Company > Authentication > API keys (Company Admin only)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access depends on your plan, not on the access scope you need. Using the read-only API also requires a plan that includes API access.",
+  "api_access_url": "https://help.dialpad.com/hc/en-us/articles/54699042614811-Create-an-API-Key",
+  "billed_party": "unknown",
+  "billed_party_quote": "API key access depends on your plan and account configuration. If you don\u2019t see API Keys in My Company > Authentication, check your plan details or contact your Customer Success Manager or Customer Care.",
+  "billed_party_url": "https://help.dialpad.com/hc/en-us/articles/54699042614811-Create-an-API-Key",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Per user per month plans, e.g. Sell Essentials $39, Advanced $59, Premium $79; Support Essentials $89; Connect Standard $15 (annual) per llm-info. Pricing page says Premium plans include Admin and Reporting APIs. No separate API price is stated.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.dialpad.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "billed_party=connected_account (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "Dialpad's API reads and acts on a company's calls, SMS, contacts and users; rate limits are enforced per company, and the data belongs to the customer's phone system account.",
+   "free_tier": null,
+   "price_note": "Plans are per user per month, e.g. Connect Standard $15, Pro $25, Support Essentials $89, Sell Essentials $39; the pages say Premium plans include Admin and Reporting APIs. No separate API price is stated.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.dialpad.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "calls, sms, contacts, users",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developers.dialpad.com/docs/oauth",
+ "drift": [],
+ "key": "dialpad",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Dialpad (Sandbox)",
+ "notes": "Sandbox variant; production uses dialpad.com hosts with the same paths. The token response is a bearer access token. The sandbox API host is assumed to be sandbox.dialpad.com, which the pages only imply. userinfo is GET /api/v2/users/me, but the response fields are not documented in the pages, so identifier is null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://sandbox.dialpad.com/oauth2/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "refresh token only issued if offline_access scope approved; refresh via grant_type=refresh_token at the token endpoint; returns new access and refresh token pair",
+  "required_scopes": [],
+  "revocation_endpoint": "https://sandbox.dialpad.com/oauth2/deauthorize",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://sandbox.dialpad.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "OAuth app registered by submitting Dialpad's form (redirect URIs, scopes); Dialpad issues client ID and secret; non-default scopes need approval via api@dialpad.com",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.dialpad.com/docs/oauth",
+   "https://veryfront.com/docs/cloud/integrations/dialpad",
+   "https://www.verslay.com/connection-guides/dialpad",
+   "https://openconnector.dev/docs/tools/dialpad-sandbox",
+   "https://help.dialpad.com/hc/en-us/articles/54699042614811-Create-an-API-Key",
+   "https://developers.dialpad.com/reference/oauth2authorizeget",
+   "https://docs.alterauth.com/reference/oauth-providers/dialpad",
+   "https://www.peterlohmann.com/api-grader/dialpad"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17297
+ },
+ "slug": "dialpad-sandbox",
+ "sources": [
+  "https://developers.dialpad.com/docs/oauth",
+  "https://help.dialpad.com/hc/en-us/articles/54699042614811-Create-an-API-Key",
+  "https://developers.dialpad.com/reference/oauth2authorizeget"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://sandbox.dialpad.com/api/v2/users/me"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "dialpad.com"
+}

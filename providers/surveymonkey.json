@@ -1,0 +1,167 @@
+{
+ "api_hosts": [
+  "api.surveymonkey.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SURVEYMONKEY_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developer.surveymonkey.com/apps/",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Basic plan accounts can access response details for up to 25 responses per survey. Paid plans have unlimited access.",
+  "api_access_url": "https://api.surveymonkey.com/v3/docs",
+  "billed_party": "connected_account",
+  "billed_party_quote": "If a Basic plan account requests more than 25 responses, the API returns error 1005 (402 Payment Required) with a message prompting to upgrade",
+  "billed_party_url": "https://api.surveymonkey.com/v3/docs",
+  "changed": [
+   "data_scope: personal -> organization because surveys, contacts, collectors and workgroups/teams data belong to the account or team, and the paid plans are sold to organizations for business use (Team plans, workgroups, groups endpoints).",
+   "api_access: unknown -> free_tier because the API docs say Basic (free) plan accounts can read up to 25 responses per survey, while paid plans have unlimited access. Access to the API exists without a paid plan, so it is not plan_gated or paid_only."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Basic plan accounts can retrieve up to 25 responses per survey via the API (responses_read_detail scope); Basic plan is free.",
+  "price_note": "Team Advantage \u20ac30/user/month (min 3 users, billed annually); paid plans invoiced up to \u20ac0.10 per response over the plan limit.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.surveymonkey.com/pricing/details",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "personal",
+   "data_scope_why": "The OAuth API acts on the signed-in user's own SurveyMonkey account (surveys, collectors, responses, contacts). Team plans bundle accounts, but each person still has their own account and data.",
+   "free_tier": "Basic (Free) plan: unlimited surveys, but only 10 questions per survey and a limited number of viewable responses per survey. The pages say nothing about API access on any plan.",
+   "price_note": "Team Advantage \u20ac30/user/month and Team Premier \u20ac75/user/month, both starting at 3 users and billed annually. Paid plans are invoiced up to \u20ac0.10 per response over the plan limit.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.surveymonkey.com/pricing/individual/details"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "surveys, collectors, responses, contacts",
+ "docs_url": "https://api.surveymonkey.com/v3/docs",
+ "drift": [],
+ "key": "surveymonkey",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "SurveyMonkey",
+ "notes": "Private apps need a paid plan and all users in the same team. The access token shown in the app settings is for your own account only. Token endpoint parameters and client auth style are inferred from the standard code flow, as the pages gave only the URLs. Regional hosts (e.g. api.eu.surveymonkey.com) are not covered by the fetched pages. The docs mention an Access URL, which is not shown in the pages.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://api.surveymonkey.com/oauth/authorize",
+  "callback_params": [
+   "code"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "surveys_read",
+   "collectors_read",
+   "responses_read",
+   "responses_read_detail",
+   "contacts_read",
+   "users_read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.first_name}} {{user.last_name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "The docs list a long-lived access token; the pages fetched do not describe a refresh token.",
+  "required_scopes": [
+   "users_read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.surveymonkey.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.surveymonkey.com/v3/users/me",
+  "write_capabilities": [
+   {
+    "description": "create and edit surveys",
+    "key": "surveymonkey.surveys",
+    "name": "Manage surveys",
+    "scopes": [
+     "surveys_write"
+    ]
+   },
+   {
+    "description": "create and edit collectors and send invites",
+    "key": "surveymonkey.collectors",
+    "name": "Manage collectors",
+    "scopes": [
+     "collectors_write"
+    ]
+   },
+   {
+    "description": "create and edit contacts and lists",
+    "key": "surveymonkey.contacts",
+    "name": "Manage contacts",
+    "scopes": [
+     "contacts_write"
+    ]
+   },
+   {
+    "description": "create and edit survey responses",
+    "key": "surveymonkey.responses",
+    "name": "Manage responses",
+    "scopes": [
+     "responses_write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "Draft and Private apps: 120 requests/min and 500 requests/day; Public apps published in the App Directory are unlimited.",
+ "registration": "self_serve",
+ "registration_note": "Register an app at developer.surveymonkey.com/apps; the draft app works for 90 days, then deploy it as Private (no review) or Public (SurveyMonkey review). The Create/Modify Responses and Surveys scopes need approval for Public apps.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/survey-monkey",
+   "https://docs.nexla.com/user-guides/connectors/surveymonkey_api/surveymonkey_api_auth",
+   "https://github.com/SurveyMonkey/public_api_docs/blob/main/includes/_overview.md",
+   "https://api.surveymonkey.com/v3/docs",
+   "https://www.stitchflow.com/user-management/surveymonkey/api",
+   "https://digitalborn.org/get-survey-monkey-data-using-the-rest-api",
+   "https://mcp.surveymonkey.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22061
+ },
+ "slug": "surveymonkey",
+ "sources": [
+  "https://api.surveymonkey.com/v3/docs",
+  "https://github.com/SurveyMonkey/public_api_docs/blob/main/includes/_overview.md"
+ ],
+ "sources_dropped": [
+  "https://docs.nexla.com/user-guides/connectors/surveymonkey_api/surveymonkey_api_auth",
+  "https://www.stitchflow.com/user-management/surveymonkey/api",
+  "https://dlthub.com/context/source/survey-monkey"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.surveymonkey.com/v3/users/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "surveymonkey.com"
+}

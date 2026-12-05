@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.parsio.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "PARSIO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.parsio.io/account",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes the account holder's own inboxes, parsers and parsed documents; this is workspace data for a business, not a public dataset or one person's personal account.",
+  "free_tier": "Free forever Sandbox plan: 30 credits / month, no credit card required (15 pages with GPT parser, 30 OCR pages); the plan comparison table marks API as included.",
+  "price_note": "Paid plans from $29/mo (100 credits) or $49/mo (1,000 credits); Growth $149/mo for 5,000 credits; Business from $299/mo for 12,000 credits. 1-3 credits per parsed page depending on parser type.",
+  "pricing_model": "credits",
+  "pricing_url": "https://parsio.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "parse documents, mailboxes, webhooks",
+ "docs_url": "https://help.parsio.io/public-api/parsio-public-api",
+ "drift": [],
+ "key": "parsio",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Parsio",
+ "notes": "Unauthenticated calls return 401. Sync upload max 20MB, async 50MB. Other pages in the bundle (Lofty, 1Password) were unrelated.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key is taken from the Parsio account page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.parsio.io/public-api/parsio-public-api",
+   "https://parsio.io/blog/how-to-automate-document-parsing-with-parsio-and-n8n",
+   "https://flymy.ai/mcp/parsio-io",
+   "https://claw-link.dev/openclaw/parsio-io",
+   "https://mindcloud.co/docs/universal/rest/parsio/0.0.7",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://getknit.dev/ipaas-connectors/parsio",
+   "https://www.1password.dev/users-api/authorization",
+   "https://integrately.com/integrations/parsio"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22405
+ },
+ "slug": "parsio",
+ "sources": [
+  "https://help.parsio.io/public-api/parsio-public-api",
+  "https://parsio.io/blog/how-to-automate-document-parsing-with-parsio-and-n8n"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.parsio.io/mailboxes/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "parsio.io"
+}

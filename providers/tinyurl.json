@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.tinyurl.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TINYURL_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://tinyurl.com/app/dev",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "The API key belongs to a TinyURL account and creates and manages that account's own short links, history and analytics; there is no org-workspace or public-data element.",
+  "free_tier": "Free Plan: link shortening, custom aliases or pathnames, and keeping track of created links.",
+  "price_note": "Pro plan starts at $9.99/mo on an annual plan ($12.99/month billed monthly) for 500 active URLs; Bulk plans start at $99/month for 100K active links.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://tinyurl.com/blog/finding-the-best-url-shortener-for-podcasts"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "shorten links, aliases, link analytics",
+ "docs_url": "https://tinyurl.com/app/dev",
+ "drift": [],
+ "key": "tinyurl",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "TinyURL",
+ "notes": "The token can also be passed as an api_token query parameter. Tokens carry permission scopes (e.g. Create TinyURL), and the available permissions depend on the plan. Description, tags and expires_at need a paid plan. The api.tinyurl.com host comes from a third-party (Bitly) article, not a TinyURL page. TinyURL pages give no list endpoint URL other than GET /urls/{type}, so test_endpoint is left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "not published in API reference",
+ "registration": "self_serve",
+ "registration_note": "No OAuth app; create an API token under Account > API in the TinyURL dashboard, with per-token permissions (free plan can use the API).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://bitly.com/blog/tinyurl-api-features-limits",
+   "https://publicapi.dev/tiny-url-api",
+   "https://tinyurl.com/blog/how-use-try-it-out-tinyurl",
+   "https://www.cometchat.com/docs/fundamentals/tinyurl",
+   "https://github.com/aden-hive/hive/issues/6560",
+   "https://tinyurl.com/blog/help",
+   "https://docs.lnbits.com/api",
+   "https://stackoverflow.com/questions/77537974/shorten-url-via-tinyurl-using-an-authentication-token",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17932
+ },
+ "slug": "tinyurl",
+ "sources": [
+  "https://tinyurl.com/blog/how-use-try-it-out-tinyurl",
+  "https://tinyurl.com/blog/help"
+ ],
+ "sources_dropped": [
+  "https://www.cometchat.com/docs/fundamentals/tinyurl"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "tinyurl.com"
+}

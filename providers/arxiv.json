@@ -1,0 +1,62 @@
+{
+ "api_hosts": [
+  "export.arxiv.org"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "none"
+ ],
+ "category": "data",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "search preprint papers and metadata",
+ "docs_url": "https://info.arxiv.org/help/api/basics.html",
+ "key": "arxiv",
+ "leave_out_reason": "public unauthenticated Atom query API at export.arxiv.org; the docs describe no OAuth and no API key to bind (a 2018 blog post only mentions planned API keys)",
+ "mcp": null,
+ "name": "arXiv",
+ "notes": "Responses are Atom 1.0 XML. Docs show http:// URLs. Commercial users are asked to review the terms of use and brand guidelines.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no registration needed; API is open under the API Terms of Use",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://blog.arxiv.org/2018/03/02/engaging-external-developers-in-arxiv-ng",
+   "https://info.arxiv.org/help/api/basics.html",
+   "https://info.arxiv.org/help/api/user-manual.html",
+   "https://info.arxiv.org/help/api/index.html",
+   "https://info.arxiv.org/help/accesskeys.html",
+   "https://arxiv.org/html/1601.01229v4",
+   "https://arxiv.org/abs/1901.08960",
+   "https://arxiv.org/abs/2507.16870",
+   "https://arxiv.org/abs/1801.07983",
+   "https://arxiv.org/html/2510.26702v1",
+   "https://lobehub.com/skills/wentorai-research-plugins-arxiv-api",
+   "https://public-api.org/api/1707/arxiv",
+   "https://apis.apievangelist.com/store/piloterr-com-arxiv-api",
+   "https://docs.ropensci.org/aRxiv"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20160
+ },
+ "slug": "arxiv",
+ "sources": [
+  "https://info.arxiv.org/help/api/basics.html",
+  "https://info.arxiv.org/help/api/user-manual.html",
+  "https://info.arxiv.org/help/api/index.html"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "http://export.arxiv.org/api/query?search_query=all:electron&start=0&max_results=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "arxiv.org"
+}

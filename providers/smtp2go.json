@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "api.smtp2go.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SMTP2GO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.smtp2go.com/sending/apikeys/",
+  "key_prefix": "api-",
+  "param_name": "X-Smtp2go-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Get started with our free plan for up to 1,000 emails per month.",
+  "api_access_url": "https://www.smtp2go.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Overage is billed per thousand at the rate listed for your plan.",
+  "billed_party_url": "https://www.smtp2go.com/blog/know-your-sending-limits",
+  "changed": [
+   "pricing_model: tiered_subscription_placeholder -> per_unit because the claim's value is not an allowed label. The plans are monthly email-volume bundles with per-thousand overage, so per_unit fits best (subscription is the alternative reading).",
+   "data_scope: unchanged (organization). The API sends email from the account owner's verified senders and reads that account's delivery activity and suppressions.",
+   "api_access: unchanged (free_tier), confirmed by the free plan of 1,000 emails/month that never expires. The API is available on it, as the blog says paid plans keep 'the same SMTP credentials and API keys'.",
+   "billed_party: unchanged (key_or_app_owner). Usage is metered by emails sent through the account's API key and billed to that account holder. Calls cost money past the free quota, unlike an API that rides the customer's plan."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free plan for up to 1,000 emails per month (200/day, 25/hour until the sender domain is verified); the free plan never expires and needs no credit card.",
+  "price_note": "Starter $10/mo ($100/yr) for 10,000 emails, extra emails $1 per thousand; Professional $75/mo for 100,000 emails, extra $0.85 per thousand.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.smtp2go.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "An API key belongs to an SMTP2GO account (with sub-accounts) and sends email, reads delivery activity and manages suppressions for that account's own sending, which is the organization's account data.",
+   "free_tier": "Free plan: 1,000 emails per month, 200 per day, 25 per hour (hourly cap lifted once sender domain is verified); not time-limited, no credit card required.",
+   "price_note": "Starter $10/mo (10,000 emails/mo), extra emails $1 per thousand; Professional $75/mo for 100,000 emails.",
+   "pricing_model": "tiered_subscription_placeholder",
+   "pricing_url": "https://www.smtp2go.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send email, delivery activity, suppressions",
+ "docs_url": "https://developers.smtp2go.com/reference/authentication",
+ "drift": [],
+ "key": "smtp2go",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://developers.smtp2go.com/mcp"
+ },
+ "name": "SMTP2GO",
+ "notes": "Key can also be sent as api_key field in JSON body. Per-key endpoint permissions; sandbox mode available. API host api.smtp2go.com is not stated on the fetched pages (inferred from the vendor's OpenAPI/auth-profile secondary reference); regional US/EU/AU endpoints exist via the global base URL. MCP also accepts Authorization: Bearer. Separate SMTP user/password for the relay at mail.smtp2go.com.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per-key configurable limit (default unlimited); /activity/search capped at 60 requests per minute",
+ "registration": "none",
+ "registration_note": "No OAuth; API keys created in app under Sending > API Keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/smtp2go/smtp2go-authentication",
+   "https://www.scalekit.com/blog/smtp2go-mcp-vs-api",
+   "https://developers.smtp2go.com/docs/getting-started",
+   "https://developers.smtp2go.com/docs/mcp",
+   "https://developers.smtp2go.com/reference/authentication",
+   "https://www.smtp2go.com/blog/the-end-of-microsofts-basic-authentication-for-smtp-auth",
+   "https://github.com/elabftw/elabftw/issues/2460",
+   "https://www.smtp2go.com/blog/send-email-smtp2go-mcp-server",
+   "https://developers.smtp2go.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21520
+ },
+ "slug": "smtp2go",
+ "sources": [
+  "https://developers.smtp2go.com/docs/getting-started",
+  "https://developers.smtp2go.com/reference/authentication",
+  "https://developers.smtp2go.com/docs/mcp",
+  "https://www.smtp2go.com/blog/send-email-smtp2go-mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "smtp2go.com"
+}

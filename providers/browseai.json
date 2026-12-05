@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.browse.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "BROWSE_AI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.browse.ai/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Browse AI robots scrape publicly accessible web pages the customer points them at; the API runs robots in the customer's own Browse AI workspace and is not tied to a person's account at a third-party service.",
+  "free_tier": "The free plan includes 50 credits a month with unlimited robots across two websites, 3 users, and full platform access (the API is available on every plan).",
+  "price_note": "Paid plans start at $48/month monthly or $19/month billed annually (Personal); Professional from $69/month annually; Premium from $500/month annually; extra credits $0.024 per credit on annual Personal.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.browse.ai/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping robots, tasks, monitors",
+ "docs_url": "https://docs.browse.ai/api",
+ "drift": [],
+ "key": "browseai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Browse AI",
+ "notes": "Base path /v2. Multiple API keys can be created per account. Webhooks are sent from IP 3.228.254.190.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "No fixed rate limit today; very heavy use may be paced.",
+ "registration": "none",
+ "registration_note": "No OAuth app; users create API keys in the dashboard API tab (available on all plans).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.browse.ai/api",
+   "https://www.browse.ai/docs/api/v2",
+   "https://help.browse.ai/en/articles/12683249-api-guide-getting-started",
+   "https://www.browse.ai/glossary/token",
+   "https://help.browse.ai/en/articles/10595109-how-to-run-your-robot",
+   "https://help.browse.ai/en/articles/15232915-how-to-send-browse-ai-data-to-zoho-crm",
+   "https://help.browse.ai/en/articles/15232759-how-to-send-browse-ai-data-to-salesforce",
+   "https://docs.browse.ai",
+   "https://www.browse.ai/integrations/google-sheets",
+   "https://www.youtube.com/watch?v=kIMFXUXH3YQ",
+   "https://axiom.ai/docs/developer-hub/api/authentication",
+   "https://corsair.dev/blog/google-api-authentication-ai-applications-oauth-guide",
+   "https://developer.box.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21643
+ },
+ "slug": "browseai",
+ "sources": [
+  "https://docs.browse.ai/api",
+  "https://www.browse.ai/docs/api/v2",
+  "https://help.browse.ai/en/articles/12683249-api-guide-getting-started",
+  "https://help.browse.ai/en/articles/10595109-how-to-run-your-robot"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.browse.ai/v2/status"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "browse.ai"
+}

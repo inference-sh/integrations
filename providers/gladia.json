@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.gladia.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "GLADIA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.gladia.io/apikeys",
+  "key_prefix": null,
+  "param_name": "x-gladia-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Speech-to-text on audio the caller submits; no account's data is read, and any key gets the same service.",
+  "free_tier": "New accounts get 50\u20ac in free credits (one-time, roughly 73 hours of real-time); the real-time page says 'Get \u20ac50 in transcription credits. No expiry.' Docs say the grant does not renew.",
+  "price_note": "Self-serve pay-as-you-go: async from 0.16\u20ac/hr (Solaria-3) or 0.27\u20ac/hr (Solaria-1), real-time 0.68\u20ac/hr; audio intelligence add-ons 0.02-0.07\u20ac/hr each. Other Gladia blog pages quote different USD plan prices, so pricing is inconsistent across pages.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.gladia.io/product/speech-to-text-api/real-time"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "speech-to-text transcription, audio intelligence",
+ "docs_url": "https://docs.gladia.io/api-reference/authentication",
+ "drift": [],
+ "key": "gladia",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Gladia",
+ "notes": "Docs say the x-gladia-key header is the only authentication method. The pre-recorded endpoint is https://api.gladia.io/v2/pre-recorded. Live transcription uses WebSocket sessions started via the same API. A default key is created on signup. The test endpoint is left null because no vendor page documents a simple identity or ping endpoint.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API key created in app.gladia.io dashboard under API keys",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://public-api.org/api/1662/gladia",
+   "https://docs.gladia.io/api-reference/authentication",
+   "https://support.gladia.io/article/how-to-get-the-api-key-from-my-account",
+   "https://docs.gladia.io/chapters/introduction/getting-started",
+   "https://docs.gladia.io/api-reference/v2/pre-recorded/init",
+   "https://docs.scalekit.com/agentkit/connectors/gladia",
+   "https://www.authgear.com/post/what-is-oauth-2-0-and-how-it-works",
+   "https://apis.io/providers/gladia",
+   "https://www.loginradius.com/blog/engineering/what-is-oauth2-0"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22417
+ },
+ "slug": "gladia",
+ "sources": [
+  "https://docs.gladia.io/api-reference/authentication",
+  "https://support.gladia.io/article/how-to-get-the-api-key-from-my-account",
+  "https://docs.gladia.io/chapters/introduction/getting-started",
+  "https://docs.gladia.io/api-reference/v2/pre-recorded/init"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "gladia.io"
+}

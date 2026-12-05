@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "graph.facebook.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WHATSAPP_ACCESS_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "WHATSAPP_PHONE_NUMBER_ID",
+    "label": "Phone number ID",
+    "sensitive": false
+   },
+   {
+    "key": "WHATSAPP_WABA_ID",
+    "label": "WhatsApp Business Account ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://developers.facebook.com/apps (Meta app dashboard, WhatsApp API setup), or a system user in Meta Business Manager",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API sends messages from a business's WhatsApp Business account and phone numbers, so it acts on the company's messaging account.",
+  "free_tier": "Each business phone number has one free tier of 1,000 delivered service messages per month; also no charge for messages within a free entry point window.",
+  "price_note": "Per delivered message, rates vary by market and category (marketing, utility, authentication, service). Meta Business Agent messages are $2.00 USD per 1M tokens, about 4-5 cents per message.",
+  "pricing_model": "per_message_placeholder",
+  "pricing_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send messages, templates, media, phone numbers",
+ "docs_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform",
+ "drift": [],
+ "key": "whatsapp-business",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "WhatsApp Business",
+ "notes": "Built on Meta's Graph API. Temporary tokens from the app dashboard expire in 24 hours; use a system user token for production. The phone number ID goes in the request path. Key prefix (EAA...) was only seen in an example, so it is not recorded. The family 'meta' is not an existing slug, so this is a new record. The on-premises API was sunset on 2025-10-23.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create a Meta business app with the WhatsApp use case and a business portfolio; system user tokens are issued in Business Manager. The pages do not document a public OAuth authorization-code flow for this product.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://gurusup.com/blog/whatsapp-api-developers",
+   "https://chat-api.eu/en/resources/blog/secure-authentication-for-whatsapp-business-api-developer-guide",
+   "https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform",
+   "https://www.youtube.com/watch?v=2C99NvvOg_k",
+   "https://apis.io/providers/whatsapp",
+   "https://www.infiq.in/glossary/oauth",
+   "https://docs.nexla.com/user-guides/connectors/whatsapp_business_api",
+   "https://github.com/chatwoot/chatwoot/issues/14690",
+   "https://gambot.co.il/whatsapp-api-for-developers",
+   "https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19867
+ },
+ "slug": "whatsapp-business",
+ "sources": [
+  "https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "business.whatsapp.com"
+}

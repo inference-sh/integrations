@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "cutt.ly"
+ ],
+ "api_key": {
+  "env_names": [
+   "CUTTLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://cutt.ly/edit (Edit Account page, logged in)",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "mixed",
+  "data_scope_why": "The Regular API acts on one person's own account and link library, while the Team API (Team plan and above) acts on a team workspace's links.",
+  "free_tier": "API access on the Free plan at $0: 3 calls per 60 seconds and up to 30 links per month on the cutt.ly domain (\"Small, but real: a hobby script or a low-volume automation runs on $0\").",
+  "price_note": "Paid plans: Starter $12/mo (6 calls/60s, 300 links/mo), Single $25/mo (60 calls/60s, 5,000 links/mo), Team $99/mo, Team Enterprise $149/mo; the Team API requires the Team plan or above.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://cutt.ly/pro-pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "short links, edits, click analytics",
+ "docs_url": "https://cutt.ly/resources/tools/cuttly-api",
+ "drift": [],
+ "key": "cutt-ly",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Cutt.ly",
+ "notes": "Key is sent as a query parameter on GET requests. Regular API at cutt.ly/api/api.php, Team API at cutt.ly/team/API/index.php uses a separate team key. Edit/stats only apply to links created via API; editing requires Single plan or above. The issued_at URL is not confirmed on the pages, so only the settings path is reliable.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Monthly link creation limit by plan (status 8 when reached); no per-second limits documented.",
+ "registration": "none",
+ "registration_note": "No OAuth; API key shown on the Edit Account page (Team API key on Team edit page, Team plan required).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://cutt.ly/resources/tools/cuttly-api",
+   "https://cutt.ly/api-documentation/team-api",
+   "https://cutt.ly/cuttly-api",
+   "https://publicapi.dev/cutt-ly-api",
+   "https://mindcloud.co/docs/universal/rest/cutt-ly/latest",
+   "https://www.youtube.com/watch?v=13UbXxAtrbM",
+   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
+   "https://www.columbia.edu/~alan/django-jsonapi-training/oauth2.html",
+   "https://www.facebook.com/cuttlyURL",
+   "https://shwetank121339.medium.com/shorten-urls-with-cutt-ly-d7d00d49a987"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20346
+ },
+ "slug": "cuttly",
+ "sources": [
+  "https://cutt.ly/resources/tools/cuttly-api",
+  "https://cutt.ly/api-documentation/team-api",
+  "https://cutt.ly/cuttly-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "cutt.ly"
+}

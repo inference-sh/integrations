@@ -1,0 +1,87 @@
+{
+ "api_hosts": [
+  "pro-api.coingecko.com",
+  "api.coingecko.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "COINGECKO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.coingecko.com/en/developers/dashboard",
+  "key_prefix": null,
+  "param_name": "x-cg-pro-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Crypto prices, market data and onchain pool data are the same for any key; the API reads no personal or organization account data.",
+  "free_tier": "The Demo Plan is a free plan to try out the CoinGecko API, with 10k call credits/month and a rate limit of 100 calls/min (attribution required).",
+  "price_note": "Basic plan from $29/mo billed yearly (100k credits/mo); the pricing page also lists $35/mo; overage is $250 per 500,000 calls if enabled.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.coingecko.com/en/api/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "crypto prices, market data, onchain pools",
+ "docs_url": "https://docs.coingecko.com/docs/setting-up-your-api-key",
+ "drift": [
+  "mcp https://mcp.pro-api.coingecko.com -> 404"
+ ],
+ "key": "coingecko",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.pro-api.coingecko.com"
+ },
+ "name": "CoinGecko",
+ "notes": "Pro keys use header x-cg-pro-api-key on pro-api.coingecko.com; Demo keys use x-cg-demo-api-key (or query x_cg_demo_api_key) on api.coingecko.com. Both can also be sent as query params. The MCP URL is inferred from the authorize host mcp.pro-api.coingecko.com and the exact path is unconfirmed. The /key endpoint is documented as the usage monitor, and the base path /api/v3 comes from the dltHub page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; create an API key in the Developer Dashboard (Demo free, Pro paid)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/coingecko/coingecko-authentication",
+   "https://dlthub.com/context/source/coin-gecko",
+   "https://docs.coingecko.com/docs/setting-up-your-api-key",
+   "https://docs.coingecko.com/ai-integration/notion",
+   "https://www.coingecko.com/en/api",
+   "https://ourcryptotalk.com/news/pi-sign-in-oauth-login-third-party-apps",
+   "https://apipheny.io/coingecko-api",
+   "https://docs.coingecko.com/reference/endpoint-overview",
+   "https://www.coinbase.com/developer-platform/discover/launches/coingecko-x402"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24277
+ },
+ "slug": "coingecko",
+ "sources": [
+  "https://docs.coingecko.com/docs/setting-up-your-api-key",
+  "https://docs.coingecko.com/reference/endpoint-overview",
+  "https://docs.coingecko.com/ai-integration/notion",
+  "https://www.coingecko.com/en/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://pro-api.coingecko.com/api/v3/key"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "coingecko.com"
+}

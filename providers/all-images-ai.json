@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.all-images.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "ALL_IMAGES_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.all-images.ai/en/api-keys",
+  "key_prefix": null,
+  "param_name": "api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API searches and generates stock/AI images from a shared library; any API key gets the same catalog, and credits are tied to the key's account, not to personal or org data.",
+  "free_tier": "Start free with 5 credits on signup, no credit card required",
+  "price_note": "Pay-as-you-go tokens at \u20ac0.50/token (10 for \u20ac5); subscriptions with API access include 30 credits/month (Standard), with extra tokens at \u20ac0.30 down to \u20ac0.14.",
+  "pricing_model": "credits",
+  "pricing_url": "https://all-images.ai/price"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate and download stock images",
+ "docs_url": "https://developer.all-images.ai/all-images.ai-api/authentication",
+ "drift": [],
+ "key": "all-images-ai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "All Images AI",
+ "notes": "Header is api-key per the vendor docs (a third-party listing says X-API-Key, ignored). Docs list the check endpoint under API Keys, shown as a curl example without an explicit method, so GET is assumed. Image generation is asynchronous. Tokens carry the full privileges of the owning user account. Docs host developer.all-images.ai offers a GitBook MCP for docs only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Personal access tokens are created on the API Keys page of the All-Images account; no OAuth app exists.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.all-images.ai/all-images.ai-api/authentication",
+   "https://developer.all-images.ai/all-images.ai-api/api-reference/api-keys",
+   "https://developer.all-images.ai/llms.txt",
+   "https://developer.all-images.ai/all-images.ai-api/api-reference/images",
+   "https://all-images.ai",
+   "https://developer.all-images.ai/all-images.ai-api/overview",
+   "https://www.all-images.ai",
+   "https://app.all-images.ai/en/getting-start",
+   "https://jentic.com/apis/all-images.ai/all-images-ai",
+   "https://developer.all-images.ai",
+   "https://developers.openai.com/api/docs/guides/image-generation",
+   "https://www.youtube.com/watch?v=XV4mVs_nZ48",
+   "https://ideogram.ai/blog/best-ai-image-generation-apis-enterprise"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21672
+ },
+ "slug": "all-images-ai",
+ "sources": [
+  "https://developer.all-images.ai/all-images.ai-api/authentication",
+  "https://developer.all-images.ai/all-images.ai-api/overview",
+  "https://developer.all-images.ai/all-images.ai-api/api-reference/images",
+  "https://developer.all-images.ai/all-images.ai-api/api-reference/api-keys",
+  "https://developer.all-images.ai/llms.txt"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.all-images.ai/v1/api-keys/check"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "all-images.ai"
+}

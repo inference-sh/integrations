@@ -1,0 +1,124 @@
+{
+ "api_hosts": [
+  "api.lever.co",
+  "api.sandbox.lever.co"
+ ],
+ "api_key": {
+  "env_names": [
+   "LEVER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://hire.lever.co/settings/integrations (API Credentials tab; Super Admin only)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key",
+  "basic"
+ ],
+ "category": "recruiting",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Lever API requires authentication and exposes all of a company's account data (candidates, opportunities, postings, interviews, users). API keys are created by a Super Admin in the customer's Lever account.",
+  "free_tier": null,
+  "price_note": "Lever lists no prices. The pricing page says pricing is 'available upon request' as a custom quote based on team size and hiring needs. It does not mention API pricing.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.lever.co/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "candidates, opportunities, postings, interviews, users",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://hire.lever.co/developer/documentation",
+ "drift": [],
+ "key": "lever",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Lever",
+ "notes": "OAuth is partner-only, so the API key (Basic auth, key as username, blank password) is the practical path. Sandbox uses api.sandbox.lever.co and the separate auth server sandbox-lever.auth0.com. The audience parameter is required on the authorize request. EU customers are redirected automatically to the right data center. The item name says OAuth Sandbox, but the same vendor covers production.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://auth.lever.co/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "offline_access",
+   "opportunities:read:admin",
+   "postings:read:admin",
+   "stages:read:admin",
+   "users:read:admin"
+  ],
+  "extra_authorize_params": {
+   "audience": "https://api.lever.co/v1/",
+   "prompt": "consent"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires in 1 hour; refresh returns a new rotating refresh token; refresh token expires after 1 year or 90 days of inactivity; requires offline_access scope.",
+  "required_scopes": [
+   "offline_access"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://auth.lever.co/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update Lever users",
+    "key": "lever.users",
+    "name": "Manage users",
+    "scopes": [
+     "users:write:admin"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "token bucket per API key: 10 req/s steady, bursts to 20; 429 on exceed",
+ "registration": "partner",
+ "registration_note": "OAuth apps are registered through Lever's partner integration program; a sandbox account is provided for development. Customers cannot self-register OAuth apps.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.stitchflow.com/user-management/lever/api",
+   "https://www.activepieces.com/blog/lever-api-rate-limits-and-webhooks-2026-guide",
+   "https://docs.airbyte.com/integrations/sources/lever-hiring",
+   "https://hire.lever.co/developer/documentation",
+   "https://veryfront.com/docs/cloud/integrations/lever",
+   "https://hire.lever.co/developer/oauth",
+   "https://truto.one/blog/how-to-integrate-with-the-lever-api-2026-engineering-guide",
+   "https://docs.celigo.com/hc/en-us/articles/16662222299547-Set-up-an-OAuth-2-0-connection-to-Lever",
+   "https://getknit.dev/blog/lever-api-directory"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22141
+ },
+ "slug": "lever",
+ "sources": [
+  "https://hire.lever.co/developer/documentation",
+  "https://hire.lever.co/developer/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.lever.co/v1/users?limit=1"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "lever.co"
+}

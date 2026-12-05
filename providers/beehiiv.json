@@ -1,0 +1,148 @@
+{
+ "api_hosts": [
+  "api.beehiiv.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BEEHIIV_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://developers.beehiiv.com/welcome/create-an-api-key (app Settings > API)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key reads and acts on a publisher's own publication (posts, subscribers, segments, automations), which is the account owner's business workspace rather than one person's private data or public data.",
+  "free_tier": "Free plan: $0, 'Free forever', up to 2,500 subscribers, unlimited email sends, 'API Access (excluding Send API)' with a low API rate limit",
+  "price_note": "Lite $49/mo billed annually ($59 monthly) and Pro $95/mo billed annually ($109 monthly) at up to 1,000 subscribers; price rises with subscriber tier; Send API and webhooks need paid plans; Enterprise custom",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.beehiiv.com/pricing.md"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "newsletter posts, subscribers, segments, automations",
+ "docs_url": "https://developers.beehiiv.com/oauth2",
+ "drift": [],
+ "key": "beehiiv",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.beehiiv.com/mcp"
+ },
+ "name": "beehiiv",
+ "notes": "OAuth client registration is manual via support, so api_key chosen. Token info endpoint response fields not documented, so identifier left null. The MCP uses a separate OAuth server with dynamic client registration and read/write scopes. The MCP URL and rate limit come from a third-party summary, not vendor pages.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.beehiiv.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "identify:read",
+   "publications:read",
+   "posts:read",
+   "subscriptions:read",
+   "segments:read",
+   "automations:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "refresh_token grant via POST /oauth/token; access token expires_in returned; refresh token returned when available",
+  "required_scopes": [
+   "identify:read"
+  ],
+  "revocation_endpoint": "https://app.beehiiv.com/oauth/revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.beehiiv.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://app.beehiiv.com/oauth/token/info",
+  "write_capabilities": [
+   {
+    "description": "create, update and delete subscribers",
+    "key": "beehiiv.subscriptions",
+    "name": "Subscriptions",
+    "scopes": [
+     "subscriptions:write"
+    ]
+   },
+   {
+    "description": "create, update and delete posts",
+    "key": "beehiiv.posts",
+    "name": "Posts",
+    "scopes": [
+     "posts:write"
+    ]
+   },
+   {
+    "description": "create and delete segments",
+    "key": "beehiiv.segments",
+    "name": "Segments",
+    "scopes": [
+     "segments:write"
+    ]
+   },
+   {
+    "description": "manage webhook endpoints",
+    "key": "beehiiv.webhooks",
+    "name": "Webhooks",
+    "scopes": [
+     "webhooks:write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "180 req/min shared per organization",
+ "registration": "partner",
+ "registration_note": "OAuth clients are registered manually by contacting beehiiv Support; no self-serve app creation documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/beehiiv/beehiiv-authentication",
+   "https://github.com/deldrid1/beehiiv-cli",
+   "https://developers.beehiiv.com/welcome/create-an-api-key",
+   "https://www.youtube.com/watch?v=Jsrepc5kK0o",
+   "https://toolkit-sdk.dev/docs/tools/beehiiv",
+   "https://developers.beehiiv.com/oauth2",
+   "https://bollardai.com/resources/beehiiv",
+   "https://apis.io/scopes/beehiiv/beehiiv-scopes",
+   "https://github.com/beehiiv/wordpress/issues/28",
+   "https://developers.beehiiv.com/api-reference/posts/show",
+   "https://developers.beehiiv.com/_mcp/server"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18879
+ },
+ "slug": "beehiiv",
+ "sources": [
+  "https://developers.beehiiv.com/oauth2",
+  "https://developers.beehiiv.com/welcome/create-an-api-key",
+  "https://developers.beehiiv.com/api-reference/posts/show"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.beehiiv.com/v2/publications"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "beehiiv.com"
+}

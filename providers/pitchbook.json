@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.pitchbook.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PITCHBOOK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://pitchbook.com/help/PitchBook-api",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "PB-Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API returns PitchBook's own proprietary database on companies, deals, investors and funds. Any licensed customer gets the same data, and no one's personal or org account data is read.",
+  "free_tier": null,
+  "price_note": "No public price. The API is a separate offering from the Platform that requires a standalone contract agreement, and pricing is quoted through a sales representative.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://pitchbook.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "private market companies, deals, investors",
+ "docs_url": "https://pitchbook.com/help/PitchBook-api",
+ "drift": [],
+ "key": "pitchbook",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PitchBook",
+ "notes": "Auth header is 'Authorization: PB-Token {API_KEY}' per the vendor's Postman docs. The Premium Connector MCP uses SSO/OAuth but is limited to approved AI partners (e.g. Rogo, Claude), so there is no public OAuth app registration and no MCP URL is documented. Endpoints and test URL are not stated on the vendor pages, and the endpoint list is in a contract-gated document.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "API is a separate paid add-on needing a standalone contract; request via Direct Data team or Plugins & Apps in the PitchBook Platform, and the account manager provisions the key.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pitchbook.com/help/PitchBook-api",
+   "https://pitchbook.com/help/pitchbook-premium-connector-rogo",
+   "https://pitchbook.com/help/getting-started-with-single-sign-on-sso",
+   "https://pitchbook.com/tag/pitchbook-api-and-data-feed",
+   "https://pitchbook.com/media/press-releases/pitchbook-launches-data-on-demand-with-new-api-and-datafeed-offering",
+   "https://mcp-proxy-external.pitchbook.com/oauth/login?show=true",
+   "https://pitchbook.com/help/data-feed-api-crm-direct-data-solutions",
+   "https://pitchbook.com/help/getting-started-with-pitchbook-premium-connector",
+   "https://documenter.getpostman.com/view/5190535/TzCV1iRc",
+   "https://dlthub.com/context/source/pitchbook-api",
+   "https://apis.io/providers/pitchbook",
+   "https://scrapegraphai.com/blog/pitchbook-api",
+   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/pitchbook"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19992
+ },
+ "slug": "pitchbook",
+ "sources": [
+  "https://pitchbook.com/help/PitchBook-api",
+  "https://pitchbook.com/help/data-feed-api-crm-direct-data-solutions",
+  "https://pitchbook.com/help/getting-started-with-pitchbook-premium-connector",
+  "https://pitchbook.com/tag/pitchbook-api-and-data-feed"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "pitchbook.com"
+}

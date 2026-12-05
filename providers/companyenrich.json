@@ -1,0 +1,89 @@
+{
+ "api_hosts": [
+  "api.companyenrich.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "COMPANYENRICH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.companyenrich.com/access-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Company and people enrichment and search over CompanyEnrich's own database of 33M+ companies; any key gets the same answers and no customer account data is read.",
+  "free_tier": "Free trial with 500 credits; Autocomplete Companies, Preview API (Scale plan) and Logo API cost 0 credits; counting matches and checking your account are free.",
+  "price_note": "Starter $49/month for 5,000 credits ($0.0098 per credit); Pro $149/month for 50,000 credits; Scale $549/month for 500,000 credits.",
+  "pricing_model": "credits",
+  "pricing_url": "https://companyenrich.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "company and people enrichment, search",
+ "docs_url": "https://docs.companyenrich.com/authentication",
+ "drift": [],
+ "key": "companyenrich",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.companyenrich.com/mcp"
+ },
+ "name": "CompanyEnrich",
+ "notes": "Bearer API key in Authorization header. /v2/me is free and returns credit balance. Hosted MCP also accepts an API key via Authorization Bearer header. V1 API only for accounts created before Dec 1, 2026.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "documented at docs.companyenrich.com/docs/rate-limit (not fetched)",
+ "registration": "none",
+ "registration_note": "no OAuth app registration; users create an API key at app.companyenrich.com/access-keys",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.companyenrich.com/quickstart",
+   "https://companyenrich.com/product/company-enrichment-api",
+   "https://docs.companyenrich.com/docs/getting-started",
+   "https://docs.companyenrich.com/docs/company-enrichment-api-examples",
+   "https://docs.companyenrich.com/docs/mcp-server",
+   "https://docs.companyenrich.com/authentication",
+   "https://docs.companyenrich.com/api-reference/v2/overview",
+   "https://docs.companyenrich.com/api-reference/v1/overview",
+   "https://apis.apievangelist.com/store/companyenrich-company-enrichment-api",
+   "https://github.com/CompanyEnrich",
+   "https://apis.apievangelist.com/store/companyenrich-user-api",
+   "https://publicapi.dev/company-enrich-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24305
+ },
+ "slug": "companyenrich",
+ "sources": [
+  "https://docs.companyenrich.com/quickstart",
+  "https://docs.companyenrich.com/authentication",
+  "https://docs.companyenrich.com/docs/getting-started",
+  "https://docs.companyenrich.com/docs/mcp-server",
+  "https://docs.companyenrich.com/api-reference/v2/overview",
+  "https://docs.companyenrich.com/docs/company-enrichment-api-examples"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.companyenrich.com/v2/me"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "companyenrich.com"
+}

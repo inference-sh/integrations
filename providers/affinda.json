@@ -1,0 +1,111 @@
+{
+ "api_hosts": [
+  "api.affinda.com",
+  "api.us1.affinda.com",
+  "api.eu1.affinda.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AFFINDA_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "AFFINDA_API_BASE",
+    "label": "API base URL (regional)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://app.affinda.com/settings",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "paid_only",
+  "api_access_quote": "You pay for the pages you process.",
+  "api_access_url": "https://www.affinda.com/extract/pricing-plans",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "One credit processes one page. Reprocessing a document uses credits again.",
+  "billed_party_url": "https://www.affinda.com/extract/pricing-plans",
+  "changed": [
+   "api_access: free_tier -> paid_only because the pricing page says the API is usage-based and billed per page. The only free offer on the pages is a trial (\"signing up for a free trial\"), with no standing free usage allowance. This is a judgement call: a free trial could arguably count as free credits, which would make it free_tier.",
+   "price_note: the specific dollar figures could not be verified from the supplied pages, so I limited it to what the pages state (per-page credits)."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "A free trial: \"Upload your documents and watch our AI agents get to work. No credit cards, no hidden features.\" The pages do not describe a standing free API allowance.",
+  "price_note": "Usage-based: one credit processes one page, and reprocessing uses credits again. The pages I was given do not show a price figure. The US$0.10 per document and US$3,600 annual plan figures in the claim are not on the pages provided.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.affinda.com/extract/pricing-plans",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "Affinda parses documents (resumes, invoices, etc.) submitted by the customer's organization into its own workspaces and document types; the data belongs to the customer org, not a person's personal account or public data.",
+   "free_tier": "Hosted resume parser: \"Your first 14 days include 1,000 free documents\"; self-hosted: \"10,000 free parses with a trial licence\".",
+   "price_note": "Resume parser self-serve US$0.10 per document; annual plans from US$3,600 (66,000 documents per year). Extract bills per page credit (one credit processes one page).",
+   "pricing_model": "credits",
+   "pricing_url": "https://www.affinda.com/resume-parser/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "document parsing, extraction, workspaces, document types",
+ "docs_url": "https://docs.affinda.com/reference/authentication",
+ "drift": [],
+ "key": "affinda",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.affinda.com/mcp"
+ },
+ "name": "Affinda",
+ "notes": "Keys work only in the region where they were created: AU/global api.affinda.com, US api.us1.affinda.com, EU api.eu1.affinda.com. Keys are per-user, not per-organization. Official MCP uses OAuth 2.1 with regional endpoints (mcp.us1.affinda.com/mcp, mcp.eu1.affinda.com/mcp). The REST API's own OAuth endpoints are not documented in the fetched pages. Test endpoint is not stated on vendor pages; /v3/organizations is listed only by a third-party page, so it is left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in the Affinda web app under user profile settings (max 3 per user, shown once, optional expiry); no OAuth app registration documented for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://toolkit-sdk.dev/docs/tools/affinda",
+   "https://docs.affinda.com/reference/authentication",
+   "https://docs.affinda.com/reference/getting-started",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://flymy.ai/mcp/affinda",
+   "https://www.affinda.com/extract/ai-connector",
+   "https://docs.affinda.com/integrations/mcp-connector",
+   "https://portable.io/connectors/affinda/redshift",
+   "https://www.agenticfabriq.com/integrations/affinda"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22705
+ },
+ "slug": "affinda",
+ "sources": [
+  "https://docs.affinda.com/reference/authentication",
+  "https://docs.affinda.com/reference/getting-started",
+  "https://www.affinda.com/extract/ai-connector",
+  "https://docs.affinda.com/integrations/mcp-connector"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "affinda.com"
+}

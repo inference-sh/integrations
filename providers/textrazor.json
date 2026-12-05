@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.textrazor.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TEXTRAZOR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.textrazor.com/console",
+  "key_prefix": null,
+  "param_name": "X-TextRazor-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Text analysis (entities, topics, classification) runs on whatever text the caller submits; no account's personal or organizational data is read, and any key gets the same kind of analysis.",
+  "free_tier": "A free plan with 2 max concurrent requests and all analysis functionality (the daily request count is cut off in the pricing page text). Free accounts get 1 dictionary with 50 entries and 1 classifier with 50 categories.",
+  "price_note": "Starter $200/month for 6,000 requests/day; Growth $600/month for 50,000/day; Pro $1200/month for 120,000/day; Pro and above can use per-request metered billing.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.textrazor.com/plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "entities, topics, classification, relations extraction",
+ "docs_url": "https://www.textrazor.com/docs/rest",
+ "drift": [],
+ "key": "textrazor",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "TextRazor",
+ "notes": "Docs recommend HTTPS endpoint. POST requests are form-urlencoded, max 200kb per request. A 401 means the key is invalid or its quota is used up. The docs list an AccountManager endpoint but its path was not shown, so no test endpoint is given.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key is found in the TextRazor console after signup.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.textrazor.com/docs/rest",
+   "https://razorpay.com/docs/partners/technology-partners/onboard-businesses/integrate-oauth",
+   "https://scalar.com/products/api-references/integrations/aspnetcore/integration",
+   "https://razorpay.com/docs/payments/dashboard/account-settings/api-keys",
+   "https://swagger.io/docs/specification/v3_0/authentication/api-keys",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://andreyka26.com/oauth-authorization-code-using-openiddict-and-dot-net",
+   "https://kevinchalet.com/2016/07/13/creating-your-own-openid-connect-server-with-asos-testing-your-authorization-server-with-postman",
+   "https://docs.logto.io/quick-starts/dotnet-core/razor",
+   "https://stackoverflow.com/questions/79502698/generate-token-with-oauth-2-0-authorization-code-flow-passing-scopes-with-charac"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20128
+ },
+ "slug": "textrazor",
+ "sources": [
+  "https://www.textrazor.com/docs/rest"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "textrazor.com"
+}

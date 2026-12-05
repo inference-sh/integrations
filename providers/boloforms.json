@@ -1,0 +1,107 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "BOLOFORMS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://signature-docs.boloforms.com/api-guides/key-generation",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "price_note: claim said the $49/month figure came from a comparison and not an official page -> it appears on BoloForms' own blog (esignature-api), so it is vendor-stated, though not on a dedicated pricing page",
+   "api_access: unknown -> unknown (kept) because pages say only 'API access is included on applicable plans' and 'confirm API request limits and plan entitlements', which neither shows a free tier nor establishes plan gating",
+   "billed_party: unknown -> unknown (kept) because no page states who is charged for API calls; 'No per-API-call charges' rules out per-call billing but doesn't decide the billed party",
+   "pricing_model: subscription (kept) because the pages describe a fixed flat monthly or annual subscription"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free 7-day trial, no credit card required, with full platform access including API (a trial, not a free tier).",
+  "price_note": "BoloSign starts at $49/month with unlimited signatures and no per-user fees, per BoloForms' own blog; API request limits and plan entitlements are not stated and must be confirmed.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.boloforms.com/blog/esignature-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API sends and manages signing requests, documents, templates and forms inside the customer's own BoloForms/BoloSign workspace, not a public dataset.",
+   "free_tier": "Free plan capped at 5 documents per month (BoloSign, per a BoloForms blog comparison); the separate Approvals add-on's free plan includes 500 emails per month (about 125 requests).",
+   "price_note": "BoloSign is described as a $49/month flat-rate plan with unlimited signatures, documents and templates; this comes from a blog comparison and not an official pricing page.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.boloforms.com/blog/bolo-sign-vs-panda-doc"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "e-signature documents, forms, signing requests",
+ "docs_url": "https://signature-docs.boloforms.com/api-guides/key-generation",
+ "drift": [],
+ "key": "boloforms",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BoloForms",
+ "notes": "The fetched pages do not state the API host, header name or key format, so api_hosts and param_name are null. The marketing page mentions OAuth 2.0, but the API docs only show key generation. Send-for-signing is a POST with a JSON body (signingType, receiversList, mailData, documentId), up to 100 recipients per request.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key generated in the BoloForms Signature dashboard under Settings > API Key; no OAuth app registration documented",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://signature-docs.boloforms.com/api-guides/send-form-for-signing/sending-for-signing",
+   "https://www.boloforms.com/esignature/usa",
+   "https://www.boloforms.com/blog/document-signing-api",
+   "https://www.boloforms.com/blog/e-sign-api-enterprise-rest",
+   "https://www.boloforms.com/blog/crm-integration-api",
+   "https://www.boloforms.com/blog/esignature-api",
+   "https://signature-docs.boloforms.com/api-guides/send-form-for-signing/getting-documentid",
+   "https://signature-docs.boloforms.com/api-guides/key-generation",
+   "https://data-policy.boloforms.com/data-access/which-permissions-are-needed-for-boloforms-to-function/approvals",
+   "https://www.boloforms.com/blog/e-sign-software-service-now-integration",
+   "https://data-policy.boloforms.com/data-access/which-permissions-are-needed-for-boloforms-to-function",
+   "https://www.boloforms.com/esignature/usa/new-york",
+   "https://mindcloud.co/docs/universal/rest/boloforms/0.0.7/introduction/authentication",
+   "https://mindcloud.co/docs/universal/rest/boloforms/0.0.7",
+   "https://www.youtube.com/watch?v=aAgyBGbPLCo",
+   "https://getknit.dev/ipaas-connectors/boloforms"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18685
+ },
+ "slug": "boloforms",
+ "sources": [
+  "https://signature-docs.boloforms.com/api-guides/key-generation",
+  "https://signature-docs.boloforms.com/api-guides/send-form-for-signing/sending-for-signing",
+  "https://signature-docs.boloforms.com/api-guides/send-form-for-signing/getting-documentid"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "boloforms.com"
+}

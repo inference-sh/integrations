@@ -1,0 +1,56 @@
+{
+ "api_hosts": [
+  "platform-us.plaud.ai"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange"
+ ],
+ "category": "ai",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "voice recordings, transcripts, ai summaries",
+ "docs_url": "https://docs.plaud.ai/plaud-embedded/auth-api-overview",
+ "key": "plaud",
+ "leave_out_reason": "Official developer API is partner-program only (apply via dev.plaud.ai/contact). It uses client_id/secret exchanged for a short-lived partner token, which is then used to mint per-user tokens (key exchange). No self-serve public OAuth app or fixed API key. The consumer api.plaud.ai is unofficial and reverse-engineered.",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.plaud.ai/mcp"
+ },
+ "name": "Plaud",
+ "notes": "Partner token endpoint: POST https://platform-us.plaud.ai/developer/api/oauth/partner/access-token with Basic client_id:secret returns a 1h access token plus a refresh token. A user token is then minted via POST /developer/api/open/partner/users/access-token. Hosted in the US by default; JP, EU and SG regions only via sales. The MCP URL comes from a third-party scan page, but it points to docs.plaud.ai/plaud-mcp-cli/mcp, which is not fetched, so the auth type is unconfirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Apply to Plaud's partner program at dev.plaud.ai/contact to get client_id and client_secret; no self-serve registration documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/plaud-ai/latest/introduction/authentication",
+   "https://www.scribd.com/document/998397609/Autorizacao-API-Plaud-Dev",
+   "https://docs.plaud.ai/plaud-embedded/auth-api-overview",
+   "https://docs.plaud.ai/api-reference/authentication-api/get-partner-token",
+   "https://github.com/arbuzmell/plaud-api",
+   "https://is-agentic.com/scan/plaud.ai",
+   "https://rovenotes.com/privacy",
+   "https://github.com/rggnkmp/plaud-connector"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24665
+ },
+ "slug": "plaud",
+ "sources": [
+  "https://docs.plaud.ai/plaud-embedded/auth-api-overview",
+  "https://docs.plaud.ai/api-reference/authentication-api/get-partner-token"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "plaud.ai"
+}

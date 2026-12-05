@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.clearout.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLEAROUT_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.clearout.io/developer/api/list",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Verifies or finds emails for any address or name/domain supplied; it reads no account's own data, and anyone's token gets the same answers.",
+  "free_tier": "100 free credits on signup, no credit card required",
+  "price_note": "Pay-as-you-go from $3.50 per 500 credits; a Clearout comparison page lists $21 for 3,000 credits as the minimum purchase. Credits never expire.",
+  "pricing_model": "credits",
+  "pricing_url": "https://clearout.io/blog/clearout-vs-emaillistverify-comparison"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email verification, email finder, name validation",
+ "docs_url": "https://docs.clearout.io/developers/api/overview",
+ "drift": [],
+ "key": "clearout",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.clearout.io/mcp"
+ },
+ "name": "Clearout",
+ "notes": "Docs say the base URL may vary by account host region and should be checked in the app under Developer > Reference, so other regional hosts may exist. The docs' own curl example sends the token as a bare Authorization header with no Bearer prefix, while the text says to use it as the Bearer value; this contradiction is unresolved. OAuth 2.1 endpoints were not visible in the fetched pages, so the oauth block is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests per 60-second window (example in docs); plan-specific RPM limits; 429 with error code 1030",
+ "registration": "self_serve",
+ "registration_note": "OAuth 2.1 with PKCE exists for third-party apps (docs.clearout.io/developers/oauth-server), but the fetched page shows no endpoints or registration steps. API token is created in the dashboard under Developer > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.clearout.io/developers/mcp",
+   "https://docs.clearout.io/developers/api/overview",
+   "https://docs.clearout.io/developers/oauth-server",
+   "https://docs.clearout.io/developers/api",
+   "https://apis.apievangelist.com/store/clearout-api",
+   "https://apis.io/providers/clearout",
+   "https://docs.clearout.io/integrations/salesforce",
+   "https://learn.microsoft.com/en-au/answers/questions/43462/scopes-being-removed-when-getting-a-token"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12907
+ },
+ "slug": "clearout",
+ "sources": [
+  "https://docs.clearout.io/developers/mcp",
+  "https://docs.clearout.io/developers/api/overview",
+  "https://docs.clearout.io/developers/oauth-server",
+  "https://docs.clearout.io/developers/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.clearout.io/v2/email_verify/getcredits"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "clearout.io"
+}

@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "app.fullenrich.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FULLENRICH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.fullenrich.com/app/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Enrichment and search API returns contact and company data about third-party people from FullEnrich's provider waterfall; it does not read the key owner's own account data, and any key gets the same answers.",
+  "free_tier": "Free trial: 50 credits to start, no credit card, with API access included on every plan (earn more credits by inviting team members)",
+  "price_note": "Pro from $55/mo for 1,000 credits ($0.055/credit); work email 1 credit, personal email 3, mobile 10; credits only consumed when data is found.",
+  "pricing_model": "credits",
+  "pricing_url": "https://fullenrich.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "waterfall contact enrichment, emails, phones, search",
+ "docs_url": "https://docs.fullenrich.com/api/v2/general/introduction",
+ "drift": [],
+ "key": "fullenrich",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "FullEnrich",
+ "notes": "Bearer API key; enrichment results are async via webhook. A third-party aggregator page mentions OAuth scopes, but vendor docs show only the API key, so OAuth is ignored. The apis.io profile says a first-party remote MCP server exists, but its URL isn't on the fetched pages, so mcp is null. The account credits endpoint (GET /account/credits) is mentioned, but its full host path was not confirmed, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "60 requests/min, 100 contacts per bulk request, 100 concurrent enrichments",
+ "registration": "none",
+ "registration_note": "No OAuth app; API key from the FullEnrich dashboard at app.fullenrich.com/app/api",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/fullenrich",
+   "https://frontal.so/gtm-apis/enrichment-apis/fullenrich-api-review",
+   "https://docs.fullenrich.com/api/v2/general/introduction",
+   "https://fullenrich.com/content/data-enrichment-api",
+   "https://apis.apievangelist.com/store/blackbaud-enrichment-api",
+   "https://apis.io/scopes/fullenrich/fullenrich-scopes",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html",
+   "https://auth0.com/blog/oauth2-access-tokens-and-principle-of-least-privilege"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21505
+ },
+ "slug": "fullenrich",
+ "sources": [
+  "https://docs.fullenrich.com/api/v2/general/introduction",
+  "https://fullenrich.com/content/data-enrichment-api"
+ ],
+ "sources_dropped": [
+  "https://apis.io/providers/fullenrich",
+  "https://frontal.so/gtm-apis/enrichment-apis/fullenrich-api-review"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "fullenrich.com"
+}

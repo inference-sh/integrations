@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "graphhopper.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GRAPHHOPPER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://graphhopper.com/dashboard/signup",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Routing, geocoding, isochrones and route optimization compute answers from map data; any API key gets the same results and no user account's data is accessed.",
+  "free_tier": "Free plan: 0\u20ac per month, 500 credits per day, max 5 locations per request, 1 vehicle per optimization request, forum support only. Non-commercial use only.",
+  "price_note": "Paid subscriptions with daily credit allowances: Basic 69\u20ac/month (5,000 credits/day), Standard 199\u20ac/month (15,000), Premium 479\u20ac/month (50,000), Custom via contact.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.graphhopper.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "routing, geocoding, route optimization, isochrones",
+ "docs_url": "https://docs.graphhopper.com/openapi",
+ "drift": [],
+ "key": "graphhopper",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "GraphHopper",
+ "notes": "API key passed as the `key` query parameter. Base URL https://graphhopper.com/api/1/ appears in the docs example (route endpoint). Other hosts not confirmed in the pages. The apimap.dev Bearer claim is not from a vendor page and contradicts vendor docs, so it was ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "credit-based daily and per-minute limits; X-RateLimit-* headers on every response; 429 when exhausted",
+ "registration": "none",
+ "registration_note": "no OAuth; sign up at graphhopper.com/dashboard and create an API key",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.graphhopper.com/openapi",
+   "https://apimap.dev/apis/graphhopper",
+   "https://www.graphhopper.com/faq/create-an-api-key",
+   "https://quizlet.com/study-guides/understanding-and-using-rest-apis-design-authentication-and-troubleshooting-33433a1e-fd38-42a9-925c-78369bfa7088",
+   "https://docs.graphhopper.com",
+   "https://github.com/bjesus/oauth-hopper",
+   "https://www.john-sheehan.com/blog/the-good-and-the-bad-of-oauth-2-0-authorization",
+   "https://www.unipile.com/google-oauth-playground-guide",
+   "https://docs.here.com/identity-and-access-management/docs/how-to-authorize-with-oauth-20",
+   "https://medium.com/@jennytan5522/what-is-oauth-2-0-everything-you-need-to-know-about-oauth-2-0-and-how-it-works-9147bb59bb24",
+   "https://api.apis.guru/v2/specs/graphhopper.com/1.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17568
+ },
+ "slug": "graphhopper",
+ "sources": [
+  "https://docs.graphhopper.com/openapi",
+  "https://docs.graphhopper.com",
+  "https://www.graphhopper.com/faq/create-an-api-key"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "graphhopper.com"
+}

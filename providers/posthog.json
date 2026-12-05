@@ -1,0 +1,90 @@
+{
+ "api_hosts": [
+  "us.posthog.com",
+  "eu.posthog.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "POSTHOG_API_KEY",
+   "POSTHOG_HOST"
+  ],
+  "extra_fields": [
+   {
+    "key": "POSTHOG_HOST",
+    "label": "API host (us.posthog.com or eu.posthog.com)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://us.posthog.com/settings/user-api-keys",
+  "key_prefix": "phx_",
+  "param_name": null,
+  "placement": "bearer",
+  "self_hosted": true,
+  "url_field": "POSTHOG_HOST",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The private API gives the same access as being logged into the PostHog project, which holds the organization's analytics events, flags, and insights.",
+  "free_tier": "1,000,000 events free every month, with no credit card required. Usage stops at the free tier limits unless a card is added.",
+  "price_note": "Product analytics is billed per event captured: $0.0000500/event after the first 1M, dropping to $0.0000090/event at 250M+.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://posthog.com/product-analytics/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "product analytics, feature flags, insights, events",
+ "docs_url": "https://posthog.com/docs/api",
+ "drift": [],
+ "key": "posthog",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PostHog",
+ "notes": "Personal API keys (phx_) are sent as a Bearer header. Project secret API keys (phs_, beta) also exist. OAuth is available via CIMD with PKCE, with endpoints at /oauth/authorize/, /oauth/token/ and /oauth/userinfo/ on us.posthog.com, eu.posthog.com or oauth.posthog.com. The pages give only relative paths, so the oauth block is left null. The key is region-specific (US vs EU) and self-hosted instances use their own domain. Public capture hosts (us.i.posthog.com, eu.i.posthog.com) use the project token, not this key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Personal API key: analytics endpoints 240/min and 1200/hour; query endpoint 2400/hour; other CRUD 480/min and 4800/hour. OAuth requests do not count against these.",
+ "registration": "self_serve",
+ "registration_note": "OAuth apps use Client ID Metadata Documents (CIMD): host a JSON doc at an HTTPS URL that becomes the client_id; no signup form. Pages state the OAuth endpoints are discoverable via /.well-known/oauth-authorization-server, but exact URLs are not shown.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://posthog.com/handbook/engineering/oauth-development-guide",
+   "https://posthog.com/docs/api",
+   "https://posthog.com/docs/integrate/provisioning",
+   "https://posthog.com/docs/api/personal-api-keys",
+   "https://posthog.com/docs/api/oauth",
+   "https://posthog.com/docs/data-pipelines/sources/custom-rest-source",
+   "https://posthog.com/docs/api/scopes",
+   "https://posthog.com/tutorials/api-get-insights-persons",
+   "https://posthog.com/docs/api/query",
+   "https://posthog.com/docs/api/events"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20393
+ },
+ "slug": "posthog",
+ "sources": [
+  "https://posthog.com/docs/api",
+  "https://posthog.com/docs/api/personal-api-keys",
+  "https://posthog.com/docs/api/oauth",
+  "https://posthog.com/handbook/engineering/oauth-development-guide",
+  "https://posthog.com/docs/integrate/provisioning"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "posthog.com"
+}

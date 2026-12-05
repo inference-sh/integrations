@@ -1,0 +1,122 @@
+{
+ "api_hosts": [
+  "rest.ripplingapis.com",
+  "api.rippling.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RIPPLING_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Rippling admin: Tools > Developer > API Tokens (scopes chosen at creation, value shown once)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "hr",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "billed_party: connected_account -> unknown because no page states who is charged for API calls. The tokens page says access follows the creator's permissions and scopes, and some APIs need a separate entitlement, but none of that decides billing.",
+   "pricing_model: unknown -> unknown (unchanged) because no API-specific pricing model is stated; the only pricing is per-employee product plans."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No API-specific pricing is stated. Rippling's product plans start at $8 per employee per month with a monthly base fee and custom quotes. The API docs say 'Some APIs need a separate entitlement. Ask your Rippling account manager about access.'",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.rippling.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's HR data (workers, users, departments, time off, compensation); tokens inherit the creating admin's permissions within that company's Rippling account.",
+   "free_tier": null,
+   "price_note": "No API-specific pricing is stated. Rippling's product plans start at $8 per employee per month plus a monthly base fee, with custom quotes. The developer portal says installing a third-party app requires the customer to have Rippling's Identity & Access Management package.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://developer.rippling.com/documentation/developer-portal/getting-started/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "employees, departments, leave, company data",
+ "docs_url": "https://developer.rippling.com/documentation/developer-portal/reference/api-reference",
+ "drift": [],
+ "key": "rippling",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Rippling",
+ "notes": "OAuth authorization endpoint is per-app (https://app.rippling.com/apps/PLATFORM/{AppName}), so left null. Tokens are bound to one company. API tokens revoked if creator is terminated or unused for more than 30 days. Legacy host api.rippling.com/platform/api also appears in third-party pages. Dated API versions via Rippling-Api-Version header.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "companies.read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "refresh token issued; access token expires_in 129600s in the documented example",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.rippling.com/api/o/token/",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "300 requests per IP per 10 seconds; 10 second lockout when exceeded",
+ "registration": "partner",
+ "registration_note": "OAuth needs an App Listing created in a Rippling partner company (Partner > Client Command Center) and partner approval; customers can instead create API tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.rippling.com/documentation/developer-portal/reference/api-reference",
+   "https://community.lansweeper.com/t5/connectors/rippling-connector/ta-p/85231",
+   "https://prismatic.io/docs/components/rippling",
+   "https://www.stitchflow.com/user-management/rippling/api",
+   "https://bindbee.dev/blog/rippling-api-architecture-authentication-data-access",
+   "https://developer.rippling.com/documentation/rest-api/essentials/permissions",
+   "https://bindbee.dev/blog/rippling-api-token-scopes-permissions-revocation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20385
+ },
+ "slug": "rippling",
+ "sources": [
+  "https://developer.rippling.com/documentation/developer-portal/reference/api-reference",
+  "https://developer.rippling.com/documentation/rest-api/essentials/permissions"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://rest.ripplingapis.com/users"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "rippling.com"
+}

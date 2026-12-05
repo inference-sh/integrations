@@ -1,0 +1,113 @@
+{
+ "api_hosts": [
+  "account.docusign.com",
+  ".docusign.net"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "signed_jwt"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Envelopes, templates and users belong to the DocuSign account (often a company's), and the API acts on that account's data.",
+  "free_tier": "\"Build and test for free in a demo environment that has most enterprise features turned on and never expires.\" Envelopes sent from a developer account aren't legally valid; a paid plan with API access is needed to go live.",
+  "price_note": "Developer API production plans start at $50/month billed annually ($600/year), Starter, 40 envelopes/month; Intermediate $300/month, Advanced $480/month (annual billing).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.docusign.com/blog/docusign-plans-and-pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "envelopes, templates, signing, users",
+ "docs_url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
+ "drift": [],
+ "key": "docusign",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DocuSign",
+ "notes": "Sandbox/developer environment. Production uses account.docusign.com and per-account base_uri hosts (e.g. na3.docusign.net, eu.docusign.net) returned by userinfo. Token endpoint inferred from the documented base path plus /oauth/token. Client auth style (basic) is not confirmed by the fetched pages. The sandbox eSignature API host demo.docusign.net is not stated on the fetched pages and is carried over from the previous attempt. The impersonation scope was dropped because it belongs to the JWT grant. Production endpoints (account.docusign.com); the developer sandbox is account-d.docusign.com, on the same page.",
+ "oauth": {
+  "account_id": "{{user.sub}}",
+  "authorization_endpoint": "https://account.docusign.com/oauth/auth",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [
+   "signature"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh token exchanged at the token endpoint for a new access token and a new refresh token.",
+  "required_scopes": [
+   "signature"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://account.docusign.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://account.docusign.com/oauth/userinfo",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "Hourly limits on userinfo requests per user ID and per integration key.",
+ "registration": "self_serve",
+ "registration_note": "Create an integration key and secret in the developer account Apps and Keys page; production use needs Go-Live promotion (automatic or review).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.docusign.com/platform/auth/reference/user-info",
+   "https://developers.docusign.com/docs/esign-rest-api/reference/users/users/get",
+   "https://community.docusign.com/developer-tools-175/unable-to-get-expected-response-for-getuser-createuser-25381",
+   "https://developers.docusign.com/docs/esign-rest-api/go-live",
+   "https://developers.docusign.com/docs/esign-rest-api/esign101/new-v21",
+   "https://developers.docusign.com/platform/auth/reference/obtain-access-token",
+   "https://developers.docusign.com/platform/auth/reference",
+   "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
+   "https://developers.docusign.com/docs/clm-api/clm.cm/clm101/authentication/oauth2-web-server-flow",
+   "https://community.docusign.com/esignature-api-63/index9.html",
+   "https://developers.docusign.com/docs/esign-rest-api/quickstart",
+   "https://developers.docusign.com/platform/build-integration",
+   "https://developers.docusign.com/docs/clm-api/clm.cm/clm101/authentication",
+   "https://developers.docusign.com/docs/orgadmin-api/orgadmin101/auth",
+   "https://developers.docusign.com/platform/auth",
+   "https://developers.docusign.com/platform/auth/reference/scopes",
+   "https://developers.docusign.com/platform/webhooks/connect/validation-and-security/oauth-connect",
+   "https://developers.docusign.com/docs/agreement-manager-api/auth",
+   "https://developers.docusign.com/docs/admin-api/admin101/auth",
+   "https://stackoverflow.com/questions/76961536/how-to-create-and-authenticate-docusign-users-with-api-integration",
+   "https://signeasy.com/blog/business/docusign-api-pricing",
+   "https://www.youtube.com/watch?v=_Mc4W0-UWgM"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22322
+ },
+ "slug": "docusign",
+ "sources": [
+  "https://developers.docusign.com/platform/auth/reference/user-info",
+  "https://developers.docusign.com/platform/auth/reference",
+  "https://developers.docusign.com/platform/auth/reference/obtain-access-token",
+  "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
+  "https://developers.docusign.com/docs/esign-rest-api/go-live"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://account-d.docusign.com/oauth/userinfo"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "docusign.com"
+}

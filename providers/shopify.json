@@ -1,0 +1,155 @@
+{
+ "api_hosts": [
+  ".myshopify.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SHOPIFY_ACCESS_TOKEN",
+   "SHOPIFY_SHOP"
+  ],
+  "extra_fields": [
+   {
+    "key": "SHOPIFY_SHOP",
+    "label": "Shop subdomain",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials",
+  "key_prefix": null,
+  "param_name": "X-Shopify-Access-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Admin API reads and writes a merchant's store data (orders, products, customers, inventory), which belongs to the business, not to an individual user.",
+  "free_tier": "Shopify's page: \"accessing and building with the Shopify API is free for developers\" with no direct fee for API access.",
+  "price_note": "No per-call charge from Shopify; the merchant's own Shopify plan (Basic is $29/month billed annually) is what the API rides on. Third-party apps such as APIEase charge their own fees.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.shopify.com/enterprise/blog/ecommerce-api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "orders, products, customers, inventory",
+ "docs_url": "https://shopify.dev/docs/api/usage/authentication",
+ "drift": [],
+ "key": "shopify",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Shopify",
+ "notes": "Per-shop endpoints. The client credentials grant (own-organization stores only) issues 24-hour tokens. The Admin API is GraphQL-first and REST is legacy. The Storefront, Partner and Customer Account APIs use different tokens and headers. The Customer Account API uses OAuth with PKCE for buyers. Exact token endpoint path is taken from the gem README and a third-party scope index, not the primary auth page. Userinfo is not documented, so the identifier comes from the shop callback param.",
+ "oauth": {
+  "account_id": "{{callback.shop}}",
+  "authorization_endpoint": "https://{shop}.myshopify.com/admin/oauth/authorize",
+  "callback_params": [
+   "shop",
+   "hmac",
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_products",
+   "read_orders",
+   "read_customers",
+   "read_inventory"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{callback.shop}}",
+  "name_template": "{{callback.shop}}",
+  "per_tenant": {
+   "label": "Shop subdomain",
+   "placeholder": "acme",
+   "var": "shop",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Offline tokens are permanent unless expiring offline tokens are used (required for public apps from April 1, 2026 per a third-party blog); then they refresh with grant_type=refresh_token and the refresh token rotates. Online tokens use grant_options[]=per-user.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": "https://{shop}.myshopify.com/admin/oauth/access_token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update products",
+    "key": "shopify.products",
+    "name": "Manage products",
+    "scopes": [
+     "write_products"
+    ]
+   },
+   {
+    "description": "update orders",
+    "key": "shopify.orders",
+    "name": "Manage orders",
+    "scopes": [
+     "write_orders"
+    ]
+   },
+   {
+    "description": "create and update customers",
+    "key": "shopify.customers",
+    "name": "Manage customers",
+    "scopes": [
+     "write_customers"
+    ]
+   },
+   {
+    "description": "adjust inventory levels",
+    "key": "shopify.inventory",
+    "name": "Manage inventory",
+    "scopes": [
+     "write_inventory"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "GraphQL Admin API throttled by query cost, not request count",
+ "registration": "self_serve",
+ "registration_note": "Create an app in the Dev Dashboard (client ID and secret under Settings > Credentials); the app is installed per store, so no approval is mentioned for custom installs.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://shopify.dev/docs/api/usage/authentication",
+   "https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials",
+   "https://github.com/Convead/shopify_api",
+   "https://www.activepieces.com/blog/shopify-api-guide-how-the-5-apis-work-2026",
+   "https://blog.storecensus.com/shopify-api-authentication-best-practices",
+   "https://apis.io/scopes/shopify/shopify-scopes",
+   "https://community.shopify.com/t/how-to-get-shopify-access-token-sent-to-dev-dashboard/573988",
+   "https://community.shopify.com/t/oauth-authorization-url-for-shopify-app-development/316049",
+   "https://github.com/multidimension-al/oauth2-shopify",
+   "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+   "https://setup.shopify.com/mcp",
+   "https://{store}.myshopify.com/admin/api/2025-04/graphql.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21812
+ },
+ "slug": "shopify",
+ "sources": [
+  "https://shopify.dev/docs/api/usage/authentication",
+  "https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "shopify.com"
+}

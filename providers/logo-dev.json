@@ -1,0 +1,72 @@
+{
+ "api_hosts": [
+  "api.logo.dev"
+ ],
+ "api_key": {
+  "env_names": [
+   "LOGO_DEV_SECRET_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.logo.dev/dashboard/api-keys",
+  "key_prefix": "sk_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "confidence": "high",
+ "covered_by": "logo",
+ "decision": "covered_by",
+ "description": "company logos, brand profiles, name search",
+ "docs_url": "https://www.logo.dev/docs/platform/api-keys",
+ "drift": [],
+ "key": "logo-dev",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.logo.dev/mcp"
+ },
+ "name": "Logo.dev",
+ "notes": "Two keys: the secret key (sk_) goes in an Authorization Bearer header for api.logo.dev. The publishable key (pk_) goes in the token query parameter for the img.logo.dev CDN, which is a separate host (add img.logo.dev if CDN access is needed). The v1 routes (/brand, /search) are deprecated; use /v2/brands and /v2/search. Transaction is a separate private beta service with its own key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "API: 100 req/min on Community and Startup, 500 on Pro; Search: 500 req/min (per third-party summary)",
+ "registration": "none",
+ "registration_note": "No OAuth app registration; keys are created in the Logo.dev dashboard. The MCP server uses OAuth sign-in but no client registration is documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.logo.dev/docs/platform/api-keys",
+   "https://www.logo.dev/docs/concepts",
+   "https://publicapi.dev/logo-dev-api",
+   "https://docs.lovable.dev/integrations/logo-dev",
+   "https://www.logo.dev/alternatives/brandfetch",
+   "https://www.logo.dev/docs/introduction",
+   "https://apis.io/providers/logo-dev",
+   "https://github.com/logo-dev/logo-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25705
+ },
+ "slug": "logo-dev",
+ "sources": [
+  "https://www.logo.dev/docs/platform/api-keys",
+  "https://www.logo.dev/docs/concepts",
+  "https://www.logo.dev/docs/introduction",
+  "https://github.com/logo-dev/logo-api"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.logo.dev/v2/search?q=notion"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "logo.dev"
+}

@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  ".p.rapidapi.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RAPIDAPI_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "RAPIDAPI_HOST",
+    "label": "API host (X-RapidAPI-Host)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://rapidapi.com/developer/dashboard",
+  "key_prefix": null,
+  "param_name": "X-RapidAPI-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API is a marketplace gateway to third-party APIs (flights, hotels, price comparison); any subscribed key gets the same answers and no one person's or org's account data is read.",
+  "free_tier": "Most listings have a free Basic plan with a small quota (e.g. 500 requests/month on Booking, 100/day on Price Comparison). Free APIs are limited to 1000 requests per hour and 500K requests per month.",
+  "price_note": "Pricing is set per API by each provider. Typical tiers are Basic free, Pro $10, Ultra $30, Mega $300 on the Booking listing. Every plan also carries a bandwidth fee of $0.001 per MB beyond 10240MB a month.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.rapidapi.com/docs/monetizing-your-api-on-rapidapicom"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "api marketplace access, subscribed third-party apis",
+ "docs_url": "https://rapidapi-enterprise-hub.readme.io/docs/configuring-api-authorization-legacy",
+ "drift": [],
+ "key": "rapidapi",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "RapidAPI",
+ "notes": "The marketplace proxy requires X-RapidAPI-Key and X-RapidAPI-Host on each call. Each API lives on its own host of the form <api>.p.rapidapi.com, and the key is tied to a subscription per API. Some providers add their own auth such as OAuth2 on top. The Studio API is at studio.rapidapi.com/v1 and also takes X-RapidAPI-Key, but this was only seen on a third-party profile, so it is not listed in api_hosts.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Sign up at rapidapi.com; the app key is on the Developer Dashboard (Apps / Authorization tab). No OAuth app registration for RapidAPI itself.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://community.latenode.com/t/how-to-obtain-api-key-from-rapidapi-programmatically-without-browser-login/24414",
+   "https://community.latenode.com/t/getting-api-authentication-token-from-rapidapi-programmatically-without-browser/30038",
+   "https://docs.movieofthenight.com/guide/authentication",
+   "https://edb-docs.up.railway.app/docs/authentication",
+   "https://apis.apievangelist.com/store/rapidapi-documentation-api",
+   "https://rapidapi-enterprise-hub.readme.io/docs/configuring-api-authorization-legacy",
+   "https://nexavoxa.com/help/integrations/platforms/rapidapi",
+   "https://github.com/api-evangelist/rapidapi",
+   "https://apis.io/apis/rapidapi/rapidapi-authentication-api",
+   "https://api.apis.guru/v2/specs/rapidapi.com/dynamicdocs/1.0/openapi.json",
+   "https://api.apis.guru/v2/specs/rapidapi.com/ecowetter/1.0.0/openapi.json",
+   "https://api.apis.guru/v2/specs/rapidapi.com/football-prediction/2/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16193
+ },
+ "slug": "rapidapi",
+ "sources": [
+  "https://rapidapi-enterprise-hub.readme.io/docs/configuring-api-authorization-legacy"
+ ],
+ "sources_dropped": [
+  "https://docs.movieofthenight.com/guide/authentication"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "rapidapi.com"
+}

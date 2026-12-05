@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  ".algolia.net",
+  "data.us.algolia.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ALGOLIA_API_KEY",
+   "ALGOLIA_APP_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "ALGOLIA_APP_ID",
+    "label": "Application ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://dashboard.algolia.com/account/api-keys",
+  "key_prefix": null,
+  "param_name": "x-algolia-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Costs for Grow and Grow Plus, our two on-demand plans, include 10,000 queries per month and 100,000 records, free with limited usage, then pay-as-you-go.",
+  "api_access_url": "https://www.algolia.com/blog/algolia/algolia-pricing-explained",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "pricing is tied to two core factors: the number of search requests your users make and the number of records stored in your index.",
+  "billed_party_url": "https://www.algolia.com/blog/algolia/algolia-pricing-explained",
+  "changed": [
+   "price_note: '10K search requests/month included, then $0.50 per additional 1K search requests (the page also lists $1.75 per 1K for another plan)' -> included usage stated without unit prices, because the provided pages do not show the $0.50 or $1.75 figures"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free Build plan: 'a \"Build\" plan that is free' with 1 million free records; Grow/Grow Plus include 10,000 queries per month and 100,000 records free, then pay-as-you-go.",
+  "price_note": "Grow and Grow Plus include 10,000 queries/month and 100,000 records free, then pay-as-you-go; the fetched pages give no specific per-1K price (the claim's $0.50 and $1.75 figures are not on these pages).",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.algolia.com/blog/algolia/algolia-pricing-explained",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes the customer's own search indices and records inside their Algolia application; it is not one person's account data and not public data.",
+   "free_tier": "Algolia Build plan: 1 Million Records for free and 10,000 Requests every month for both Search and Recommend. The Free Plan Terms separately state up to 50,000 Records, 10,000 Search Requests and 5,000 Recommend Requests per month free of charge.",
+   "price_note": "10K search requests/month included, then $0.50 per additional 1K search requests (the page also lists $1.75 per 1K for another plan).",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.algolia.com/pricing?ref=ghost.mskog.com"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "search indices, records, search queries",
+ "docs_url": "https://www.algolia.com/doc/rest-api/search",
+ "drift": [],
+ "key": "algolia",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Algolia",
+ "notes": "Two headers on every call: x-algolia-application-id and x-algolia-api-key. Base URL is per-application: https://{APPLICATION_ID}.algolia.net or -dsn.algolia.net. Fallback hosts are {APPLICATION_ID}-N.algolianet.com. The Ingestion API is regional (data.us.algolia.com shown; other regions not confirmed). The Crawler uses basic auth. Key scoping is by ACL, and keys carry no documented prefix.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app for the API; keys and Application ID are created in the dashboard under Settings > API Keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nexla.com/user-guides/connectors/algolia_api",
+   "https://www.algolia.com/doc/rest-api/ingestion/create-authentication",
+   "https://apis.io/security/algolia/algolia-authentication",
+   "https://veryfront.com/docs/cloud/integrations/algolia",
+   "https://www.algolia.com/doc/rest-api/search",
+   "https://apis.io/scopes/algolia/algolia-scopes",
+   "https://saastr.ai/apireport/algolia",
+   "https://www.algolia.com/blog/engineering/search-101-what-is-an-api-key-how-does-it-provide-api-security",
+   "https://github.com/algolia/segment-action-destinations/blob/main/docs/authentication.md",
+   "https://www.algolia.com/doc/tools/crawler/apis/configuration/login"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19279
+ },
+ "slug": "algolia",
+ "sources": [
+  "https://www.algolia.com/doc/rest-api/search",
+  "https://www.algolia.com/doc/rest-api/ingestion/create-authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "algolia.com"
+}

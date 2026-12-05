@@ -1,0 +1,122 @@
+{
+ "api_hosts": [
+  "api.tastyworks.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "No monthly subscription fees or hidden fees",
+  "api_access_url": "https://tastytrade.com/llms.txt",
+  "billed_party": "none",
+  "billed_party_quote": "No monthly subscription fees or hidden fees",
+  "billed_party_url": "https://tastytrade.com/llms.txt",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": null,
+  "price_note": "No separate API charge is stated. Trading commissions apply, e.g. options $1.00 to open per contract and $0 to close, stocks and ETFs $0. The REST market data endpoints are for funded account holders. Live equity data is quoted at $31.50/month and futures data at $480/month on a support page, which may apply to exchange data subscriptions.",
+  "pricing_model": "free",
+  "pricing_url": "https://tastytrade.com/llms.txt",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "The API acts on a customer's own brokerage accounts (positions, orders, margin, trading status) through their OAuth sign-in. Market data is returned only to funded account holders.",
+   "free_tier": null,
+   "price_note": "The pages show no charge for API use. Only trading commissions apply, such as $1.00 per contract to open options and $0 for stocks and ETFs. The site also says 'No monthly subscription fees or hidden fees'.",
+   "pricing_model": "free",
+   "pricing_url": "https://tastytrade.com"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "brokerage accounts, positions, orders, market data",
+ "docs_url": "https://developer.tastytrade.com/docs/authentication/oauth2",
+ "drift": [],
+ "identity_pass": "https://api.tastyworks.com/customers/me/accounts",
+ "key": "tasty",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "tastytrade",
+ "notes": "Sandbox is separate: api.cert.tastyworks.com, auth at cert-my.staging-tasty.works/auth.html. Every request, including OAuth calls, requires a User-Agent header in product/version format. Legacy POST /sessions was decommissioned. The token request is JSON and includes client_secret in the body. A developer-docs MCP server exists but its URL is not on the fetched pages. The read and trade scopes require customer 2FA. No userinfo endpoint is documented, so identifier fields are null. The AB Tasty pages belong to a different vendor and were ignored.",
+ "oauth": {
+  "account_id": "{{user.data.items.0.account.account-number}}",
+  "authorization_endpoint": "https://my.tastytrade.com/auth.html",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.data.items.0.account.account-number}}",
+  "name_template": "{{user.data.items.0.account.nickname}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh token is long-lived, never expires, and is not rotated on refresh. Access token is a JWT valid 15 minutes. Refresh via POST /oauth/token with grant_type=refresh_token, refresh_token and client_secret.",
+  "required_scopes": [
+   "openid",
+   "read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.tastyworks.com/oauth/token",
+  "token_request": "json",
+  "userinfo_url": "https://api.tastyworks.com/customers/me/accounts",
+  "write_capabilities": [
+   {
+    "description": "submit and manage orders and other mutations",
+    "key": "tastytrade.trade",
+    "name": "Trading",
+    "scopes": [
+     "trade"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Personal OAuth apps are created at my.tastytrade.com (Manage > My Profile > API > OAuth Applications) but only work for the owner's own account; other users can authorize an app only after tastytrade's trusted third party verification (contact api.support@tastytrade.com).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.youtube.com/watch?v=DexyIjJsi9E",
+   "https://github.com/austinbspencer/tasty-go",
+   "https://docs.abtasty.com/client-side/data-apis/universal-data-connector",
+   "https://developer.tastytrade.com/docs/authentication/oauth2",
+   "https://docs.abtasty.com/integrations/custom-integrations/ab-tasty-public-api",
+   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
+   "https://fusionauth.io/articles/oauth/modern-guide-to-oauth",
+   "https://www.checkout.com/docs/developer-resources/api/manage-api-keys/oauth-2-0-client-credentials",
+   "https://auth0.com/docs/authenticate/protocols/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21294
+ },
+ "slug": "tastytrade",
+ "sources": [
+  "https://developer.tastytrade.com/docs/authentication/oauth2",
+  "https://developer.tastytrade.com/reference/accounts-and-customers/getCustomersCustomerIdAccounts"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "tastytrade.com"
+}

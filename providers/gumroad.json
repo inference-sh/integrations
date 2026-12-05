@@ -1,0 +1,140 @@
+{
+ "api_hosts": [
+  "api.gumroad.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GUMROAD_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://gumroad.com/settings/advanced#application-form",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "Unlike other platforms, Gumroad doesn't charge you a monthly fee. Instead, our fees are deducted as a small percentage of every sale, so we only make money when you do.",
+  "api_access_url": "https://gumroad.com/pricing",
+  "billed_party": "none",
+  "billed_party_quote": "There are no monthly payments or other hidden charges.",
+  "billed_party_url": "https://gumroad.com/help/article/66-gumroads-fees",
+  "changed": [
+   "data_scope: organization -> personal because the API is OAuth/API key access to one creator's own products, sales, subscribers and licenses, tied to the creator's own Gumroad account. It is not a shared company workspace."
+  ],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": "Creating a free Gumroad account; no monthly fee. The pages state no charge for API calls.",
+  "price_note": "No API charge is stated. Gumroad takes 10% + $0.50 per direct sale and 30% per Discover sale, with no monthly fee. These are sales fees, not API fees.",
+  "pricing_model": "free",
+  "pricing_url": "https://gumroad.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API (api.gumroad.com/v2, access_token) reads and acts on the seller's own store: products, sales, subscribers and licenses. This is a business's commerce account rather than a person's private data.",
+   "free_tier": null,
+   "price_note": "No API charge is stated on the pages. Gumroad charges 10% + $0.50 per direct sale and 30% per Discover sale, with no monthly fee. These are sales fees, not API fees.",
+   "pricing_model": "free",
+   "pricing_url": "https://gumroad.com/pricing"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "products, sales, subscribers, licenses",
+ "docs_url": "https://gumroad.com/help/article/280-create-application-api",
+ "drift": [],
+ "key": "gumroad",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Gumroad",
+ "notes": "Authorize URL and token host come from vendor help page; token endpoint path /oauth/token on api.gumroad.com is stated only by a third-party page (bollardai), so medium confidence. Token can be sent as access_token param or Bearer. Manual access token generated via 'Generate access token' button for own account. Userinfo URL /v2/user is not confirmed on fetched vendor pages; identifier left null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://gumroad.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "view_profile"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token does not expire until revoked manually; a refresh_token is also issued.",
+  "required_scopes": [
+   "view_profile"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, update, and delete products, variants, offer codes",
+    "key": "gumroad.products",
+    "name": "Edit products",
+    "scopes": [
+     "edit_products"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an application in gumroad.com/settings/advanced (name, icon, redirect URI); no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://gumroad.com/help/article/280-create-application-api",
+   "https://gumroad.com/help/article/295-external-integration",
+   "https://gumroad.com/api",
+   "https://gumroad.com/help/article/76-license-keys",
+   "https://gumroad.com/ping",
+   "https://apiuniversity.gumroad.com/l/AbiYo",
+   "https://aaronpk.gumroad.com/l/NhSw",
+   "https://gumroad.com/l/KSHcJ",
+   "https://mindcloud.co/docs/universal/rest/gumroad/latest/introduction/authentication",
+   "https://bollardai.com/resources/gumroad",
+   "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/credentials/gumroad.md",
+   "https://developer.transmitsecurity.com/guides/automated-workflows/integrations/builtin/credentials/gumroad"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25007
+ },
+ "slug": "gumroad",
+ "sources": [
+  "https://gumroad.com/help/article/280-create-application-api",
+  "https://gumroad.com/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.gumroad.com/v2/products"
+ },
+ "tier": 1,
+ "unverified": [
+  "oauth.token_endpoint=https://api.gumroad.com/oauth/token",
+  "oauth.userinfo_url=https://api.gumroad.com/v2/user"
+ ],
+ "website": "gumroad.com"
+}

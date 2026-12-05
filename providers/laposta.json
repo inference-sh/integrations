@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.laposta.org"
+ ],
+ "api_key": {
+  "env_names": [
+   "LAPOSTA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Laposta account: Access & Subscription > Links - API",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a Laposta account (an organization's workspace) and reads and writes its newsletter lists, subscribers and campaigns.",
+  "free_tier": "\"You can use Laposta for free as long as you have a maximum of 2,000 subscribers in your account and send up to 12,000 newsletters per month.\" Free accounts get API access with a limit of 30 requests per minute; paid accounts get 120 per minute.",
+  "price_note": "Paid subscription from \u20ac210 per year (1-500 relationships), excl. 21% VAT; the rate depends on the number of active relationships.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.laposta.nl/en/pricing/subscription"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "newsletter lists, subscribers, campaigns",
+ "docs_url": "https://api.laposta.nl/doc/index.en.php",
+ "drift": [],
+ "key": "laposta",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.laposta.org/mcp"
+ },
+ "name": "Laposta",
+ "notes": "API key is the Basic auth username, with an empty password. The docs example uses api.laposta.org/v2; the page title uses api.laposta.nl, and the docs list the host as https only. The MCP server's OAuth (PKCE S256, scopes mcp.read and mcp.draft, authorize at app.laposta.nl/oauth/authorize, token at /v2/oauth/token) is only for AI assistants and is not for custom integrations. No test endpoint was confirmed on a fetched page; the docs example calls GET /v2/member?list_id=...",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "30 requests/min free accounts, 120 requests/min paid; 429 with Retry-After header",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for own integrations; Bearer tokens are issued only to the Laposta app and to MCP-connected AI assistants (dynamic client registration for the MCP server only).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.laposta.nl/doc/index.en.php",
+   "https://mindcloud.co/docs/universal/rest/laposta/0.0.5",
+   "https://wordpress.org/plugins/wynko-for-laposta",
+   "https://lib.rs/crates/laposta-rs",
+   "https://packagist.org/packages/laposta/laposta-api-php",
+   "https://github.com/corsairdev/corsair/issues/2617",
+   "https://docs.laposta.org/en/pabbly-connect",
+   "https://mindcloud.co/apps/hubspot/integrations/laposta"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10209
+ },
+ "slug": "laposta",
+ "sources": [
+  "https://api.laposta.nl/doc/index.en.php",
+  "https://docs.laposta.org/en/pabbly-connect"
+ ],
+ "sources_dropped": [
+  "https://lib.rs/crates/laposta-rs",
+  "https://packagist.org/packages/laposta/laposta-api-php"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "laposta.nl"
+}

@@ -1,0 +1,135 @@
+{
+ "api_hosts": [
+  "api.cloudinary.com",
+  "api-eu.cloudinary.com",
+  "api-ap.cloudinary.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLOUDINARY_API_KEY",
+   "CLOUDINARY_API_SECRET",
+   "CLOUDINARY_CLOUD_NAME"
+  ],
+  "extra_fields": [
+   {
+    "key": "CLOUDINARY_CLOUD_NAME",
+    "label": "Cloud name",
+    "sensitive": false
+   },
+   {
+    "key": "CLOUDINARY_API_SECRET",
+    "label": "API secret",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://console.cloudinary.com/app/settings/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key",
+  "basic"
+ ],
+ "category": "storage",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and manages a customer account's own media library (uploads, assets, transformations, storage), which belongs to that account's team or company.",
+  "free_tier": "Free plan: $0, free forever, no credit card required, 3 users / 1 account, 25 monthly credits, with upload widget, API, and search included. Admin API limited to 500 requests per hour.",
+  "price_note": "Plus $99/month ($89 billed annually) for 225 credits; Advanced $249/month ($224 annually) for 600 credits; 1 credit = 1,000 transformations, 1GB storage, or 1GB bandwidth.",
+  "pricing_model": "credits",
+  "pricing_url": "https://cloudinary.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "images, videos, media asset management",
+ "docs_url": "https://cloudinary.com/documentation/using_oauth_to_access_cloudinary_apis",
+ "drift": [],
+ "key": "cloudinary",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Cloudinary",
+ "notes": "Basic auth uses API key as username and API secret as password (two credentials plus cloud name). OAuth endpoints are not stated on the fetched vendor pages. The OAuth app flow is beta; the third-party catalog lists oauth.cloudinary.com, left null here. Regional hosts EU/AP are enterprise only.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "openid",
+   "offline_access"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "offline access scope issues a refresh token",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "upload new assets and apply upload settings",
+    "key": "cloudinary.upload",
+    "name": "Upload",
+    "scopes": [
+     "upload"
+    ]
+   },
+   {
+    "description": "modify, organize and delete existing assets",
+    "key": "cloudinary.assets",
+    "name": "Asset management",
+    "scopes": [
+     "asset_management"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "Upload API rate-unlimited",
+ "registration": "self_serve",
+ "registration_note": "Settings > Developers > OAuth Apps in Cloudinary Console; self-service OAuth apps in beta; admin roles required; max 10 apps",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://cloudinary.com/documentation/using_oauth_to_access_cloudinary_apis",
+   "https://apis.io/security/cloudinary/cloudinary-authentication",
+   "https://apis.apievangelist.com/store/cloudinary-tags-api",
+   "https://cloudinary.com/documentation/image_upload_api_reference",
+   "https://docs.qibb.com/platform/cloudinary",
+   "https://apis.apievangelist.com/store/cloudinary-search-api",
+   "https://cloudinary.com/documentation/integrating_cloudinary_with_other_platforms",
+   "https://saastr.ai/apireport/cloudinary",
+   "https://cloudinary.com/documentation/control_access_to_media",
+   "https://asset-management.mcp.cloudinary.com/sse"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23688
+ },
+ "slug": "cloudinary",
+ "sources": [
+  "https://cloudinary.com/documentation/using_oauth_to_access_cloudinary_apis",
+  "https://cloudinary.com/documentation/image_upload_api_reference"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "cloudinary.com"
+}

@@ -1,0 +1,91 @@
+{
+ "api_hosts": [
+  "api.configcat.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CONFIGCAT_API_USER",
+   "CONFIGCAT_API_PASS"
+  ],
+  "extra_fields": [
+   {
+    "key": "CONFIGCAT_API_PASS",
+    "label": "Public API password (basic auth password)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://app.configcat.com/my-account/public-api-credentials",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The Management API reads and changes an organization's feature flags, configs, environments and products, which belong to the customer's ConfigCat account.",
+  "free_tier": "Forever Free plan: no card required, same feature set as paid plans, 5 million config JSON downloads/mo, 20 GB network traffic/mo, 10 feature flags, 2 environments, 2 products. The API is listed on every plan, including Free.",
+  "price_note": "Pro $110/mo, Smart $325/mo, Enterprise $900/mo, Dedicated $4,500/mo; flat plans with unlimited seats, metered on config JSON downloads and network traffic.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://configcat.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "feature flags, configs, environments, products",
+ "docs_url": "https://configcat.com/docs/api/reference/configcat-public-management-api",
+ "drift": [],
+ "key": "configcat",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.configcat.com/mcp"
+ },
+ "name": "ConfigCat",
+ "notes": "Auth is HTTP Basic with a username and password pair, so there are two values per call, but both are long-lived and fixed, not exchanged for a token. The credential acts with the permissions of the creating user, and there are no API scopes. The blog post mentions an X-CONFIGCAT-SDKKEY header, but the current API reference does not require it. The management API is not for evaluating flag values.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Rate limited; headers X-Rate-Limit-Remaining and X-Rate-Limit-Reset; HTTP 429 with Retry-After when exceeded",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; the remote MCP server uses OAuth, but no authorize or token endpoints are published. Management API credentials (username and password) are created at app.configcat.com/my-account/public-api-credentials.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://configcat.com/docs/api/reference/configcat-public-management-api",
+   "https://truto.one/integrations/detail/configcat",
+   "https://configcat.com/blog/2020/07/08/introduction-to-configcat-api",
+   "https://configcat.com/docs/advanced/mcp-server",
+   "https://posthog.com/docs/data-pipelines/sources/configcat",
+   "https://docs.oleria.com/integrations/configcat",
+   "https://configcat.com/blog/2020/04/17/security-framework",
+   "https://configcat.com/docs/advanced/team-management/scim/scim-overview",
+   "https://dev.to/toklas495/the-magic-behind-login-with-google-how-oauth-20-actually-works-3kll",
+   "https://api.apis.guru/v2/specs/configcat.com/v1/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24632
+ },
+ "slug": "configcat",
+ "sources": [
+  "https://configcat.com/docs/api/reference/configcat-public-management-api",
+  "https://configcat.com/blog/2020/07/08/introduction-to-configcat-api",
+  "https://configcat.com/docs/advanced/mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.configcat.com/v1/products"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "configcat.com"
+}

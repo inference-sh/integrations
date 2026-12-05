@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.abyssale.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ABYSSALE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.abyssale.com (Workspace settings \u2192 API key \u2192 Create new API key)",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is included in the Pro and Suite plans. It\u2019s not available on the Start plan.",
+  "api_access_url": "https://help.abyssale.com/en/articles/329010-learn-more-about-the-abyssale-api",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Generation Credits work across every generation method available on your plan: the design editor and Quick Generation on all plans, plus spreadsheet generation, Dynamic Image URLs, the REST API, MCP",
+  "billed_party_url": "https://www.abyssale.com/pricing",
+  "changed": [
+   "billed_party: connected_account -> key_or_app_owner because API calls consume generation credits (1 per static output, 1 per second animated) from the key's workspace balance, so the key owner's account is charged per unit; the key is the workspace's own, not a shared platform key. Calls are metered and top-ups are bought, so charges land on the key owner."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial with 30 generation credits and 100 AI credits, no credit card required; no permanent free plan. API usable during the trial.",
+  "price_note": "API included from Pro at $45/seat/month ($36 billed annually); Start ($15/seat) has no API. Static output costs 1 credit, animated 1 credit per second; extra credits $0.01 each. Pro includes 450 generation credits/month.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.abyssale.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API key acts on a workspace's designs, projects, templates and credits; rate budgets belong to the workspace, not the key.",
+   "free_tier": "14-day free trial with no credit card: 30 generation credits and 100 AI credits, up to 3 generated assets downloadable; no permanent free plan.",
+   "price_note": "REST API included from Pro at $45/seat/month ($36 billed annually); Start ($15/seat) has no API. Static image costs 1 credit, animated 1 credit per second; extra AI credits $0.01 each.",
+   "pricing_model": "credits",
+   "pricing_url": "https://www.abyssale.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate images, videos, pdfs from templates",
+ "docs_url": "https://developers.abyssale.com/rest-api/quickstart",
+ "drift": [],
+ "key": "abyssale",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.abyssale.com"
+ },
+ "name": "Abyssale",
+ "notes": "MCP URL path not confirmed beyond host mcp.abyssale.com. Verify-key endpoint is POST /auth. Key takes ~30s to appear after creation. API access requires Pro plan or the free trial.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "10 req/s global; per-minute and hourly budgets by category (write 60/min, read 120/min, polling 600/min); 429 on exceed",
+ "registration": "none",
+ "registration_note": "REST API uses a workspace API key; no OAuth app registration for the REST API (OAuth only for the MCP server).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.abyssale.com/rest-api/quickstart",
+   "https://mindcloud.co/docs/universal/rest/abyssale/latest",
+   "https://www.abyssale.com/features/api",
+   "https://developers.abyssale.com/api-reference",
+   "https://toolkit-sdk.dev/docs/tools/abyssale",
+   "https://developers.abyssale.com/mcp/authentication",
+   "https://github.com/getabyssale"
+  ],
+  "pipeline": "research.py",
+  "tokens": 11271
+ },
+ "slug": "abyssale",
+ "sources": [
+  "https://developers.abyssale.com/rest-api/quickstart",
+  "https://www.abyssale.com/features/api",
+  "https://developers.abyssale.com/api-reference",
+  "https://developers.abyssale.com/mcp/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://api.abyssale.com/auth"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "abyssale.com"
+}

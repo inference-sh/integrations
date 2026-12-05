@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.hookdeck.com",
+  "hkdk.events"
+ ],
+ "api_key": {
+  "env_names": [
+   "HOOKDECK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.hookdeck.com/settings/project/secrets",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Hookdeck's API manages a team's own workspace resources (connections, sources, destinations, events) for webhook traffic, so the data belongs to the organization account.",
+  "free_tier": "Developer plan is free (all accounts start on the Free Developer plan, no credit card); 100K requests and 100K events. Outpost managed: 50,000 events/month included, self-hosted free.",
+  "price_note": "Event Gateway: Team $39/mo with 100K requests + $0.25/100K and 100K events + $0.25/100K (per the staging pricing page); Outpost: $10 per million events after the first 50,000, Growth $499/mo + usage.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.hookdeck.com/outpost/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "webhook connections, sources, destinations, events",
+ "docs_url": "https://hookdeck.com/docs/api",
+ "drift": [],
+ "key": "hookdeck",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Hookdeck",
+ "notes": "Bearer is preferred; Basic auth (key as username, empty password) is deprecated. Same key authenticates the Publish API at hkdk.events/v1/publish. API is dated-versioned in the path (latest 2026-09-01); the version can be omitted. OpenAPI schema at api.hookdeck.com/2026-09-01/openapi.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "240 requests per minute per API key",
+ "registration": "none",
+ "registration_note": "No OAuth documented; project API key from dashboard project settings secrets page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://hookdeck.com/docs/api/2024-09-01",
+   "https://hookdeck.com/docs/use-cases/third-party-routing",
+   "https://hookdeck.com/docs/api",
+   "https://hookdeck.com/docs/authentication",
+   "https://www.youtube.com/watch?v=AWHQIJj6GRo",
+   "https://hookdeck.com/webhooks/platforms/how-to-build-linear-agents-with-hookdeck-cli",
+   "https://hookdeck.com/webhooks/platforms/guide-to-egnyte-webhooks-features-and-best-practices",
+   "https://hookdeck.com/docs/platform/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19239
+ },
+ "slug": "hookdeck",
+ "sources": [
+  "https://hookdeck.com/docs/api",
+  "https://hookdeck.com/docs/api/2024-09-01",
+  "https://hookdeck.com/docs/authentication",
+  "https://hookdeck.com/docs/use-cases/third-party-routing"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.hookdeck.com/2026-09-01/events"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "hookdeck.com"
+}

@@ -1,0 +1,167 @@
+{
+ "api_hosts": [
+  "api.podium.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": null,
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": null,
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because no Podium page says the API requires a paid plan or that it is free. The only plan-gating quotes (\"Pro package required\", \"Your ServicePro plan must include API Access\") are about partner integrations and third-party products, not the Podium API.",
+   "billed_party: connected_account -> unknown because no page says who bears API charges. The API terms only mention rate limits and Overage Fees on Services, and don't state that API calls are billed or free."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No public API price. Podium's aesthetics FAQ says pricing varies by number of locations, users and selected features. Older blog post says plans start from $249 a month.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://aesthetics.podium.com/plans",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "Podium is a business platform for messaging, reviews and payments; the API acts on a client company's account data (contacts, conversations, reviews), and the Terms define the Client as the company or entity.",
+   "free_tier": null,
+   "price_note": "No public price; the pricing page offers custom quotes, and Podium says pricing varies with number of locations, users and selected features.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.podium.com/getpricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "messages, contacts, reviews, payments",
+ "docs_url": "https://docs.podium.com/docs/oauth",
+ "drift": [],
+ "key": "podium",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Podium",
+ "notes": "No identity endpoint for the token holder is documented (the user object needs a user uid), so identifier is null. Token request is JSON. Some scope names come from the earlier attempt and are not confirmed by the pages fetched this time.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.podium.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_organizations",
+   "read_locations",
+   "read_contacts",
+   "read_messages",
+   "read_reviews",
+   "read_users"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "access tokens expire after 10 hours; refresh via the same token endpoint with grant_type refresh_token; rotation not stated",
+  "required_scopes": [
+   "read_organizations"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.podium.com/oauth/token",
+  "token_request": "json",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "send messages in the user's locations",
+    "key": "podium.messages",
+    "name": "Send messages",
+    "scopes": [
+     "write_messages"
+    ]
+   },
+   {
+    "description": "create, update and delete contacts",
+    "key": "podium.contacts",
+    "name": "Manage contacts",
+    "scopes": [
+     "write_contacts"
+    ]
+   },
+   {
+    "description": "create review data for locations",
+    "key": "podium.reviews",
+    "name": "Create reviews",
+    "scopes": [
+     "write_reviews"
+    ]
+   },
+   {
+    "description": "create invoices and payments",
+    "key": "podium.payments",
+    "name": "Create payments",
+    "scopes": [
+     "write_payments"
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "no identity (identifier)"
+ ],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "apply for a developer account at developer.podium.com (reviewed over a few days), then create an OAuth app in the dashboard and set redirect URL and scopes",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.podium.com/reference/the-user-object",
+   "https://www.podium.com/whats-new/whats-new-november-2021",
+   "https://docs.podium.com/reference/the-conversation-object",
+   "https://status.podium.com/public-api",
+   "https://docs.podium.com/changelog/new-endpoints-crud-contacts",
+   "https://docs.podium.com/reference/authentication",
+   "https://docs.podium.com/docs/oauth",
+   "https://docs.podium.com/docs/getting-started",
+   "https://docs.podium.com/docs/collect-a-manual-entry-payment",
+   "https://legal.podium.com",
+   "https://docs.podium.com/docs/oauth-scopes",
+   "https://partner-terms.podium.com",
+   "https://www.podium365.com/resources/podium-api",
+   "https://dlthub.com/context/source/podium",
+   "https://www.podium.build/docs/api-reference/introduction",
+   "https://clonepartner.com/blog/how-to-export-data-from-podium-api-limits-methods-gaps",
+   "https://mindcloud.co/docs/universal/rest/podium/latest"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23010
+ },
+ "slug": "podium",
+ "sources": [
+  "https://docs.podium.com/reference/authentication",
+  "https://docs.podium.com/docs/oauth",
+  "https://docs.podium.com/docs/getting-started",
+  "https://docs.podium.com/reference/the-user-object"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.podium.com/v4/locations"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "podium.com"
+}

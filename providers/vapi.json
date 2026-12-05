@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api.vapi.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "VAPI_PRIVATE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.vapi.ai/org/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "$5 free credits to get you started",
+  "api_access_url": "https://vapi.ai/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Every minute your assistants run is billed.",
+  "billed_party_url": "https://docs.vapi.ai/billing/pricing-and-success-packages",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "$5 free credits to get you started (plus 2 organizations, 1 included Vapi phone number, 4 concurrent calls, full platform access)",
+  "price_note": "Usage only: pre-paid, $0.05/min Vapi hosting fee, models pass-through at cost; optional Core $29/month, Pro 10% of hosting fee with $999/mo minimum",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://vapi.ai/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API key acts on the owner's Vapi organization: its assistants, phone numbers, and calls. Billing and entitlements attach to a subscription covering one or more organizations.",
+   "free_tier": "$5 free credits to get you started (usage-only plan, $0 to start), with 2 organizations, 1 included Vapi phone number and 4 concurrent calls",
+   "price_note": "Usage only: pre-paid, $0.05/min Vapi hosting fee plus model, voice, transcriber and telephony costs passed through at cost; optional Core package $29/month, Pro 10% of hosting fee with $999/mo minimum",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://vapi.ai/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "voice assistants, calls, phone numbers",
+ "docs_url": "https://docs.vapi.ai/security-and-privacy/api-keys",
+ "drift": [],
+ "key": "vapi",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.vapi.ai/mcp"
+ },
+ "name": "Vapi",
+ "notes": "Private keys are for the server-side REST API. Public keys are for client SDKs only and are restricted by origin and assistant. The hosted MCP server uses OAuth sign-in with org selection, per the skills repo. The OAuth 2.0 and bearer credentials in the docs are for Vapi calling the customer's own webhook or custom LLM server, not for access to Vapi's API.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for the REST API; private API keys are created in the dashboard under API Keys. OAuth is only mentioned for the CLI and the hosted MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.vapi.ai/customization/custom-llm/using-your-server",
+   "https://docs.vapi.ai/server-url/server-authentication",
+   "https://docs.vapi.ai/security-and-privacy/api-keys",
+   "https://hookdeck.com/webhooks/platforms/guide-to-vapi-webhooks-features-and-best-practices",
+   "https://github.com/VapiAI/skills",
+   "https://github.com/VapiAI/docs/blob/main/fern/server-url/server-authentication.mdx?plain=1",
+   "https://pipeline.zoominfo.com/sales/vapi-api-review",
+   "https://mcp.vapi.ai/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20084
+ },
+ "slug": "vapi",
+ "sources": [
+  "https://docs.vapi.ai/security-and-privacy/api-keys",
+  "https://docs.vapi.ai/server-url/server-authentication",
+  "https://github.com/VapiAI/skills"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.vapi.ai/assistant"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "vapi.ai"
+}

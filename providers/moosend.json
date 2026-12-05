@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "api.moosend.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MOOSEND_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Moosend account: More > Settings > API key",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "billed_party: connected_account -> unknown because no page quote says whether API calls are billed to the account's subscription or to the key owner. Moosend is subscription-priced, so connected_account is plausible, but nothing quotable decides it.",
+   "api_access: unknown -> unknown (kept). The pricing page has an 'API Access' row in the plan comparison table, but the per-plan check marks were stripped, so it cannot be told which plans include it. The blog only says the Transactional API is a Moosend+ add-on."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Try core features with a 30-day free trial, no credit card required. This is a trial, not a free plan.",
+  "price_note": "Paid pricing starts at $9/month (500 subscribers), per Moosend's blog pages. The Moosend+ plan is custom-priced and includes add-ons such as the Transactional API. Email credit packs are also listed on the pricing page.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://moosend.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a Moosend account and works on that company's own mailing lists, subscribers and campaigns.",
+   "free_tier": "30-day free trial, no credit card required, with unlimited email sends for up to 1,000 contacts. The pages describe no free API tier.",
+   "price_note": "Paid plans start at $9/month (Pro), as stated on Moosend's blog pages. The Moosend+ plan is custom-priced. Email credits can also be bought and never expire.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://moosend.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email lists, subscribers, campaigns",
+ "docs_url": "https://docs.moosend.com/api-documentation/articles/KnowledgeBase/54552-Authenticate-a-Moosend-API-request?lang=en_US",
+ "drift": [],
+ "key": "moosend",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Moosend",
+ "notes": "Base URL is https://api.moosend.com/v3 (vendor Base URL page). The query-parameter 'apikey' placement comes from a third-party summary of Moosend's API Blueprint, since the vendor auth page text was not retrievable. No OAuth found. The key is account-wide.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; account-wide API key from Settings > API key in the Moosend account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://moosend.com/blog/email-marketing-api",
+   "https://moosend.com/transactional-emails",
+   "https://moosend.com/pricing",
+   "https://docs.moosend.com/api-documentation?lang=en_US",
+   "https://docs.moosend.com/api-documentation/articles/KnowledgeBase/54552-Authenticate-a-Moosend-API-request?lang=en_US",
+   "https://docs.moosend.com/api-documentation/articles/KnowledgeBase/54556-Base-URL?lang=en_US",
+   "https://docs.moosend.com/api-documentation/articles/KnowledgeBase/54601-Test-a-campaign?lang=en_US",
+   "https://mindcloud.co/docs/universal/rest/moosend/latest/introduction/authentication",
+   "https://apis.io/security/moosend/moosend-authentication",
+   "https://mindcloud.co/docs/universal/rest/moosend/latest",
+   "https://apis.io/providers/moosend",
+   "https://apix-drive.com/en/moosend-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21796
+ },
+ "slug": "moosend",
+ "sources": [
+  "https://docs.moosend.com/api-documentation/articles/KnowledgeBase/54556-Base-URL?lang=en_US",
+  "https://docs.moosend.com/api-documentation/articles/KnowledgeBase/54552-Authenticate-a-Moosend-API-request?lang=en_US",
+  "https://moosend.com/transactional-emails",
+  "https://moosend.com/blog/email-marketing-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "moosend.com"
+}

@@ -1,0 +1,126 @@
+{
+ "api_hosts": [
+  "api.fillout.com",
+  "api.zite.com",
+  "eu-api.fillout.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FILLOUT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://fillout.com/help/fillout-rest-api (Org settings > Developer > API key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "| REST API access | Included in free | Included in starter | Included in pro | Included in standard |",
+  "api_access_url": "https://www.fillout.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "| REST API access | Included in free | Included in starter | Included in pro | Included in standard |",
+  "billed_party_url": "https://www.fillout.com/pricing",
+  "changed": [
+   "api_access: unknown -> free because the pricing comparison table lists 'REST API access' as included on the Free plan and every paid plan, with no separate API charge. This is an API free to call that rides the customer's plan. Per the recheck rules, plan_gated does not apply since the free plan has access, and free_tier or paid_only do not fit because API calls themselves are not metered or billed.",
+   "billed_party: connected_account -> connected_account (unchanged, now backed by a quote) because API access is included in the customer's workspace plan and API calls carry no separate charge, so the cost to us is zero."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free forever plan: $0/month, unlimited forms, unlimited seats, 1000 responses/mo, and REST API access included on the free plan",
+  "price_note": "Starter $15/mo, Pro $40/mo, Business $75/mo (billed annually); plans differ by responses per month (1000 free, 2000, 5000, unlimited). REST API access is included on every plan; no separate API pricing is stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.fillout.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "Fillout's API reads and acts on a workspace's forms and submissions, which belong to the account's team or company (unlimited seats, shared workspaces), not a single person.",
+   "free_tier": "Free forever plan: $0/month, unlimited forms, unlimited seats, 1000 responses/mo (this is the product plan; the pages do not mention API access terms)",
+   "price_note": "Starter $15/mo, Pro $40/mo, Business $75/mo (billed annually); plans differ by responses per month (2000, 5000, unlimited). The page does not mention API limits or API pricing.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.fillout.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forms, submissions, form responses",
+ "docs_url": "https://fillout.com/help/oauth-applications",
+ "drift": [],
+ "key": "fillout",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fillout",
+ "notes": "Token request body format (JSON vs form) not stated; guessed json. Token response includes base_url which may vary by region or self-hosting. Invalidate uses DELETE on server.fillout.com. Authorization host is app.zite.com. API key is org-wide and works for the Forms, Database and Build APIs.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.zite.com/authorize/oauth",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "not documented; token response returns access_token and base_url",
+  "required_scopes": [],
+  "revocation_endpoint": "https://server.fillout.com/public/oauth/invalidate",
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://server.fillout.com/public/oauth/accessToken",
+  "token_request": "json",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "5 requests/second per API key; create/delete submissions 10/minute",
+ "registration": "self_serve",
+ "registration_note": "Organization settings > Developer > OAuth integrations tab; create app, set redirect URIs, generate client secret. No approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://fillout.com/help/fillout-rest-api",
+   "https://apis.io/security/fillout/fillout-authentication",
+   "https://fillout.com/help/oauth-applications",
+   "https://www.getoutline.com/developers",
+   "https://www.loginradius.com/blog/engineering/oauth-vs-api-key-vs-mtls-for-api-authentication",
+   "https://www.fillout.com/help/oauth-applications",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://academy.creatio.com/guides/dev/development-on-creatio-platform/integrations-and-api/authentication/oauth-2-0-authorization/identity-service-overview",
+   "https://www.okta.com/blog/product-innovation/why-you-should-migrate-to-oauth-2-0-from-static-api-tokens",
+   "https://developer.deel.com/api/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20184
+ },
+ "slug": "fillout",
+ "sources": [
+  "https://fillout.com/help/fillout-rest-api",
+  "https://fillout.com/help/oauth-applications",
+  "https://www.fillout.com/help/oauth-applications"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "fillout.com"
+}

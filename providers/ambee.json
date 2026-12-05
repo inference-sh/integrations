@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.ambeedata.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AMBEE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api-dashboard.getambee.com",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Air quality, pollen and weather data for any location; any API key gets the same answers and no account's personal or org data is read.",
+  "free_tier": "Free trial on signup: 1000 API records/day for 15 days (an older blog post says 100 records/day for 15 days). Students and academics get a free 15-day API trial.",
+  "price_note": "No unit or entry price is stated; the pages mention only a free trial and a custom-priced Enterprise plan.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.getambee.com/academic-student-program"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "air quality, pollen, weather data",
+ "docs_url": "https://docs.ambeedata.com/apis/overview",
+ "drift": [],
+ "key": "ambee",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Ambee",
+ "notes": "Docs overview lists /v3/aq, /v3/pollen, /v3/weather, fire, disasters, geocode, ili and solar endpoints. A docs MCP section exists but its URL was not on the fetched pages. A third-party article mentions OAuth 2.0, but the vendor docs state API key only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "API key generated in the Ambee API Dashboard (api-dashboard.getambee.com) after signup; no OAuth app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.ambeedata.com/apis/overview",
+   "https://openconnector.dev/docs/tools/ambee",
+   "https://www.codementor.io/@getambee/ambee-s-api-a-developer-s-handbook-for-leveraging-air-quality-data-29g8xo91jd",
+   "https://www.getambee.com/api/astronomy",
+   "https://medium.com/@liamjoness/ambees-air-quality-apis-for-digital-health-companies-7201b3b3fe1",
+   "https://doc.openidentityplatform.org/openam/admin-guide/chap-oauth2",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://tavily.com/knowledge/company/xgCnxHf5eUst",
+   "https://developers.wrike.com/docs/oauth-20-authorization",
+   "https://oddball.io/how-to-implement-oauth-proof-key-for-code-exchange-in-flutter-web"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21579
+ },
+ "slug": "ambee",
+ "sources": [
+  "https://docs.ambeedata.com/apis/overview",
+  "https://www.getambee.com/api/astronomy"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.ambeedata.com/astronomical/solar-parameters/latest?lat=37.78229&lng=-122.39117"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "getambee.com"
+}

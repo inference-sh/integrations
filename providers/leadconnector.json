@@ -1,0 +1,131 @@
+{
+ "api_hosts": [
+  "services.leadconnectorhq.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LEADCONNECTOR_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "LEADCONNECTOR_LOCATION_ID",
+    "label": "Location ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Settings > Private Integrations > Create new Integration (in the sub-account or agency)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "billed_party: connected_account -> unknown because no page says who pays for API calls. The Private Integrations page shows tokens are created inside the customer's account, but it says nothing about charges, so there is no deciding quote.",
+   "api_access: unknown -> unknown because no page states whether API use is free, paid or plan-gated."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "The pages give no price for API calls. Private Integration tokens are generated from the customer's own account settings. AI add-ons are $50/month (Growth) or $97/month (Unlimited) per enabled location, and usage-based pricing applies to Marketplace apps, not to the core API.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://help.leadconnectorhq.com/support/solutions/articles/155000008751-ai-tools-available-in-your-account",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a business's sub-account (contacts, conversations, calendars, opportunities, workflows), reached through Private Integration tokens or sub-account OAuth.",
+   "free_tier": null,
+   "price_note": "The pages give no price for API calls. AI add-ons are $50/month (Growth) or $97/month (Unlimited) per enabled location, and A2P messaging fees are separate. The Workflows API is a private beta limited to selected sub-accounts.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://help.leadconnectorhq.com/support/solutions/articles/155000008751-ai-tools-available-in-your-account"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, conversations, calendars, opportunities",
+ "docs_url": "https://marketplace.leadconnectorhq.com/docs",
+ "drift": [],
+ "key": "leadconnector",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://services.leadconnectorhq.com/mcp/"
+ },
+ "name": "LeadConnector",
+ "notes": "Same platform as HighLevel (GoHighLevel). Requests need a Version header (e.g. 2021-07-28). The Private Integration token is a static bearer token scoped to the sub-account or agency. The old v1 API keys are end-of-life. The authorization endpoint (install URL) is not on the fetched pages, so it is left null. The token endpoint comes from a third-party guide; the vendor page confirms only the Get Access Token API. The MCP server takes the Authorization bearer header plus a locationId header.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires after about 24 hours (expires_in 86399). Refresh via grant_type=refresh_token. user_type param selects Company or Location tokens.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://services.leadconnectorhq.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Marketplace apps are registered in the LeadConnector/HighLevel marketplace developer portal; the pages do not state whether approval is needed. Private Integration tokens are created in account Settings > Private Integrations.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://marketplace.leadconnectorhq.com/docs",
+   "https://www.ghlexperts.com/integrations/integrate-gohighlevel-with-zapier",
+   "https://ideas.gohighlevel.com/changelog/oauth-based-authentication-for-leadconnector-app-on-zapier",
+   "https://help.leadconnectorhq.com/support/solutions/articles/155000002774-private-integrations-everything-you-need-to-know",
+   "https://marketplace.leadconnectorhq.com/docs/leadconnector/knowledge-base/knowledge-base-api",
+   "https://marketplace.leadconnectorhq.com/docs/leadconnector/oauth/get-access-token",
+   "https://help.leadconnectorhq.com/support/solutions/articles/155000008185-mcp-server-connect-ai-agents-to-your-account",
+   "https://autogencrm.com/gohighlevel-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19009
+ },
+ "slug": "leadconnector",
+ "sources": [
+  "https://marketplace.leadconnectorhq.com/docs",
+  "https://marketplace.leadconnectorhq.com/docs/leadconnector/oauth/get-access-token",
+  "https://help.leadconnectorhq.com/support/solutions/articles/155000002774-private-integrations-everything-you-need-to-know",
+  "https://help.leadconnectorhq.com/support/solutions/articles/155000008185-mcp-server-connect-ai-agents-to-your-account",
+  "https://marketplace.leadconnectorhq.com/docs/leadconnector/knowledge-base/knowledge-base-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "leadconnectorhq.com"
+}

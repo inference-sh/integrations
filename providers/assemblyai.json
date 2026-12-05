@@ -1,0 +1,88 @@
+{
+ "api_hosts": [
+  "api.assemblyai.com",
+  "api.eu.assemblyai.com",
+  "llm-gateway.assemblyai.com",
+  "streaming.assemblyai.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ASSEMBLYAI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.assemblyai.com/dashboard/home",
+  "key_prefix": null,
+  "param_name": "authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Transcription, audio understanding, LLM gateway and TTS run on audio or text the caller sends; no account's own data is read, and any API key gets the same model behavior.",
+  "free_tier": "\"The free tier includes up to 185 hours of pre-recorded transcription and up to 333 hours of streaming transcription.\" No credit card required.",
+  "price_note": "Pay as you go: pre-recorded $0.21/hr (Universal-3.5 Pro) or $0.15/hr (Universal-2); streaming $0.45/hr per the blog; billed per second, no minimums.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.assemblyai.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "speech transcription, audio understanding, llm gateway",
+ "docs_url": "https://www.assemblyai.com/docs/api-reference/overview",
+ "drift": [],
+ "key": "assemblyai",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.assemblyai.com/mcp"
+ },
+ "name": "AssemblyAI",
+ "notes": "Raw key in the authorization header with no Bearer prefix (the MCP server requires Bearer). The EU host api.eu.assemblyai.com and the LLM Gateway host come from a third-party blog (scalekit), not a vendor page, so they are medium confidence. The LLM Gateway host does appear in the vendor MCP README. Accounts are limited to a few keys.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Only LeMUR requests are rate limited per 60-second window (429 on exceed); account-level concurrency limits apply.",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; users create an API key in the AssemblyAI dashboard. OAuth sign-in exists only on the hosted MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.assemblyai.com/blog/speech-to-text-api-fundamentals",
+   "https://www.scalekit.com/blog/assemblyai-mcp-vs-api",
+   "https://assembly-preview.mintlify.app/docs/api-reference/overview",
+   "https://drdroid.io/integration-diagnosis-knowledge/assemblyai-authentication-error",
+   "https://www.nuget.org/packages/assemblyai",
+   "https://mcpservers.org/servers/assemblyai/assemblyai-mcp",
+   "https://saastr.ai/apireport/assemblyai",
+   "https://assemblyai.com/docs/dictation/authenticate-your-app",
+   "https://www.assemblyai.com/docs/account-management"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20760
+ },
+ "slug": "assemblyai",
+ "sources": [
+  "https://www.assemblyai.com/blog/speech-to-text-api-fundamentals"
+ ],
+ "sources_dropped": [
+  "https://assembly-preview.mintlify.app/docs/api-reference/overview",
+  "https://www.nuget.org/packages/assemblyai",
+  "https://mcpservers.org/servers/assemblyai/assemblyai-mcp"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.assemblyai.com/v2/transcript"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "assemblyai.com"
+}

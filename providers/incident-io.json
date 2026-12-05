@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.incident.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "INCIDENT_IO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.incident.io/~/settings/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Team at $25 per user per month with on-call on annual billing covers growing engineering teams with unlimited integrations, API access, and live chat support.",
+  "api_access_url": "https://incident.io/blog/incident-response-pricing-models-comparison",
+  "billed_party": "connected_account",
+  "billed_party_quote": "incident.io includes unlimited integrations, API access, and webhooks from the Team plan upward.",
+  "billed_party_url": "https://incident.io/blog/incident-response-software-pricing-2026",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Basic is free and covers Slack-native incident response, one on-call schedule, one status page, and two integrations.",
+  "price_note": "Team is $15/user/mo annual ($19 monthly) for incident response plus $10/user/mo for on-call; Pro is $25/user/mo plus $20/user/mo on-call; Enterprise is custom.",
+  "pricing_model": "seat",
+  "pricing_url": "https://incident.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The incident.io API reads and acts on a company's incidents, escalations, on-call schedules and workflows in its own workspace, authenticated with an org-level API key.",
+   "free_tier": "Basic plan is a permanent free tier: 1 on-call schedule, 1 workflow, 1 public status page, and 2 integrations. The pages list API access and webhooks as a Team plan inclusion, and do not say whether Basic includes API access.",
+   "price_note": "Team is $15/user/mo annual ($19 monthly) for incident response, plus a $10/user/mo on-call add-on; Pro is $25/user/mo plus $20/user/mo on-call; Enterprise is custom.",
+   "pricing_model": "seat",
+   "pricing_url": "https://incident.io/blog/incident-io-pricing-breakdown"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "incidents, escalations, on-call schedules",
+ "docs_url": "https://docs.incident.io/api-reference/introduction",
+ "drift": [],
+ "key": "incident",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "incident.io",
+ "notes": "Bearer Authorization header. Keys carry account-level and/or team-scoped permissions. User API keys exist for calling as yourself. An identity endpoint exists (utilities-v1 show-identity), but its URL isn't stated on the fetched pages, so test_endpoint is left null. Official OpenAPI spec at https://api.incident.io/v1/openapiV3.json.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "1,200 requests/minute per API key; incident creation limited to 10/hour with a Slack or Teams channel, 300/hour otherwise",
+ "registration": "none",
+ "registration_note": "No OAuth app; users create API keys in Settings > API keys with chosen permissions.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.incident.io/api-reference/introduction",
+   "https://api-docs.incident.io/tag/Workflows-V2",
+   "https://docs.serval.com/sections/integrations/incident-io",
+   "https://docs.incident.io/integrations/api-create-incident",
+   "https://docs.incident.io/integrations/api-overview",
+   "https://support.usepylon.com/articles/1233171590-what-permissions-should-my-incident-io-api-token-have",
+   "https://docs.incident.io/integrations/servicenow",
+   "https://apis.io/providers/incident-io",
+   "https://mcp.incident.io/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20367
+ },
+ "slug": "incident-io",
+ "sources": [
+  "https://docs.incident.io/api-reference/introduction",
+  "https://api-docs.incident.io/tag/Workflows-V2",
+  "https://docs.incident.io/integrations/api-overview",
+  "https://docs.incident.io/integrations/api-create-incident"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "incident.io"
+}

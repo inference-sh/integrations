@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "payments.sandbox.braintree-api.com",
+  "payments.braintree-api.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BRAINTREE_PUBLIC_KEY",
+   "BRAINTREE_PRIVATE_KEY",
+   "BRAINTREE_MERCHANT_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "BRAINTREE_PRIVATE_KEY",
+    "label": "Private key (Basic auth password)",
+    "sensitive": true
+   },
+   {
+    "key": "BRAINTREE_MERCHANT_ID",
+    "label": "Merchant ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://sandbox.braintreegateway.com/login (gear icon > API > API Keys > Generate New API Key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Braintree API acts on a merchant's own gateway account: its transactions, customers, vaulted payment methods and subscriptions.",
+  "free_tier": "No free API tier on Braintree's own pages. A third-party comparison (apiscout.dev) claims the first $50K processed is fee-free, but Braintree's pricing page does not state this.",
+  "price_note": "US standard cards and digital wallets: 2.89% + 0.29 USD per transaction; Venmo 3.49% + 0.49 USD; ACH 0.75% capped at 5.00 USD.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.braintreepayments.com/braintree-pricing?locale=us"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "transactions, customers, subscriptions, payment methods",
+ "docs_url": "https://developer.paypal.com/braintree/graphql/guides/making_api_calls",
+ "drift": [],
+ "key": "braintree",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Braintree",
+ "notes": "GraphQL only at a single /graphql endpoint; requires Braintree-Version header (e.g. 2019-01-01) and Content-Type application/json. Auth is Basic base64(public:private), so two credentials per call (public key as username, private key as password). Test query: {\"query\":\"query { ping }\"}. Sandbox and production keys are separate, with separate hosts. Legacy REST/XML host api.braintreegateway.com/merchants/{merchant_id} is mentioned by a third party only. Tokenization keys use Bearer but are limited to client-side tokenization.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Sandbox account at braintreepayments.com/sandbox is self-serve. OAuth (Braintree Auth) is closed beta in production, open beta in sandbox; not documented as self-serve.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.paypal.com/braintree/articles/control-panel/important-gateway-credentials",
+   "https://dlthub.com/context/source/braintree-payments",
+   "https://www.rapidevelopers.com/bubble-integrations/braintree",
+   "https://docs.shuttleglobal.com/payment-providers/braintree-sandbox",
+   "https://docs.academyofmine.com/article/152-integrating-with-braintree-by-paypal-for-ecommerce",
+   "https://apis.io/scopes/braintree/braintree-scopes",
+   "https://developer.paypal.com/braintree/docs/guides/extend/oauth/overview",
+   "https://developer.paypal.com/braintree/docs/guides/braintree-auth/oauth-flow/node",
+   "https://developer.paypal.com/braintree/graphql/guides/making_api_calls",
+   "https://apis.io/providers/braintree"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23088
+ },
+ "slug": "braintree",
+ "sources": [
+  "https://developer.paypal.com/braintree/articles/control-panel/important-gateway-credentials",
+  "https://developer.paypal.com/braintree/graphql/guides/making_api_calls",
+  "https://developer.paypal.com/braintree/docs/guides/extend/oauth/overview",
+  "https://developer.paypal.com/braintree/docs/guides/braintree-auth/oauth-flow/node"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://payments.sandbox.braintree-api.com/graphql"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "braintreepayments.com"
+}

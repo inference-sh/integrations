@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "app.klipfolio.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "KLIPFOLIO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.klipfolio.com (My Profile page, or Users for administrators with user.manage permission)",
+  "key_prefix": null,
+  "param_name": "kf-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages the company's Klipfolio assets (clients, dashboards, Klips, data sources), and limits apply to the requesting company.",
+  "free_tier": null,
+  "price_note": "Klips API is included in plans starting at $120/month billed annually ($140 billed monthly) for Base; request limits depend on plan. A 14-day free trial is offered.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.klipfolio.com/pricing/company-plan"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "dashboards, klips, data sources, clients",
+ "docs_url": "https://apidocs.klipfolio.com/reference/getting-started",
+ "drift": [],
+ "key": "klipfolio",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Klipfolio",
+ "notes": "Basic Authentication is also supported. Default role Admin and Editor can generate keys. Pagination: limit max 100, default 25. The datasources path is taken from a vendor example query.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "5 requests per second; daily limit depends on plan, resets 12:00 am ET; 429 on exceed",
+ "registration": "none",
+ "registration_note": "No OAuth app; API keys are generated in the Klipfolio dashboard (My Profile or Users).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.piwik.pro/support/integrations/klipfolio-integration",
+   "https://apidocs.klipfolio.com/reference/getting-started",
+   "https://support.klipfolio.com/hc/en-us/articles/215548958-Klips-OAuth-Token-Authentication-FAQs",
+   "https://support.klipfolio.com/hc/en-us/articles/215546948-How-do-I-connect-to-data-using-the-REST-URL-connector",
+   "https://support.klipfolio.com/hc/en-us/articles/216181687-How-do-I-work-with-REST-API-data-sources-in-Klips",
+   "https://www.cdata.com/kb/tech/linear-cloud-klipfolio.rst"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12573
+ },
+ "slug": "klipfolio",
+ "sources": [
+  "https://apidocs.klipfolio.com/reference/getting-started"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.klipfolio.com/api/1.0/datasources"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "klipfolio.com"
+}

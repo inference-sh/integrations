@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.usemotion.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MOTION_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.usemotion.com (Settings > Integrations > API keys)",
+  "key_prefix": "motion_",
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Our API is available for all users",
+  "api_access_url": "https://www.usemotion.com/features/integrations.html",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Our API is available for all users",
+  "billed_party_url": "https://www.usemotion.com/features/integrations.html",
+  "changed": [
+   "api_access: plan_gated -> free because Motion's own integrations page says the API is available for all users, with no paid-plan requirement. Every user is already on a trial or paid plan, and the pages show no per-call charge. The first pass said Motion's pages don't state this, but this page does.",
+   "billed_party: connected_account -> connected_account (unchanged). The quote shows the API has no separate charge for any user. It is not literally a statement that the customer's plan pays, so this label rests on inference, not an explicit quote."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "\"Available for all users\" does not say a free plan exists or that free-plan users get API access. It could mean all paying users, so the quote doesn't decide.",
+  "price_note": "Pro AI $19/seat/mo, Business AI $29/seat/mo; the API has no separate charge on the pages. Motion has no free plan, only a free trial. AI credits are sold separately (25 cents/100 credits on Pro, 19 cents/100 on Business), and the pages do not tie them to API calls.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.usemotion.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes tasks, projects, recurring tasks, comments and workspaces in the key owner's Motion workspace, which is shared team data, not public data.",
+   "free_tier": null,
+   "price_note": "Pro AI $19/seat/mo, Business AI $29/seat/mo; no separate API charge. Rate limits: 12 req/min for individuals, up to 120 for teams. Motion's own pages do not state that the API is included in a plan. The inclusion of API access in all paid plans comes from a third-party review (ZoomInfo).",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.usemotion.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "tasks, projects, recurring tasks, comments",
+ "docs_url": "https://docs.usemotion.com/cookbooks/getting-started",
+ "drift": [],
+ "key": "motion",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Motion",
+ "notes": "Two doc sites exist: docs.usemotion.com (X-API-Key header, base api.usemotion.com/v1) and docs.motion.so (newer, motion_ prefixed keys, Motion-API-Version header, workspace-bound keys, optional restricted-mode scopes, an MCP server with OAuth 2.1 or API key). The newer docs' API host and header are not shown in the fetched pages, so the older host and header are used. The key prefix comes from the newer docs, so it may not match older keys.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "12 req/min individual, 120 req/min team (per third-party review, not vendor page)",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for the REST API; keys are created in Motion Settings. The MCP server supports OAuth 2.1 but its endpoints are not documented on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.motion.so/guides/authentication",
+   "https://pipeline.zoominfo.com/sales/motion-api-review",
+   "https://docs.usemotion.com/cookbooks/getting-started",
+   "https://mindcloud.co/docs/universal/rest/motion/latest/introduction/authentication",
+   "https://documentation.identity.entrust.com/api/latest",
+   "https://my.diffend.io/gems/motion-oauth2/prev/0.0.1",
+   "https://docs.rebootmotion.com/tutorials/getting-started",
+   "https://www.linkedin.com/pulse/oauth-20-vs-21-debate-has-many-angles-loginradius-hbh4f",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://developers.asana.com/docs/oauth",
+   "https://projects.motionapp.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21416
+ },
+ "slug": "motion",
+ "sources": [
+  "https://docs.usemotion.com/cookbooks/getting-started",
+  "https://docs.motion.so/guides/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.usemotion.com/v1/workspaces"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "usemotion.com"
+}

@@ -1,0 +1,134 @@
+{
+ "api_hosts": [
+  "api.heroku.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HEROKU_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.heroku.com/account/applications",
+  "key_prefix": "HRKU-",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "cloud",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Platform API manages apps, dynos, config vars and add-ons in the caller's Heroku account or team, which is the customer's own infrastructure.",
+  "free_tier": null,
+  "price_note": "The Platform API has no separate charge and is rate limited to 4500 calls per hour per account. The resources it manages, such as dynos from $5/month (Eco), are billed to the account that owns them.",
+  "pricing_model": "free",
+  "pricing_url": "https://devcenter.heroku.com/articles/limits"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "apps, dynos, config vars, add-ons",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://devcenter.heroku.com/articles/oauth",
+ "drift": [],
+ "key": "heroku",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Heroku",
+ "notes": "Platform API requires Accept: application/vnd.heroku+json; version=3 header. Token response includes user_id. Client secret is sent in the token request body. Userinfo is the /account endpoint on api.heroku.com (requires identity scope), but its URL wasn't stated on the fetched pages, so it is left null. HRKU- prefix applies to OAuth tokens; the same bearer format is accepted for API keys per the OpenAPI spec.",
+ "oauth": {
+  "account_id": "{{token.user_id}}",
+  "authorization_endpoint": "https://id.heroku.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "identity",
+   "read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access tokens expire after 8 hours; refresh tokens don't expire and are reused via grant_type=refresh_token.",
+  "required_scopes": [
+   "identity"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://id.heroku.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "modify apps and resources, excluding config vars and account",
+    "key": "heroku.write",
+    "name": "Write apps",
+    "scopes": [
+     "write"
+    ]
+   },
+   {
+    "description": "modify apps and resources including config vars",
+    "key": "heroku.write-protected",
+    "name": "Write protected",
+    "scopes": [
+     "write-protected"
+    ]
+   },
+   {
+    "description": "full read/write access to account, apps and resources",
+    "key": "heroku.global",
+    "name": "Global access",
+    "scopes": [
+     "global"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Register an API client at dashboard.heroku.com/account/applications (Account settings > Applications > API Clients); gives client ID and secret, no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/heroku/heroku-authentication",
+   "https://apis.apievangelist.com/store/heroku-oauth-authorization-api",
+   "https://www.pulumi.com/registry/packages/heroku",
+   "https://apis.apievangelist.com/store/heroku-apps-api",
+   "https://devcenter.heroku.com/articles/oauth",
+   "https://www.heroku.com/blog/oauth-for-platform-api-in-public-beta",
+   "https://devcenter.heroku.com/articles/platform-api-reference",
+   "https://stackoverflow.com/questions/37871847/heroku-platform-api-oauth-token-for-single-heroku-application",
+   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/heroku"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19843
+ },
+ "slug": "heroku",
+ "sources": [
+  "https://devcenter.heroku.com/articles/oauth",
+  "https://devcenter.heroku.com/articles/platform-api-reference",
+  "https://www.heroku.com/blog/oauth-for-platform-api-in-public-beta"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "heroku.com"
+}

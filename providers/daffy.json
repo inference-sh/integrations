@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "public.daffy.org"
+ ],
+ "api_key": {
+  "env_names": [
+   "DAFFY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.daffy.org/settings/developers",
+  "key_prefix": "daffy_production_",
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "a set of APIs designed to bring giving to your applications and services for free.",
+  "api_access_url": "https://www.daffy.org/resources/api-for-developers",
+  "billed_party": "none",
+  "billed_party_quote": "a set of APIs designed to bring giving to your applications and services for free.",
+  "billed_party_url": "https://www.daffy.org/resources/api-for-developers",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "personal",
+  "free_tier": "The Daffy for Developers APIs are described as free and 'accessible to everyone'; developer keys come with a Daffy account.",
+  "price_note": "API is free; separately, Daffy fund memberships are a flat $3-$40/month, a charge on the fund and not on API calls.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.daffy.org/resources/api-for-developers",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "The API acts on an individual member's own Daffy donor-advised fund (donations, fund balance), plus charity search; the API key is tied to a person's account.",
+   "free_tier": "Daffy for Developers is \"a set of APIs designed to bring giving to your applications and services for free,\" and \"accessible to everyone.\"",
+   "price_note": "API is free; separately, Daffy fund memberships run from free (Supporter) to $3-$40/month, which is a charge on the fund, not on API calls.",
+   "pricing_model": "free",
+   "pricing_url": "https://www.daffy.org/resources/api-for-developers"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "donations, fund balance, charity search",
+ "docs_url": "https://docs.daffy.org/auth",
+ "drift": [],
+ "key": "daffy",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://public.daffy.org/mcp"
+ },
+ "name": "Daffy",
+ "notes": "REST API sends the key in the X-Api-Key header. The MCP server accepts either Daffy OAuth sign-in or an Authorization: Bearer API key, and only production keys work there. The docs cite two settings URLs for creating keys: /settings/developers and /settings/api. The key prefix daffy_production_ comes from examples and may also have a non-production variant. The make_donation and cancel_donation tools move real money.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; the MCP server does its own sign-in flow with Daffy, but no authorize or token endpoints are published. Users create API keys in account settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.daffy.org/agents",
+   "https://docs.daffy.org/agents/mcp",
+   "https://docs.daffy.org/auth",
+   "https://docs.daffy.org/getting-started",
+   "https://docs.daffy.org/agents/downloads/daffy-donation-SKILL.md",
+   "https://docs.daffy.org/agents/mcp?ref=daffy.ghost.io",
+   "https://docs.daffy.org",
+   "https://mcp.ai/daffy",
+   "https://apis.io/providers/daffy",
+   "https://github.com/daffyorg/examples"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18668
+ },
+ "slug": "daffy",
+ "sources": [
+  "https://docs.daffy.org/agents",
+  "https://docs.daffy.org/agents/mcp",
+  "https://docs.daffy.org/auth",
+  "https://docs.daffy.org/getting-started",
+  "https://github.com/daffyorg/examples"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://public.daffy.org/v1/users/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "daffy.org"
+}

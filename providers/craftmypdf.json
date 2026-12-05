@@ -1,0 +1,98 @@
+{
+ "api_hosts": [
+  "api.craftmypdf.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CRAFTMYPDF_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://craftmypdf.com (API Integration tab in your account)",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "50 PDFs every month, free forever, no credit card.",
+  "api_access_url": "https://craftmypdf.com/alternatives/pdf-generator-api",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "1 PDF = 1 credit, any page count.",
+  "billed_party_url": "https://craftmypdf.com/alternatives/pdf-generator-api",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "50 PDFs every month, free forever, no credit card (the blog page adds: 50 PDFs or images, 3 templates)",
+  "price_note": "Entry tier $29/month for 1,200 PDFs; 1 PDF = 1 credit regardless of page count. Mid tier is inconsistent across pages: $69/month for 12,000 PDFs on the alternatives page, $99/month on the Documint and blog pages. The pricing page itself was not provided.",
+  "pricing_model": "credits",
+  "pricing_url": "https://craftmypdf.com/alternatives/pdf-generator-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API renders PDFs and images from the account owner's own templates and data using their API key; it is not a public data source and does not read any one person's personal account.",
+   "free_tier": "50 PDFs/month, forever, no credit card required",
+   "price_note": "Entry tier $29/month for 1,200 PDFs; 1 PDF = 1 credit regardless of page count. Mid-tier price is given inconsistently across pages ($69 vs $99/month).",
+   "pricing_model": "credits",
+   "pricing_url": "https://craftmypdf.com/alternatives/templated"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate pdfs and images from templates",
+ "docs_url": "https://support.craftmypdf.com/rest-api-integration",
+ "drift": [],
+ "key": "craftmypdf",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CraftMyPDF",
+ "notes": "Regional endpoints exist (US, EU, Singapore, Australia) listed at support.craftmypdf.com/regional-api-endpoints, but those hostnames were not on the fetched pages so only api.craftmypdf.com (shown in the FlutterFlow guide, POST /v1/create) is listed. Add regional hosts once confirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key issued from the API Integration tab in the CraftMyPDF account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.craftmypdf.com/rest-api-integration",
+   "https://craftmypdf.com/data-protection-and-security",
+   "https://support.craftmypdf.com/flutterflow-integration",
+   "https://craftmypdf.com/guide/integromat-automate-pdf-creation-with-craftmypdf",
+   "https://craftmypdf.com/blog/craftmypdf-vs-docusign-vs-pandadoc",
+   "https://craftmypdf.com/pdf-generation-api",
+   "https://craftmypdf.com/alternatives/docusign",
+   "https://learn.microsoft.com/en-us/connectors/craftmypdfip",
+   "https://github.com/api-evangelist/craftmypdf",
+   "https://orshot.com/blog/craftmypdf-api-alternative",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/craftmypdf"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22261
+ },
+ "slug": "craftmypdf",
+ "sources": [
+  "https://support.craftmypdf.com/rest-api-integration",
+  "https://support.craftmypdf.com/flutterflow-integration",
+  "https://craftmypdf.com/data-protection-and-security",
+  "https://craftmypdf.com/pdf-generation-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "craftmypdf.com"
+}

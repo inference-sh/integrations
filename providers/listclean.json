@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.listclean.xyz"
+ ],
+ "api_key": {
+  "env_names": [
+   "LISTCLEAN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.listclean.xyz/app/integration/api_tokens",
+  "key_prefix": null,
+  "param_name": "X-Auth-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API verifies whatever email addresses the caller submits; it does not read a person's or company's account data, and any key gives the same answers for the same address.",
+  "free_tier": "Get 25 free verification credits. No credit card required.",
+  "price_note": "Prepaid credit packs, one credit per verification: 50K package $19, 500K $99, 1M $149 (per listclean.xyz/millionverifier-alternative); credits never expire; unknown results and duplicates are not charged.",
+  "pricing_model": "credits",
+  "pricing_url": "https://listclean.xyz/millionverifier-alternative"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email verification, credits, account profile",
+ "docs_url": "https://listclean.xyz/knowledge-base/how-to-use-listclean-email-verification-api-in-clay",
+ "drift": [],
+ "key": "listclean",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Listclean",
+ "notes": "Verify endpoint is GET https://api.listclean.xyz/v1/verify/email/{email} with X-Auth-Token header. Response envelope: success, error_code, message, data. No test endpoint confirmed on vendor pages, so left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API tokens are created in the Listclean dashboard under integration/api_tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://listclean.xyz/knowledge-base/how-to-use-listclean-email-verification-api-in-clay",
+   "https://docs.flymy.ai/mcp/apps/listclean",
+   "https://mindcloud.co/docs/universal/rest/listclean/latest/introduction/pagination",
+   "https://docs.scalekit.com/agentkit/connectors/listclean",
+   "https://happycapy.ai/skills/listclean-automation",
+   "https://www.scalekit.com/connectors/listclean",
+   "https://portable.io/connectors/listclean/postgresql",
+   "https://tomba.io/blog/listclean-vs-tomba",
+   "https://app.listclean.xyz/app/integration/api_tokens",
+   "https://mindcloud.co/docs/universal/rest/listclean/latest/actions/list-all-verification-lists"
+  ],
+  "pipeline": "research.py",
+  "tokens": 8216
+ },
+ "slug": "listclean",
+ "sources": [
+  "https://listclean.xyz/knowledge-base/how-to-use-listclean-email-verification-api-in-clay",
+  "https://app.listclean.xyz/app/integration/api_tokens"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "listclean.xyz"
+}

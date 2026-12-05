@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "api.goshippo.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SHIPPO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://portal.goshippo.com/api-config/api",
+  "key_prefix": "shippo_live_",
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "ShippoToken "
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a merchant's Shippo account and acts on that business's shipments, labels, carrier accounts and addresses.",
+  "free_tier": "API Starter: \"30 labels per month free\"; API access is included on all plans, including the free tier.",
+  "price_note": "API Starter is free to join, then 7\u00a2/label after the first 30 free labels per month. Tracking is 2\u00a2/track, rating 1\u00a2/rate, US address validation 2\u00a2, non-US 8\u00a2.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://goshippo.com/pricing/api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "shipping labels, rates, tracking, addresses",
+ "docs_url": "https://docs.goshippo.com/guides/authentication",
+ "drift": [],
+ "key": "shippo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Shippo",
+ "notes": "Test keys start with shippo_test_. OAuth endpoint URLs are not shown on the fetched pages, so left null. OAuth tokens are sent as Authorization: Bearer (not ShippoToken), have full access (scope * only) and never expire. Bearer tokens can be exchanged for a 12-hour JWT.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {
+   "utm_source": "partner app ID provided by Shippo"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "access_token never expires; no refresh token",
+  "required_scopes": [
+   "*"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "enforced; thresholds not publicly documented",
+ "registration": "partner",
+ "registration_note": "OAuth is partner-only: contact Shippo sales/partner team with company name, callback URL, email, use case; they issue the partner client_id and secret.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.goshippo.com/o-auth-integrations/o-auth",
+   "https://docs.goshippo.com/shipping-elements/auth",
+   "https://docs.goshippo.com/partner-integration/prereqs",
+   "https://www.youtube.com/watch?v=tuoXOa3h3CA",
+   "https://docs.goshippo.com/guides/authentication",
+   "https://www.stitchflow.com/user-management/shippo/api",
+   "https://support.ipaas.com/en/articles/18491412-shippo-api-endpoints",
+   "https://docs.goshippo.com/o-auth-integrations/testing-with-jwt",
+   "https://github.com/goshippo/shippo-demos-oauth",
+   "https://mcp.shippo.com",
+   "https://docs.goshippo.com/spec/shippoapi/public-api.yaml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18162
+ },
+ "slug": "shippo",
+ "sources": [
+  "https://docs.goshippo.com/o-auth-integrations/o-auth",
+  "https://docs.goshippo.com/shipping-elements/auth",
+  "https://docs.goshippo.com/partner-integration/prereqs",
+  "https://docs.goshippo.com/guides/authentication",
+  "https://docs.goshippo.com/o-auth-integrations/testing-with-jwt",
+  "https://github.com/goshippo/shippo-demos-oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.goshippo.com/addresses?results=1"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "goshippo.com"
+}

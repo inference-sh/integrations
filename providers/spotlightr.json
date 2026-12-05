@@ -1,0 +1,102 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "SPOTLIGHTR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "App Settings >> Integrations (in the Spotlightr app)",
+  "key_prefix": null,
+  "param_name": "vooKey",
+  "placement": "body",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because no page says API access requires a paid plan or lacks one; the white-label page lists the Developer API under features included on every plan, but that does not say whether API calls are billed or free, and every plan requires a subscription after the 14-day trial",
+   "billed_party: connected_account -> unknown because no page states who pays for API calls; the account holder's subscription bills storage and bandwidth overage, but no quote ties that to API use"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial, no credit card required (not an ongoing free tier)",
+  "price_note": "Pages conflict on entry price: $13/mo on marketing comparison pages, $15/mo for Light on a blog page; overage storage $0.03/GB and bandwidth $0.05/GB. The docs and pricing pages do not state which plans include API access.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://spotlightr.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a customer's Spotlightr account and reads and manages that account's own video library, players and analytics, which the account owner uses for their business or clients.",
+   "free_tier": "No free tier. The pages offer a 14-day free trial with full access and no credit card required.",
+   "price_note": "Pages conflict on the entry price: $13/month on the white-label page, $15/month (or $150/year) for the Light plan on the Thinkific page. Both describe plans billed as subscriptions.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://spotlightr.com/best-white-label-video-hosting-platform"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "video hosting, uploads, player control",
+ "docs_url": "https://docs.spotlightr.com/en/articles/4089739-create-videos-by-uploading-or-linking-from-my-site-or-platform",
+ "drift": [],
+ "key": "spotlightr",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Spotlightr",
+ "notes": "The fetched pages do not state the REST API host or endpoint URLs; the API docs live at app.spotlightr.com/docs/api and were not fetched, so api_hosts is left empty. The key is sent as the vooKey parameter in the request body (createVideo example).",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; integration key is copied from App Settings >> Integrations in the Spotlightr app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.spotlightr.com/en/articles/1479421-spotlightr-rest-and-js-api",
+   "https://spotlightr.com/release-notes-august-2020",
+   "https://spotlightr.com/release-notes-may",
+   "https://docs.spotlightr.com/en/collections/891457-integrations",
+   "https://spotlightr.com",
+   "https://docs.spotlightr.com/en/articles/4089739-create-videos-by-uploading-or-linking-from-my-site-or-platform",
+   "https://spotlightr.com/release-notes-april-2023",
+   "https://spotlightr.com/release-notes-may-2021",
+   "https://docs.spotlightr.com/en/articles/1479385-migrating-wistia-videos-to-spotlightr",
+   "https://docs.spotlightr.com/en/articles/1479383-migrating-vimeo-videos-to-spotlightr",
+   "https://spotlightr.com/release-notes-september-2021",
+   "https://www.scalekit.com/connectors/spotlightr",
+   "https://www.spotlightstockmarket.com/media/lyngnaml/api_documentation_spotlight_v2.pdf"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21340
+ },
+ "slug": "spotlightr",
+ "sources": [
+  "https://docs.spotlightr.com/en/articles/1479421-spotlightr-rest-and-js-api",
+  "https://docs.spotlightr.com/en/articles/4089739-create-videos-by-uploading-or-linking-from-my-site-or-platform",
+  "https://spotlightr.com"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "spotlightr.com"
+}

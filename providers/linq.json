@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.linqapp.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LINQ_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.linqapp.com/api-tooling",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Up to 20 contacts\n- RCS and SMS fallback\n- Full Linq API access",
+  "api_access_url": "https://linqapp.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Linq, however, uses flat monthly pricing without per-message charges.",
+  "billed_party_url": "https://linqapp.com/blog/7-best-chat-apis-for-real-time-messaging",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Hobby plan: $0, Free forever, up to 20 contacts, RCS and SMS fallback, full Linq API access, message status webhooks; also a free sandbox with a temporary number",
+  "price_note": "Business plan $260/month (7-day free trial per vendor blogs); Enterprise custom. A blog post citing Pro at $289/month conflicts with the pricing page, which states $260.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://linqapp.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a customer's Linq account and acts on that account's phone lines, chats and messages for its business or app, not on one person's personal account.",
+   "free_tier": "Hobby plan: \"$0 Free forever\" with up to 20 contacts, RCS and SMS fallback, full Linq API access and message status webhooks. A free sandbox with a temporary number is also offered.",
+   "price_note": "Business plan listed at $260 per month on the pricing page; flat monthly pricing with no per-message charges; Enterprise is custom pricing. One blog post cites Pro at $289/month, which conflicts with the pricing page.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://linqapp.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "send imessages, manage chats, attachments",
+ "docs_url": "https://docs.linqapp.com/channel/imessage/getting-started/authentication",
+ "drift": [],
+ "key": "linq",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Linq",
+ "notes": "Ambiguous name. Chose Linq (linqapp.com), the iMessage Partner API, as the best match. Other products named linq (linqsystem.com field service API with OAuth 2.0 and API keys, wavlinq.com audio attribution) exist and were not chosen. The test endpoint comes from a third-party doc mention of GET /v3/phone_numbers, so it is unconfirmed on vendor pages. Base path is /api/partner/v3.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "per-token rate limits and daily message quotas; details in rate limits guide",
+ "registration": "none",
+ "registration_note": "No OAuth documented; users generate a bearer token in the Linq dashboard (API tooling page).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://linqsystem.com/developers",
+   "https://docs.linqapp.com/channel/imessage/getting-started/authentication",
+   "https://wavlinq.com/partner/api-docs",
+   "https://truto.one/integrations/detail/linq",
+   "https://blooio.com/compare/blooio-vs-linq-blue",
+   "https://joemayo.medium.com/using-oauth-2-0-with-linq-to-twitter-eac6d9035084",
+   "https://retailer.masterlinq.io/developers/app-authorization",
+   "https://www.progress.com/documentation/sitefinity-cms/request-access-token-to-call-a-web-service-with-oauth2",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21941
+ },
+ "slug": "linq",
+ "sources": [
+  "https://docs.linqapp.com/channel/imessage/getting-started/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.linqapp.com/api/partner/v3/phone_numbers"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "linqapp.com"
+}

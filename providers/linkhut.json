@@ -1,0 +1,144 @@
+{
+ "api_hosts": [
+  "api.ln.ht"
+ ],
+ "api_key": {
+  "env_names": [
+   "LINKHUT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://ln.ht/_/oauth/personal-token",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "personal",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null,
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "personal",
+   "data_scope_why": "The API reads and writes a single user's own bookmarks, notes and tags, and tokens are personal access tokens or per-user OAuth grants.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "unknown",
+   "pricing_url": null
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "bookmarks, tags, notes",
+ "docs_url": "https://docs.linkhut.org/overview.html",
+ "drift": [],
+ "key": "linkhut",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "LinkHut",
+ "notes": "Pinboard-style API; all methods are GET. Scopes are written context:access (e.g. posts:read); the docs give the format but not a full scope list, so the scope names are inferred from that format. Token params are sent in the query string. No userinfo endpoint documented. Personal access tokens are unrestricted. Also self-hostable software, but the hosted service is ln.ht.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://ln.ht/_/oauth/authorize",
+  "callback_params": [
+   "code"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "posts:read",
+   "tags:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh via grant_type=refresh_token at the token endpoint; access token expires_in 31536000s; a new access token revokes the previous one.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.ln.ht/v1/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "add, update and delete bookmarks",
+    "key": "linkhut.posts",
+    "name": "Manage bookmarks",
+    "scopes": [
+     "posts:write"
+    ]
+   },
+   {
+    "description": "rename and delete tags",
+    "key": "linkhut.tags",
+    "name": "Manage tags",
+    "scopes": [
+     "tags:write"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "Wait at least one second between requests; 500 or 999 responses indicate throttling.",
+ "registration": "self_serve",
+ "registration_note": "Create an OAuth application at https://ln.ht/_/oauth/register; application ID and secret shown once, no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.linkhut.org/overview.html",
+   "https://docs.linkhut.org/Linkhut.html",
+   "https://docs.linkhut.org/tags.html",
+   "https://docs.linkhut.org/posts.html",
+   "https://docs.linkhut.org/LinkhutWeb.Api.TagsController.html",
+   "https://docs.linkhut.org",
+   "https://linkhut.org",
+   "https://happycapy.ai/skills/linkhut-automation",
+   "https://www.scalekit.com/connectors/linkhut",
+   "https://sr.ht/~gunnargrop/linkhut.el",
+   "https://wanta.ai/fr/skills/oo-linkhut/oo-linkhut"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23551
+ },
+ "slug": "linkhut",
+ "sources": [
+  "https://docs.linkhut.org/overview.html",
+  "https://docs.linkhut.org/posts.html",
+  "https://docs.linkhut.org/tags.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.ln.ht/v1/posts/get"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "ln.ht"
+}

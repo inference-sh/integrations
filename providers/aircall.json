@@ -1,0 +1,138 @@
+{
+ "api_hosts": [
+  "api.aircall.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "AIRCALL_API_ID",
+   "AIRCALL_API_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "AIRCALL_API_ID",
+    "label": "API ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://dashboard.aircall.io (Integrations > API keys > Generate API key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "basic"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "All plans include API access and 250+ integrations.",
+  "api_access_url": "https://aircall.io/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Message volume from both the API and the Aircall app is combined on your invoice. Per-message fees are identical regardless of the sending method.",
+  "billed_party_url": "https://developer.aircall.io/docs/sms",
+  "changed": [
+   "price_note: Professional-only 'Full API access' -> core API is on every plan; only the Messaging API and API developer support are tiered, because the pricing FAQ says all plans include API access and the Messaging API row is blank for Essentials.",
+   "data_scope, api_access, billed_party, pricing_model: unchanged, because the claim holds. The API has no call charges and rides the customer's paid subscription, with no free plan, only a trial. Direct Messaging API use requires Professional."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Essentials $30 per license/month and Professional $50 per license/month (3-license minimum); Enterprise is custom. The core API is on all plans, but the Messaging API needs Professional, and SMS/MMS messages are billed per message on the account invoice.",
+  "pricing_model": "seat",
+  "pricing_url": "https://aircall.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a company's Aircall account (calls, users, teams, numbers, contacts), authenticated per company with an API key or OAuth; rate limits are per company.",
+   "free_tier": "Aircall offers free access to test the platform. The page states 'Full API access' is listed under the Professional plan and 'Access to API developer support' under Enterprise; Essentials does not list API access. There is no separate API fee.",
+   "price_note": "Professional $50 per license/month (billed annually, minimum 3 licenses) lists Full API access; Essentials is $30 per license/month; Enterprise is custom pricing.",
+   "pricing_model": "seat",
+   "pricing_url": "https://aircall.io/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "calls, contacts, users, numbers",
+ "docs_url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+ "drift": [
+  "token_endpoint https://api.aircall.io/v1/oauth/token -> 404"
+ ],
+ "key": "aircall",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Aircall",
+ "notes": "API key auth is Basic with api_id as username and api_token as password (token shown once). OAuth is for approved technology partners only; a third-party page claims customers can create OAuth apps in the dashboard, but the vendor docs say to contact marketplace@aircall.io. The authorize URL appears as dashboard.aircall.io in vendor docs. No userinfo endpoint documented, so identifier is null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://dashboard.aircall.io/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "public_api"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "access_token is permanent per vendor tutorial; no refresh token documented",
+  "required_scopes": [
+   "public_api"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.aircall.io/v1/oauth/token",
+  "token_request": "json",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "OAuth client_id/secret issued by Aircall tech partnerships (marketplace@aircall.io) after partner application; no self-serve registration per the vendor tutorial",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://alloyautomation-245bf23e.mintlify.app/connectors/Aircall",
+   "https://developer.aircall.io/docs/basic-authentication",
+   "https://developers.aircall.io/api-references",
+   "https://www.youtube.com/watch?v=5u3uBV54WF8",
+   "https://apis.apievangelist.com/store/aircall-conversation-intelligence-api",
+   "https://pipeline.zoominfo.com/sales/aircall-api-review",
+   "https://apis.io/scopes/aircall/aircall-scopes",
+   "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+   "https://developers.aircall.io/labs/weather?wtime=%7Bseek_to_second_number%7D"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21273
+ },
+ "slug": "aircall",
+ "sources": [
+  "https://developer.aircall.io/docs/basic-authentication",
+  "https://developers.aircall.io/api-references",
+  "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.aircall.io/v1/ping"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "aircall.io"
+}

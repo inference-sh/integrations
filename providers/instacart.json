@@ -1,0 +1,106 @@
+{
+ "api_hosts": [
+  "connect.instacart.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "INSTACART_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.instacart.com/",
+  "key_prefix": "keys.",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "client_credentials"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "Agency shall not be charged for access and use of the Instacart API. Any fees associated with the Services provided by Agency on behalf of its Advertisers shall be governed by separate agreements.",
+  "api_access_url": "https://api.ads.instacart.com/docs",
+  "billed_party": "none",
+  "billed_party_quote": "Agency shall not be charged for access and use of the Instacart API.",
+  "billed_party_url": "https://api.ads.instacart.com/docs",
+  "changed": [
+   "data_scope: mixed -> organization because the Ads API acts on advertiser/agency campaigns and the Developer Platform/Connect APIs serve retailer/merchant accounts, not one person's own account",
+   "api_access: unknown -> free because the Ads API terms state the Agency shall not be charged for access and use of the API",
+   "billed_party: unknown -> none because API access carries no charge; ad spend is a separate advertiser matter, not an API call charge",
+   "pricing_model: unknown -> free because no per-call, per-unit, or subscription fee for API use is stated"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Access and use of the Instacart Ads API is not charged to the Agency (\"Agency shall not be charged for access and use of the Instacart API\").",
+  "price_note": "No API fee stated in the Ads API terms; ad spend is billed separately via CPC bids and campaign budgets. The developer terms note fees could be introduced for previously free features.",
+  "pricing_model": "free",
+  "pricing_url": "https://api.ads.instacart.com/docs",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "mixed",
+   "data_scope_why": "The Developer Platform API (API key) mostly serves public shopping features like recipes, product search and shopping lists for retailer partners. The Connect API (OAuth) acts on a retail partner's orders and fulfillment, so it is organization data. No single scope fits both.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "unknown",
+   "pricing_url": null
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "grocery orders, fulfillment, ads, segments",
+ "docs_url": "https://docs.instacart.com/connect/api/authentication",
+ "drift": [],
+ "key": "instacart",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Instacart",
+ "notes": "Two separate surfaces. Developer Platform API keys (keys.<hex>, bearer presumably) are self-serve from the dashboard, but the page does not state the API host, so the host listed is the Connect one. Connect and Ads APIs use client_credentials via POST https://connect.instacart.com/v2/oauth/token (JSON body, 24h token), but servers are assigned per integration (dev/prod hosts vary; ads token host and data host differ), so no fixed token endpoint can be templated. Bearer placement for the Developer Platform key and its host are unconfirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Connect enforces per-second limits; 429 on exceed, no numbers published.",
+ "registration": "partner",
+ "registration_note": "Connect and Ads client credentials are issued by Instacart on signup to assigned servers; Developer Platform API keys are created in the Developer Dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.instacart.com/ads/api/authentication",
+   "https://docs.instacart.com/developer_platform_api/get_started/api-keys",
+   "https://docs.instacart.com/connect/api/authentication",
+   "https://docs.instacart.com/connect/api/access_tokens",
+   "https://docs.instacart.com/connect/api",
+   "https://docs.instacart.com/marketing/how-to/get_client_access_token",
+   "https://docs.instacart.com/ads/ads_guide/tutorials/get_a_client_access_token",
+   "https://docs.instacart.com/connect/post-checkout_guide/tutorials/get_an_access_token",
+   "https://apis.apievangelist.com/store/instacart-authentication-api",
+   "https://docs.instacart.com/developer_platform_api/api/overview"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21757
+ },
+ "slug": "instacart",
+ "sources": [
+  "https://docs.instacart.com/ads/api/authentication",
+  "https://docs.instacart.com/developer_platform_api/get_started/api-keys",
+  "https://docs.instacart.com/connect/api/authentication",
+  "https://docs.instacart.com/connect/api/access_tokens",
+  "https://docs.instacart.com/connect/api",
+  "https://docs.instacart.com/marketing/how-to/get_client_access_token",
+  "https://docs.instacart.com/ads/ads_guide/tutorials/get_a_client_access_token"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "instacart.com"
+}

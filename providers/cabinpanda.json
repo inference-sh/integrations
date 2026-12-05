@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "api.cabinpanda.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CABINPANDA_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "Profile > API page in CabinPanda account (link from https://api.cabinpanda.com/docs/docs/1-authorization)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "billed_party: connected_account -> unknown because no page states who pays for API calls or that the API rides the customer's plan; the docs only say users create a token under Profile > API, and the pricing page never mentions API access by plan."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free plan at $0 / month: 100 responses, 100 MB space, unlimited form views, unlimited forms, 1 team member",
+  "price_note": "Product plans: Free $0, Starter $12, Professional $28, Premium $55 per month (billed annually), each with a 14-day free trial. These are product plan prices; no API-specific pricing is stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.cabinpanda.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes the account's own forms and submissions (business lead and response data) behind an API key; it is not public data.",
+   "free_tier": "Free plan at $0/month: 100 MB space, 100 monthly responses, unlimited form views, 1 user. The pages say nothing about API access on any plan.",
+   "price_note": "Plans are Free $0, Starter $12, Professional $28 and Premium $55 per month, billed annually. All come with a 14-day free trial. These are product plan prices, not API-specific pricing.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.cabinpanda.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forms, submissions, integrations",
+ "docs_url": "https://api.cabinpanda.com/docs/docs/1-authorization",
+ "drift": [],
+ "key": "cabinpanda",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CabinPanda",
+ "notes": "Docs page confirms Authorization: Bearer YOUR_TOKEN. The API host is inferred from the docs domain (api.cabinpanda.com); the page did not state a base URL or endpoints.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth documented; user creates a token under Profile > API",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.cabinpanda.com/docs/docs/1-authorization",
+   "https://www.verslay.com/connection-guides/cabinpanda",
+   "https://www.famulor.io/integrations/cabinpanda",
+   "https://happycapy.ai/skills/cabinpanda-automation",
+   "https://rube.app/marketplace/cabinpanda",
+   "https://www.scalekit.com/connectors/cabinpanda",
+   "https://www.dench.com/integrations/cabinpanda",
+   "https://www.cabinpanda.com",
+   "https://www.notis.ai/integrations/api_ninjas/cabinpanda",
+   "https://tavily.com/knowledge/company/pHLn0RXw1Eo5"
+  ],
+  "pipeline": "research.py",
+  "tokens": 8437
+ },
+ "slug": "cabinpanda",
+ "sources": [
+  "https://api.cabinpanda.com/docs/docs/1-authorization",
+  "https://www.cabinpanda.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "cabinpanda.com"
+}

@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "api.warmforge.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "WARMFORGE_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "WARMFORGE_WORKSPACE_ID",
+    "label": "Workspace ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://app.warmforge.ai (API key settings in the Warmforge app; exact path not stated)",
+  "key_prefix": "wf_live_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Your first workspace gets 1 free slot, plus 1 free placement test a month, and you can cancel anytime.",
+  "api_access_url": "https://www.warmforge.ai/blog/warmy-vs-folderly",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Warmforge also includes API, MCP, and CLI access in its subscription.",
+  "billed_party_url": "https://www.warmforge.ai/blog/warmy-vs-mailreach",
+  "changed": [
+   "billed_party: key_or_app_owner -> connected_account because the API is included in the customer's subscription with no separate per-call charge; the account's own slot/plan subscription pays, not a key-based API fee",
+   "api_access: kept free_tier; a free slot exists and the API is bundled with the subscription, though the pages never state explicitly that the free slot includes API access"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "1 free warm-up slot per first workspace, plus 1 free placement test a month; warm-up is free and unlimited on any Salesforge plan",
+  "price_note": "Warm-up slot $12/mo monthly, $10 quarterly, $9 annual (lower at volume); Placement Tests Pro $39/mo (100 tests), Growth $169/mo (unlimited). API/MCP/CLI included, no separate API price.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.warmforge.ai/blog/warmy-vs-lemwarm",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages a team's own mailboxes: warm-up slots, health checks and placement tests on connected Google Workspace, Microsoft 365 and IMAP/SMTP accounts.",
+   "free_tier": "\"1 slot free\" plus one free placement test a month; warm-up is also free with unlimited slots on any Salesforge plan",
+   "price_note": "Warm-up slot $12/mo monthly, $10 quarterly, $9 annual; Placement Tests Pro $39/mo (100 tests), Growth $169/mo (unlimited). The pages say the API is included but give no separate API price.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.warmforge.ai/blog/warmy-vs-lemwarm"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "mailbox warm-up, health, placement tests",
+ "docs_url": "https://www.warmforge.ai/blog/warmforge-api",
+ "drift": [
+  "mcp https://mcp.salesforge.ai -> 404"
+ ],
+ "key": "warmforge",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.salesforge.ai"
+ },
+ "name": "Warmforge",
+ "notes": "Paths are workspace-scoped: /public/v1/workspaces/{workspaceID}. Each Forge product (Salesforge, Mailforge, Warmforge) uses its own separate key. The MCP page mentions an X-Warmforge-Key header there, while the REST examples use Authorization: Bearer. The key_prefix wf_live_ comes from a blog example, so it is not confirmed. The MCP URL is given without a path. Docs are reported at developer.salesforge.ai, which was not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app for third parties; API key is created inside the Warmforge app. Warmforge's own OAuth only connects Google/Microsoft mailboxes.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.warmforge.ai/blog/warmforge-api",
+   "https://www.nebor.ai/tools/warmforge",
+   "https://www.mailforge.ai/blog/mailforge-api",
+   "https://www.youtube.com/watch?v=iXLkA8bXbx0",
+   "https://www.outflo.io/sales-tools/warmforge",
+   "https://help.salesforge.ai/en/articles/10333566-why-we-moved-warmups-from-salesforge-to-warmforgeai",
+   "https://slashdot.org/software/comparison/Sendmux-vs-Warmforge",
+   "https://developer.lofty.com/authentication/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19734
+ },
+ "slug": "warmforge",
+ "sources": [
+  "https://www.warmforge.ai/blog/warmforge-api"
+ ],
+ "sources_dropped": [
+  "https://www.mailforge.ai/blog/mailforge-api"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.warmforge.ai/public/v1/workspaces/{workspaceID}/mailboxes"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "warmforge.ai"
+}

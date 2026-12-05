@@ -1,0 +1,126 @@
+{
+ "api_hosts": [
+  "api.thinkific.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "THINKIFIC_API_KEY",
+   "THINKIFIC_SUBDOMAIN"
+  ],
+  "extra_fields": [
+   {
+    "key": "THINKIFIC_SUBDOMAIN",
+    "label": "Site subdomain (sent as X-Auth-Subdomain)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Thinkific admin: Settings > Code & API > API",
+  "key_prefix": null,
+  "param_name": "X-Auth-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access and webhooks Connect Thinkific to your tools, or build something custom",
+  "api_access_url": "https://www.thinkific.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Standard API and Webhooks  Build custom integrations using APIs and webhooks. Build custom integrations using APIs and webhooks.\n\nNot included\n\nIncluded\n\nIncluded\n\nIncluded",
+  "billed_party_url": "https://www.thinkific.com/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free plan. Every self-serve plan starts with a 30-day free trial.",
+  "price_note": "No separate API fee. API access and webhooks start on the Grow plan at $219/month billed monthly or $164/month billed annually. Start ($109/mo monthly, $82/mo annual) does not include it. Thinkific Plus (custom pricing) adds enterprise API access.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.thinkific.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a Thinkific site's courses, enrollments, users and orders, which belong to the school or business that owns the site.",
+   "free_tier": null,
+   "price_note": "No free plan and no separate API fee. The pricing page lists API access under the Grow plan at $219/month billed monthly or $164/month billed annually, and enterprise API access under Plus (custom pricing).",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.thinkific.com/ai-info-page"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "courses, enrollments, users, orders",
+ "docs_url": "https://developers.thinkific.com/api/oauth",
+ "drift": [],
+ "key": "thinkific",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Thinkific",
+ "notes": "API key requires two headers: X-Auth-API-Key and X-Auth-Subdomain (subdomain only, not full domain). OAuth uses Bearer token against base https://api.thinkific.com/api/public/v1. OAuth endpoints come from a third-party SSO guide (miniOrange), not vendor pages; token auth method, scopes and identifier unconfirmed. API access needs a paid plan.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://{subdomain}.thinkific.com/oauth2/authorize",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Thinkific site subdomain",
+   "placeholder": "myschool",
+   "var": "subdomain",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": null,
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://{subdomain}.thinkific.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": "https://{subdomain}.thinkific.com/oidc/userinfo",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth apps are created in the Thinkific partner/developer portal; the pages fetched don't say whether approval is needed. API key is generated in site Settings > Code & API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/thinkific-contents-api",
+   "https://developers.thinkific.com/api/oauth",
+   "https://apis.io/providers/thinkific",
+   "https://www.rapidevelopers.com/bubble-integrations/thinkific",
+   "https://apis.apievangelist.com/store/thinkific-site-scripts-api",
+   "https://sso.wooninja.io/oauth-2.0",
+   "https://webflow.com/integrations/thinkific",
+   "https://www.miniorange.com/iam/login-with-external-idp/configure-thinkific-sso",
+   "https://github.com/api-evangelist/thinkific"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22531
+ },
+ "slug": "thinkific",
+ "sources": [
+  "https://developers.thinkific.com/api/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "thinkific.com"
+}

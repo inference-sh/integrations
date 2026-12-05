@@ -1,0 +1,133 @@
+{
+ "api_hosts": [
+  "api.helpscout.net",
+  "docsapi.helpscout.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "HELPSCOUT_DOCS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Help Scout > Your Profile > Security and Access (Docs API section)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "The Free plan does not include access to the API or integrations.",
+  "api_access_url": "https://docs.helpscout.com/article/1140-mailbox-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Your Help Scout account must have API access, which is included on the Standard, Plus, and Pro plans.",
+  "billed_party_url": "https://docs.helpscout.com/article/1779-connect-your-ai-agent-with-help-scout-to-search-conversations-and-pull-reports",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Free plan (up to 5 users, 1 Inbox, 1 Docs site) exists but does not include API access; paid plans offer a free trial.",
+  "price_note": "API comes with paid plans: Standard $25/user/mo (200 calls/min, no reporting endpoints), Plus $45/user/mo (400 calls/min), Pro $75/user/mo (800 calls/min).",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.helpscout.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a company's support workspace (conversations, customers, mailboxes, Docs sites). All users on the account share the same rate limit.",
+   "free_tier": "The Free plan (up to 5 users, 1 Inbox, 1 Docs site) does not include access to the API or integrations.",
+   "price_note": "API access comes with paid plans: Standard $25/user/mo (200 calls/min, no reporting endpoints), Plus $45/user/mo (400 calls/min), Pro $75/user/mo (800 calls/min).",
+   "pricing_model": "seat",
+   "pricing_url": "https://docs.helpscout.com/article/1140-mailbox-api"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "conversations, customers, mailboxes, docs articles",
+ "docs_url": "https://developer.helpscout.com/mailbox-api/overview/authentication",
+ "drift": [],
+ "key": "help-scout",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.helpscout.net/mcp"
+ },
+ "name": "Help Scout",
+ "notes": "Mailbox API uses OAuth2 (authorization code and client credentials; client credentials is for internal integrations, token valid 2 days). The pages did not state the authorization or token endpoint URLs, so they are left null. The Docs API uses a separate per-user key sent as basic auth username with dummy password X. The authorization-code token request is form data with code, client_id, client_secret and grant_type. The MCP server is read-only and authorizes via its own OAuth with dynamic client registration.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires_in 172800s (2 days); refresh_token grant returns a new access and refresh token pair (rotating). Expiry shown by HTTP 401.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "Docs API: 2000-4000 requests per 10 minutes depending on number of sites",
+ "registration": "self_serve",
+ "registration_note": "Create an app in Help Scout under Your Profile > My apps > Create My App; a redirection URL is required.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.helpscout.com/mailbox-api/overview/authentication",
+   "https://developer.helpscout.com/docs-api/restricted-docs",
+   "https://docs.helpscout.com/article/455-connect-magento-with-help-scout-view-customer-data-in-sidebar",
+   "https://docs.helpscout.com/article/1779-connect-your-ai-agent-with-help-scout-to-search-conversations-and-pull-reports",
+   "https://developer.helpscout.com/llms.txt",
+   "https://developer.helpscout.com/docs-api",
+   "https://developer.helpscout.com/mailbox-api",
+   "https://developer.helpscout.com/chat",
+   "https://developer.helpscout.com/mailbox-api/overview/status_codes",
+   "http://developer.helpscout.net/docs-api",
+   "https://developers.osano.com/integrations/data-discovery-integrations/helpscout",
+   "https://docs.searchunify.com/Q2-25/Content/Content-Sources/Helpscout-Authentication.htm"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22069
+ },
+ "slug": "help-scout",
+ "sources": [
+  "https://developer.helpscout.com/mailbox-api/overview/authentication",
+  "https://developer.helpscout.com/docs-api",
+  "https://docs.helpscout.com/article/1779-connect-your-ai-agent-with-help-scout-to-search-conversations-and-pull-reports",
+  "https://developer.helpscout.com/llms.txt"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://docsapi.helpscout.net/v1/collections"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "helpscout.com"
+}

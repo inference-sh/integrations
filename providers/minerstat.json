@@ -1,0 +1,74 @@
+{
+ "api_hosts": [
+  "api.minerstat.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MINERSTAT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://minerstat.com/developers",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Mining coins, hardware, pools and algorithm data is the same for any key; no account's own data is read.",
+  "free_tier": "Free plan: 100 requests/month included, no card; Free-plan responses are capped at 20 results.",
+  "price_note": "Plans: Free 100 req/mo, Developer 5,000, Enterprise 100,000; paid plans are monthly subscriptions via Stripe (no dollar prices stated on the pages given).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://minerstat.com/api-docs"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "mining coins, hardware, pools data",
+ "docs_url": "https://api.minerstat.com/docs-coins/documentation",
+ "drift": [],
+ "key": "minerstat",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Minerstat",
+ "notes": "Header name X-Api-Key comes from a third-party page (livecontext.ai), not a vendor page, so it is unconfirmed. Legacy v2 keys still work on /v2/* and /v3/*. Host api.minerstat.com is seen only on the docs page URL; the actual API paths were not shown. Some endpoints (the older coins API) are said to need no auth. The mcp.ai MCP server is third party, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Free 100 req/month, Developer 5,000, Enterprise 100,000; Free responses capped at 20 results",
+ "registration": "self_serve",
+ "registration_note": "Free API key from the minerstat developer portal (minerstat.com/developers) with an email sign-up; no OAuth app for third parties documented on vendor pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mcp.ai/minerstat",
+   "https://claw-link.dev/hermes/minerstat",
+   "https://api.minerstat.com/docs-coins/documentation",
+   "https://minerstat.com/api-docs",
+   "https://livecontext.ai/integrations/minerstat",
+   "https://docs.fastn.ai/connectors/catalog/finance-payments",
+   "https://apis.io/providers/minerstat",
+   "https://medium.com/minerstat/minerstat-api-coins-monitoring-management-7a7bad7fecb2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13188
+ },
+ "slug": "minerstat",
+ "sources": [
+  "https://api.minerstat.com/docs-coins/documentation",
+  "https://minerstat.com/api-docs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "minerstat.com"
+}

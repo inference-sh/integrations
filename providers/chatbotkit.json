@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.chatbotkit.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CHATBOTKIT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://chatbotkit.com/tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on the customer's own ChatBotKit workspace: bots, conversations, datasets, skillsets and secrets, which belong to the account or organization that holds the key.",
+  "free_tier": "\"There is a free way to begin\" and a 7-day risk-free trial; the pages don't specify the free plan's limits.",
+  "price_note": "Basic $25/month, Pro $65/month, Scale $365/month, plus custom Enterprise; plans include monthly token allowances, and you can bring your own model keys so provider usage bills to your own accounts.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://chatbotkit.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "bots, conversations, datasets, skillsets",
+ "docs_url": "https://chatbotkit.com/docs/api",
+ "drift": [],
+ "key": "chatbotkit",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ChatBotKit",
+ "notes": "Tokens are sent as Authorization: Bearer. Scoped tokens can be limited via allowedRoutes globs. Optional X-RunAs-UserId header switches the request context to a user. Endpoints are action-based (POST create, GET list). The tutorial's example scoped token starts with sk-, but this is not stated as a general key prefix. The OpenAPI spec is at docs.cbk.ai/spec/v1.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; users create bearer tokens at chatbotkit.com/tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://chatbotkit.com/docs/api",
+   "https://chatbotkit.com/examples/adhoc-authenticated-api-agent",
+   "https://mindcloud.co/docs/universal/rest/chatbotkit/latest",
+   "https://www.agenticfabriq.com/integrations/chatbotkit",
+   "https://docs.fastn.ai/connectors/catalog/ai-ml/chatbotkit",
+   "https://chatbotkit.com/tutorials/how-to-create-scoped-api-tokens-for-restricted-access",
+   "https://github.com/chatbotkit/template-nextjs-chat-auth-js",
+   "https://fastn.ai/integrations/chatbotkit",
+   "https://shogo.ai/integrations/composio-chatbotkit"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15107
+ },
+ "slug": "chatbotkit",
+ "sources": [
+  "https://chatbotkit.com/docs/api",
+  "https://chatbotkit.com/tutorials/how-to-create-scoped-api-tokens-for-restricted-access"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.chatbotkit.com/v1/bot/list"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "chatbotkit.com"
+}

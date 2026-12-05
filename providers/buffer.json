@@ -1,0 +1,142 @@
+{
+ "api_hosts": [
+  "api.buffer.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BUFFER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://publish.buffer.com/settings/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "API keys are tied to a user's own Buffer account and act on that account's organizations, channels, posts and ideas; app clients act on the data of each user who authorizes them.",
+  "free_tier": "API access is included on every Buffer plan, including Free: 1 API key, 1 app client, 150 requests per 15 min, 600 per 24 hr, and 1,000 requests per channel per 30 days, up to 3,000.",
+  "price_note": "No separate API charge; higher limits come with paid plans: Essentials $6/channel per month, Team $12/channel per month (per Buffer's comparison post).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "schedule and publish social posts",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developers.buffer.com/guides/authentication.html",
+ "drift": [],
+ "key": "buffer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Buffer",
+ "notes": "GraphQL API at api.buffer.com (POST only; query {account{id email}} for identity). Legacy REST api.bufferapp.com closed to new apps. Personal keys expire (7 days to 1 year) and can be permission-scoped; insightsRead is available only to personal keys. Userinfo endpoint (auth.buffer.com/me) appears only on a third-party page, so it is left null. Zernio's blog says OAuth is not yet enabled, but Buffer's own docs describe App Client registration, so OAuth is chosen.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://auth.buffer.com/auth",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "posts:read",
+   "ideas:read",
+   "account:read",
+   "offline_access"
+  ],
+  "extra_authorize_params": {
+   "prompt": "consent"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Refresh token returned only with offline_access scope; single-use and rotating (reuse revokes the grant); access token lasts 3600s.",
+  "required_scopes": [
+   "account:read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://auth.buffer.com/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, update and delete posts",
+    "key": "buffer.posts",
+    "name": "Posts",
+    "scopes": [
+     "posts:write"
+    ]
+   },
+   {
+    "description": "create and manage content ideas",
+    "key": "buffer.ideas",
+    "name": "Ideas",
+    "scopes": [
+     "ideas:write"
+    ]
+   },
+   {
+    "description": "update account settings",
+    "key": "buffer.account",
+    "name": "Account",
+    "scopes": [
+     "account:write"
+    ]
+   }
+  ]
+ },
+ "oauth_pending_identity": true,
+ "problems": [],
+ "rate_limits": "request limits per 30 days vary by plan; shared across personal keys",
+ "registration": "self_serve",
+ "registration_note": "Register an App Client in publish.buffer.com Settings > API (App Clients tab); confidential clients get client_id and client_secret, PKCE required.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://zernio.com/blog/buffer-api",
+   "https://developers.buffer.com/guides/rest-migration.html",
+   "https://support.buffer.com/articles/how-to-create-your-buffer-api-key-ShIgYVwM6j",
+   "https://apis.io/security/buffer/buffer-authentication",
+   "https://developers.buffer.com/guides/authentication.html",
+   "https://apis.io/scopes/buffer/buffer-scopes",
+   "https://developers.buffer.com/guides/building-apps.html",
+   "https://professionalstoolkit.com/articles/buffer-api",
+   "https://mcp.buffer.com/mcp",
+   "https://api.buffer.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20935
+ },
+ "slug": "buffer",
+ "sources": [
+  "https://developers.buffer.com/guides/rest-migration.html",
+  "https://developers.buffer.com/guides/authentication.html",
+  "https://support.buffer.com/articles/how-to-create-your-buffer-api-key-ShIgYVwM6j"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://api.buffer.com"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "buffer.com"
+}

@@ -1,0 +1,7 @@
+*.jsonl
+!state/*.jsonl
+queue*.json
+report.md
+export-report.md
+required.go.txt
+__pycache__/

@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "pdf-api.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "PDF_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://pdf-api.io (account > API Tokens > Create a token)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "100 PDF per month - API / Zapier integration",
+  "api_access_url": "https://pdf-api.io/en/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "If you exceed your limit, you will not be able to generate additional PDFs until the first day of the next month. You can upgrade your plan at any time to increase your monthly limit.",
+  "billed_party_url": "https://pdf-api.io/en/pricing",
+  "changed": [
+   "billed_party: key_or_app_owner -> connected_account because the API is a feature of the customer's own subscription plan (the free plan includes API integration; usage is capped by plan limit and exceeding it blocks generation until upgrade, not per-call billing to a platform key). The account owner holding the API token pays via its own plan, so the cost to us is zero beyond the plan the customer chooses."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free plan: No credit card required, 1 User, 1 Template, 100 PDF per month, API / Zapier integration",
+  "price_note": "Basic from $15/month billed annually ($18/month billed monthly); Pro from $45/month annually ($54 monthly). Higher PDF-volume tiers go up to $40 (Basic annual) / $48 (Basic monthly) and $95 (Pro annual) / $114 (Pro monthly).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://pdf-api.io/en/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API generates PDFs from templates and data stored in the customer's own PDF-API.io account; no personal or public dataset is read.",
+   "free_tier": "Free plan: no credit card required, 1 user, 1 template, 100 PDF per month, API / Zapier integration",
+   "price_note": "Basic from $15/month billed annually ($18/month billed monthly) at the lowest tier; Pro from $45/month annually ($54 monthly). Higher PDF-volume tiers run up to $114/month on Pro.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://pdf-api.io/en/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "generate pdfs from templates and data",
+ "docs_url": "https://pdf-api.io/en/docs/api/authentication",
+ "drift": [],
+ "key": "pdf",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PDF-API.io",
+ "notes": "Bearer token created in the API Tokens page, shown only once. API base is https://pdf-api.io/api/{endpoint}. No documented identity or test endpoint. Batch name 'pdf' is generic; the item name PDF API.io was used. Other pages fetched (OneSpan, Nutrient, Solo, commercetools) are unrelated vendors and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free plan: 100 PDFs per month",
+ "registration": "none",
+ "registration_note": "no OAuth app; users create an API token on the API Tokens page of their account",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pdf-api.io",
+   "https://docs.onespan.com/docs/managing-api-access-and-authentication-settings",
+   "https://www.nutrient.io/blog/the-six-best-pdf-generator-apis",
+   "https://docs.solo.io/kgateway/2.2.x/portal/overview",
+   "https://appsumo.com/products/pdf-apiio",
+   "https://pdf-api.io/en/docs/api/authentication",
+   "https://apis.io/providers/pdfbroker-io",
+   "https://docs.commercetools.com/learning-developer-essentials/authentication-authorization/authentication-and-authorization",
+   "https://developer.emporix.io/api-documentation/quickstart/authentication-and-authorization/tokens-and-scopes",
+   "https://www.getoutline.com/developers"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21408
+ },
+ "slug": "pdf-api",
+ "sources": [
+  "https://pdf-api.io",
+  "https://pdf-api.io/en/docs/api/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "pdf-api.io"
+}

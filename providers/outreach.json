@@ -1,0 +1,164 @@
+{
+ "api_hosts": [
+  "api.outreach.io"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "250,000 API Calls 5 Custom Objects 500 MB Knowledge",
+  "api_access_url": "https://www.outreach.io/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Outreach is licensed on a per user basis, which includes frontline sales- and customer-facing teams, sales managers, and leaders. You pick a single package for your organization and pay a single per user fee",
+  "billed_party_url": "https://www.outreach.io/enterprise",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Quote-based; seat-based licensing plus consumption-based AI credits. Every Amplify package (Core 250,000, Plus 500,000, Pro 1,000,000 API calls) includes an API call allowance. No public prices are listed.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.outreach.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The OAuth API acts on behalf of an Outreach customer's user and reads the org's prospects, accounts, sequences and tasks, subject to org governance settings.",
+   "free_tier": null,
+   "price_note": "Quote-based pricing. Seat-based access plus consumption-based AI credits. Amplify Core includes 250,000 API calls, Plus 500,000 and Pro 1,000,000. No public price is listed.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.outreach.io/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "prospects, accounts, sequences, tasks",
+ "docs_url": "https://developers.outreach.io/api/oauth",
+ "drift": [
+  "metadata token_endpoint https://api.outreach.io/mcpOAuth/token != https://api.outreach.io/oauth/token"
+ ],
+ "key": "outreach",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Outreach",
+ "notes": "JSON:API; requests need Content-Type application/vnd.api+json. Root /api/v2 returns current app/token and org info, but the pages do not show a user field usable as identifier, so identifier is null. Limited S2S token access exists for a few endpoints.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.outreach.io/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "accounts.read",
+   "prospects.read",
+   "sequences.read",
+   "tasks.read",
+   "users.read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token lasts 2 hours; refresh token lasts 14 days; new access token fetchable only once per 60 seconds per user; max 100 tokens per user/app pair.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.outreach.io/oauth/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.outreach.io/api/v2",
+  "write_capabilities": [
+   {
+    "description": "create and update prospects",
+    "key": "outreach.prospects",
+    "name": "Prospects",
+    "scopes": [
+     "prospects.write"
+    ]
+   },
+   {
+    "description": "create and update accounts",
+    "key": "outreach.accounts",
+    "name": "Accounts",
+    "scopes": [
+     "accounts.write"
+    ]
+   },
+   {
+    "description": "create and update tasks",
+    "key": "outreach.tasks",
+    "name": "Tasks",
+    "scopes": [
+     "tasks.write"
+    ]
+   },
+   {
+    "description": "manage sequences and enroll prospects",
+    "key": "outreach.sequences",
+    "name": "Sequences",
+    "scopes": [
+     "sequences.write",
+     "sequenceStates.write"
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "no identity (identifier)",
+  "hand check 2026-12-04: identity endpoint response not documented on vendor pages (Outreach root /api/v2 fields; eBay identity reference empty; Workday docs behind customer login)"
+ ],
+ "rate_limits": "new access token per user at most once every 60 seconds",
+ "registration": "self_serve",
+ "registration_note": "Create an Outreach app in the developer portal, then API access tab; dev credentials immediate, production after publish/review; dev credentials limited to 10 users of owning org, others must reauthorize weekly.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.outreach.io/api/making-requests",
+   "https://developers.outreach.io/api/reference/overview",
+   "https://developers.outreach.io/api/reference/mailing",
+   "https://developers.outreach.io/api/oauth",
+   "https://developers.outreach.io/api",
+   "https://developers.outreach.io/api/getting-started",
+   "https://support.outreach.io/support/solutions/articles/159000425919",
+   "https://support.outreach.io/support/solutions/articles/159000425919-how-to-access-outreach-apis",
+   "https://support.outreach.io/hc/en-us/articles/9986965571867-How-to-Access-Outreach-APIs",
+   "https://support.outreach.io/support/solutions/articles/159000426344-outreach-scim-protocol",
+   "https://developers.outreach.io/mcp-server/authentication",
+   "https://developers.outreach.io/api/s2s-access",
+   "https://apis.io/security/outreach/outreach-authentication",
+   "https://github.com/getoutreach/clientxtsdk/blob/main/docs/outreach-api.md",
+   "https://frontal.so/gtm-apis/sending-apis/outreach-api-review"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21308
+ },
+ "slug": "outreach",
+ "sources": [
+  "https://developers.outreach.io/api/getting-started",
+  "https://developers.outreach.io/api/oauth",
+  "https://developers.outreach.io/api",
+  "https://developers.outreach.io/api/making-requests",
+  "https://support.outreach.io/support/solutions/articles/159000425919"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.outreach.io/api/v2"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "outreach.io"
+}

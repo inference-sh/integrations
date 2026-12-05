@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "api.mercury.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MERCURY_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.mercury.com/settings/tokens",
+  "key_prefix": "secret-token:mercury_production_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on a business's Mercury accounts, transactions, payments and cards, so the data belongs to the company.",
+  "free_tier": "Mercury banking is free with no monthly fees, and the pricing page lists the Payments API without a plan restriction. The FAQ says certain features may incur fees, including \"making mass payments on our API\".",
+  "price_note": "Mercury is $0/mo. Plus is $29.90/mo and Pro is $299/mo; the invoicing API is capped at 500 invoices/month on Plus and unlimited on Pro (per the app.mercury.com/r page; the main pricing page lists it as unlimited). The FAQ states a different entry price of \"starting at $35/month\".",
+  "pricing_model": "subscription",
+  "pricing_url": "https://mercury.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "business banking accounts, transactions, payments, cards",
+ "docs_url": "https://docs.mercury.com/docs/getting-started",
+ "drift": [],
+ "key": "mercury",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.mercury.com/mcp"
+ },
+ "name": "Mercury",
+ "notes": "Token sent as basic auth username with empty password, or as a Bearer header. Tokens come in read-only, read-write and custom tiers; write scopes require an IP allowlist. Unused tokens are deleted after about 45 days. OAuth (authorization code + PKCE) is partner-only and the endpoints are not stated in the fetched pages, so oauth is null. Hosted MCP is read-only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "OAuth requires prior approval via Mercury's integration application form (partner integrations); API tokens are self-serve in Mercury settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://skills.mercuryagent.sh/skills/development/api-documentation",
+   "https://docs.mercury.com/docs/getting-started",
+   "https://www.scalekit.com/blog/mercury-mcp-vs-api",
+   "https://docs.mercury.com/docs/integrations-with-oauth2",
+   "https://workos.com/docs/pipes/relay",
+   "https://supergood.ai/api-report-card/mercury",
+   "https://developer.sku.io/docs/api/get-api-mercury-instances-initialize",
+   "https://mcp.mercury.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18024
+ },
+ "slug": "mercury",
+ "sources": [
+  "https://docs.mercury.com/docs/getting-started",
+  "https://docs.mercury.com/docs/integrations-with-oauth2"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mercury.com/api/v1/accounts"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mercury.com"
+}

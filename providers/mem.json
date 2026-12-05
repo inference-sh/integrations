@@ -1,0 +1,88 @@
+{
+ "api_hosts": [
+  "api.mem.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "MEM_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "The API key belongs to an individual Mem account and reads and writes that person's own notes and collections.",
+  "free_tier": "Mem Free plan: 25 Messages to Mem, 25 New Notes per month, Task and Project Tracking for up to 25 notes, 15 Open Tasks and Projects, 3 hours of Voice Mode",
+  "price_note": "Mem Plus $9/month, Mem Pro $29/month; however, the get.mem.ai pricing page says Mem is winding down, new paid subscriptions are no longer offered, and charging is paused.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://get-v2.mem.ai/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "notes, collections, search, capture",
+ "docs_url": "https://docs.mem.ai",
+ "drift": [],
+ "key": "mem",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mem",
+ "notes": "Docs mention a Mem MCP (docs.mem.ai/mcp/overview) but its URL and auth were not in the fetched pages. Key creation location and key prefix not stated in the fetched pages. API base is https://api.mem.ai/v2 (endpoints: /mem-it, /notes, /collections).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key sent as Bearer token; no OAuth app documented in fetched pages",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.mem.ai#2025-03-31",
+   "https://docs.mem.ai",
+   "https://get.mem.ai/guides/mem-api-mcp-custom-workflows",
+   "https://docs.mem.ai/guides/get-started/quickstart",
+   "https://docs.mem.ai/guides/get-started/overview",
+   "https://docs.mem.ai/api-reference/mem-it/mem-it#response-request-id",
+   "https://docs.mem.ai/guides/use-cases/advanced-usage",
+   "https://docs.mem.ai/guides/use-cases/mem-it",
+   "https://help.mem.ai/api-reference/mem-it/mem-it",
+   "https://docs.mem.ai/api-reference/mem-it/mem-it",
+   "https://docs.mem.ai/api-reference/overview/authentication",
+   "https://docs.mem.ai#planned",
+   "https://docs.mem.ai#2025-06-03",
+   "https://help.mem.ai/features/api",
+   "https://get.mem.ai/blog/mem-2-dot-0-transition-guide",
+   "https://get.mem.ai/blog/mem-2-0-dev-update-8-what-our-alpha-testers-love-about-mem-2-0",
+   "https://apis.io/security/mem/mem-authentication",
+   "https://docs.mem.ai/api-reference/overview/introduction",
+   "https://past.dev/docs/memory-api/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22826
+ },
+ "slug": "mem",
+ "sources": [
+  "https://docs.mem.ai",
+  "https://docs.mem.ai/guides/get-started/quickstart",
+  "https://docs.mem.ai/guides/get-started/overview",
+  "https://docs.mem.ai/api-reference/mem-it/mem-it",
+  "https://docs.mem.ai/guides/use-cases/advanced-usage"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mem.ai"
+}

@@ -1,0 +1,64 @@
+{
+ "api_hosts": [
+  "api.read.ai",
+  "authn.read.ai"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "meeting transcripts, summaries, action items",
+ "docs_url": "https://support.read.ai/hc/en-us/articles/49380809380371-API-Keys-Authentication",
+ "key": "read-ai",
+ "leave_out_reason": "OAuth only works via dynamic client registration (POST api.read.ai/oauth/register) and the docs give no authorization endpoint URL; the authorize step is run through Read's own UI page at api.read.ai/oauth/ui. No static API keys are issued, and no userinfo endpoint is documented for an identifier.",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.read.ai/mcp/"
+ },
+ "name": "Read.ai",
+ "notes": "Token endpoint is https://authn.read.ai/oauth2/token (form, client_secret_basic or client_secret_post, PKCE code_verifier used). Access token 10 min; refresh token about 6 months, single-use rotating. Scopes: openid email profile offline_access meeting:read mcp:execute. The authorization endpoint is not stated on the fetched pages, so oauth is left null. Could become an oauth record if an authorization URL is confirmed from the vendor's OAuth metadata.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests per minute per user",
+ "registration": "self_serve",
+ "registration_note": "Register a client via dynamic client registration POST https://api.read.ai/oauth/register; no approval needed.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.read.ai/hc/en-us/articles/49381161088659-API-Reference",
+   "https://support.read.ai/hc/en-us/articles/49379985941523-Read-AI-API-and-MCP-Overview",
+   "https://support.read.ai/hc/en-us/articles/49380809380371-API-Keys-Authentication",
+   "https://support.read.ai/hc/en-us/articles/16352415827219-Getting-Started-with-Webhooks",
+   "https://www.read.ai/post/read-ai-mcp-your-meetings-just-became-your-most-powerful-dev-tool",
+   "https://support.read.ai/hc/en-us/articles/50198936030611-SCIM-Setup-with-Authorization-Code-Okta",
+   "https://support.read.ai/hc/en-us/articles/50198952861331-SCIM-Setup-with-Client-Credentials-Microsoft-Entra",
+   "https://support.read.ai/hc/en-us/articles/54852389376915-Connecting-the-Read-AI-MCP-Server-to-Microsoft-Copilot-Studio",
+   "https://support.read.ai/hc/en-us/articles/54397922399379-SCIM-Setup-with-Google-Workspace-Directory-Sync",
+   "https://apis.io/providers/read-ai",
+   "https://www.scalekit.com/blog/read-ai-mcp-vs-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23797
+ },
+ "slug": "read-ai",
+ "sources": [
+  "https://support.read.ai/hc/en-us/articles/49380809380371-API-Keys-Authentication",
+  "https://support.read.ai/hc/en-us/articles/49379985941523-Read-AI-API-and-MCP-Overview",
+  "https://support.read.ai/hc/en-us/articles/49381161088659-API-Reference"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.read.ai/oauth/test-token-with-scopes"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "read.ai"
+}

@@ -1,0 +1,160 @@
+{
+ "api_hosts": [
+  "api.cal.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.cal.com/settings/developer/api-keys",
+  "key_prefix": "cal_live_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Cal.com's Platform Starter tier is free for developers and includes up to 25 bookings per month with access to the APIs and Cal Atoms, so you can prototype at no cost.",
+  "api_access_url": "https://cal.com/blog/best-appointment-scheduling-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Paid plan users, namely users on the Teams, Organization, and Enterprise plans of Cal.com, can get access to the hosted Cal.com API v2 with their plan-specific features unlocked at an API level",
+  "billed_party_url": "https://cal.com/blog/calendly-api-vs-cal-com-api",
+  "changed": [
+   "data_scope: mixed -> organization because the API acts on a booking account's event types, schedules and bookings; a key belongs to a user or team account, with no clear public-data component. Individual accounts are possible, but the page evidence centres on team and org plans.",
+   "api_access: plan_gated -> free_tier because the pages show a free Platform Starter tier with API access (25 bookings/month) and free self-hosting with API v2, so API access exists without a paid product plan. The pages conflict on hosted free-plan API access; the Platform Starter quote decides it.",
+   "billed_party: connected_account kept because for the hosted API the account's own plan (Teams/Org/Enterprise) carries the cost; calls themselves are not metered per request. The platform-plan path (per-booking tiers) is a separate product that is billed to the platform owner, so this is only medium confidence.",
+   "pricing_model: seat kept because the main hosted API access rides per-user plans."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Platform Starter tier is free for developers and includes up to 25 bookings per month with access to the APIs and Cal Atoms; self-hosting via Cal.diy is also free with API v2 access",
+  "price_note": "Teams $12/user/month; Organizations from $28/user/month (a page also says $37); Platform plans Essentials from $299/month, Scale from $2,499/month; Enterprise custom.",
+  "pricing_model": "seat",
+  "pricing_url": "https://cal.com/blog/best-appointment-scheduling-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "mixed",
+   "data_scope_why": "The API reads and acts on a user's own bookings, event types and availability, and also on team and organization workspaces on the Teams and Organizations plans.",
+   "free_tier": "Free plan: \"Free forever\" for individuals, with unlimited links, calendars and meetings. The Cal.com blog says hosted API access is not allowed on the free plan; free users can self-host with Cal.diy.",
+   "price_note": "Teams $12/user/month billed yearly ($16 monthly); Organizations $28/user/month billed yearly; Enterprise is custom. Teams lists \"Custom APIs\" and Organizations \"Additional APIs\".",
+   "pricing_model": "seat",
+   "pricing_url": "https://cal.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "bookings, event types, schedules, availability",
+ "docs_url": "https://cal.com/docs/api-reference/v2/oauth",
+ "drift": [],
+ "key": "cal",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Cal.com",
+ "notes": "OAuth authorize/token endpoint URLs are not stated in the fetched pages, so they are left null. The API key was chosen because OAuth clients need admin review. Docs say test keys start with cal_ and live keys with cal_live_. The API key settings path is from the intro page (Settings > Security); the issued_at URL is inferred, not on the page. The Platform auth method (x-cal-client-id/x-cal-secret-key headers) is deprecated and closed to new signups since 2025-12-15.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "EVENT_TYPE_READ",
+   "BOOKING_READ",
+   "SCHEDULE_READ",
+   "APPS_READ"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh tokens supported via the token endpoint (exchange code or refresh token); access tokens are short-lived (about 30 minutes per a third-party post, not vendor-confirmed).",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, edit and delete event types",
+    "key": "cal.event-types",
+    "name": "Event types",
+    "scopes": [
+     "EVENT_TYPE_WRITE"
+    ]
+   },
+   {
+    "description": "confirm, decline, reassign and edit bookings",
+    "key": "cal.bookings",
+    "name": "Bookings",
+    "scopes": [
+     "BOOKING_WRITE"
+    ]
+   },
+   {
+    "description": "create, edit and delete schedules and out-of-office entries",
+    "key": "cal.schedules",
+    "name": "Availability",
+    "scopes": [
+     "SCHEDULE_WRITE"
+    ]
+   },
+   {
+    "description": "connect and disconnect calendars and conferencing apps",
+    "key": "cal.apps",
+    "name": "Connected apps",
+    "scopes": [
+     "APPS_WRITE"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "API key: 120 requests per minute by default; higher limits on request via support",
+ "registration": "review",
+ "registration_note": "Create OAuth client at app.cal.com/settings/developer/oauth; starts pending and a Cal.com admin reviews it before it can be used; at least one scope required, up to 10 exact-match redirect URIs.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.cal.com/api-reference/v2/introduction",
+   "https://cal.com/docs/api-reference/v2/introduction",
+   "https://cal.com/blog/where-is-my-api-key-and-what-can-it-do",
+   "https://cal.com/docs/api-reference/v2/oauth",
+   "https://coss.com/docs/atoms-deprecated/quickstart",
+   "https://cal.com/docs/api-reference/v2/access-control",
+   "https://zhyd1997.dev/blog/better-auth-oauth2-callytics",
+   "https://mcp.cal.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23034
+ },
+ "slug": "cal-com",
+ "sources": [
+  "https://developer.cal.com/api-reference/v2/introduction",
+  "https://cal.com/docs/api-reference/v2/introduction",
+  "https://cal.com/docs/api-reference/v2/oauth",
+  "https://cal.com/docs/api-reference/v2/access-control",
+  "https://cal.com/blog/where-is-my-api-key-and-what-can-it-do"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "cal.com"
+}

@@ -1,0 +1,87 @@
+{
+ "api_hosts": [
+  "api.elorus.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ELORUS_API_KEY",
+   "ELORUS_ORGANIZATION_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "ELORUS_ORGANIZATION_ID",
+    "label": "Organization ID (X-Elorus-Organization header)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://help.elorus.com/docs/user-profile",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes an organization's invoices, contacts, estimates and time entries; the subscriber is the company, not the individual user.",
+  "free_tier": "Forever-free plan: up to 5 active clients, 1 warehouse, unlimited products/services, time tracking, customer support. The pricing page lists 'Developer API' as a feature row, but the page text does not show which plans include it.",
+  "price_note": "Elorus Complete: Free $0; Starter $7/month billed annually ($9 monthly); Standard $15/month billed annually ($19 monthly); Premium $30/month billed annually ($39 monthly). Extra users $5-6 each; prices exclude VAT.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.elorus.com/pricing/elorus-complete"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "invoices, contacts, estimates, time tracking",
+ "docs_url": "https://developer.elorus.com/el/examples",
+ "drift": [],
+ "key": "elorus",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Elorus",
+ "notes": "Each call needs two headers: Authorization: Token <key> and X-Elorus-Organization: <org id>. API v1.1 shown in examples; v1.2 exists (time tracking) but its base URL was not confirmed on fetched pages. Third-party pages claiming OAuth were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app documented on vendor pages; API token created in user profile in Elorus.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://overskill.com/integrations/elorus/docs",
+   "https://www.overskill.com/integrations/elorus/docs",
+   "https://docs.stackai.com/integrations/catalog/elorus",
+   "https://happycapy.ai/skills/elorus-automation",
+   "https://developer.elorus.com/el/examples",
+   "https://help.elorus.com/docs/user-profile",
+   "https://sistava.com/en/integrations/elorus",
+   "https://www.elorus.com/product-updates/api-v11-new-endpoints",
+   "https://www.elorus.com/product-updates/developer-api-v1_2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 7159
+ },
+ "slug": "elorus",
+ "sources": [
+  "https://developer.elorus.com/el/examples",
+  "https://help.elorus.com/docs/user-profile",
+  "https://www.elorus.com/product-updates/api-v11-new-endpoints",
+  "https://www.elorus.com/product-updates/developer-api-v1_2"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.elorus.com/v1.1/contacts/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "elorus.com"
+}

@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.browserbase.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BROWSERBASE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.browserbase.com/settings",
+  "key_prefix": null,
+  "param_name": "X-BB-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Browserbase provides cloud browser sessions, fetch and search; the API key reaches the vendor's infrastructure, not a person's or company's account data, and the pages don't mention reading any connected account's data.",
+  "free_tier": "Free plan, $0, no credit card needed: 3 concurrent browsers, 1 browser hour, 3 Agent runs, 1,000 Search calls, 1,000 Fetch calls, 15 minutes/session",
+  "price_note": "Developer $20/mo, Startup $99/mo, Scale custom; plans include monthly allocations, then pay-as-you-go overage (e.g. $0.12/hr browser on Developer, $0.10/hr on Startup; Fetch with proxies $4/1k calls, Extract with proxies $7/1k calls)",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.browserbase.com/account/billing/plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cloud browser sessions, contexts, fetch, search",
+ "docs_url": "https://docs.browserbase.com/reference/api/overview",
+ "drift": [],
+ "key": "browserbase",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Browserbase",
+ "notes": "Single API key header X-BB-API-Key. Browserbase has announced Cross App Access (XAA) support for identity-based tokens, but no public OAuth endpoints were documented in the pages provided. Project usage endpoint requires a project id, so no simple no-arg test endpoint was recorded.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; API key is created in the Browserbase dashboard settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/browserbase/browserbase-authentication",
+   "https://apis.io/providers/browserbase",
+   "https://docs.browserbase.com/reference/api/get-project-usage",
+   "https://docs.browserbase.com/reference/api/overview",
+   "https://docs.browserbase.com/platform/browser/core-features/contexts",
+   "https://saastr.ai/apireport/browserbase",
+   "https://www.browserbase.com/blog/browser-agent-identity-okta",
+   "https://api-explorer.bqecore.com/docs/authentication-authorization",
+   "https://www.rfc-editor.org/info/rfc10017",
+   "https://docs.browserbase.com/platform/identity/authentication",
+   "https://mcp.browserbase.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23776
+ },
+ "slug": "browserbase",
+ "sources": [
+  "https://docs.browserbase.com/reference/api/get-project-usage",
+  "https://docs.browserbase.com/reference/api/overview",
+  "https://docs.browserbase.com/platform/browser/core-features/contexts",
+  "https://www.browserbase.com/blog/browser-agent-identity-okta"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "browserbase.com"
+}

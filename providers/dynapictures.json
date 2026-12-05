@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.dynapictures.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DYNAPICTURES_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dynapictures.com/docs (account page or API console of an image template after sign-in)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API renders images from templates in the customer's own DynaPictures workspace, using their templates, media and account quota.",
+  "free_tier": "14-day free trial with up to 100 images, no credit card required",
+  "price_note": "Lite from 29 EUR/month for 250 images; Pro from 79 EUR for 2,000 images up to 699 EUR for 200,000; excl. VAT; AI images use AI credits sold separately",
+  "pricing_model": "subscription",
+  "pricing_url": "https://dynapictures.com/image-generation-api"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "template-based image generation, media, ai images",
+ "docs_url": "https://dynapictures.com/docs",
+ "drift": [
+  "mcp https://mcp.dynapictures.com/mcp -> None"
+ ],
+ "key": "dynapictures",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.dynapictures.com/mcp"
+ },
+ "name": "DynaPictures",
+ "notes": "Bearer API key in Authorization header. Render timeout 120s per API request. OpenAPI spec at https://dynapictures.com/openapi.json. MCP server uses Streamable HTTP, API key as Bearer on each tool call; listing tools needs no key. Test endpoint not stated on the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration; API key is issued from the account page or a template's API console.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dynapictures.com/docs",
+   "https://usefulapi.io/dynapictures",
+   "https://dynapictures.com/image-generation-api",
+   "https://docs.scalekit.com/agentkit/connectors/dynapictures",
+   "https://definable.ai/apps/dynapictures",
+   "https://www.scalekit.com/connectors/dynapictures",
+   "https://www.bannerbear.com/blog/bannerbear-vs-dynapictures",
+   "https://orshot.com/blog/dynapictures-api-alternative"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20641
+ },
+ "slug": "dynapictures",
+ "sources": [
+  "https://dynapictures.com/docs",
+  "https://dynapictures.com/image-generation-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "dynapictures.com"
+}

@@ -1,0 +1,98 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "EVENTEE_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "Eventee admin: Settings > Connections > API (https://admin.eventee.com)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Generate it in the Eventee admin in the settings of the event (API access is part of selected plans).",
+  "api_access_url": "https://docs.eventee.com",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Every event has its own API token. Generate it in the Eventee admin in the settings of the event (API access is part of selected plans).",
+  "billed_party_url": "https://docs.eventee.com",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Unlimited free trial with every feature and no card required (per the blog); no free API usage is stated.",
+  "price_note": "Single-event licenses cost $1,499 (Essential), $2,499 (Signature) and $3,499 (Professional). Annual plans are Team $2,999/year and Business $4,999/year, and Enterprise is custom-priced.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://eventee.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "Each API token belongs to one event in an organizer's Eventee account and reads and modifies that event's agenda, attendees and registrations.",
+   "free_tier": "The free plan is for small events with up to 100 attendees and unlimited agenda rooms and days. The pages do not say whether API access is included in it.",
+   "price_note": "Single-event licenses cost $1,499 (Essential), $2,499 (Signature) and $3,499 (Professional). Annual plans are Team $2,999/year and Business $4,999/year, and Enterprise is custom-priced.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://eventee.com/blog/best-conference-and-mobile-event-apps"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "event agenda, attendees, registrations, groups",
+ "docs_url": "https://docs.eventee.com",
+ "drift": [],
+ "key": "eventee",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Eventee",
+ "notes": "Docs show paths like /public/api/v1/participants with 'Authorization: Bearer {YOUR_API_TOKEN}' but the pages do not state the API host, so api_hosts is left empty and no test endpoint is given. Token is per event. Docs live at docs.eventee.com, which is not confirmed as the API host.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; each event generates its own API token in admin (Settings > Connections > API); API access depends on plan.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.eventee.com",
+   "https://help.eventee.com/en/articles/154-features-overview",
+   "https://help.eventee.com/en/articles/121-focus-on-attendees-video",
+   "https://help.eventee.com/en/articles/167-how-to-integrate-simple-shop",
+   "https://help.eventee.com/en/articles/150-eventee-integrations",
+   "https://eventee.com/pricing",
+   "https://eventee.com",
+   "https://eventee.com/blog/meet-new-eventee-buddies-zapier-and-mailchimp",
+   "https://help.eventee.com/en/articles/144-integrate-ticketing-platforms-with-eventee",
+   "https://publiceventeeapi.docs.apiary.io",
+   "https://developers.eventtemple.com/docs/api-key-authentication-for-private-integrations"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24559
+ },
+ "slug": "eventee",
+ "sources": [
+  "https://docs.eventee.com",
+  "https://help.eventee.com/en/articles/154-features-overview",
+  "https://help.eventee.com/en/articles/167-how-to-integrate-simple-shop",
+  "https://help.eventee.com/en/articles/150-eventee-integrations"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "eventee.com"
+}

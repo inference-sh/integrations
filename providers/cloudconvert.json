@@ -1,0 +1,152 @@
+{
+ "api_hosts": [
+  "api.cloudconvert.com",
+  "eu-central.api.cloudconvert.com",
+  "us-east.api.cloudconvert.com",
+  "sandbox.api.cloudconvert.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLOUDCONVERT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://cloudconvert.com/dashboard/api/v2/keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Start free with 10 conversions per day. No credit card required.",
+  "api_access_url": "https://cloudconvert.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Of course, only successful conversions are charged.",
+  "billed_party_url": "https://cloudconvert.com/pricing",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Start free with 10 conversions per day. No credit card required. (Free plan: 10 conversion credits/day, daily reset, all API features, 1 GB max file size, 5 concurrent tasks.)",
+  "price_note": "API page: Starting at $0.008 per file. Credit packages (never expire) and subscriptions (up to 50% cheaper) are priced on a slider; the page shows no fixed price.",
+  "pricing_model": "credits",
+  "pricing_url": "https://cloudconvert.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API converts files submitted by the key holder's own account (jobs, tasks, webhooks, credits). It does not read any third-party or public dataset, and team billing is shared across accounts while files stay private.",
+   "free_tier": "Start free with 10 conversions per day. No credit card required. The free plan gives 10 conversion credits per day with a daily reset.",
+   "price_note": "API page: Starting at $0.008 per file. Credit packages and subscriptions are priced on a slider, and the page shows no fixed price. Packages never expire, and subscriptions can be up to 50% cheaper.",
+   "pricing_model": "credits",
+   "pricing_url": "https://cloudconvert.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "file conversion jobs, tasks, webhooks",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://cloudconvert.com/docs/getting-started/introduction",
+ "drift": [
+  "host sandbox.api.cloudconvert.com unreachable"
+ ],
+ "key": "cloudconvert",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CloudConvert",
+ "notes": "API keys do not expire and are scoped (user.read, user.write, task.read, task.write, webhook.read, webhook.write). Sandbox host available. Userinfo URL not stated in pages, so OAuth identifier is null; api_key chosen as the primary path.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://cloudconvert.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "user.read",
+   "task.read",
+   "webhook.read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": null,
+  "required_scopes": [
+   "user.read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://cloudconvert.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, update and delete tasks and jobs",
+    "key": "cloudconvert.tasks",
+    "name": "Tasks and jobs",
+    "scopes": [
+     "task.write"
+    ]
+   },
+   {
+    "description": "update webhook settings",
+    "key": "cloudconvert.webhooks",
+    "name": "Webhooks",
+    "scopes": [
+     "webhook.write"
+    ]
+   },
+   {
+    "description": "update account data",
+    "key": "cloudconvert.user",
+    "name": "User",
+    "scopes": [
+     "user.write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "Job and task creation rate limited dynamically; 429 with Retry-After header",
+ "registration": "self_serve",
+ "registration_note": "OAuth 2.0 clients created in dashboard at cloudconvert.com/dashboard/api/v2/clients; no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://cloudconvert.com/docs/getting-started/introduction",
+   "https://docs.dronahq.com/reference/connectors/cloud-convert",
+   "https://cloudconvert.com/blog/api-v2",
+   "https://jentic.com/apis/cloudconvertcom/cloudconvertcom",
+   "https://www.youtube.com/watch?v=qJp52j-UvnA",
+   "https://github.com/osavchenko/oauth2-cloudconvert",
+   "https://cloudconvert.com/security"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15555
+ },
+ "slug": "cloudconvert",
+ "sources": [
+  "https://cloudconvert.com/docs/getting-started/introduction",
+  "https://cloudconvert.com/blog/api-v2"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "cloudconvert.com"
+}

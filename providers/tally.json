@@ -1,0 +1,99 @@
+{
+ "api_hosts": [
+  "api.tally.so"
+ ],
+ "api_key": {
+  "env_names": [
+   "TALLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://tally.so/settings/api-keys",
+  "key_prefix": "tly-",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "The Tally API is available for free to all Tally users.",
+  "api_access_url": "https://tally.so/help/api",
+  "billed_party": "none",
+  "billed_party_quote": "The Tally API is available for free to all Tally users.",
+  "billed_party_url": "https://tally.so/help/api",
+  "changed": [
+   "price_note: removed the 100 requests per minute rate limit because none of the provided pages state it; the limit is unverified. The 429 code is listed, but no number is given."
+  ],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "The Tally API is available for free to all Tally users.",
+  "price_note": "API is free on all plans; paid plans are Tally Pro at $29/mo and Tally Business at $89/mo, for non-API features such as custom domains and data retention.",
+  "pricing_model": "free",
+  "pricing_url": "https://tally.so/help/plans-and-pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key accesses the account's forms, submissions, workspaces and webhooks, which are the customer's own form data, often shared across a team workspace.",
+   "free_tier": "Tally's own comparison tables list 'API access' as 'Free', and 'Webhooks' as 'Free'. The pricing page says 'unlimited forms, submissions, and 99% of our features entirely for free' within fair usage guidelines.",
+   "price_note": "API access is listed as Free; the paid plans are Tally Pro at $29/mo and Tally Business at $89/mo, and the API is rate limited to 100 requests per minute.",
+   "pricing_model": "free",
+   "pricing_url": "https://tally.so/help/plans-and-pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forms, questions, submissions, webhooks",
+ "docs_url": "https://developers.tally.so/api-reference/api-keys",
+ "drift": [],
+ "key": "tally",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.tally.so/mcp"
+ },
+ "name": "Tally",
+ "notes": "Key is tied to a user, inherits that user's permissions, has no fine-grained scopes, and stops working if the user leaves the organization. The MCP server accepts OAuth or an API key as a Bearer value. The other 'Tally' pages (tallyforagents.com, wearephaedon.com) are different products and were ignored. Details on the API host, rate limit (100 requests/min) and OAuth flow come only from a third-party blog, so they are not used as sources; the test endpoint and rate limit are left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "OAuth client registration is not part of the public developer docs; API keys are created in Settings > API keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.scalekit.com/blog/tally-mcp-vs-api",
+   "https://docs.tallyforagents.com/api/authentication",
+   "https://developers.tally.so/api-reference/api-keys",
+   "https://docs.wearephaedon.com/api-authentication",
+   "https://www.mcpdirectory.io/tools/tally-mcp",
+   "https://docs.tallyforagents.com/api/oauth",
+   "https://twitterapi.io/blog/twitter-access-token",
+   "https://tallysolutions.com/oauth-email-integration-policy",
+   "https://api.tally.so/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22409
+ },
+ "slug": "tally",
+ "sources": [
+  "https://developers.tally.so/api-reference/api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "tally.so"
+}

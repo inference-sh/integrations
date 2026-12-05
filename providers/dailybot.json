@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.dailybot.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DAILYBOT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.dailybot.com/settings/integrations",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API keys require a paid Dailybot plan. Every request made with an API key is validated against the key owner's organization plan on every request",
+  "api_access_url": "https://www.dailybot.com/developers/authentication",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Dailybot charges **per active user, per month**. Inactive users are not billed.",
+  "billed_party_url": "https://www.dailybot.com/help/account/billing/plan-comparison",
+  "changed": [
+   "price_note: $6.50 monthly figure removed -> not stated on any page; the help page lists Essentials at $3 list price, and Essentials has no API access"
+  ],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Starter plan is free: \"Start building async habits. No credit card needed.\" Dashboard-created API keys are not available on it; only self-registered agent keys and a limited CLI allowlist work on free (e.g. 50 agent reports/day per org).",
+  "price_note": "Advanced (includes public API) is $5/active user/month on the pricing page; Essentials is $2.40/active user/month and has no API. The help page lists Essentials at $3 and says annual discounts may apply. The claim's $6.50 monthly figure is not on the pages.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.dailybot.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "API keys are scoped to the organization the key belongs to (check-ins, teams, forms, kudos), with permissions following the key owner's role.",
+   "free_tier": "Starter is free with unlimited members. Dashboard-created API keys require a paid plan (403 plan_free_api_keys_forbidden on free). Self-registered agent keys work on the free plan for a limited set of endpoints, with caps of 50 agent reports/day and 20 emails/day per org.",
+   "price_note": "Public API is listed under Advanced at $5/active user/month (annual; $6.50 monthly); Essentials is $2.40/active user/month (annual).",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.dailybot.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "check-ins, forms, kudos, teams",
+ "docs_url": "https://www.dailybot.com/developers/authentication",
+ "drift": [],
+ "key": "dailybot",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Dailybot",
+ "notes": "API keys require a paid plan and go in X-API-KEY (a Bearer API key is rejected). Bearer is only for CLI login sessions. Exchange tokens (X-EXCHANGE-TOKEN) for acting as other members are disabled by default. The issued_at path is inferred from the webhooks page's integrations settings link and the 'Integrations dashboard' mention, so it is not confirmed as the key-creation page. The OAuth2 endpoints are mentioned but their URLs are not on the fetched pages. The agents page's claim that keys are sent as Bearer conflicts with the developer docs, and the developer docs take precedence.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "60 requests/minute authenticated, 30/minute anonymous",
+ "registration": "partner",
+ "registration_note": "OAuth clients are only held by select third-party integrations; no self-serve app registration documented. API keys are created in the Dailybot dashboard (paid plan required).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dailybot.com/agents/authentication",
+   "https://www.dailybot.com/agents/authentication",
+   "https://dailybot.com/developers/authentication",
+   "https://www.dailybot.com/es/docs/authentication",
+   "https://www.dailybot.com/pt/docs/authentication",
+   "https://www.dailybot.com/developers/plan/authentication",
+   "https://www.dailybot.com/developers/authentication",
+   "https://www.dailybot.com/developers/api",
+   "https://www.dailybot.com/developers/api/oauth2",
+   "https://www.dailybot.com/developers/webhooks"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19118
+ },
+ "slug": "dailybot",
+ "sources": [
+  "https://www.dailybot.com/developers/authentication",
+  "https://www.dailybot.com/developers/api",
+  "https://www.dailybot.com/developers/api/oauth2",
+  "https://www.dailybot.com/agents/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.dailybot.com/v1/me/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "dailybot.com"
+}

@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.enigma.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ENIGMA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.enigma.com/ (Settings > Account > API keys)",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Enigma's API searches a shared business graph of company data (brands, locations, registrations); any key gets the same answers, not tied to one account's own data.",
+  "free_tier": "Free plan: \"Viewing, search, and live summaries are free within standard rate limits\" in the Console. The docs list API access as \"No\" on the Free plan, with no included credits.",
+  "price_note": "Pro $20/month with 2,100 credits and API access; 1 credit = 1\u00a2; e.g. Brand Name and Website are 2 credits per record each.",
+  "pricing_model": "credits",
+  "pricing_url": "https://www.enigma.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "business verification and company data",
+ "docs_url": "https://documentation.enigma.com/reference",
+ "drift": [],
+ "key": "enigma",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Enigma",
+ "notes": "Two APIs on the same host with the same key: KYB API (POST /v2/kyb/) and GraphQL API (POST /graphql). The public-api.org listing (developers.enigma.com, Bearer) is a third-party page and is outdated; the vendor docs say x-api-key. Rate limits are documented on the KYB API pages, which were not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "API keys are created in Enigma Console under Settings > Account > API keys, available after the organization selects a plan. No OAuth documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://public-api.org/api/949/enigma-public",
+   "https://documentation.enigma.com/reference",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://api.enigmabridge.com",
+   "https://qlik.dev/embed/nebula/customize/session-apps/first-session-app",
+   "https://www.linkedin.com/posts/enigma-security_oauth2-cybersecurity-webdevelopment-activity-7396495865726795776-6nDG",
+   "https://docs.turium.ai/home/enigma/authentication/scope",
+   "https://www.codeenigma.com/blog/oauth-authentication-drupal-9-using-social-auth",
+   "https://www.authgear.com/post/what-is-oauth-2-0-and-how-it-works",
+   "https://www.jsdelivr.com/package/npm/@danypops/enigma"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17742
+ },
+ "slug": "enigma",
+ "sources": [
+  "https://documentation.enigma.com/reference"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "enigma.com"
+}

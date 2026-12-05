@@ -1,0 +1,150 @@
+{
+ "api_hosts": [
+  ".chargebee.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CHARGEBEE_API_KEY",
+   "CHARGEBEE_SITE"
+  ],
+  "extra_fields": [
+   {
+    "key": "CHARGEBEE_SITE",
+    "label": "Site name (subdomain)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Chargebee admin console: Settings > Configure Chargebee > API Keys and Events",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: free -> unknown because no page says API calls are free or that rate limits depend on the plan. The pricing page only lists API-related features (e.g. 'Multiple webhooks, API filters, and JSON metadata', 'Included') as plan features, and the getting-started page only describes a test site and API keys.",
+   "billed_party: none -> unknown because no page states who is charged for API calls. The API key belongs to the customer's own Chargebee site, which suggests connected_account, but no quote decides it.",
+   "pricing_model: free -> unknown because the pages show plan and feature pricing, not an API charge or a free API. Nothing states that the API is free.",
+   "price_note: the claimed 'No additional charge for API use; rate limits depend on the customer's plan' is dropped because no page says it. It is unsupported."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.chargebee.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a business's own Chargebee site: its subscriptions, customers and invoices, accessed with a site API key.",
+   "free_tier": "\"There are no additional charges to use Chargebee's APIs.\" Rate limits apply per minute: 150 for Starter, 1000 for Performance, 3500 for Enterprise (default), and 150 for test sites.",
+   "price_note": "No additional charge for API use; rate limits depend on the customer's plan.",
+   "pricing_model": "free",
+   "pricing_url": "https://www.chargebee.com/docs/billing/2.0/kb/platform/what-are-the-chargebee-api-limits"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscriptions, customers, invoices, billing",
+ "docs_url": "https://apidocs.chargebee.com/docs/api/auth?prod_cat_ver=2",
+ "drift": [
+  "token_endpoint https://app.chargebee.com/oauth/token -> 404",
+  "metadata token_endpoint https://app.chargebee.com/oauth2/token != https://app.chargebee.com/oauth/token"
+ ],
+ "key": "chargebee",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Chargebee",
+ "notes": "Basic auth with the API key as username and an empty password. Test and live sites have different keys. Per-site host is {site}.chargebee.com/api/v2. Regional docs hosts exist (e.g. au). OAuth is mainly for partner integrations, so an API key is the normal route. Scope names beyond read_only_access are not confirmed on the pages.",
+ "oauth": {
+  "account_id": "{{callback.site}}",
+  "authorization_endpoint": "https://app.chargebee.com/oauth/authorize",
+  "callback_params": [
+   "site"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [
+   "read_only_access"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{callback.site}}",
+  "name_template": "{{callback.site}}",
+  "per_tenant": {
+   "label": "Chargebee site name",
+   "placeholder": "acme-test",
+   "var": "site",
+   "where": "callback"
+  },
+  "pkce": false,
+  "refresh": "Access token expires in 3600s; refresh token rotates on every use, so store the new one.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.chargebee.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and modify billing data",
+    "key": "chargebee.write",
+    "name": "Write access",
+    "scopes": [
+     "write_access"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth apps are created in Settings > Configure Chargebee > API Keys and Events > OAuth Apps by an Admin/Owner; no approval needed to create. API keys are created in the admin console.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apidocs.chargebee.com/docs/api/auth?prod_cat_ver=2",
+   "https://apidocs.chargebee.com/docs/api/auth?lang=curl",
+   "https://apidocs.au.chargebee.com/docs/api/auth",
+   "https://www.chargebee.com/docs/billing/2.0/site-configuration/oauth-apps",
+   "https://apidocs.chargebee.com/docs/api/auth?lang=php&prod_cat_ver=2",
+   "https://dev.to/saif_shines/stop-keying-b2b-subscriptions-to-users-scalekit-chargebee-for-org-based-billing-m1a",
+   "https://github.com/chargebee/cb-partner-spi/blob/main/spec/spi/openapi_einvoicing.yml",
+   "https://docs.alternativepayments.io/getting-started/3rd-party-tools/chargebee-integration-guide",
+   "https://saastr.ai/apireport/chargebee"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18115
+ },
+ "slug": "chargebee",
+ "sources": [
+  "https://apidocs.chargebee.com/docs/api/auth?prod_cat_ver=2",
+  "https://apidocs.au.chargebee.com/docs/api/auth",
+  "https://www.chargebee.com/docs/billing/2.0/site-configuration/oauth-apps"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "chargebee.com"
+}

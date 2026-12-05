@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "app.jobnimbus.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "JOBNIMBUS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://support.jobnimbus.com/how-do-i-create-an-api-key (Settings > API > Create New)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "connected_account",
+  "billed_party_quote": "Customer is solely responsible for maintaining the confidentiality and security of all Account credentials, including usernames, passwords, and any API keys.",
+  "billed_party_url": "https://www.jobnimbus.com/terms",
+  "changed": [
+   "api_access: plan_gated -> unknown because no page says the API is restricted to certain paid plans or is free; the Open API help article only gives docs access and the pricing page lists no API line item",
+   "price_note: removed the $299/month Essentials figure because it comes from a comparison page that is not in the supplied pages; the pricing page itself shows no prices"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "judged": "The quote is empty, so it shows nothing about whether a free plan includes API access.",
+  "price_note": "No API-specific pricing on the pages; plans (Essentials, Pro, Premium, Enterprise) are quoted by tier, users and add-ons, with a 14-day free trial and no credit card required.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.jobnimbus.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a contractor company's CRM data (contacts, jobs, tasks, estimates, invoices) in its JobNimbus account.",
+   "free_tier": null,
+   "price_note": "Pages show no API-specific pricing; a comparison page says Essentials starts at $299/month billed annually. Plans (Essentials, Pro, Premium, Enterprise) are priced by tier, users and add-ons, with a 14-day free trial and no credit card required.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.jobnimbus.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, jobs, tasks, estimates, invoices",
+ "docs_url": "https://documenter.getpostman.com/view/3919598/S11PpG4x",
+ "drift": [],
+ "key": "jobnimbus",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "JobNimbus",
+ "notes": "Postman docs give base URL https://app.jobnimbus.com/api1/. Keys inherit permissions of the Access Profile, are shown only once, and new keys expire after one year. Optional 'actor' query param to act as a specific user. Updates and deletes use PUT. The Key ID is not the key. Third-party pages claiming OAuth 2.0 were not confirmed by vendor docs and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; admins create API keys in Settings > API with an Access Profile.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://documenter.getpostman.com/view/3919598/S11PpG4x",
+   "https://truto.one/integrations/detail/jobnimbus",
+   "https://apis.io/apis/jobnimbus/open-api",
+   "https://support.jobnimbus.com/how-do-i-create-an-api-key",
+   "https://developer.liveswitch.com/docs/jobnimbus",
+   "https://advancedformintegration.com/woocommerce-to-jobnimbus",
+   "https://emergent.sh/integrations/jobnimbus",
+   "https://supergood.ai/docs/jobnimbus-api",
+   "https://datacram.com/jobnimbus-integration/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13049
+ },
+ "slug": "jobnimbus",
+ "sources": [
+  "https://support.jobnimbus.com/how-do-i-create-an-api-key"
+ ],
+ "sources_dropped": [
+  "https://developer.liveswitch.com/docs/jobnimbus"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.jobnimbus.com/api1/contacts?size=1"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "jobnimbus.com"
+}

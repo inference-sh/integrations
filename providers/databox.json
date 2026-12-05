@@ -1,0 +1,115 @@
+{
+ "api_hosts": [
+  "api.databox.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DATABOX_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "DATABOX_ACCOUNT_ID",
+    "label": "Account ID (optional, sent as x-account-id)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://developers.databox.com/docs/api/authentication",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Dataset creation and data ingestion are available on all current plans: Analyst, Team, and Agency.",
+  "api_access_url": "https://developers.databox.com/docs/api/overview",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Every subscription starts with a base plan that includes a set of features along with a predefined number of data sources, users, and monthly AI credits.",
+  "billed_party_url": "https://help.databox.com/choose-a-subscription-plan",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the API docs say dataset creation and ingestion are available on all current plans including the legacy Analyst plan, and the legacy plans (Free, Analyst, etc.) keep their terms. The pages do not clearly say whether API access exists on the Free plan, so this is a moderate call. Current plans (Business, with CLI and API access) are paid, with a 14-day trial. If the Free plan is considered to lack API access, plan_gated would be right.",
+   "pricing_model: subscription -> subscription (unchanged)",
+   "billed_party: connected_account (unchanged) because API calls are not charged separately; the API rides the customer's subscription plan"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Databox Free connects 3 data sources (fixed), gives you 1 dashboard, 10 custom metrics, 50 AI credits per month, and access for 1 user.",
+  "judged": "The quote lists Analyst, Team, and Agency as current plans without naming a free plan, so it doesn't show that a free plan includes API access or that API access is limited to paid plans.",
+  "price_note": "Current Business plan includes CLI and API access (up to 10 users, 30 data sources, 1,500 AI credits/month); per the claim it is listed at $399/mo billed annually. Legacy Analyst is $64/mo and Pro $159/mo. The Free plan is a legacy plan, no longer offered to new subscribers.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://help.databox.com/choose-a-subscription-plan",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes datasets, data sources, metrics and dashboards inside a company's Databox workspace (or an agency's client accounts), so the data belongs to the org.",
+   "free_tier": null,
+   "price_note": "The pricing page lists CLI and API access under Business at $399/mo billed annually ($499 monthly), with a 14-day free trial and no card. Other pages describe older tiers, such as Free at $0, Analyst at $64 and Pro at $159. The pages do not say which of those tiers include API access.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://databox.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "datasets, data sources, metrics, dashboards",
+ "docs_url": "https://developers.databox.com/docs/api/authentication",
+ "drift": [],
+ "key": "databox",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.databox.com/mcp"
+ },
+ "name": "Databox",
+ "notes": "API v2 is dataset-based. Keys are issued per user and tied to an organization. The optional x-account-id header targets a specific account. The docs.phrasea.com Databox API is a different product and was ignored. The MCP server uses OAuth, with tokens valid for 30 days.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "10,000 requests/hour and 10 requests/second per API key (per third-party summary)",
+ "registration": "none",
+ "registration_note": "API keys are created by Admin users in Databox settings; OAuth is documented only for the MCP server, with no documented public app registration or endpoints.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.phrasea.com/databox_api/databox-api",
+   "https://developers.databox.com/docs/mcp/security",
+   "https://help.databox.com/send-data-to-databox-via-api",
+   "https://apis.io/providers/databox",
+   "https://developers.databox.com/docs/api/glossary",
+   "https://developers.databox.com/docs/mcp/overview",
+   "https://databox.com/our-methods-and-challenges-of-api-integration",
+   "https://medium.com/@hungryclaw/databox-mcp-vs-google-analytics-mcp-for-a-read-only-reporting-job-f3ab5e912f2f",
+   "https://github.com/databox/databox-mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19884
+ },
+ "slug": "databox",
+ "sources": [
+  "https://help.databox.com/send-data-to-databox-via-api",
+  "https://developers.databox.com/docs/api/glossary",
+  "https://developers.databox.com/docs/mcp/overview",
+  "https://developers.databox.com/docs/mcp/security"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.databox.com/v2/auth/validate-key"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "databox.com"
+}

@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.mem0.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "MEM0_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.mem0.ai/dashboard/api-keys",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API stores and searches memories under the developer's own API key and project; there is no sign-in as an end user, and the data belongs to the key owner's app, not a person's personal account.",
+  "free_tier": "Free plan: unlimited end users; first 30 days 10,000 adds and 1,000 retrievals a month with model calls on Mem0; with your own LLM key 50,000 adds and 10,000 retrievals a month; usage-based billing past limits with a monthly cap you set.",
+  "price_note": "Free plan, then Custom (talk to us) with limits and price set per agreement; older Starter/Growth/Pro plans are no longer offered to new users and no public price is listed.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://mem0.ai/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "agent memory storage and semantic search",
+ "docs_url": "https://docs.mem0.ai/api-reference",
+ "drift": [],
+ "key": "mem0",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mem0",
+ "notes": "Platform API uses 'Authorization: Token <key>' on api.mem0.ai with /v1/ paths. Self-hosted OSS server is separate (X-API-Key m0sk_... per-user keys, no /v1 prefix, host is user-defined) and is not covered by api_hosts. An MCP URL (mcp.mem0.ai/mcp) was only pointed to, not verified, so mcp is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; API key created in the Mem0 dashboard (app.mem0.ai/dashboard/api-keys).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.mem0.ai/open-source/features/rest-api",
+   "https://docs.mem0.ai/api-reference",
+   "https://github.com/mem0ai/mem0/issues/3926",
+   "https://github.com/mem0ai/mem0/issues/3846",
+   "https://workos.com/docs/pipes/relay",
+   "https://mcptest.io/servers/mem0",
+   "https://docs.mem0.ai/api-reference/entities/get-users",
+   "https://www.p-0.io/docs",
+   "https://mcp.mem0.ai/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21026
+ },
+ "slug": "mem0",
+ "sources": [
+  "https://docs.mem0.ai/api-reference",
+  "https://docs.mem0.ai/open-source/features/rest-api",
+  "https://docs.mem0.ai/api-reference/entities/get-users"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mem0.ai/v1/entities/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mem0.ai"
+}

@@ -1,0 +1,74 @@
+{
+ "api_hosts": [
+  "api.linkup.so"
+ ],
+ "api_key": {
+  "env_names": [
+   "LINKUP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.linkup.so/sign-up",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Linkup is a web search, page fetch and research API; any API key gets answers from the public web and no one's personal or organizational account data is read.",
+  "free_tier": "4,000 free queries to start, no credit card required",
+  "price_note": "/search is $0.005\u2013$0.006 per request (from $5 per 1,000 queries); /research is a fixed $0.25\u2013$2.50 per request; /fetch cost depends on mode and renderJs, with +$0.001 for structured output",
+  "pricing_model": "per_request",
+  "pricing_url": "https://www.linkup.so/blog/perplexity-sonar-api-alternative-for-rag"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web search, page fetch, research",
+ "docs_url": "https://docs.linkup.so/pages/documentation/platform/authentication",
+ "drift": [],
+ "key": "linkup",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Linkup",
+ "notes": "Sent as Bearer token in the Authorization header; the docs also mention an x402 pay-per-request option with no account. Not to be confused with LinkupAPI (linkupapi.com), a different LinkedIn outreach company.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key created after free account sign-up at app.linkup.so.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.linkup.so/pages/documentation/platform/authentication",
+   "https://docs.linkupapi.com/api-reference/mcp-setup",
+   "https://apis.io/providers/linkup-so",
+   "https://gtm-api.com/linkupapi-overview",
+   "https://docs.linkupapi.com/api-reference/introduction",
+   "https://apis.apievangelist.com/store/factset-linkup-api",
+   "https://www.activepieces.com/mcp/linkup",
+   "https://linkupapi.com/blog-articles/linkedin-api-integration",
+   "https://www.authgear.com/post/what-is-oauth-2-0-and-how-it-works"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24023
+ },
+ "slug": "linkup",
+ "sources": [
+  "https://docs.linkup.so/pages/documentation/platform/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "linkup.so"
+}

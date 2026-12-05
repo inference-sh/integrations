@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  ".instructure.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "confidence": "medium",
+ "covered_by": "canvas",
+ "decision": "covered_by",
+ "description": "courses, assignments, users, enrollments",
+ "docs_url": "https://developerdocs.instructure.com/services/canvas/oauth2/file.developer_keys",
+ "key": "canvas-lms",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Canvas LMS",
+ "notes": "The existing slug 'canvas' already covers this product, so it is marked covered_by. Endpoints are shown for canvas.instructure.com; they are per-institution, with the pattern https://<canvas-host>/login/oauth2/auth and /login/oauth2/token. Scopes take the form url:VERB|/api/v1/path. Manually generated personal access tokens exist for testing only, and multi-user apps must use OAuth. userinfo_url and identifier are null because no page states them.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://canvas.instructure.com/login/oauth2/auth",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Canvas host",
+   "placeholder": "school.instructure.com",
+   "var": "canvas_host",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Access tokens expire after 1 hour; the refresh token is not rotated and is reused.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://canvas.instructure.com/login/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Developer keys are created by the institution's Canvas root account admin (or by Instructure for global keys); the key is only valid for that account and its sub-accounts.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/canvas/canvas-authentication",
+   "https://canvas.krsu.kg/doc/api/index.html",
+   "https://nhimg.org/canvas-lms-security-guide",
+   "https://developerdocs.instructure.com/services/canvas/oauth2/file.developer_keys",
+   "https://apis.apievangelist.com/store/canvas-developer-keys-api",
+   "https://github.com/hypothesis/lms/issues/2287",
+   "https://docs.sharonwang.me/articles/tms-canvas-oauth2",
+   "https://lms.au.af.edu/doc/api/file.oauth_endpoints.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18428
+ },
+ "slug": "canvas-lms",
+ "sources": [
+  "https://developerdocs.instructure.com/services/canvas/oauth2/file.developer_keys"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "instructure.com"
+}

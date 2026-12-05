@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "beaconcha.in"
+ ],
+ "api_key": {
+  "env_names": [
+   "BEACONCHA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://beaconcha.in/user/settings",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Ethereum beacon chain data (validators, blocks, rewards, queues) is public on-chain data; any API key gets the same answers.",
+  "free_tier": "Free plan: 0\u20ac/month, Basic features, 1 request/sec and 1000 requests/month (fair use policy). The API terms and a third-party page describe the free row as a 30-day trial.",
+  "price_note": "Hobbyist 59\u20ac/mo, Business 99\u20ac/mo, Scale 399\u20ac/mo (annual billing, excl. VAT); Enterprise custom. Pro features need Scale or Enterprise.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://beaconcha.in/api/v1/docs"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ethereum validators, rewards, blocks, staking queues",
+ "docs_url": "https://docs.beaconcha.in/api/overview",
+ "drift": [],
+ "key": "beaconcha",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "beaconcha.in",
+ "notes": "V2 API is POST with a JSON body and requires 'Authorization: Bearer <key>'. V1 also accepts an 'apikey' header or query parameter. The same key works for both versions. The API host is beaconcha.in (paths /api/v1 and /api/v2). Some endpoints are Pro-only (Scale and Enterprise plans). The issued_at URL comes from a third-party page, not the vendor docs, which only say keys are obtained in the user portal. No test endpoint is stated in the vendor docs.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per-second limits by plan: 1 req/s on trial and Hobbyist, 2 on Business, 5 on Scale; trial capped at 1,000 total requests.",
+ "registration": "none",
+ "registration_note": "No OAuth; API keys are created in the beaconcha.in user portal (30-day free trial, then paid plans).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://toolkit-sdk.dev/docs/tools/beaconchain",
+   "https://context7.com/websites/beaconcha_in",
+   "https://docs.beaconcha.in/api/overview",
+   "https://www.agenticfabriq.com/integrations/beaconchain",
+   "https://flymy.ai/mcp/beaconchain",
+   "https://docs.beaconcha.in/api",
+   "https://docs.beaconcha.in/api-reference/ethereum/validators/rewards-list",
+   "https://docs.beaconcha.in/api-reference/ethereum/validators",
+   "https://www.alchemy.com/dapps/beaconcha-in"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19743
+ },
+ "slug": "beaconcha",
+ "sources": [
+  "https://docs.beaconcha.in/api/overview",
+  "https://docs.beaconcha.in/api",
+  "https://docs.beaconcha.in/api-reference/ethereum/validators/rewards-list",
+  "https://docs.beaconcha.in/api-reference/ethereum/validators"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "beaconcha.in"
+}

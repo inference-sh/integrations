@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.docparser.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCPARSER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.docparser.com/myaccount/api",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on the account's own parsers, uploaded documents and parsed results, which are business documents belonging to the customer's account.",
+  "free_tier": "Forever free plan with 100 credits per month (one credit parses a document of up to 5 pages); also a 14-day free trial with all core features, no credit card required.",
+  "price_note": "Starter $39/month billed monthly (100 credits/month), $32.50/month billed yearly; Professional $74, Business $159, Enterprise custom.",
+  "pricing_model": "credits",
+  "pricing_url": "https://docparser.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "parsers, document uploads, parsed results",
+ "docs_url": "https://docparser.com/api",
+ "drift": [],
+ "key": "docparser",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Docparser",
+ "notes": "Key can also be sent as HTTP Basic username with blank password (recommended by vendor), as post field, or as query param (least secure). Basic auth is the vendor-preferred placement; header api_key used here for simplicity.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth documented; secret API key is obtained in API Settings of the Docparser account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docparser.com/api?json=",
+   "https://dev.docparser.com",
+   "https://dev.docparser.com?json=",
+   "https://docparser.com/api",
+   "https://apis.apievangelist.com/store/docparser-results-api",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://docs.dapr.io/operations/security/oauth",
+   "https://portable.io/connectors/docparser/snowflake",
+   "https://docs.fastn.ai/connectors/catalog/docs-knowledge",
+   "https://docparser.com/integrations/google-drive"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20901
+ },
+ "slug": "docparser",
+ "sources": [
+  "https://docparser.com/api",
+  "https://dev.docparser.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.docparser.com/v1/ping"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "docparser.com"
+}

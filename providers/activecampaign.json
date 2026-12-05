@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  ".api-us1.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ACTIVECAMPAIGN_API_KEY",
+   "ACTIVECAMPAIGN_ACCOUNT_NAME"
+  ],
+  "extra_fields": [
+   {
+    "key": "ACTIVECAMPAIGN_ACCOUNT_NAME",
+    "label": "Account name (host prefix, e.g. 123456demo)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Settings > Developer in the ActiveCampaign account",
+  "key_prefix": null,
+  "param_name": "Api-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key reads and writes an ActiveCampaign account's own contacts, deals, campaigns and automations, which are the business's CRM and marketing data.",
+  "free_tier": null,
+  "price_note": "Plans are priced by contact count; the compare page says the Starter plan starts at $15/month for 1,000 contacts, and there is no free plan, only a free two-week trial.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.activecampaign.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, deals, campaigns, automations",
+ "docs_url": "https://developers.activecampaign.com/reference/authentication",
+ "drift": [],
+ "key": "active-campaign",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ActiveCampaign",
+ "notes": "Base URL is per account. The vendor example uses {account}.api-us1.com, but other regional hosts may exist and the fetched pages don't list them. Each user has their own key, which inherits that user's permissions. The same key works for REST v3 and the eCommerce GraphQL API. The Partners API uses a different credential (api-key header).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth for the public API. Each user generates a key under Settings > Developer. App Studio OAuth config is for building marketplace apps that connect to other services, not for calling ActiveCampaign.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pipeline.zoominfo.com/sales/activecampaign-api",
+   "https://apis.io/security/activecampaign/activecampaign-authentication",
+   "https://developers.activecampaign.com/reference/authentication",
+   "https://www.vessel.dev/blog/step-by-step-guide-for-building-an-activecampaign-integration",
+   "https://www.youtube.com/watch?v=Ou2giC8rmqc",
+   "https://toolkit-sdk.dev/docs/tools/activecampaign",
+   "https://www.scalekit.com/blog/activecampaign-mcp-vs-api",
+   "https://developers.activecampaign.com/docs/auth",
+   "https://<your-account>.api-us1.com/api/3/graphql"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16042
+ },
+ "slug": "activecampaign",
+ "sources": [
+  "https://developers.activecampaign.com/reference/authentication",
+  "https://developers.activecampaign.com/docs/auth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://{account}.api-us1.com/api/3/users/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "activecampaign.com"
+}

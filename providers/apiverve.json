@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.apiverve.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "APIVERVE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://apiverve.com",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Validation, lookup and utility APIs return the same answers for any key; they read no account's own data.",
+  "free_tier": "The free plan includes 200 API credits per month and a rate limit of 5 requests per minute. It's designed for evaluation and non-commercial use, with some data fields limited to sample values.",
+  "price_note": "Starter $29.99/mo for 200,000 credits; Pro $99.99/mo for 1,000,000; Mega $299.99/mo for 4,000,000. Most calls cost 2 credits, and some cost more.",
+  "pricing_model": "credits",
+  "pricing_url": "https://apiverve.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "validation, lookup and utility apis",
+ "docs_url": "https://docs.apiverve.com",
+ "drift": [],
+ "key": "apiverve",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "APIVerve",
+ "notes": "Docs state there is no OAuth flow. One key for 388+ APIs, uniform status/error/data envelope. Key examples show prefixes av_live_ and sk_live_ inconsistently, so key_prefix left null. Other pages fetched (Axonius Verve Security Center, Verve Group, AmpVerve) are unrelated products. Test endpoint not confirmed, since every call consumes credits.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Credit-based pool across all APIs; rate limits and 429 handling documented at docs.apiverve.com/rate-limits (not fetched).",
+ "registration": "none",
+ "registration_note": "No OAuth; keys created after free signup on apiverve.com (200 credits/month, no card).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.apiverve.com",
+   "https://docs.axonius.com/docs/verve-security-center",
+   "https://docs.digitalturbine.com/dt-fairbid/fairbid-sdk/supported-networks/network-integration-guides/verve-group",
+   "https://www.ampverve.com/api-docs",
+   "https://apiverve.com",
+   "https://freeapihub.com/apis/oauth-2-0-api",
+   "https://blog.apiverve.com/post/api-authentication-best-practices",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/verve",
+   "https://developers.outreach.io/api/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21648
+ },
+ "slug": "apiverve",
+ "sources": [
+  "https://docs.apiverve.com",
+  "https://apiverve.com",
+  "https://blog.apiverve.com/post/api-authentication-best-practices"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "apiverve.com"
+}

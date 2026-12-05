@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "server.smartlead.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "SMARTLEAD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.smartlead.ai (Settings > API Keys)",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access is included at no extra cost on Pro, Unlimited Smart and Unlimited Prime. It isn't available on Base, so Base users import leads by CSV or upgrade to Pro for API-based automations.",
+  "api_access_url": "https://www.smartlead.ai/faq/api-and-webhooks",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API access is included at no extra cost on Pro, Unlimited Smart and Unlimited Prime.",
+  "billed_party_url": "https://www.smartlead.ai/faq/api-and-webhooks",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "No free plan: \"Smartlead doesn't have a free-forever plan.\" A 14-day free trial with no credit card is offered.",
+  "price_note": "API and webhooks start on Pro at $94/month ($78/month billed annually); Base is $39/month ($32/month annually) with no API access.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.smartlead.ai/faq/smartlead-pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages a company's Smartlead workspace: campaigns, leads, mailboxes and analytics under an account-level API key.",
+   "free_tier": "No free-forever plan; only a 14-day free trial with no credit card required.",
+   "price_note": "API access starts on the Pro plan at $94/month ($78/month billed annually); Base is $39/month and has no API access.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.smartlead.ai/faq/smartlead-pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cold email campaigns, leads, mailboxes",
+ "docs_url": "https://api.smartlead.ai/authentication",
+ "drift": [],
+ "key": "smartlead",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Smartlead",
+ "notes": "Key goes in api_key query parameter on every request (POST/PATCH may put it in body). No OAuth or bearer option. Other Smartlead products (Smart Delivery, Prospect, Senders, SmartServers) use separate hosts not confirmed by the vendor pages fetched here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "varies by plan; 429 on exceed, use exponential backoff",
+ "registration": "none",
+ "registration_note": "No OAuth; API key generated in app Settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://reply.io/blog/smartlead-api",
+   "https://api.smartlead.ai/faq",
+   "https://www.swarmhit.com/blog/smartlead-api",
+   "https://docs.nexla.com/user-guides/connectors/smartlead_api",
+   "https://api.smartlead.ai/authentication",
+   "https://www.youtube.com/watch?v=xRm0awu3Ihc",
+   "https://helpcenter.smartlead.ai/en/articles/296-how-to-set-up-your-email-network-oauth-in-smartlead-for-google",
+   "https://www.youtube.com/watch?v=ltYGuWjdG7A"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21105
+ },
+ "slug": "smartlead",
+ "sources": [
+  "https://api.smartlead.ai/faq",
+  "https://api.smartlead.ai/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://server.smartlead.ai/api/v1/campaigns/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "smartlead.ai"
+}

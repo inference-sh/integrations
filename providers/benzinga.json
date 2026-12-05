@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.benzinga.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BENZINGA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.benzinga.com/apis/licensing/register",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Financial news, calendars and market data are the same for every API token; no personal or organization account data is read.",
+  "free_tier": "A trial key is offered ('You can test our API with a trial key'), but no ongoing free usage is described. The 14-day free trial is for Benzinga Pro, the trading app, not the API.",
+  "price_note": "API pricing is not published; licensing is by contract via licensing@benzinga.com ('flexible subscription plans'). Widget tokens are tiered by daily loads (10,000 / 100,000 / custom). The Benzinga Pro app costs $37-$197/month, but that is a separate product.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.benzinga.com/apis/cloud-product/stock-market-news-api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "financial news, calendars, market data",
+ "docs_url": "https://docs.benzinga.com/api-reference/authentication",
+ "drift": [],
+ "key": "benzinga",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Benzinga",
+ "notes": "Header form 'Authorization: token KEY' is recommended; query parameter 'token' also works. Access to endpoints depends on the subscription plan (403 when not included). The WebSocket reference uses a token query param. The Go example uses apiKey as the query param, which appears inconsistent with the rest of the docs.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "limits exist; exceeding returns 429, values not stated",
+ "registration": "none",
+ "registration_note": "no OAuth; API key is created in the Benzinga developer console after sign-up",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.benzinga.com/api-reference/authentication",
+   "https://docs.benzinga.com/introduction/welcome",
+   "https://docs.benzinga.com/ws-reference/authentication",
+   "https://docs.benzinga.com/webhook-reference/overview",
+   "https://benzinga-2.mintlify.app/api-reference/introduction",
+   "https://www.facebook.com/fb-answers/does-benzinga-pro-have-an-api",
+   "https://docs.benzinga.com/home"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20563
+ },
+ "slug": "benzinga",
+ "sources": [
+  "https://docs.benzinga.com/api-reference/authentication",
+  "https://docs.benzinga.com/introduction/welcome",
+  "https://docs.benzinga.com/ws-reference/authentication",
+  "https://docs.benzinga.com/webhook-reference/overview",
+  "https://benzinga-2.mintlify.app/api-reference/introduction"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.benzinga.com/api/v2/news?pageSize=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "benzinga.com"
+}

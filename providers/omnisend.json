@@ -1,0 +1,133 @@
+{
+ "api_hosts": [
+  "api.omnisend.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "OMNISEND_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.omnisend.com/integrations/api-keys",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Omnisend-API-Key "
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to an Omnisend store account and reads and writes that store's contacts, events, products and campaigns.",
+  "free_tier": "Free plan: $0/month, up to 500 emails/month and 500 web push notifications/month to a maximum of 250 contacts. The pages do not say whether API access is included or restricted by plan.",
+  "price_note": "Standard starts at $16/month and Pro at $59/month, based on billable contacts. SMS is a separate subscription on Pro only, from $0.007/SMS.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.omnisend.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, events, products, campaigns",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://api-docs.omnisend.com/reference/authentication",
+ "drift": [],
+ "key": "omnisend",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.omnisend.com/mcp"
+ },
+ "name": "Omnisend",
+ "notes": "Requests to the dated API need an Omnisend-Version header (2026-03-15). Legacy v3 at api.omnisend.com/v3 uses an X-API-KEY header. OAuth is gated by a request form, so api_key is the default. Client credentials apply only to the partner Accounts API (accounts.write, sessions.write, brands.write). The key is shown once at creation. No userinfo endpoint was found, so identifier is null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.omnisend.com/oauth2/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "contacts.read",
+   "campaigns.read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Token response includes a refresh_token; access token documented as non-expiring unless the user revokes it.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.omnisend.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update contacts",
+    "key": "omnisend.contacts",
+    "name": "Contacts write",
+    "scopes": [
+     "contacts.write"
+    ]
+   },
+   {
+    "description": "send events that trigger automations",
+    "key": "omnisend.events",
+    "name": "Events write",
+    "scopes": [
+     "events.write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "OAuth credentials require submitting the OAuth Credentials request form; Omnisend replies with credentials in 1-3 business days.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api-docs.omnisend.com/reference/authentication",
+   "https://bollardai.com/resources/omnisend",
+   "https://developers.osano.com/integrations/data-discovery-integrations/omnisend",
+   "https://apis.apievangelist.com/store/omnisend-contacts-api",
+   "https://support.omnisend.com/en/articles/17765382-submit-an-app-to-omnisend-app-market",
+   "https://apis.io/scopes/omnisend/omnisend-scopes",
+   "https://github.com/api-evangelist/omnisend",
+   "https://api-docs.omnisend.com/v2026-preview/reference/accounts",
+   "https://api-docs.omnisend.com/reference/oauth",
+   "https://mcp.omnisend.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18108
+ },
+ "slug": "omnisend",
+ "sources": [
+  "https://api-docs.omnisend.com/reference/authentication",
+  "https://api-docs.omnisend.com/reference/oauth",
+  "https://api-docs.omnisend.com/v2026-preview/reference/accounts",
+  "https://support.omnisend.com/en/articles/17765382-submit-an-app-to-omnisend-app-market"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.omnisend.com/api/segments"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "omnisend.com"
+}

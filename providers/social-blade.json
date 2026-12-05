@@ -1,0 +1,58 @@
+{
+ "api_hosts": [
+  "matrix.sbapis.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "analytics",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "social profile stats and top lists",
+ "docs_url": "https://socialblade.com/developers/docs",
+ "key": "social-blade",
+ "leave_out_reason": "two credentials are required on every call (clientid and token headers), so a single pasted key is not enough",
+ "mcp": null,
+ "name": "Social Blade",
+ "notes": "Headers clientid and token (or the same as query params). Zero-credit lookups for Social Blade's own accounts need no auth. Base URL https://matrix.sbapis.com/b. Could be remodeled as api_key with an extra field if the platform allows two fields.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "credit-based: 1 credit per profile for 30 days, 20 credits per top-list page of 100",
+ "registration": "self_serve",
+ "registration_note": "Sign up at socialblade.com, get client id and token in the Developer Console; credits must be pre-purchased.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://socialblade.com/developers/docs",
+   "https://github.com/SocialBlade/socialblade-js",
+   "https://socialblade.com/info/developer-terms",
+   "https://www.youtube.com/watch?v=9onEI9DrsLg",
+   "https://captapi.com/blog",
+   "https://posteverywhere.ai/blog/social-media-oauth-guide",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://www.pingidentity.com/content/dam/developer/downloads/Resources/OAuth2%20Developers%20Guide%20(1).pdf",
+   "https://connect.pabbly.com/integrations/amazon-seller-central-legacy/social-blade",
+   "https://docs.discord.com/developers/topics/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20206
+ },
+ "slug": "social-blade",
+ "sources": [
+  "https://socialblade.com/developers/docs",
+  "https://github.com/SocialBlade/socialblade-js",
+  "https://socialblade.com/info/developer-terms"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://matrix.sbapis.com/b/youtube/statistics?query=socialblade"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "socialblade.com"
+}

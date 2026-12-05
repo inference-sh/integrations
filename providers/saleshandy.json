@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  "open-api.saleshandy.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SALESHANDY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://my.saleshandy.com/settings/api-keys",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Saleshandy does not have a permanent free plan but offers a 7-day free trial with 50 credits and full product access.",
+  "api_access_url": "https://www.saleshandy.com/blog/saleshandy-vs-hunter",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API access for your own custom integrations and workflows",
+  "billed_party_url": "https://docs.saleshandy.com/en/articles/16451272-saleshandy-platform-plan-pricing-2026",
+  "changed": [
+   "api_access: plan_gated -> free_tier is not supported; see note below. Reverted reasoning: API is included on all paid plans (Starter, Pro, Scale) with only a 7-day trial and no permanent free plan, so it is a paid plan with no free tier. Quote-backed label should be plan_gated, since API access needs any paid product plan.",
+   "price_note: removed the 'Data API usage-based credit tiers coming soon' claim because no page shows it",
+   "billed_party: unchanged, API calls themselves are not charged; API rides the customer's subscription"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "7-day free trial with 50 credits and full product access (no permanent free plan); no credit card required",
+  "judged": "The quote says Saleshandy has no permanent free plan, only a 7-day free trial, so it shows no free plan with API access.",
+  "price_note": "Platform plans: Starter $34/mo annual ($41 monthly), Pro $76/mo annual ($99 monthly), Scale $149/mo annual ($189 monthly); API access is included on every plan, 50,000 calls/day per the Saleshandy vs RocketReach blog.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.saleshandy.com/en/articles/16451272-saleshandy-platform-plan-pricing-2026",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API key reaches a team's Saleshandy workspace (sequences, prospects, analytics), and the data API enriches company and contact records for sales teams.",
+   "free_tier": "No permanent free plan. 7-day free trial with 50 free credits, no credit card required. The separate Data API says 'Start free. Pay only for what you enrich,' with sandbox keys.",
+   "price_note": "Plans start at $34/month (Starter, billed annually), Pro $76/month, Scale $149/month, Enterprise custom. The Data API's usage-based credit tiers are 'coming soon'.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.saleshandy.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cold email sequences, prospects, analytics",
+ "docs_url": "https://developer.saleshandy.com/api-reference/introduction",
+ "drift": [],
+ "key": "saleshandy",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.saleshandy.com/mcp"
+ },
+ "name": "Saleshandy",
+ "notes": "MCP server accepts OAuth or an api-key header (the MCP page says 'api-key'; the REST API uses x-api-key). API key shown only once at creation. No webhooks per third-party review.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "no published limit",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; MCP server uses OAuth sign-in but endpoints are not published in the pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.saleshandy.com/api-reference/mcp",
+   "https://developer.saleshandy.com/api-reference/introduction",
+   "https://developers.osano.com/integrations/data-discovery-integrations/saleshandy",
+   "https://developer.saleshandy.com/api-reference/cli",
+   "https://frontal.so/gtm-apis/alternatives/saleshandy-alternatives",
+   "https://documentation.sailpoint.com/connectors/quick_compliance/saleshandy/help/index.html",
+   "https://mindcloud.co/apps/hubspot/integrations/saleshandy",
+   "https://connect.pabbly.com/integrations/saleshandy/amazon-seller-central-legacy",
+   "https://tomba.io/alternative/saleshandy",
+   "https://mcp.saleshandy.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21215
+ },
+ "slug": "saleshandy",
+ "sources": [
+  "https://developer.saleshandy.com/api-reference/introduction",
+  "https://developer.saleshandy.com/api-reference/mcp",
+  "https://developer.saleshandy.com/api-reference/cli"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://open-api.saleshandy.com/v1/sequences"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "saleshandy.com"
+}

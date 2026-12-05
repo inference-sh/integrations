@@ -1,0 +1,109 @@
+{
+ "api_hosts": [
+  "api.bigcommerce.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BIGCOMMERCE_ACCESS_TOKEN",
+   "BIGCOMMERCE_STORE_HASH"
+  ],
+  "extra_fields": [
+   {
+    "key": "BIGCOMMERCE_STORE_HASH",
+    "label": "Store hash",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://login.bigcommerce.com/deep-links/manage/settings-list",
+  "key_prefix": null,
+  "param_name": "X-Auth-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Sign up for a free BigCommerce trial store to test API calls and build integrations without affecting live data.",
+  "api_access_url": "https://docs.bigcommerce.com",
+  "billed_party": "connected_account",
+  "billed_party_quote": "All apps accessing the store share the store's quota. This prevents a single app from using the entire quota.",
+  "billed_party_url": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/rate-limits",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the docs say API credentials come from any store, including a free trial or sandbox store, and the plans differ only in rate-limit quotas, not in API access. The pages show no plan that lacks API access.",
+   "billed_party: connected_account kept; no per-call charge exists, and the store's own subscription carries API use, so our cost is zero."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free trial store (and sandbox stores) to test API calls and build integrations; no credit card required.",
+  "judged": "The quote only describes API access through a free trial store for testing, not a free plan, so it does not show free-tier API access.",
+  "price_note": "No separate API charge is stated. API use rides the store's plan: Core $39/mo ($29/mo annual), Growth $105/mo, Scale $399/mo, Performance from $1,499/mo. Rate quotas are 150 per 30 sec for Core and Growth, 450 per 30 sec for Scale.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.bigcommerce.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a merchant's store data (products, orders, customers), which belongs to the business that owns the store.",
+   "free_tier": null,
+   "price_note": "No separate API charge is stated. API use comes with the store's plan, which starts at Core $39/mo ($29/mo annual), and rate quotas depend on the plan (Core and Growth 150 per 30 sec, Scale 450 per 30 sec).",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.bigcommerce.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "products, orders, customers, store data",
+ "docs_url": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
+ "drift": [],
+ "key": "bigcommerce",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BigCommerce",
+ "notes": "Store-level API account gives a static, non-expiring access token (sent as X-Auth-Token, per a third-party-style page quoting API base https://api.bigcommerce.com/stores/{store_hash}/v3). App-level OAuth is a store-install flow (login.bigcommerce.com/oauth2/authorize and /oauth2/token per that page); the pages do not give full OAuth details, so the oauth block is left null. Account-level credentials exist for the GraphQL Account API.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Store-level API accounts created in store control panel under Settings > Store-level API accounts; app-level OAuth apps created in the Developer Portal (build.bigcommerce.com).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
+   "https://developer.bigcommerce.com/api-docs/getting-started/authentication",
+   "https://developer.bigcommerce.com/api-docs/getting-started/authentication/authenticating-bigcommerce-apis",
+   "https://developer.bigcommerce.com/api-docs/getting-started/authentication/rest-api-authentication",
+   "https://developer.bigcommerce.com/developer/docs/beta/powered-by/api-reference",
+   "https://www.youtube.com/watch?v=-9PMI_sbzqg",
+   "https://www.allanninal.dev/bigcommerce/oauth-token-invalid-after-scope-change",
+   "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/auth",
+   "https://apis.io/scopes/bigcommerce/bigcommerce-scopes",
+   "https://docs.bigcommerce.com/_mcp/server",
+   "https://store-{store_hash}.mybigcommerce.com/graphql",
+   "https://store-{store_hash}.mybigcommerce.com/graphql"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20823
+ },
+ "slug": "bigcommerce",
+ "sources": [
+  "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
+  "https://developer.bigcommerce.com/api-docs/getting-started/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "bigcommerce.com"
+}

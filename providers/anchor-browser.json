@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.anchorbrowser.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "ANCHOR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.anchorbrowser.io/api-keys",
+  "key_prefix": null,
+  "param_name": "anchor-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Cloud browser sessions are generic infrastructure; any key gets the same service and acts on whatever sites the customer directs, not on a particular account's data.",
+  "free_tier": "Free plan: $5 free credits/month, up to 5 concurrent browsers, 5 session creations per minute",
+  "price_note": "Starter $50/month, Growth $2000/month; overage +$1.00/credit; usage: $0.01 per browser created, $0.05 per browser hour, $8/GB Anchor proxy, AI steps $0.01-$0.10 each",
+  "pricing_model": "credits",
+  "pricing_url": "https://docs.anchorbrowser.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cloud browser sessions, web tasks, screenshots",
+ "docs_url": "https://docs.anchorbrowser.io/api-reference/browser-sessions/start-browser-session",
+ "drift": [],
+ "key": "anchor-browser",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Anchor Browser",
+ "notes": "Key is sent in the anchor-api-key header on every request. Keys can also be obtained programmatically via the unauthenticated POST /v1/agent-access flow. The developer.anchorworks.com and Webex pages are unrelated products and were ignored. No safe read-only test endpoint was confirmed on the fetched pages (GET /v1/sessions was cited only by a third-party page), so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Session creation is rate limited (429 'Session creation rate limit exceeded'); no numbers given.",
+ "registration": "none",
+ "registration_note": "No OAuth; API keys are created in the dashboard at app.anchorbrowser.io (API Access).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/anchor-browser",
+   "https://docs.anchorbrowser.io/api-reference/browser-sessions/start-browser-session",
+   "https://docs.xpander.ai/connectors/anchorbrowser",
+   "https://docs.anchorbrowser.io/api-reference/ai-tools/perform-web-task",
+   "https://developer.anchorworks.com",
+   "https://developer.webex.com/docs/login-with-webex",
+   "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+   "https://developer.productboard.com/reference/oauth-server-to-server",
+   "https://docs.identityserver.com/openidentityserver/endpoints/authorize",
+   "https://mcp.ai/anchor_browser"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23878
+ },
+ "slug": "anchor-browser",
+ "sources": [
+  "https://docs.anchorbrowser.io/api-reference/browser-sessions/start-browser-session",
+  "https://docs.anchorbrowser.io/api-reference/ai-tools/perform-web-task"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "anchorbrowser.io"
+}

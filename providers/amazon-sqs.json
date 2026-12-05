@@ -1,0 +1,57 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "signed_jwt"
+ ],
+ "category": "cloud",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "message queues, send and receive messages",
+ "docs_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-request-authentication.html",
+ "key": "amazon-sqs",
+ "leave_out_reason": "Every SQS request must be signed with Signature Version 4 using an AWS Access Key ID plus a Secret Access Key (two credentials, signature computed per request). There is no OAuth flow and no single fixed key or token sent on each call. The Cognito pages are about a different service and do not apply to SQS.",
+ "mcp": null,
+ "name": "Amazon SQS",
+ "notes": "AWS SigV4 signing (access key id + secret). Regional endpoints exist, but the pages fetched do not state the hosts, so none are listed. The previous leave_out decision is confirmed on re-check.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Access keys come from AWS IAM; no OAuth app registration exists for SQS.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.aws.amazon.com/he_il/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-request-authentication.html",
+   "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-request-authentication.html",
+   "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/Welcome.html",
+   "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-working-with-apis.html",
+   "https://docs.aws.amazon.com/sqs",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html",
+   "https://aws.amazon.com/blogs/security/how-to-use-oauth-2-0-in-amazon-cognito-learn-about-the-different-oauth-2-0-grants",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html",
+   "https://aws.amazon.com/blogs/dotnet/implement-fine-grained-authorization-in-your-net-api-using-amazon-cognito-custom-scopes",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html",
+   "https://apis.apievangelist.com/store/amazon-sqs-permissions-api",
+   "https://apis.io/providers/amazon-sqs",
+   "https://dlthub.com/context/source/amazon-sqs",
+   "https://ably.com/compare/amazon-sqs-vs-applozic"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20830
+ },
+ "slug": "amazon-sqs",
+ "sources": [
+  "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-request-authentication.html",
+  "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/Welcome.html",
+  "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-working-with-apis.html"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "aws.amazon.com"
+}

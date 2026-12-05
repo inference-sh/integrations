@@ -1,0 +1,107 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "WOOCOMMERCE_CONSUMER_KEY",
+   "WOOCOMMERCE_CONSUMER_SECRET",
+   "WOOCOMMERCE_URL"
+  ],
+  "extra_fields": [
+   {
+    "key": "WOOCOMMERCE_CONSUMER_SECRET",
+    "label": "Consumer secret (cs_...), sent as basic auth password",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "WooCommerce > Settings > Advanced > REST API in the store's WordPress admin",
+  "key_prefix": "ck_",
+  "param_name": null,
+  "placement": "basic_user",
+  "self_hosted": true,
+  "url_field": "WOOCOMMERCE_URL",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic",
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "The free core platform includes: Unlimited products, orders, and APIs.",
+  "api_access_url": "https://woocommerce.com/pricing",
+  "billed_party": "none",
+  "billed_party_quote": "WooCommerce is free to download and use, and you choose where to invest your budget from there.",
+  "billed_party_url": "https://woocommerce.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Core platform: \"Free, with no monthly subscription.\" Unlimited products, orders, and APIs are included in the free core platform.",
+  "price_note": "Core platform free; merchants separately pay hosting ($25-$350/month for most stores) and optional extensions ($29-$299/year per extension).",
+  "pricing_model": "free",
+  "pricing_url": "https://woocommerce.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a store's own orders, products, customers and coupons, which belong to the merchant's business.",
+   "free_tier": "Free core platform with \"Unlimited products, orders, and APIs.\" Free to download and use, no monthly subscription.",
+   "price_note": "Core platform: \"Free, with no monthly subscription.\" Merchants pay separately for hosting ($25-$350/month for most stores) and optional extensions ($29-$299/year).",
+   "pricing_model": "free",
+   "pricing_url": "https://woocommerce.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "orders, products, customers, coupons",
+ "docs_url": "https://developer.woocommerce.com/docs/apis/rest-api/authentication",
+ "drift": [],
+ "key": "woocommerce",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "WooCommerce",
+ "notes": "Self-hosted: each store has its own URL; API base is {store_url}/wp-json/wc/v3. Basic auth with consumer key as username and consumer secret as password over HTTPS (HTTP requires OAuth 1.0a one-legged signing; query-string auth is also supported). Two credentials per call (key+secret) but static, not exchanged. Key prefixes ck_/cs_ seen in docs examples. No fixed cloud host.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "No OAuth app. Store admin creates a consumer key/secret at WooCommerce > Settings > Advanced > REST API (or via the /wc-auth/v1/authorize endpoint, which POSTs keys to a callback_url).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.woocommerce.com/docs/apis/rest-api/authentication",
+   "https://developer.woocommerce.com/docs/apis/rest-api",
+   "https://woocommerce.com/document/woocommerce-rest-api",
+   "https://woocommerce.com/document/w7s-mcp",
+   "https://woocommerce.com/document/api-documentation",
+   "https://woocommerce.com/document/enhanced-customer-accounts/setting-up-google-login",
+   "https://woocommerce.com/document/woocommerce-social-login-create-social-apps",
+   "https://woocommerce.com/document/woocommerce-intuit-qbms",
+   "https://woocommerce.com/document/upgrade-woocommerce-social-login-2-0",
+   "https://woocommerce.github.io/woocommerce-rest-api-docs/v3.html",
+   "https://github.com/woocommerce/woocommerce-rest-api-docs/blob/master/source/includes/v3/_introduction.md",
+   "https://raidboxes.io/en/blog/ecommerce/woocommerce-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21441
+ },
+ "slug": "woocommerce",
+ "sources": [
+  "https://developer.woocommerce.com/docs/apis/rest-api/authentication",
+  "https://developer.woocommerce.com/docs/apis/rest-api",
+  "https://woocommerce.com/document/woocommerce-rest-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "woocommerce.com"
+}

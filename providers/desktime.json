@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "desktime.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DESKTIME_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://desktime.com/app/api",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "hr",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Premium | $9.17 | Pro features plus screenshots, additional integrations and API access, and shift scheduling",
+  "api_access_url": "https://desktime.com/blog/time-doctor-alternatives",
+  "billed_party": "connected_account",
+  "billed_party_quote": "DeskTime uses what's called the per-user pricing model. Per-user pricing makes it easy to calculate your subscription cost and billing, and helps you see exactly how much it will cost to add extra users.",
+  "billed_party_url": "https://help.desktime.com/hc/en-us/articles/4413041258513-DeskTime-pricing-and-plans",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial of DeskTime (no credit card required); no free API tier",
+  "price_note": "Pro $6.42/user/month billed annually ($7 monthly); Premium $9.17/user/month annually ($10 monthly) includes API access; Enterprise custom with custom API.",
+  "pricing_model": "seat",
+  "pricing_url": "https://desktime.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads a company's employee time-tracking, productivity and attendance data, which belongs to the company account.",
+   "free_tier": "Free to try for 14 days (trial only, no ongoing free plan)",
+   "price_note": "Pro $6.42/user/month billed annually ($7 monthly); Premium $9.17/user/month annually ($10 monthly) adds API access; Enterprise custom with custom API.",
+   "pricing_model": "seat",
+   "pricing_url": "https://desktime.com/blog/time-tracking-pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "employee time tracking, productivity, company data",
+ "docs_url": "https://help.desktime.com/hc/en-us/articles/25494558790685-Introduction-to-the-DeskTime-API",
+ "drift": [],
+ "key": "desktime",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DeskTime",
+ "notes": "API lives on desktime.com under /api/v2/{format}/{action}. Key is tied to the user who generated it; regenerating or deactivating invalidates it. Admin or owner key sees all employees. Docs also show apiKey as a query param, but the X-API-Key header is the documented method.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth documented; API key generated at desktime.com/app/api",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.desktime.com/hc/en-us/articles/25494558790685-Introduction-to-the-DeskTime-API",
+   "https://docs.oneleet.com/integrations/desktime",
+   "https://help.desktime.com/hc/en-us/articles/25494763327901-Using-the-Account-endpoint-via-API",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://fastn.ai/integrations/desktime",
+   "https://www.sheetxai.com/integrations/excel/desktime",
+   "https://corsair.dev/integrations/desktime",
+   "https://www.pingidentity.com/content/dam/developer/downloads/Resources/OAuth2%20Developers%20Guide%20(1).pdf"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14938
+ },
+ "slug": "desktime",
+ "sources": [
+  "https://help.desktime.com/hc/en-us/articles/25494558790685-Introduction-to-the-DeskTime-API",
+  "https://help.desktime.com/hc/en-us/articles/25494763327901-Using-the-Account-endpoint-via-API"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://desktime.com/api/v2/json/company"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "desktime.com"
+}

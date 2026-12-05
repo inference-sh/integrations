@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.certifier.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "CERTIFIER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.certifier.io/settings/workspace/developers/access-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API issues and manages credentials (certificates, badges) inside a company's Certifier workspace, using the workspace's templates, recipients and billing.",
+  "free_tier": "Forever-free Individual plan that allows you to issue up to 250 unique credentials per year at no cost. Vendor pages say every plan includes the API, even the free one.",
+  "price_note": "Certifier plans start from $39; Professional (1,000 credentials/yr) is $89/month billed monthly or $76/month billed annually.",
+  "pricing_model": "tiered_placeholder",
+  "pricing_url": "https://support.certifier.io/en/articles/12557447-pricing-billing-faq-s"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "digital credentials, certificates, badges",
+ "docs_url": "https://developers.certifier.io/docs/api-reference/quickstart",
+ "drift": [],
+ "key": "certifier",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://api.certifier.io/v1/mcp"
+ },
+ "name": "Certifier",
+ "notes": "Every request also needs header Certifier-Version: 2022-10-26. The MCP endpoint is documented only as /v1/mcp; the host and auth type are inferred from the API host, so they are unconfirmed. Sertifier (docs.sertifier.com) is a different product.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth documented; access tokens generated in dashboard under Settings > Developers > Access Tokens",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.certifier.io/docs/api-reference/quickstart",
+   "https://developers.certifier.io/docs/api-reference/credential-templates/get-a-credential-template",
+   "https://aembit.io/blog/api-keys-vs-oauth-authentication-security",
+   "https://docs.sertifier.com",
+   "https://developers.certifier.io/docs/api-reference",
+   "https://help.sap.com/doc/saphelp_em92/9.2/en-US/5c/8371a2370647f5a03ea6f81f6a27cb/content.htm",
+   "https://help.sap.com/saphelp_snc700_ehp04/helpdata/en/5c/8371a2370647f5a03ea6f81f6a27cb/content.htm",
+   "https://help.sap.com/doc/saphelp_snc700_ehp04/7.0.4/en-US/5c/8371a2370647f5a03ea6f81f6a27cb/content.htm",
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/5c/8371a2370647f5a03ea6f81f6a27cb/content.htm",
+   "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15942
+ },
+ "slug": "certifier",
+ "sources": [
+  "https://developers.certifier.io/docs/api-reference/quickstart",
+  "https://developers.certifier.io/docs/api-reference/credential-templates/get-a-credential-template",
+  "https://developers.certifier.io/docs/api-reference"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.certifier.io/v1/credentials"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "certifier.io"
+}

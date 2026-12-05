@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.contactout.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CONTACTOUT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://contactout.com/meeting",
+  "key_prefix": null,
+  "param_name": "token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "ContactOut's API looks up contact details, profiles and company data for people anywhere on its own database; any customer's key returns the same answers and no connected account's data is read.",
+  "free_tier": "The free plan (5 emails and 5 phone numbers a day) is a product plan. The API docs say a key is obtained by booking a meeting, and no free API tier is described.",
+  "price_note": "No API price is published: the pricing page lists Team / API as 'Contact us'. Self-serve plans start at $25 a month (Email) and $49 a month (Email and Phone), billed per company.",
+  "pricing_model": "credits",
+  "pricing_url": "https://contactout.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contact emails, phones, people search",
+ "docs_url": "https://api.contactout.com",
+ "drift": [],
+ "key": "contactout",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://contactout.com/mcp"
+ },
+ "name": "ContactOut",
+ "notes": "Key requested via sales meeting. Usage stats endpoint exists but its URL is not on the fetched vendor pages, so test_endpoint is null. The MCP server connects over OAuth, but the OAuth endpoints are not documented in the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "People Search 60/min; Contact Checker 150/min per endpoint and 3000/day shared; other APIs 1000/min",
+ "registration": "none",
+ "registration_note": "API key is issued by booking a meeting with ContactOut sales; no self-serve OAuth app registration for the API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.contactout.com",
+   "https://leadocean.io/blog/clay-vs-contactout",
+   "https://contactout.com/mcp-integration",
+   "https://openconnector.dev/docs/tools/contactout",
+   "https://mindcloud.co/docs/universal/rest/contactout/latest",
+   "https://frontal.so/gtm-apis/alternatives/contactout-alternatives",
+   "https://truto.one/integrations/detail/contactout",
+   "https://www.scalekit.com/connectors/contactoutmcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20480
+ },
+ "slug": "contactout",
+ "sources": [
+  "https://api.contactout.com",
+  "https://contactout.com/mcp-integration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "contactout.com"
+}

@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.statuscake.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "STATUSCAKE_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.statuscake.com/User.php",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key manages an account's own monitors (uptime tests, heartbeats, alerts), which are the customer account's monitoring resources.",
+  "free_tier": "Free accounts can use the API with a limit of 60 requests per minute; the free plan is $0/month, 'Free forever' with no subscription needed.",
+  "price_note": "API rides the account's plan: Free $0/month; Superior from $20.41/month; Business from $66.66/month; paid accounts limited to 5 requests per second.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.statuscake.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "uptime checks, heartbeats, monitoring alerts",
+ "docs_url": "https://developers.statuscake.com/guides/api/authentication",
+ "drift": [],
+ "key": "statuscake",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "StatusCake",
+ "notes": "Request bodies are form-urlencoded, not JSON. An official MCP server exists (the docs portal mentions one) but its URL was not on the fetched pages. Tokens grant access to the whole account.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Ratelimited per account; details in the ratelimiting guide (not fetched).",
+ "registration": "none",
+ "registration_note": "No OAuth app; users create API tokens in the StatusCake account panel.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.statuscake.com/guides/api/authentication",
+   "https://developers.statuscake.com/guides/api/introduction",
+   "https://developers.statuscake.com/guides/sdks/authentication",
+   "https://developers.statuscake.com/api",
+   "https://oneuptime.com/docs/en/moving-to-oneuptime/statuscake",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://husbandry.pro/developers/docs",
+   "https://help.salesforce.com/s/articleView?id=platform.automate_flow_ref_third_party_statuscake.htm&language=en_US&type=5",
+   "https://developer.digikey.com/tutorials-and-resources/oauth-20-2-legged-flow",
+   "https://developers.statuscake.com/redocusaurus/plugin-redoc-0.yaml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18213
+ },
+ "slug": "statuscake",
+ "sources": [
+  "https://developers.statuscake.com/guides/api/authentication",
+  "https://developers.statuscake.com/guides/api/introduction",
+  "https://developers.statuscake.com/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.statuscake.com/v1/uptime"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "statuscake.com"
+}

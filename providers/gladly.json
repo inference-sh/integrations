@@ -1,0 +1,56 @@
+{
+ "api_hosts": [
+  ".gladly.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "support",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "conversations, customers, tasks, agents",
+ "docs_url": "https://developer.gladly.com/rest",
+ "key": "gladly",
+ "leave_out_reason": "Auth is HTTP Basic with two credentials per call (agent email plus API token), no OAuth, and the host is per-organization.",
+ "mcp": null,
+ "name": "Gladly",
+ "notes": "Basic auth uses agent email as username and API token as password, with no scopes. Tokens belong to one user and one environment. The sandbox host is {organization}.gladly.qa. The test endpoint is not stated on the fetched page, so confidence is medium.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "No OAuth app. An admin grants a user the API User permission, then that user creates an API token in Gladly settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://portable.io/connectors/gladly/snowflake",
+   "https://truto.one/integrations/detail/gladly",
+   "https://www.getmacha.com/blog/gladly-api-explained",
+   "https://dlthub.com/context/pipeline/gladly-to-duckdb",
+   "https://developer.gladly.com/rest",
+   "https://www.medialab.co/developers/auth",
+   "https://docs.spring.io/spring-security/site/docs/5.2.0.RELEASE/reference/html/oauth2.html",
+   "https://docs.spring.io/spring-security/site/docs/5.3.0.M1/reference/html/oauth2.html",
+   "https://docs.spring.io/spring-security/site/docs/5.2.2.RELEASE/reference/html/oauth2.html",
+   "https://www.authgear.com/post/what-is-oauth-2-0-and-how-it-works"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19421
+ },
+ "slug": "gladly",
+ "sources": [
+  "https://developer.gladly.com/rest"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://{organization}.gladly.com/api/v1/organization"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "gladly.com"
+}

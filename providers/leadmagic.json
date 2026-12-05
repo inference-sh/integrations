@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.leadmagic.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "LEADMAGIC_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.leadmagic.io/settings/api",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "B2B contact and company lookups (email finder/validation, people and company search) run against LeadMagic's own database; any key gets the same answers and no customer account's data is read.",
+  "free_tier": "No free API tier is stated. Failed or empty lookups are free (not charged), and 429 rejections consume no credits.",
+  "price_note": "Essential $99/mo for 5,000 credits (about $0.0198/credit monthly); Email Finder is 1 credit per valid email; top-ups from $0.016-$0.030/credit.",
+  "pricing_model": "credits",
+  "pricing_url": "https://leadmagic.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "verify emails, enrich people and companies",
+ "docs_url": "https://leadmagic.io/docs/v1/authentication",
+ "drift": [],
+ "key": "leadmagic",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "LeadMagic",
+ "notes": "All enrichment endpoints use POST with JSON body. Keys are workspace-scoped and may carry scopes (403 api_key_scope). 402 org_closed if subscription ended. Hosted MCP exists (OAuth) but its URL is not stated in the fetched pages. No credit-check endpoint path was shown, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Email Finder and Email Validation 300-1,500 RPM by plan, per organization; search endpoints 5-10 RPS on Professional/Ultimate; 429 with Retry-After",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; keys are created in the app under Settings > API Keys, scoped to the active workspace. Hosted MCP and CLI use OAuth but no app registration is documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://leadmagic.io/docs/v1/authentication",
+   "https://leadmagic.io/docs/v1/making-api-calls",
+   "https://leadmagic.io",
+   "https://leadmagic.io/docs/v1/introduction",
+   "https://frontal.so/gtm-apis/enrichment-apis/leadmagic-api-review",
+   "https://leadmagic.io/help/account-management/api-keys"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18136
+ },
+ "slug": "leadmagic",
+ "sources": [
+  "https://leadmagic.io/docs/v1/authentication",
+  "https://leadmagic.io/docs/v1/making-api-calls",
+  "https://leadmagic.io/docs/v1/introduction",
+  "https://leadmagic.io",
+  "https://leadmagic.io/help/account-management/api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "leadmagic.io"
+}

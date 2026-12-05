@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "public-api.granola.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "GRANOLA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Granola desktop app: Settings > Connectors > API keys (workspace admins: Settings > Connectors > Workspace API keys)",
+  "key_prefix": "grn_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "You need a Business or Enterprise plan to create API keys.",
+  "api_access_url": "https://docs.granola.ai/help-center/sharing/integrations/personal-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "We charge per seat, not per meeting or storage gigabyte. You pay a flat monthly fee for each active user in your workspace",
+  "billed_party_url": "https://www.granola.ai/blog/granola-pricing-teams-per-user-enterprise",
+  "changed": [
+   "data_scope: personal -> mixed because the API has personal keys (a user's own notes) and workspace API keys (admin-managed, workspace public notes and spaces), so it covers both personal and organization data",
+   "price_note: Enterprise-only API access -> Business and Enterprise because the pricing page and docs show API access is included on Business ($14) and not on Basic; one older blog table saying Enterprise-only is outdated"
+  ],
+  "confidence": "high",
+  "data_scope": "mixed",
+  "free_tier": "Basic plan is free with unlimited meetings and 30 days of meeting history, but API access is not included on Basic.",
+  "price_note": "Business $14/user/month (API keys included); Enterprise $35+/user/month adds admin controls for API access, SSO, audit API. Per-seat, no per-call charges.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.granola.ai/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "The API reads a signed-in user's own meeting notes, transcripts and folders in their active workspace ('MCP connects as you'); org workspaces exist, but access is per user.",
+   "free_tier": "Basic (Free) plan: MCP access with rate limits (e.g. query_granola_meetings 15 requests an hour); the pricing blog lists API access as not included on Basic or Business, only Enterprise.",
+   "price_note": "Business $14/user/month; Enterprise $35+/user/month; the MCP docs say the separate API-key Granola API is for scripts and custom integrations.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.granola.ai/blog/granola-pricing-teams-per-user-enterprise"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "meeting notes, transcripts, summaries, folders",
+ "docs_url": "https://docs.granola.ai/introduction",
+ "drift": [],
+ "key": "granola",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.granola.ai/mcp"
+ },
+ "name": "Granola",
+ "notes": "Docs now list search notes, search transcripts, get transcript, delete note and delete transcript endpoints, plus webhooks. Delete requires a key permission chosen at creation. Only notes with a generated AI summary are returned. Personal keys are scoped to personal and/or public notes; workspace keys are admin-managed. Third-party pages describing a read-only API with three endpoints are out of date.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "25-request burst, 5 requests/second sustained; 429 when exceeded",
+ "registration": "none",
+ "registration_note": "no OAuth app for the REST API; users create keys in the Granola desktop app (Settings > Connectors > API keys); Business or Enterprise plan required. The MCP server uses OAuth with dynamic client registration only.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pipeline.zoominfo.com/sales/granola-api",
+   "https://www.scalekit.com/blog/granola-mcp-vs-api",
+   "https://docs.granola.ai/introduction",
+   "https://docs.nexla.com/user-guides/connectors/granola_api",
+   "https://docs.granola.ai/help-center/sharing/integrations/granola-api",
+   "https://www.ferentin.com/integrations/granola",
+   "https://www.layer3labs.io/guides/granola-api",
+   "https://www.c1.ai/docs/product/admin/mcp-server/granola",
+   "https://mcp.granola.ai/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19895
+ },
+ "slug": "granola",
+ "sources": [
+  "https://docs.granola.ai/introduction",
+  "https://docs.granola.ai/help-center/sharing/integrations/granola-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://public-api.granola.ai/v1/notes?page_size=1"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "granola.ai"
+}

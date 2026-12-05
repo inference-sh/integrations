@@ -1,0 +1,144 @@
+{
+ "api_hosts": [
+  "sentry.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "SENTRY_AUTH_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://sentry.io/settings/ (Organization Settings > Developer Settings > Internal Integration)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on an organization's projects, issues, events, releases and alerts; people sign in, but the data belongs to the org.",
+  "free_tier": "Sentry offers a free Developer plan (one user, 50k errors included). The 14-day trial gives unlimited event data and Business plan features.",
+  "price_note": "Team plan $26/mo, Business $80/mo. Errors above the 50k included are billed pay-as-you-go from $0.0003625 each on Team. Billing is by data volume sent, not by API calls.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://docs.sentry.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "issues, events, projects, releases, alerts",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://sentry-docs.vercel.app/product/integrations/integration-platform",
+ "drift": [],
+ "key": "sentry",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Sentry",
+ "notes": "Public integration platform flow is non-standard (installation-based grant exchange, JSON body). The standard OAuth endpoints come from the official example repo and the endpoints and scopes are not confirmed on the primary docs pages. Regional hosts (e.g. us.sentry.io, de.sentry.io) and self-hosted instances are not confirmed from the pages given. Internal integrations give static tokens.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://sentry.io/oauth/authorize/",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "org:read",
+   "project:read",
+   "team:read",
+   "member:read",
+   "event:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access tokens expire after 8 hours; refresh via refresh_token grant. Public integration installs use /api/0/sentry-app-installations/{id}/authorizations/ with JSON body and return a new refreshToken each time.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://sentry.io/oauth/token/",
+  "token_request": "form",
+  "userinfo_url": "https://sentry.io/api/0/user/",
+  "write_capabilities": [
+   {
+    "description": "update issues and events",
+    "key": "sentry.events",
+    "name": "Update issues",
+    "scopes": [
+     "event:write"
+    ]
+   },
+   {
+    "description": "create and update projects",
+    "key": "sentry.projects",
+    "name": "Manage projects",
+    "scopes": [
+     "project:write"
+    ]
+   },
+   {
+    "description": "create and update teams",
+    "key": "sentry.teams",
+    "name": "Manage teams",
+    "scopes": [
+     "team:write"
+    ]
+   },
+   {
+    "description": "create and update alert rules",
+    "key": "sentry.alerts",
+    "name": "Manage alerts",
+    "scopes": [
+     "alerts:write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Organization Settings > Developer Settings: create a public integration (unpublished works for the owning org only, publishing needs approval) or an OAuth app; internal integrations issue static tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://sentry-docs.vercel.app/product/integrations/integration-platform",
+   "https://mindcloud.co/docs/universal/rest/sentry-io/latest/introduction/authentication",
+   "https://apis.io/security/sentry-insurance-group/sentry-insurance-group-authentication",
+   "https://truto.one/integrations/detail/sentry",
+   "https://github.com/getsentry/sentry-oauth-example",
+   "https://apis.io/scopes/sentry-system/sentry-system-scopes",
+   "https://junior.sentry.dev/extend/sentry-plugin",
+   "https://cli.sentry.dev/self-hosted",
+   "https://docs.sentry.io/api/auth",
+   "https://mcp.sentry.dev/mcp",
+   "https://raw.githubusercontent.com/getsentry/sentry-api-schema/main/openapi-derefed.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22793
+ },
+ "slug": "sentry",
+ "sources": [
+  "https://sentry-docs.vercel.app/product/integrations/integration-platform",
+  "https://github.com/getsentry/sentry-oauth-example",
+  "https://junior.sentry.dev/extend/sentry-plugin"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://sentry.io/api/0/organizations/"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "sentry.io"
+}

@@ -1,0 +1,137 @@
+{
+ "api_hosts": [
+  "api.razorpay.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RAZORPAY_KEY_ID",
+   "RAZORPAY_KEY_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "RAZORPAY_KEY_SECRET",
+    "label": "Key Secret",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://razorpay.com/docs/api/authentication#generate-api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on a merchant's own Razorpay account: its payments, orders, refunds and payouts, authenticated with that merchant's API key.",
+  "free_tier": "No charge for API calls themselves. Eligible new merchants get 0% platform fee on domestic payments for up to 90 days or \u20b95 lakh cumulative payment value, and a Welcome Offer of free payment gateway for transactions up to \u20b95,000 per month.",
+  "price_note": "Standard domestic gateway fee is 2% plus 18% GST per successful transaction, with no setup fee or annual maintenance charge; the pages show no separate charge for API access.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "payments, orders, refunds, payouts",
+ "docs_url": "https://razorpay.com/docs/api/authentication",
+ "drift": [
+  "mcp https://mcp.razorpay.com -> None"
+ ],
+ "key": "razorpay",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.razorpay.com"
+ },
+ "name": "Razorpay",
+ "notes": "Basic auth with Key Id as the username and Key Secret as the password; test and live keys use the same host. The OAuth authorization endpoint is not stated on the vendor pages, so it is null. The partner token endpoint is auth.razorpay.com/token. Some APIs are on /v2 on the same host. OAuth is partner-only, so the key is the main path.",
+ "oauth": {
+  "account_id": "{{callback.razorpay_account_id}}",
+  "authorization_endpoint": null,
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_only"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "refresh_token returned; access token expires every 90 days; refresh via POST to the token endpoint and a new access/refresh pair is returned",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://auth.razorpay.com/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and modify payments, refunds and other resources",
+    "key": "razorpay.payments",
+    "name": "Payments write",
+    "scopes": [
+     "read_write"
+    ]
+   },
+   {
+    "description": "create payouts and contacts in RazorpayX",
+    "key": "razorpay.payouts",
+    "name": "RazorpayX write",
+    "scopes": [
+     "rx_read_write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "OAuth apps are created in the Razorpay Partner Dashboard and require signing up as a Technology Partner via support; API keys are self-serve from the Dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://razorpay.com/docs/us/api/authentication",
+   "https://razorpay.com/docs/api/authentication",
+   "https://dev.to/srashtigupta/payment-integration-use-oauth-for-secure-token-based-authentication-5cl0",
+   "https://razorpay.com/docs/us/api",
+   "https://razorpay.com/docs/partners/technology-partners/onboard-businesses/integrate-oauth",
+   "https://razorpay.com/docs/mcp-server/oauth?preferred-country=IN",
+   "https://razorpay.com/docs/mcp-server/oauth",
+   "https://razorpay.com/docs/mcp-server/oauth?preferred-country=",
+   "https://razorpay.com/docs/partners/technology-partners/onboard-businesses/integrate-oauth/integration-steps",
+   "https://pathfix.com/integrations/razorpay",
+   "https://mcp.razorpay.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21177
+ },
+ "slug": "razorpay",
+ "sources": [
+  "https://razorpay.com/docs/api/authentication",
+  "https://razorpay.com/docs/us/api",
+  "https://razorpay.com/docs/partners/technology-partners/onboard-businesses/integrate-oauth",
+  "https://razorpay.com/docs/partners/technology-partners/onboard-businesses/integrate-oauth/integration-steps",
+  "https://razorpay.com/docs/mcp-server/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "razorpay.com"
+}

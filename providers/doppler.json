@@ -1,0 +1,72 @@
+{
+ "api_hosts": [
+  "api.doppler.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOPPLER_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.doppler.com/reference/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and manages a company workplace's secrets, projects, configs and service tokens, and the data belongs to the workplace rather than to any one person.",
+  "free_tier": "Developer plan: \"Free for 3 users\", with \"API and webhooks access\" included; $8/mo per additional user.",
+  "price_note": "Team plan $21/mo per user; Enterprise is custom pricing. Doppler's pricing page says \"Per-seat pricing for your team. AI agents and non-human identities ride free.\"",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.doppler.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "secrets, projects, configs, service tokens",
+ "docs_url": "https://docs.doppler.com/reference/api",
+ "drift": [],
+ "key": "doppler",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Doppler",
+ "notes": "The API reference lists six token types: CLI, Personal, Service, Service Account, Service Account Identity (short-lived) and SCIM, plus Audit tokens. Personal tokens are generated from Tokens > Personal in the dashboard. Service tokens are scoped to one config and created from Project > Config > Access. Test endpoint and key prefix are not stated on the fetched vendor page, so they are left null. The host api.doppler.com comes from the curl example in the API reference.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per plan: Developer 240 reads/min, 120 secret reads/min, 60 writes/min; Team 480/240/120; Enterprise 480/480/240. Limits are tracked per IP and per API key. 429 responses include a retry-after header.",
+ "registration": "none",
+ "registration_note": "No OAuth flow documented; bearer tokens (personal, service, service account, SCIM, audit) are generated in the Doppler dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://truto.one/integrations/detail/doppler",
+   "https://docs.doppler.com/reference/api",
+   "https://www.workingmachines.dev/agent-apps/doppler",
+   "https://mindcloud.co/docs/universal/rest/doppler-marketing-automation/latest",
+   "https://apis.io/providers/doppler",
+   "https://dev.to/deborahemeni1/how-to-use-doppler-to-manage-secret-tokens-in-a-dockerized-application-2dmf",
+   "https://external-secrets.io/main/provider/doppler"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18937
+ },
+ "slug": "doppler",
+ "sources": [
+  "https://docs.doppler.com/reference/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "doppler.com"
+}

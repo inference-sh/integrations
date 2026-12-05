@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "updown.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "UPDOWN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://updown.io/settings/edit",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and manages the account holder's own checks, recipients and status pages, which is account-level monitoring configuration rather than public data or one person's private data.",
+  "free_tier": "The first 100,000 credits of a new account are free of charge and act as a free trial period.",
+  "price_note": "Pay-as-you-go credit packs, 1 credit = 1 check: 200,000 credits for \u20ac5, up to 60,000,000 for \u20ac500, excluding VAT. SMS alerts cost 7500 credits (about \u20ac0.10) each.",
+  "pricing_model": "credits",
+  "pricing_url": "https://updown.io"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "uptime checks, downtimes, status pages",
+ "docs_url": "https://updown.io/api",
+ "drift": [],
+ "key": "updown",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Updown.io",
+ "notes": "Key can also be passed as ?api-key= query param. A read-only key works only on GET endpoints. The API lives on updown.io/api. The settings URL is inferred (the docs only say to sign in to see the key), so it may be wrong.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration; API key is shown in account settings after sign-in (read-write and read-only keys).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://updown.io/api",
+   "https://metorial.com/docs/integrations/updownio",
+   "https://github.com/lizmat/Updown",
+   "https://updown.io/privacy_policy",
+   "https://updown.io/users/sign_in",
+   "https://shogo.ai/integrations/composio-updown_io",
+   "https://github.com/woubuc/node-updown",
+   "https://docs.ubby.ai/en/connectors/updown_io",
+   "https://woorkup.com/uptime-monitoring-updown"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15955
+ },
+ "slug": "updown",
+ "sources": [
+  "https://updown.io/api",
+  "https://updown.io/privacy_policy",
+  "https://updown.io/users/sign_in"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://updown.io/api/checks"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "updown.io"
+}

@@ -1,0 +1,99 @@
+{
+ "api_hosts": [
+  "api.campaigncleaner.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CAMPAIGN_CLEANER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://members.campaigncleaner.com",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "This endpoint requires an active Campaign Cleaner subscription or a standalone Inbox Placement Tester subscription. One API credit will be deducted per test created.",
+  "api_access_url": "https://docs.campaigncleaner.com/api-reference/endpoint/create-inbox-test",
+  "billed_party": "connected_account",
+  "billed_party_quote": "All paid subscriptions include API Credits that refresh upon the renewal date of the subscription.",
+  "billed_party_url": "https://docs.campaigncleaner.com/management/api",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No pricing page was provided; the docs say paid subscriptions include API credits that refresh on renewal, and one credit is deducted per inbox test created.",
+  "pricing_model": "credits",
+  "pricing_url": "https://docs.campaigncleaner.com/management/api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a customer's Campaign Cleaner account and acts on that account's saved campaigns (list, status, PDF analysis, delete), so the data is the account holder's own workspace.",
+   "free_tier": null,
+   "price_note": "The pricing page lists $0/mo, $19.99/mo, $99/mo and a Contact Us tier, but the page text does not label which plan is which.",
+   "pricing_model": "credits",
+   "pricing_url": "https://docs.campaigncleaner.com/management/api"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "clean and analyze html email campaigns",
+ "docs_url": "https://docs.campaigncleaner.com/api-reference/introduction",
+ "drift": [],
+ "key": "campaign-cleaner",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Campaign Cleaner",
+ "notes": "Vendor pages confirm an API key from the members area (API Management > API Keys) but do not state how the key is sent (header, query or path) nor the exact base URL. api.campaigncleaner.com appears as the vendor's API host page, so it is listed; placement is a guess and param_name is left null. Verify against the Swagger docs before use.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key created in members area under API Management, API Keys.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.campaigncleaner.com/api-reference/introduction",
+   "https://api-docs.campaigncleaner.com",
+   "https://api.campaigncleaner.com",
+   "https://campaigncleaner.com/integrations.html",
+   "https://docs.campaigncleaner.com/campaign-cleaner/clean-campaign",
+   "https://docs.campaigncleaner.com/management/api",
+   "https://campaigncleaner.com/documentation.html",
+   "https://mindcloud.co/docs/universal/rest/campaign-cleaner/latest/introduction/authentication",
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/c/campaignCleaner/universal-api/README.md",
+   "https://github.com/nangohq/nango/blob/master/docs/api-integrations/campaign-cleaner.mdx",
+   "https://docs.scalekit.com/agentkit/connectors/campaigncleaner",
+   "https://flymy.ai/mcp/campaign-cleaner"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23212
+ },
+ "slug": "campaign-cleaner",
+ "sources": [
+  "https://docs.campaigncleaner.com/api-reference/introduction",
+  "https://api-docs.campaigncleaner.com",
+  "https://api.campaigncleaner.com",
+  "https://campaigncleaner.com/integrations.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "campaigncleaner.com"
+}

@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "predictleads.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PREDICTLEADS_API_KEY",
+   "PREDICTLEADS_API_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "PREDICTLEADS_API_TOKEN",
+    "label": "API Token (sent as X-Api-Token)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://predictleads.com/subscriptions",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "client_credentials",
+  "basic"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Company intelligence (firmographics, jobs, technologies, news) sourced from public company websites; any API key gets the same answers and no user account's data is read.",
+  "free_tier": "Claim $20 in free credits when you sign up and test our data on the companies you care about (no credit card required; 500 credits per the technographics page).",
+  "price_note": "A credit starts at $0.04 and gets cheaper with every tier, down to $0.0025; top up from $10; credits last 12 months.",
+  "pricing_model": "credits",
+  "pricing_url": "https://predictleads.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "company intelligence, jobs, technologies, news events",
+ "docs_url": "https://docs.predictleads.com",
+ "drift": [],
+ "key": "predictleads",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PredictLeads",
+ "notes": "Two credentials per call (X-Api-Key and X-Api-Token). Also supports HTTP Basic Auth and query parameters. A client credentials flow exists: token URL https://oauth.predictleads.com/token, with client id = API key and client secret = API token. The API base is https://predictleads.com/api/v3. A hosted MCP server exists, but its URL is not shown on the fetched pages, so mcp is null. The MCP supports OAuth2 authorization code with dynamic client registration.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "60 requests per second; 429 with Retry-After; monthly plan limits return 402",
+ "registration": "self_serve",
+ "registration_note": "Sign up and verify email; API key and token are issued on the predictleads.com/subscriptions page. No OAuth app registration is documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.predictleads.com/v4/guide/api_request_logs/api_endpoints",
+   "https://docs.predictleads.com",
+   "https://predictleads.com/blog/technology-detection-api-find-companies-using-specific-technologies",
+   "https://github.com/RobertBobRob/predictleads-mcp",
+   "https://predictleads.com/data_delivery/api",
+   "https://www.activepieces.com/mcp/predict-leads"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18820
+ },
+ "slug": "predictleads",
+ "sources": [
+  "https://docs.predictleads.com",
+  "https://docs.predictleads.com/v4/guide/api_request_logs/api_endpoints",
+  "https://predictleads.com/blog/technology-detection-api-find-companies-using-specific-technologies",
+  "https://github.com/RobertBobRob/predictleads-mcp",
+  "https://predictleads.com/data_delivery/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "predictleads.com"
+}

@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.fireberry.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FIREBERRY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Fireberry settings gear > Integration > API Forms > My Token",
+  "key_prefix": null,
+  "param_name": "tokenid",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Fireberry is a CRM; the API reads and writes the company's accounts, tickets, tasks and custom records in its workspace.",
+  "free_tier": "Sales Free plan: $0 / mo, unlimited users, includes 'Integrations and API connections'. The rate-limit table lists a daily API limit of 500 on the lowest tier.",
+  "price_note": "Sales Standard $45/mo per user (min 3 users, billed $1,620/yr); Professional $68/mo per user; extra 100 API requests/min is a paid add-on.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.fireberry.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "accounts, tickets, tasks, custom records",
+ "docs_url": "https://www.fireberry.com/articles/getting-started-with-rest-api",
+ "drift": [],
+ "key": "fireberry",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fireberry",
+ "notes": "Vendor page says to put the TokenID in request headers but the screenshot is not readable, so the header name 'tokenid' is an assumption and should be verified. Token is per-system and acts as a personal credential.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app documented on vendor pages; user copies system TokenID from Settings > Integration > API Forms.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://truto.one/integrations/detail/fireberry",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://www.skillsdirectory.com/skills/membranedev-fireberry",
+   "https://www.fireberry.com/articles/getting-started-with-rest-api",
+   "https://mindcloud.co/docs/universal/rest/fireberry/latest/introduction/requests",
+   "https://shogo.ai/integrations/composio-fireberry",
+   "https://www.fireberry.com/legal/security-and-trust-overview",
+   "https://corsair.dev/integrations/fireberry",
+   "https://tessl.io/registry/skills/github/membranedev/application-skills/fireberry",
+   "https://www.agenticfabriq.com/integrations/fireberry"
+  ],
+  "pipeline": "research.py",
+  "tokens": 9409
+ },
+ "slug": "fireberry",
+ "sources": [
+  "https://www.fireberry.com/articles/getting-started-with-rest-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.fireberry.com/metadata/records"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "fireberry.com"
+}

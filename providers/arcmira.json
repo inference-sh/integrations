@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.arcmira.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ARCMIRA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://arcmira.com/dashboard/api",
+  "key_prefix": "arc_sk_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API searches an index of public YouTube video and podcast transcripts, mentions and sponsors; any account's key gets the same answers from the shared index.",
+  "free_tier": "Every account starts on Free: 1,000 credits a month for the web and the API, and 2 monitored names. No card. The Free plan withholds the newest 30 days of media.",
+  "price_note": "Pro $20/month (7-day free trial, card required) with 20,000 credits; Pro+ $60/month; Ultra $200/mo; on-demand usage past plan is $2 per 1,000 credits ($0.002 each).",
+  "pricing_model": "credits",
+  "pricing_url": "https://arcmira.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "youtube transcripts, quotes, sponsors, monitors",
+ "docs_url": "https://arcmira.com/docs/authentication",
+ "drift": [],
+ "key": "arcmira",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.arcmira.com/mcp"
+ },
+ "name": "Arcmira",
+ "notes": "The Hermes page says OAuth sign-in for the MCP goes through api.arcmira.com, and the API key is sent as a bearer token. The key prefix arc_sk_ comes from a third-party API listing, so treat it as unconfirmed. The API host api.arcmira.com is inferred from the OAuth note and is not explicitly stated as the REST API host. No OAuth endpoints were documented in the pages, so the oauth block is null. The MCP server also accepts the API key as a bearer token.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API keys are created in the Arcmira dashboard (arcmira.com/dashboard/api); the pages state no public OAuth app registration, since OAuth is only described for the MCP server sign-in.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://hermes-agent.nousresearch.com/marketplace/arcmira",
+   "https://github.com/arcmira/arcmira",
+   "https://docs.appmixer.com/connector-configuration/arcmira",
+   "https://pi.dev/packages/arcmira?name=mcp",
+   "https://apis.apievangelist.com/store/arcmira-meta-api",
+   "https://www.scalekit.com/connectors/arcmiramcp",
+   "https://osinttools.io/apis/arcmira",
+   "https://mcp.arcmira.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15501
+ },
+ "slug": "arcmira",
+ "sources": [
+  "https://github.com/arcmira/arcmira"
+ ],
+ "sources_dropped": [
+  "https://hermes-agent.nousresearch.com/marketplace/arcmira",
+  "https://pi.dev/packages/arcmira?name=mcp"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "arcmira.com"
+}

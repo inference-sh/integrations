@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "api.onkernel.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "KERNEL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.onkernel.com",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user",
+  "key_exchange"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Nope. You can sign up without a credit card and get started right away, no strings attached. Your first $5 in usage is free.",
+  "api_access_url": "https://www.kernel.sh/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "Usage is billed at $0.0000166667 per GB-second of browser memory, with no charge for idle (standby) time.",
+  "billed_party_url": "https://www.kernel.sh/llms.txt",
+  "changed": [
+   "price_note: added headful+GPU rate and free plan details; the claim's figures are otherwise confirmed by the pricing page. No label changes."
+  ],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Free plan: $0/mo plus usage, with $5 / month free credits, 5 concurrent browsers, live view, stealth mode, managed auth (3 connections), 3 vaults",
+  "price_note": "Usage per second of active compute: headless browser $0.0000166667/sec, headful $0.0001333336/sec, headful + GPU $0.0008000016/sec, app invocation $0.0000666668/sec; plans Free $0, Hobbyist $30/mo, Start-Up $200/mo, each plus usage with included credits.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.kernel.sh/docs/info/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API creates and manages cloud browsers, profiles, vaults and app invocations inside the customer's own Kernel org/project; no one person's personal account data is read.",
+   "free_tier": "Developer plan: Free + usage, with $5 of included credits per month (5 concurrent browsers, 3 vaults, 3 managed auth connections). \"Your first $5 in usage is free.\" Sign up without a credit card.",
+   "price_note": "Usage-based per second of active compute: headless browser $0.0000166667/sec, headful $0.0001333336/sec, app invocation $0.0000666668/sec; paid plans start at Hobbyist $30/mo + usage.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://kernel.sh/docs/info/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "cloud browsers, profiles, app invocations",
+ "docs_url": "https://www.kernel.sh/docs/reference/mcp-server/authentication",
+ "drift": [],
+ "key": "kernel",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Kernel",
+ "notes": "The API host and bearer scheme come from the OpenAPI document as republished on apis.io (a third-party mirror); the vendor pages fetched did not state them. The MCP URL is not given on the fetched pages, so it is null. The MCP server supports OAuth 2.1 with PKCE, and the CLI uses OAuth 2.0 PKCE, but no OAuth endpoints are documented. Scoped API keys are supported through POST /org/api_keys. Workload identity federation exchanges an identity token at https://auth.onkernel.com/token for a short-lived access token (300 seconds by default).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "OAuth is used by the CLI and the MCP server, but the pages describe no public app registration for customers; API keys are created in the dashboard.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.kernel.sh/docs/reference/cli/auth",
+   "https://www.kernel.sh/docs/reference/mcp-server",
+   "https://www.kernel.sh/docs/start/quickstart",
+   "https://www.kernel.sh/docs/info/workload-identity/overview",
+   "https://www.kernel.sh/docs/changelog",
+   "https://www.kernel.sh/docs/reference/mcp-server/authentication",
+   "https://kernel.sh/docs/reference/mcp-server/authentication",
+   "https://apis.io/apis/kernel/kernel-authentication-api",
+   "https://apis.io/providers/kernel",
+   "https://www.kernel.sh/docs/auth/overview",
+   "https://plans.apis.io/providers/kernel",
+   "https://docs.kernel.com/docs/kernel-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20373
+ },
+ "slug": "kernel",
+ "sources": [
+  "https://www.kernel.sh/docs/reference/cli/auth",
+  "https://www.kernel.sh/docs/reference/mcp-server",
+  "https://www.kernel.sh/docs/start/quickstart",
+  "https://www.kernel.sh/docs/info/workload-identity/overview",
+  "https://www.kernel.sh/docs/changelog",
+  "https://www.kernel.sh/docs/reference/mcp-server/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.onkernel.com/auth/context"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "kernel.sh"
+}

@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api-gw.sendspark.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SENDSPARK_API_KEY",
+   "SENDSPARK_API_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "SENDSPARK_API_SECRET",
+    "label": "API Secret (sent as x-api-secret)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://sendspark.com/settings/api-credentials",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "personalized videos, campaigns, prospects",
+ "docs_url": "https://help.sendspark.com/api-automatically-create-dynamic-videos-via-api",
+ "key": "sendspark",
+ "leave_out_reason": "REST API needs two credentials per call (x-api-key workspace key plus x-api-secret user secret). OAuth exists only for the hosted read-only MCP server, not the REST API.",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://apiv2.sendspark.com/api/mcp"
+ },
+ "name": "Sendspark",
+ "notes": "Two-credential header auth (key scoped to workspace, secret scoped to user; secret shown only once). The hosted MCP server is read-only and uses OAuth via auth.sendspark.com (scopes openid, profile, email, offline_access), separate from the REST API. The REST base is https://api-gw.sendspark.com/v1 per help pages; apis.io mentions apiv2.sendspark.com for MCP.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "30 requests/min per endpoint; /prospects/bulk 1 request/min",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; keys and secrets are generated at sendspark.com/settings/api-credentials (plan upgrade may be required).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/sendspark/sendspark-authentication",
+   "https://apis.io/scopes/sendspark/sendspark-scopes",
+   "https://help.sendspark.com/api-automatically-create-dynamic-videos-via-api",
+   "https://help.sendspark.com/how-to-create-api-keys",
+   "https://help.sendspark.com/make-com-auto-create-ai-personalized-videos",
+   "https://github.com/api-evangelist/sendspark",
+   "https://www.unifyapps.com/docs/unify-integrations/sendspark",
+   "https://www.youtube.com/watch?v=MRxvSYsitBI",
+   "https://help.sendspark.com/mcp/overview"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18529
+ },
+ "slug": "sendspark",
+ "sources": [
+  "https://help.sendspark.com/api-automatically-create-dynamic-videos-via-api",
+  "https://help.sendspark.com/how-to-create-api-keys",
+  "https://help.sendspark.com/make-com-auto-create-ai-personalized-videos",
+  "https://help.sendspark.com/mcp/overview"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "sendspark.com"
+}

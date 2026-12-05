@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.customer.io",
+  "api-eu.customer.io",
+  "track.customer.io",
+  "track-eu.customer.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "CUSTOMERIO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://fly.customer.io/settings/api_credentials",
+  "key_prefix": "sk_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "key_exchange"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "Monthly API calls | Unlimited | Unlimited | Unlimited",
+  "api_access_url": "https://customer.io/pricing.md",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Customer.io doesn't cap data points, offers unlimited monthly API calls on every plan, and keeps event properties usable in segments and automations beyond a 30-day window.",
+  "billed_party_url": "https://customer.io/learn/omnichannel/customer-io-vs-braze",
+  "changed": [
+   "api_access: plan_gated -> free_tier because API calls are unlimited on every plan, including the entry Essentials plan, and only some integrations and features need Premium. The Essentials plan itself is paid, and only a 14-day trial and a startup program are free, so the access label is a judgment call.",
+   "billed_party: connected_account -> connected_account (unchanged); API calls are unlimited and not metered, and the customer's own plan (profiles and emails) carries the cost."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial with up to 5,000 messages across all channels; Startup Program gives up to 12 months free for companies that raised under $10M. API calls are unlimited on every plan.",
+  "judged": "The quote shows only a table row with 'Unlimited' across three columns, with no column headers or plan names, so it doesn't show that a free plan is one of those columns or that it includes API access.",
+  "price_note": "Essentials starts at $100/month (5k profiles, 1M emails); Premium from $1,000/month billed yearly. Overages: $0.009 per additional profile, $0.12 per additional 1,000 emails.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://customer.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The Track, Pipelines and App APIs read and write a company's workspace data (people profiles, events, campaigns, broadcasts, transactional messages), authenticated with workspace-level API keys.",
+   "free_tier": "No free API tier is stated. The pricing page offers only a Startup Program: up to 12 months of Customer.io free for companies that raised under $10M.",
+   "price_note": "Essentials starts at $100/month (5,000 profiles, 1M emails). Premium starts at $1,000/month. Overages are $0.009 per additional profile and $0.12 per additional 1,000 emails.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://customer.io/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "people, events, campaigns, transactional messages",
+ "docs_url": "https://docs.customer.io/accounts/settings/managing-credentials",
+ "drift": [],
+ "key": "customer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Customer.io",
+ "notes": "Private keys (sk_us_/sk_eu_) work as Bearer tokens on App, Track and Pipelines APIs; public keys (pk_) only work on Track/Pipelines ingest. Region is encoded in the key and selects the US or EU host. Legacy Site ID + Track API key use Basic auth. Service account tokens (sa_live_) are exchanged for a 1-hour JWT at us.fly.customer.io/v1/service_accounts/oauth/token (or eu.fly.customer.io) and are used with the CLI APIs. The scopes page on apis.io mentions OAuth scopes for MCP, but no vendor OAuth endpoints appeared in the fetched pages, so oauth is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "App API: 10 requests/second (broadcast trigger 1 per 10 seconds; transactional unlimited). Track API: about 3000 requests per 3 seconds guideline.",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; keys are created under Account Settings > API Credentials.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.customer.io/integrations/sdk/react-native/getting-started/auth",
+   "https://docs.customer.io/integrations/sdk/ios/getting-started/auth",
+   "https://docs.customer.io/integrations/api/track",
+   "https://docs.customer.io/accounts/settings/managing-credentials",
+   "https://docs.customer.io/integrations/api/app",
+   "https://apis.io/scopes/customer-io/customer-io-scopes",
+   "https://docs.customer.io/ai/cli/service-accounts"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18768
+ },
+ "slug": "customerio",
+ "sources": [
+  "https://docs.customer.io/integrations/api/track",
+  "https://docs.customer.io/integrations/api/app",
+  "https://docs.customer.io/accounts/settings/managing-credentials",
+  "https://docs.customer.io/ai/cli/service-accounts"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "customer.io"
+}

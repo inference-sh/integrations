@@ -1,0 +1,114 @@
+{
+ "api_hosts": [
+  "api.feathery.io",
+  "api-ca.feathery.io",
+  "api-eu.feathery.io",
+  "api-jp.feathery.io",
+  "api-au.feathery.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "FEATHERY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Feathery settings, Developer tab",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "billed_party: connected_account -> unknown because no page states who pays for API calls; the pricing page only says quotes are personalized and volume-based, and nothing decides whether API use rides the customer's plan or is metered separately"
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "Quote-based pricing, mainly driven by volume run through Feathery; no public dollar rates. Pages do not say whether API calls are free, gated or metered.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.feathery.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The Feathery API reads and writes a customer account's forms, fields, submissions and generated documents. That is the organization's workspace data, reached with the account's own API token.",
+   "free_tier": null,
+   "price_note": "Pricing is quote-based and driven mainly by volume run through Feathery. No public dollar rates are published, and the pages do not say whether API calls are free, gated or metered.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://www.feathery.io/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "forms, submissions, fields, documents",
+ "docs_url": "https://docs.feathery.io/develop/api-authentication",
+ "drift": [],
+ "key": "feathery",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.feathery.io/api/mcp"
+ },
+ "name": "Feathery",
+ "notes": "Client credentials: POST https://api.feathery.io/oauth/token with HTTP Basic client id:secret and grant_type=client_credentials; returns a Bearer token valid 1 hour (scopes e.g. forms:read submissions:read). The token URL is regional (US host shown in docs). Personal access tokens are also Bearer. The legacy API key (Authorization: Token) is deprecated but still works, and a few endpoints accept only the API key. The oauth block is null because the platform's client_credentials fields were not given a schema; token endpoint is https://api.feathery.io/oauth/token.",
+ "oauth": null,
+ "problems": [
+  "client_credentials without https token endpoint"
+ ],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Admins create OAuth apps in the Developer tab of Feathery settings; members create personal access tokens there.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api-docs.feathery.io",
+   "https://docs.feathery.io/develop/api-authentication",
+   "https://docs.feathery.io/platform/white-label-feathery",
+   "https://www.feathery.io/blog/linkedin-oauth",
+   "https://docs.feathery.io/platform/build-forms/advanced-logic/visual-rule-builder/connect-to-api-action",
+   "https://docs.feathery.io/develop/mcp-server/connect-to-the-mcp-server",
+   "https://docs.feathery.io/develop/react/api-guide/login-api/login-form",
+   "https://feathery.io/integrations/empower",
+   "https://www.feathery.io/integrations/empower",
+   "https://www.feathery.io/integrations/sei",
+   "https://mindcloud.co/docs/universal/rest/feathery/latest",
+   "https://apis.io/providers/feathery"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20883
+ },
+ "slug": "feathery",
+ "sources": [
+  "https://api-docs.feathery.io",
+  "https://docs.feathery.io/develop/api-authentication",
+  "https://docs.feathery.io/develop/mcp-server/connect-to-the-mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.feathery.io/api/account/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "feathery.io"
+}

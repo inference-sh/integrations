@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  "api.ayrshare.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AYRSHARE_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "AYRSHARE_PROFILE_KEY",
+    "label": "Profile Key (Business/Enterprise sub-profile, optional)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://app.ayrshare.com/ (Dashboard > API Key page, Primary Profile)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "paid_only",
+  "api_access_quote": "Premium, Business, and Enterprise are billed at signup (no free trial). At day 28, keep Launch or switch to the plan that fits",
+  "api_access_url": "https://www.ayrshare.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Embed the Ayrshare Social Media API into your product and pay for active social profiles, not users, seats, or internal team members.",
+  "billed_party_url": "https://www.ayrshare.com/pricing",
+  "changed": [
+   "billed_party: key_or_app_owner -> connected_account because the key owner is the paying Ayrshare customer, but the claim's label is kept in the same sense; see note below"
+  ],
+  "confidence": "low",
+  "data_scope": "personal",
+  "free_tier": "No permanent free tier; 28-day free trial on the Launch plan only.",
+  "price_note": "Premium $149/mo for 1 social profile; Launch $299/mo for up to 10; Business from $599/mo for 30 profiles, then $8.99 down to $2.49 per profile monthly.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.ayrshare.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "paid_only",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "personal",
+   "data_scope_why": "The API posts to and reads analytics, comments and messages from the social accounts of the Ayrshare user's profiles (their own or their customers' brands), not public or org-wide data.",
+   "free_tier": "No free tier; only a 28-day free trial of the Launch plan. The Basic plan (20 posts/month) is no longer available to new sign-ups.",
+   "price_note": "Premium $149/mo for 1 social profile; Launch $299/mo for up to 10 profiles; Business from $599/mo for 30 profiles, then per-profile tiers ($8.99 down to $2.49 monthly).",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.ayrshare.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "social posting, analytics, comments, messages",
+ "docs_url": "https://www.ayrshare.com/docs/apis/overview",
+ "drift": [],
+ "key": "ayrshare",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://api.ayrshare.com/mcp"
+ },
+ "name": "Ayrshare",
+ "notes": "Sub-profiles need an extra Profile-Key header alongside the API key (Business/Enterprise plans). Since 2026-03-31, X/Twitter requests also need the user's own OAuth1 credentials in X-Twitter-OAuth1-Api-Key and X-Twitter-OAuth1-Api-Secret headers. Docs show no key prefix. The test endpoint was not stated on the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration; API key is generated in the Ayrshare dashboard (API Key page, Primary Profile).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.ayrshare.com/docs/apis/overview",
+   "https://www.ayrshare.com/docs/quickstart",
+   "https://skedcast.com/api/best-social-media-apis",
+   "https://www.ayrshare.com/docs/additional/mcp-action-connect",
+   "https://docs.qibb.com/platform/ayrshare",
+   "https://www.ayrshare.com/solutions/twitter-x-error-403-forbidden-tier-access-scopes",
+   "https://www.ayrshare.com/solutions/pinterest-api-v5-transition-the-complete-developer-guide",
+   "https://www.ayrshare.com/solutions/linkedin-api-error-401-invalid-grant-how-to-fix-token-expiration",
+   "https://www.ayrshare.com/blog/introducing-ayrshare-connect",
+   "https://www.ayrshare.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22987
+ },
+ "slug": "ayrshare",
+ "sources": [
+  "https://www.ayrshare.com/docs/apis/overview",
+  "https://www.ayrshare.com/docs/quickstart",
+  "https://www.ayrshare.com/docs/additional/mcp-action-connect"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ayrshare.com"
+}

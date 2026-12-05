@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.benchmarkemail.io",
+  "clientapi.benchmarkemail.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BENCHMARK_EMAIL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://kb.benchmarkemail.com/how-do-i-access-the-benchmark-email-apis",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages the account holder's marketing workspace: contacts, lists, campaigns and reports for a business's email program.",
+  "free_tier": "Free plan: $0/mo, covers up to 500 contacts, 1,000 emails a month, one user, one domain, two API keys. The pricing page says the Free plan includes 2 API keys and Pro includes 10.",
+  "price_note": "Pro starts at $12/month for 500 contacts ($10/month billed annually), scaling with contact count up to 100,000; extra users $15/mo each. Older comparison pages quote different figures ($16 and $37), so the entry price is not consistent across pages.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.benchmarkemail.com/pricing"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contacts, lists, campaigns, reports",
+ "docs_url": "https://www.benchmarkemail.com/features/api",
+ "drift": [
+  "host api.benchmarkemail.io unreachable"
+ ],
+ "key": "benchmark-email",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Benchmark Email",
+ "notes": "Two API generations. The current API uses X-API-Key at api.benchmarkemail.io (the features page example shows this host; the per-account regional pattern api-{region}-{cluster} appears only on a third-party page, so it was not used). The classic v3 API at clientapi.benchmarkemail.com uses an AuthToken header, with the token from the Integrations > API Key page in the account. The regional base URL for the current API is unconfirmed, so the host may need correction.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "hourly and monthly quotas; rate-limit headers returned",
+ "registration": "none",
+ "registration_note": "no OAuth documented; API key created in the Benchmark account (Integrations > API Key)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.benchmarkemail.com/download/Benchmark-API-Getting-Started-Guide.pdf",
+   "https://kb.benchmarkemail.com/en/how-do-i-access-the-benchmark-email-apis",
+   "https://www.benchmarkemail.com/features/api",
+   "https://kb.benchmarkemail.com/en/category/api",
+   "https://www.benchmarkemail.com/developers",
+   "https://kb.benchmarkemail.com/how-do-i-access-the-benchmark-email-apis",
+   "https://apis.apievangelist.com/store/benchmark-email-list-reporting-or-metrics-api",
+   "https://apis.io/providers/benchmark-email",
+   "https://cyclr.com/integrate/benchmark-email",
+   "https://developers.benchmarkemail.io/introduction"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21775
+ },
+ "slug": "benchmark-email",
+ "sources": [
+  "https://www.benchmarkemail.com/features/api",
+  "https://kb.benchmarkemail.com/how-do-i-access-the-benchmark-email-apis",
+  "https://www.benchmarkemail.com/developers",
+  "https://www.benchmarkemail.com/download/Benchmark-API-Getting-Started-Guide.pdf"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "benchmarkemail.com"
+}

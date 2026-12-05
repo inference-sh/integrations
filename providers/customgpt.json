@@ -1,0 +1,107 @@
+{
+ "api_hosts": [
+  "app.customgpt.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "CUSTOMGPT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.customgpt.ai/profile#api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "every CustomGPT.ai plan (Basic, Standard, Premium, and Enterprise) comes with access to this RAG API, making it available to everyone.",
+  "api_access_url": "https://customgpt.ai/how-to-use-customgpt-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Access is tied to CustomGPT.ai plans rather than a flat per-request price. Check the live pricing page rather than a static number, plan terms change.",
+  "billed_party_url": "https://customgpt.ai/rag-as-a-service-custom-gpt-api",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the API is available on every plan including the trial, and plans differ only in throughput and quota, so it is not gated behind a paid tier. The only free element is the 7-day trial, which makes free_tier the nearest label, though the API still requires a subscription after the trial.",
+   "billed_party: kept connected_account because API access is bundled into the customer's own subscription rather than charged per call. The key owner is the subscriber."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Every plan starts with a 7-day free trial (Standard and Premium); the API is available on every plan, including trial.",
+  "judged": "The quote lists only Basic, Standard, Premium, and Enterprise plans as including API access, and none of these is a free plan, so it does not show free-tier API access.",
+  "price_note": "Standard $99/mo ($89/mo billed annually) with 10 agents, 1,000 queries/month and RAG API access; Premium $499/mo ($449 annually) with 5,000 queries/month; Enterprise custom.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://customgpt.ai/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a company's own agents, knowledge bases, documents and conversations inside its CustomGPT.ai account, with team members on the plan.",
+   "free_tier": "No free plan for the main platform; every published plan starts with a free 7-day trial. (The separate Researcher product has a free $0 plan, but it is not this API.)",
+   "price_note": "Standard $99/mo ($89 billed annually) with 10 agents, 1,000 queries/month and RAG API access; Premium $499/mo ($449 annually) with 5,000 queries/month; Enterprise is custom.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://customgpt.ai/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "rag agents, conversations, data sources",
+ "docs_url": "https://docs.customgpt.ai/reference/api-keys-and-authentication",
+ "drift": [],
+ "key": "customgpt",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "none",
+  "official": true,
+  "url": "https://docs.customgpt.ai/mcp"
+ },
+ "name": "CustomGPT.ai",
+ "notes": "API calls agents 'projects'. Key is shown once at creation. The docs MCP server at docs.customgpt.ai/mcp serves documentation only. A separate hosted agent MCP at mcp.customgpt.ai uses a token in the URL query (SSE). OpenAPI spec at docs.customgpt.ai/openapi/openapi.json.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "scales with subscription tier; details not stated on fetched pages",
+ "registration": "none",
+ "registration_note": "no OAuth documented; users create an API key in the app under My Profile > API tab",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.customgpt.ai/reference/i-api-homepage",
+   "https://docs.customgpt.ai/reference/quickstart-guide",
+   "https://customgpt.ai/use-the-customgpt-ai-api-with-postman",
+   "https://eonsr.com/en/customgpt-actions",
+   "https://docs.customgpt.ai/reference/api-keys-and-authentication",
+   "https://developer.getguru.com/docs/oauth2-example-custom-gpt",
+   "https://www.descope.com/blog/post/api-calling-custom-gpts",
+   "https://github.com/jfbloom22/custom-gpt-api-oauth",
+   "https://customgpt.ai/comparison/customgpt-vs-microsoft-copilot",
+   "https://customgpt.ai/rag-as-a-service-custom-gpt-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20259
+ },
+ "slug": "customgpt",
+ "sources": [
+  "https://docs.customgpt.ai/reference/i-api-homepage",
+  "https://docs.customgpt.ai/reference/quickstart-guide",
+  "https://docs.customgpt.ai/reference/api-keys-and-authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.customgpt.ai/api/v1/projects"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "customgpt.ai"
+}

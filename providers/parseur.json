@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.parseur.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PARSEUR_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.parseur.com/account/api-keys",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Parseur's API reads and manages the customer's own mailboxes, documents, templates and parsed data, which belong to the account's team or company workspace.",
+  "free_tier": "Free forever: 20 pages/month included permanently, all core features, no credit card required. API is listed as available on the Free tier.",
+  "price_note": "Paid plans start at $39/month for 100 pages; $99/month for 1,000 pages (10\u00a2/page); $399/month for 10,000 pages (4\u00a2/page); 1 credit = 1 page.",
+  "pricing_model": "credits",
+  "pricing_url": "https://parseur.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "mailboxes, documents, templates, webhooks",
+ "docs_url": "https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api",
+ "drift": [],
+ "key": "parseur",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Parseur",
+ "notes": "Vendor help pages are marked archived; latest docs at developer.parseur.com and the OpenAPI spec at api.parseur.com/openapi.json. The 'Token ' prefix was once required but is now optional, per a third-party page. API keys can have an optional expiry.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "sending documents limited to 5 requests per second per IP",
+ "registration": "none",
+ "registration_note": "no OAuth documented; users create API keys in the Parseur account settings",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/parseur/parseur-authentication",
+   "https://help.parseur.com/en/articles/3566112-send-documents-to-parseur-using-the-api",
+   "https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api",
+   "https://apis.apievangelist.com/store/parseur-async-api",
+   "https://dlthub.com/context/source/parseur",
+   "https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow",
+   "https://github.com/simov/grant/blob/master/README.md",
+   "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-token-exchange-06"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21868
+ },
+ "slug": "parseur",
+ "sources": [
+  "https://help.parseur.com/en/articles/3566112-send-documents-to-parseur-using-the-api",
+  "https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.parseur.com/parser"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "parseur.com"
+}

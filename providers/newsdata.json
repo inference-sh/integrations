@@ -1,0 +1,83 @@
+{
+ "api_hosts": [
+  "newsdata.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "NEWSDATA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://newsdata.io/register (Dashboard > API Key)",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "News article search and archive: any API key gets the same news data, with no account-specific data involved.",
+  "free_tier": "Free plan: $0/month, 200 API credits per day, 1-10 articles per credit, past 48 hours of news, data delayed by 12 hours, no credit card required.",
+  "price_note": "Basic $199.99/month for 20,000 credits (Professional $349.99 for 50,000, Corporate $1,299.99 for 1,000,000); extra credits $0.006 each.",
+  "pricing_model": "credits",
+  "pricing_url": "https://newsdata.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "latest, archive, crypto news articles",
+ "docs_url": "https://newsdata.io/documentation/api-authentication",
+ "drift": [],
+ "key": "newsdata",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": null
+ },
+ "name": "NewsData.io",
+ "notes": "Key is passed as apikey query parameter (the auth docs page also mentions headers but its content was not available, so the header name is unknown). The MCP server is a local package (uvx newsdata-mcp) with no hosted URL, so mcp.url is null. Base URL is https://newsdata.io/api/1.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "credit based: free 200 credits/day; paid plans monthly credits",
+ "registration": "none",
+ "registration_note": "no OAuth; API key from account dashboard, free plan available",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nexla.com/user-guides/connectors/newsdata_api",
+   "https://newsdata.io/documentation/api-authentication",
+   "https://newsdata.io/blog/integrate-free-news-api-into-your-application",
+   "https://newsdata.io/blog/how-to-get-news-api-key",
+   "https://github.com/newsdataapi",
+   "https://apiscout.dev/apis/social-media",
+   "https://newsdata.io/documentation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17725
+ },
+ "slug": "newsdata",
+ "sources": [
+  "https://newsdata.io/documentation",
+  "https://newsdata.io/documentation/api-authentication",
+  "https://newsdata.io/blog/integrate-free-news-api-into-your-application",
+  "https://newsdata.io/blog/how-to-get-news-api-key",
+  "https://github.com/newsdataapi"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://newsdata.io/api/1/news"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "newsdata.io"
+}

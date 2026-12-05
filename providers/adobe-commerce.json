@@ -1,0 +1,128 @@
+{
+ "api_hosts": [
+  ".api.commerce.adobe.com",
+  "ims-na1.adobelogin.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because no page says the API is unavailable without a paid plan or that API calls are separately charged. The API ships as part of the licensed product, and no quote decides the access terms.",
+   "billed_party: connected_account -> unknown because no page states who is billed for API calls. The pages show only a sales-quoted license, so no verbatim quote decides it."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No public price; the pricing page only says 'Get customized pricing for Adobe Commerce.' Packages are SaaS, PaaS and Optimizer, all quoted by sales.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://business.adobe.com/products/commerce/pricing.html",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a merchant's own store data (products, orders, customers, catalog), reached with client credentials from an org-level integration.",
+   "free_tier": null,
+   "price_note": "No public price; the pricing page says 'Get customized pricing'. The product description licenses per Base Package by GMV/AOV or Order Limit, with add-ons such as Additional Catalog Retrieval Rate per million API calls per month.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://helpx.adobe.com/legal/product-descriptions/adobe-commerce-cloud-service.html"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "products, orders, customers, catalog",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://developer.adobe.com/commerce/webapi/rest/authentication",
+ "drift": [],
+ "key": "adobe-commerce",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Adobe Commerce",
+ "notes": "SaaS (Commerce as a Cloud Service) uses Adobe IMS only. Server-to-server: POST client_credentials to the IMS token endpoint with scope including commerce.accs (the docs show commerce.aco.ingestion for Optimizer ingestion), then send Bearer token plus a Store header. Base URL is https://<tenant>.api.commerce.adobe.com/<path>. PaaS/on-premise Commerce uses OAuth 1.0a or integration tokens against merchant-hosted URLs, which is not covered here. The user OAuth flow is documented but no userinfo endpoint is given. The IMS scope separator is shown as commas in the docs.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://ims-na1.adobelogin.com/ims/authorize/v2",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "AdobeID",
+   "openid",
+   "email",
+   "profile",
+   "additional_info.roles",
+   "additional_info.projectedProductContext",
+   "commerce.accs"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Commerce tenant ID",
+   "placeholder": "acme",
+   "var": "tenant",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Refresh token returned in token response; access token expires_in about 86399s (24h).",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": ",",
+  "token_endpoint": "https://ims-na1.adobelogin.com/ims/token/v3",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create a project in Adobe Developer Console and add the Adobe Commerce as a Cloud Service API (server-to-server) or the Adobe Commerce with Adobe ID API (user OAuth); requires an Adobe Commerce license and admin/developer role.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.adobe.com/commerce/services/optimizer/data-ingestion/authentication",
+   "https://developer.adobe.com/commerce/webapi/rest/authentication",
+   "https://developer.adobe.com/commerce/webapi/rest",
+   "https://stackoverflow.com/questions/79474317/how-to-authenticate-to-adobe-commerce-rest-apis-with-oauth-1-0a-using-integratio",
+   "https://apis.io/providers/adobe-commerce",
+   "https://developer.adobe.com/commerce/webapi/rest/authentication/user",
+   "https://www.youtube.com/watch?v=5JOgqo7M8hI",
+   "https://developer.adobe.com/commerce/webapi/rest/authentication/server-to-server"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20146
+ },
+ "slug": "adobe-commerce",
+ "sources": [
+  "https://developer.adobe.com/commerce/webapi/rest/authentication",
+  "https://developer.adobe.com/commerce/webapi/rest/authentication/user",
+  "https://developer.adobe.com/commerce/webapi/rest",
+  "https://developer.adobe.com/commerce/services/optimizer/data-ingestion/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "business.adobe.com"
+}

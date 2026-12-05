@@ -1,0 +1,152 @@
+{
+ "api_hosts": [
+  "docs.getgrist.com",
+  ".getgrist.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GRIST_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "GRIST_HOST",
+    "label": "Grist host (docs.getgrist.com or team subdomain)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://docs.getgrist.com/account/developer",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "mixed",
+  "data_scope_why": "Grist documents sit in personal sites or team sites, so the API reads either one person's own documents or an organization's shared workspace data.",
+  "free_tier": "Free plan includes API access of 3k calls/month/team (3,000 API calls per month, shared across all site documents), covering REST and MCP tool calls. Pro and Business raise this to 40k and 60k calls per document per day.",
+  "price_note": "Pro $10/user/mo ($8/user/mo billed annually); Business $30/user/mo ($24/user/mo billed annually, minimum 5 users).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.getgrist.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "spreadsheet-database documents, tables, records",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://support.getgrist.com/oauth-apps",
+ "drift": [],
+ "key": "grist",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Grist",
+ "notes": "Self-hosted installs use their own host and a /.well-known/oauth-authorization-server discovery doc. Token auth method not stated; basic assumed. Userinfo email/id/name field names are assumed, and the userinfo host is unconfirmed for OAuth tokens. Hosted OAuth endpoints are on login.getgrist.com; API calls go to docs.getgrist.com or a team subdomain.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://login.getgrist.com/oidc/auth",
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "doc:read",
+   "user.profile:read",
+   "offline_access"
+  ],
+  "extra_authorize_params": {
+   "prompt": "consent"
+  },
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "offline_access scope requires prompt=consent; refresh token grist_rt_ lasts 60 days and rotates, replace stored one if a new one is returned; access token 1 hour.",
+  "required_scopes": [
+   "user.profile:read"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://login.getgrist.com/oidc/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, update and delete records and attachments",
+    "key": "grist.records",
+    "name": "Edit records",
+    "scopes": [
+     "doc:write"
+    ]
+   },
+   {
+    "description": "change tables, columns and formulas",
+    "key": "grist.schema",
+    "name": "Edit structure",
+    "scopes": [
+     "doc.schema:write"
+    ]
+   },
+   {
+    "description": "create and manage document webhooks",
+    "key": "grist.webhooks",
+    "name": "Manage webhooks",
+    "scopes": [
+     "doc:webhooks"
+    ]
+   },
+   {
+    "description": "download full document files",
+    "key": "grist.download",
+    "name": "Download documents",
+    "scopes": [
+     "doc:download"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Account settings > Developer > OAuth apps > Register app; confidential clients only, client secret shown once; no review mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.getgrist.com/api",
+   "https://support.getgrist.com/oauth-apps",
+   "https://dlthub.com/context/source/grist",
+   "https://support.getgrist.com/rest-api",
+   "https://dt.in.th/GristAccessToken",
+   "https://support.getgrist.com/install/oidc",
+   "https://forum.cloudron.io/topic/14940/grist-package-updates"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21179
+ },
+ "slug": "grist",
+ "sources": [
+  "https://support.getgrist.com/api",
+  "https://support.getgrist.com/oauth-apps",
+  "https://support.getgrist.com/rest-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://docs.getgrist.com/api/orgs"
+ },
+ "tier": 2,
+ "unverified": [
+  "oauth.revocation_endpoint=https://login.getgrist.com/oidc/revocation",
+  "oauth.userinfo_url=https://docs.getgrist.com/api/profile/user"
+ ],
+ "website": "getgrist.com"
+}

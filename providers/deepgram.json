@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.deepgram.com",
+  "agent.deepgram.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DEEPGRAM_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://console.deepgram.com/ (Project Settings > API Keys)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "Token "
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Speech-to-text, text-to-speech and voice agent APIs process the audio or text the caller sends; no account's stored data is read, and any key gets the same service.",
+  "free_tier": "Pay as you go: \"Free $200 credit then pay-as-you-go\" with \"No minimums, no expiration, and no credit card required.\"",
+  "price_note": "Nova-3 monolingual streaming STT $0.0077/min on Pay as you go; Aura-2 TTS $0.030 per 1k characters; Voice Agent from $0.050/min (BYO LLM and TTS); Growth from $4,000/year prepaid.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://deepgram.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "speech-to-text, text-to-speech, voice agents",
+ "docs_url": "https://developers.deepgram.com/guides/fundamentals/authenticating",
+ "drift": [],
+ "key": "deepgram",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Deepgram",
+ "notes": "Authorization: Token <key>. Optional short-lived JWT (30s default, max 3600s) via POST /v1/auth/grant, sent as Bearer, does not work with Management APIs. API keys are project-scoped with roles. Voice Agent API is on agent.deepgram.com (host from a third-party blog, not a vendor page). Vendor docs MCP exists but only searches docs; not confirmed on vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app flow documented; API keys are created in the Deepgram Console (first key must be created there)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.scalekit.com/blog/deepgram-mcp-vs-api",
+   "https://developers.deepgram.com/guides/fundamentals/authenticating",
+   "https://developers.deepgram.com/guides/fundamentals/token-based-authentication",
+   "https://developers.deepgram.com/reference/authentication",
+   "https://developers.deepgram.com/reference/auth/tokens/grant",
+   "https://developers.deepgram.com/guides/deep-dives/working-with-roles",
+   "https://developers.deepgram.com/docs/create-additional-api-keys"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14910
+ },
+ "slug": "deepgram",
+ "sources": [
+  "https://developers.deepgram.com/guides/fundamentals/authenticating",
+  "https://developers.deepgram.com/guides/fundamentals/token-based-authentication",
+  "https://developers.deepgram.com/reference/authentication",
+  "https://developers.deepgram.com/reference/auth/tokens/grant",
+  "https://developers.deepgram.com/docs/create-additional-api-keys"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.deepgram.com/v1/auth/token"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "deepgram.com"
+}

@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "api.reply.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "REPLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://run.reply.io (Settings > API Key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Is all of this in the free trial? Yes. Every surface is included. Get your key from Settings \u2192 API Key and start calling.",
+  "api_access_url": "https://reply.io/reply-developer-hub",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Today the agent generates a top-up link and its owner completes checkout.",
+  "billed_party_url": "https://agents.reply.io/pricing",
+  "changed": [
+   "price_note: Email plan from $49/month -> sales engagement from $59/user/month because the agents.reply.io pricing page states $59/user/month billed annually (the $49 figure appears only in blog comparison tables)."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free plan today; a 14-day free trial includes every API surface. A free API package (1,000 credits/month) is proposed but labelled 'Coming soon'.",
+  "price_note": "Reply subscriptions: sales engagement from $59/user/month billed annually; Agency plan $499/month billed annually; API calls are not metered separately today. Per-call credit packages (Free/Starter $49/Growth $199/Scale $499) are 'Coming soon', numbers illustrative.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://agents.reply.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a company's sales engagement workspace (sequences, contacts, mailboxes, inbox, reports), with keys per user, client or agency.",
+   "free_tier": null,
+   "price_note": "Email plan from $49/month billed annually (1,000 active contacts); Agency plan $499/month billed annually; 14-day trial, no free plan. API is not priced separately.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://reply.io/agency-pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sequences, contacts, inbox, outreach reporting",
+ "docs_url": "https://docs.reply.io/api-reference/authentication",
+ "drift": [],
+ "key": "reply",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.reply.io/"
+ },
+ "name": "Reply.io",
+ "notes": "Keys are scoped (domain:verb, e.g. contacts:read). Team and Organization keys exist and act on behalf of users via X-User-Id / X-User-Email headers (Org keys also need X-Team-Id with email). v1/v2 API at apidocs.reply.io is deprecated. The MCP server also supports OAuth, but it is for MCP clients only and the REST API's OAuth endpoints are not documented in the pages provided.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "v3: 100/min, 3,000/hour, 150,000/week per user; reporting endpoints stricter",
+ "registration": "none",
+ "registration_note": "Personal API key created in the Reply dashboard under Settings > API Key; no OAuth app registration documented for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.reply.io/api-reference/authentication",
+   "https://docs.reply.io/mcp/connect",
+   "https://frontal.so/gtm-apis/sending-apis/reply-io-api-review",
+   "https://docs.nexla.com/user-guides/connectors/reply_io_api",
+   "https://docs.reply.io/api-reference/introduction",
+   "https://docs.reply.io/api-reference/api-keys/set-an-api-keys-scopes",
+   "https://frontal.so/gtm-apis/alternatives/outreach-alternatives",
+   "https://www.youtube.com/watch?v=AJwDhTTbLKo"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16900
+ },
+ "slug": "reply",
+ "sources": [
+  "https://docs.reply.io/api-reference/authentication",
+  "https://docs.reply.io/mcp/connect",
+  "https://docs.reply.io/api-reference/introduction"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.reply.io/v3/whoami"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "reply.io"
+}

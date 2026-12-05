@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.addresszen.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ADDRESSZEN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.addresszen.com/docs/guides/api-key",
+  "key_prefix": "ak_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Address verification and autocomplete run against postal and government datasets; any account's key gets the same answers and no personal or organization account data is read.",
+  "free_tier": "Free for 30 days: 100 verified US & international addresses",
+  "price_note": "Prepaid plans billed per verified address (not per keystroke), from $49 USD for 1,400 addresses to $1,000 USD for 55,000, no setup or monthly fees (per addresszen.com blog; the pricing page itself shows no amounts in the excerpt).",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://addresszen.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "address verification, autocomplete, email and phone validation",
+ "docs_url": "https://docs.addresszen.com/docs/guides/api-key",
+ "drift": [],
+ "key": "addresszen",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://api.addresszen.com/mcp"
+ },
+ "name": "AddressZen",
+ "notes": "MCP server accepts the API key as a Bearer token (ak_... or sl_...). Keys restricted to Allowed URLs (browser keys) are rejected by MCP; a backend key is needed. The MCP server is stateless and requires protocol 2026-07-28. Bearer placement is documented for the MCP endpoint only; the REST API auth placement was not shown on the fetched pages. Each key has its own lookup balance.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API keys (ak_...) are created on the account dashboard after sign-in, up to 10 keys, first key gets a free trial balance.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.addresszen.com/docs/guides/mcp",
+   "https://docs.addresszen.com/docs/guides/api-key",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://docs.addresszen.com/docs/address-lookup",
+   "https://corsair.dev/integrations/addresszen",
+   "https://reinforcedx.com/integrations/addresszen",
+   "https://fastn.ai/integrations/addresszen",
+   "https://definable.ai/apps/addresszen",
+   "https://docs.ubby.ai/en/connectors/addresszen",
+   "https://shogo.ai/integrations/composio-addresszen"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13468
+ },
+ "slug": "addresszen",
+ "sources": [
+  "https://docs.addresszen.com/docs/guides/mcp",
+  "https://docs.addresszen.com/docs/guides/api-key",
+  "https://docs.addresszen.com/docs/address-lookup"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "addresszen.com"
+}

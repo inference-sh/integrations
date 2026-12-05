@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.hightouch.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HIGHTOUCH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.hightouch.com/settings/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API uses a workspace API key and manages the workspace's syncs, models, destinations and sync runs, which are the organization's data pipelines.",
+  "free_tier": "Free plan: 2 active syncs per month, with unlimited destinations, user seats and sync runs, limited to hourly sync frequency.",
+  "price_note": "Self-serve plan allows 10 active syncs per month; the pages give no dollar price. Higher tiers are usage-based on Monthly Active Syncs, events and AI actions.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://docs.hightouch.com/pricing/ss-pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "syncs, models, destinations, sync runs",
+ "docs_url": "https://docs.hightouch.com/api-reference",
+ "drift": [],
+ "key": "hightouch",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Hightouch",
+ "notes": "Personalization API is separate, served from personalization.{region}.hightouch.com (us-east-1, us-west-2, eu-west-1, ap-southeast-2) with the same bearer workspace key; add-on feature, so those regional hosts are not in api_hosts. A docs MCP server page is referenced but its URL was not fetched. Third-party aggregator pages mention OAuth scopes but are not vendor sources, so oauth is left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "200 requests per 10 seconds per workspace",
+ "registration": "none",
+ "registration_note": "Workspace API key created in app.hightouch.com Settings > API keys; no OAuth app registration found on vendor pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.hightouch.com/real-time/personalization-api",
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/h/hightouch/universal-api/authentication.md",
+   "https://www.lonti.com/integrations/hightouch",
+   "https://docs.hightouch.com/api-reference",
+   "https://hightouch.com/blog/how-to-integrate-with-third-party-apis",
+   "https://apis.io/scopes/hightouch/hightouch-scopes",
+   "https://docs.hightouch.com/destinations/http-request",
+   "https://apis.io/security/hightouch/hightouch-authentication",
+   "https://hightouch.com/docs/destinations/awin"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17702
+ },
+ "slug": "hightouch",
+ "sources": [
+  "https://docs.hightouch.com/api-reference",
+  "https://docs.hightouch.com/real-time/personalization-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.hightouch.com/api/v1/syncs"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "hightouch.com"
+}

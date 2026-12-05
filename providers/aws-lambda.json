@@ -1,0 +1,56 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "signed_jwt"
+ ],
+ "category": "cloud",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "serverless functions, invocations, event sources",
+ "docs_url": null,
+ "key": "aws-lambda",
+ "leave_out_reason": "The fetched pages only describe API Gateway Lambda authorizers and Kafka event-source OAuth, not the Lambda management API. They do show that AWS APIs are called with IAM permissions and Signature Version 4 request signing (an access key and secret signing each request, not a single key or an OAuth flow). That is a signing scheme with two credentials, so it does not fit a pasted-key or OAuth record. The Lambda API endpoints and auth docs were not on the fetched pages.",
+ "mcp": null,
+ "name": "AWS Lambda",
+ "notes": "Previous leave_out holds. The pages cover API Gateway authorizers rather than the Lambda API, so endpoints and hosts are left null. SigV4 is described on the pages only for API Gateway IAM permissions, and I take it to apply to Lambda too, which the pages do not state. The auth_options value signed_jwt is only the closest enum match for SigV4 signing.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "IAM access keys are created in the AWS account; no OAuth app registration is shown on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://aws.amazon.com/blogs/compute/building-well-architected-serverless-applications-controlling-serverless-api-access-part-1",
+   "https://aws.amazon.com/blogs/compute/introducing-custom-authorizers-in-amazon-api-gateway",
+   "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-Lambda-supports-oauth-kafka-esm",
+   "https://aws.amazon.com/blogs/compute/evaluating-access-control-methods-to-secure-amazon-api-gateway-apis",
+   "https://aws.amazon.com/blogs/security/reduce-risk-by-implementing-httponly-cookie-authentication-in-amazon-api-gateway",
+   "https://aws.amazon.com/blogs/security/use-aws-lambda-authorizers-with-a-third-party-identity-provider-to-secure-amazon-api-gateway-rest-apis",
+   "https://aws.amazon.com/blogs/security/implement-oauth-2-0-device-grant-flow-by-using-amazon-cognito-and-aws-lambda",
+   "https://aws.amazon.com/premiumsupport/knowledge-center/api-gateway-cognito-user-pool-authorizer",
+   "https://aws.amazon.com/blogs/modernizing-with-aws/secure-api-authorization-in-amazon-api-gateway-using-microsoft-entra-id",
+   "https://aws.amazon.com/blogs/security/access-token-security-for-microservice-apis-on-amazon-eks",
+   "https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html",
+   "https://quizlet.com/717380520/aws-developer-associate-flash-cards",
+   "https://auth0.com/blog/create-an-api-in-swift-and-deploy-it-to-aws-lambda",
+   "https://www.youtube.com/watch?v=al5I9v5Y-kA",
+   "https://auth0.com/blog/securing-aws-http-apis-with-jwt-authorizers"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22509
+ },
+ "slug": "aws-lambda",
+ "sources": [
+  "https://aws.amazon.com/blogs/compute/evaluating-access-control-methods-to-secure-amazon-api-gateway-apis"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "aws.amazon.com"
+}

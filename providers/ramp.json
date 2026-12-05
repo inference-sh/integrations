@@ -1,0 +1,156 @@
+{
+ "api_hosts": [
+  "demo-api.ramp.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials",
+  "oauth_user"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: free -> unknown because no page quote says API use is free or states a charge; the pages only describe setup, and the UK pricing page mentions 'Deeper ERP and API workflows' under Plus without saying API access is gated",
+   "billed_party: none -> unknown because no page says who pays for API calls, and 'none' needs a quote showing the API is free",
+   "pricing_model: free -> unknown because no page states the API is free"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No API usage fee is stated. Ramp Free is $0/mo/user and Plus is $15/mo/user plus a platform fee, but no page ties API access or API calls to a plan or charge. Sandbox access is requested through a form and no cost is stated.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://support.ramp.com/accessing-the-developer-api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a company's Ramp business data (transactions, cards, users, bills, reimbursements); the sandbox is a pre-populated demo business.",
+   "free_tier": "Sandbox access is requested via a form and provisioned in about a minute with sample data; it cannot process real money. The pages state no per-call API charge.",
+   "price_note": "No API usage fee is stated. Ramp Free plan is $0/mo/user; Plus is $15/mo/user plus a platform fee, but the pages do not tie API access to a plan.",
+   "pricing_model": "free",
+   "pricing_url": "https://ramp.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "cards, transactions, bills, reimbursements",
+ "docs_url": "https://docs.ramp.com/llms-guides/authorization.txt",
+ "drift": [],
+ "key": "ramp",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://demo-mcp.ramp.com/mcp"
+ },
+ "name": "Ramp (Sandbox)",
+ "notes": "Sandbox environment; production is api.ramp.com. Token endpoint is /developer/v1/token on the environment base URL (https://demo-api.ramp.com is the sandbox base URL). Client credentials sent via HTTP Basic, or in the form body for some apps. Authorization endpoint not stated on the fetched pages, so left null. Tokens only work in the issuing environment.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "transactions:read",
+   "business:read",
+   "users:read",
+   "cards:read",
+   "reimbursements:read",
+   "bills:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Authorization code tokens last 1 hour and refresh tokens do not expire unless configured; client credentials tokens last 10 days.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "update transactions and memos",
+    "key": "ramp.transactions",
+    "name": "Transactions",
+    "scopes": [
+     "transactions:write",
+     "memos:write"
+    ]
+   },
+   {
+    "description": "create and pay bills",
+    "key": "ramp.bills",
+    "name": "Bills and payments",
+    "scopes": [
+     "bills:write",
+     "payments:write"
+    ]
+   },
+   {
+    "description": "create and manage cards",
+    "key": "ramp.cards",
+    "name": "Cards",
+    "scopes": [
+     "cards:write"
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "client_credentials without https token endpoint"
+ ],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Admin creates a developer app in the sandbox account (sandbox access form, ready in about a minute); publishing to other businesses needs partner and production approval.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.ramp.com/accessing-the-developer-api",
+   "https://docs.ramp.com/llms-guides/authorization.txt",
+   "https://ramp-mcp-remote.ramp.com/.well-known/oauth-authorization-server",
+   "https://support.ramp.com/what-to-do-if-oauth-credentials-are-leaked",
+   "https://agents.ramp.com/docs/guides/connecting",
+   "https://docs.ramp.com/llms.txt",
+   "https://docs.ramp.com/developer-api/v1/developer-mcp",
+   "https://docs.ramp.com",
+   "https://agents.ramp.com/docs/guides/python-sdk",
+   "https://www.scalekit.com/blog/ramp-mcp-vs-api",
+   "https://mcpmarket.com/ko/server/ramp-developer",
+   "https://mcpmarket.com/server/ramp-developer"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20555
+ },
+ "slug": "ramp",
+ "sources": [
+  "https://support.ramp.com/accessing-the-developer-api",
+  "https://docs.ramp.com/llms-guides/authorization.txt",
+  "https://support.ramp.com/what-to-do-if-oauth-credentials-are-leaked",
+  "https://agents.ramp.com/docs/guides/connecting"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [
+  "oauth.token_endpoint=https://demo-api.ramp.com/developer/v1/token"
+ ],
+ "website": "ramp.com"
+}

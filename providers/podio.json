@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "api.podio.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Podio API reads and writes workspaces, apps, items and tasks in an organization's shared workspaces, and billing sits with the organization's contract owner.",
+  "free_tier": "The Podio API is available to both paid and free Podio accounts, with full API access and the same base rate limits. There is no extra charge for using the API as long as usage is within these base rate limits.",
+  "price_note": "Base limits are 1,000 calls/hour (Limit B) and 250 calls/hour (Limit A). Higher limits need a paid API Add-on, available on paid plans only (Plus/Premium, about $19.20 per user per month on annual billing). The add-on price is not stated.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://developers.podio.com/index/faq"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "workspaces, apps, items, tasks",
+ "docs_url": "https://developers.podio.com/authentication",
+ "drift": [],
+ "identity_pass": "https://api.podio.com/user",
+ "key": "podio",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Podio",
+ "notes": "Authorization header format is 'OAuth2 <token>'. Scope format is scope:permission (e.g. space:read); omitting scope grants global:all. App auth flow (app_id plus app_token) also exists. Token request sent as JSON. Userinfo identifier field not confirmed, so identifier is null. Owned by Citrix/ShareFile.",
+ "oauth": {
+  "account_id": "{{user.user_id}}",
+  "authorization_endpoint": "https://podio.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "global:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.mail}}",
+  "name_template": "{{user.mail}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token 8 hours, refresh token 28 days; refresh via grant_type=refresh_token at token endpoint with client id and secret in JSON body.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.podio.com/oauth/token/v2",
+  "token_request": "json",
+  "userinfo_url": "https://api.podio.com/user",
+  "write_capabilities": [
+   {
+    "description": "create and update items, tasks and other data",
+    "key": "podio.write",
+    "name": "Write data",
+    "scopes": [
+     "global:write"
+    ]
+   },
+   {
+    "description": "remove items, tasks and other data",
+    "key": "podio.delete",
+    "name": "Delete data",
+    "scopes": [
+     "global:delete"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "Per client_id; HTTP 420 on breach with Retry-After (a third-party page cites 250 requests/hour)",
+ "registration": "self_serve",
+ "registration_note": "Register an API key (client id/secret) at developers.podio.com/api-key; no approval documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://public-api.org/api/428/podio",
+   "https://apis.io/apis/podio/podio-tasks-api",
+   "https://developers.podio.com/authentication",
+   "https://apis.io/apis/podio/podio-hooks-api",
+   "https://developers.podio.com/doc/oauth-authorization",
+   "https://www.stitchflow.com/user-management/podio/api",
+   "https://apis.io/scopes/podio/podio-scopes",
+   "https://developers.podio.com/doc/oauth-authorization/get-access-token-22359",
+   "https://developers.podio.com/authentication/scopes",
+   "https://pathfix.com/integrations/podio"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17978
+ },
+ "slug": "podio",
+ "sources": [
+  "https://developers.podio.com/authentication",
+  "https://developers.podio.com/authentication/scopes",
+  "https://developers.podio.com/doc/oauth-authorization/get-access-token-22359",
+  "https://developers.podio.com/doc/users/get-user-22378"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.podio.com/user/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "podio.com"
+}

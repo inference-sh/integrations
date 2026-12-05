@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "api.marketstack.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MARKETSTACK_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://marketstack.com (account Dashboard after sign-up)",
+  "key_prefix": null,
+  "param_name": "access_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Stock prices, tickers, exchanges and indices are market data; any API key gets the same answers and no personal or organization account data is involved.",
+  "free_tier": "Free Plan: 100 market data API requests per month, end-of-day data, 1 year of history, non-commercial use only (the FAQ page says 1,000 but the pricing page and other pages say 100)",
+  "price_note": "Basic $9.99/mo for 10,000 requests ($8.99 if billed yearly); Professional $49.99/mo for 100,000; Business $149.99/mo for 500,000; overage per call $0.003996 (Basic), $0.0019996 (Professional), $0.00119992 (Business)",
+  "pricing_model": "subscription",
+  "pricing_url": "https://marketstack.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "stock prices, tickers, exchanges, indices",
+ "docs_url": "https://docs.apilayer.com/marketstack/docs/quickstart-guide",
+ "drift": [],
+ "key": "marketstack",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Marketstack",
+ "notes": "Part of apilayer. Key is sent as the access_key query parameter. V2 base path is /v2; V1 is legacy. Sources disagree on the free plan (100 vs 1,000 requests/month), and one third-party repo says the free tier was removed. HTTPS is available on all plans in V2.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "monthly request quota per plan; each ticker looked up counts as one request; overage fees apply",
+ "registration": "none",
+ "registration_note": "no OAuth; sign up for an account and copy the access key from the dashboard",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/market-stack",
+   "https://blog.itick.org/en/stock-api/marketstack-review-2026",
+   "https://apis.apievangelist.com/store/marketstack-intraday-api",
+   "https://docs.apilayer.com/marketstack/docs/quickstart-guide",
+   "https://marketstack.com/faq",
+   "https://apipheny.io/stock-data-google-sheets",
+   "https://docs.apilayer.com/marketstack/docs/api-documentation",
+   "https://github.com/reubenwong97/marketstack-rs"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19242
+ },
+ "slug": "marketstack",
+ "sources": [
+  "https://marketstack.com/faq"
+ ],
+ "sources_dropped": [
+  "https://docs.apilayer.com/marketstack/docs/quickstart-guide",
+  "https://docs.apilayer.com/marketstack/docs/api-documentation"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.marketstack.com/v2/exchanges?limit=1"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "marketstack.com"
+}

@@ -1,0 +1,86 @@
+{
+ "api_hosts": [
+  "api-us1.docupilot.app",
+  "api.docupilot.app"
+ ],
+ "api_key": {
+  "env_names": [
+   "DOCUPILOT_API_KEY",
+   "DOCUPILOT_WORKSPACE_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "DOCUPILOT_WORKSPACE_ID",
+    "label": "Workspace ID (sent as X-Workspace header)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Settings > API Settings in the Docupilot dashboard (https://dashboard.docupilot.app/)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API generates documents from the account's own templates and data. The workspace is a company's, with team seats and invoice billing.",
+  "free_tier": "No free-forever plan; a 14-day free trial with no credit card required.",
+  "price_note": "Starter is $29/month for 100 documents delivered and 1 user seat. API Access is included in all plans. The eSignature add-on costs $0.75-$1.50 per envelope.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.docupilot.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "document generation from templates",
+ "docs_url": "https://help.docupilot.app/developers/api-overview",
+ "drift": [],
+ "key": "docupilot",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Docupilot",
+ "notes": "The bearer value is base64(key:secret), so the pasted credential must be that encoded string, or the platform must encode key and secret itself. Most workspace APIs (e.g. templates) also need an X-Workspace header. The generate endpoint at api.docupilot.app/documents/create/{org}/{template}/ is unauthenticated. The api-us1 host is regional, and other regions may exist, but none are documented on the fetched pages. An aggregator-sourced page described OAuth bearer and Basic-prefix schemes. That is unconfirmed and was not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "API key and secret created in Settings > API Settings in the Docupilot dashboard; no OAuth app registration documented on the fetched vendor pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.apievangelist.com/store/docupilot-generate-api",
+   "https://help.docupilot.app/developers/api-overview",
+   "https://mindcloud.co/docs/universal/rest/docupilot/0.0.10",
+   "https://apis.apievangelist.com/store/docupilot-auth-tokens-api",
+   "https://www.docupilot.com/document-automation-api",
+   "https://jentic.com/apis/docupilot.app/docupilot",
+   "https://mindcloud.co/docs/universal/rest/docupilot/latest",
+   "https://help.docupilot.app/create-document/api-and-webhook-integration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12186
+ },
+ "slug": "docupilot",
+ "sources": [
+  "https://help.docupilot.app/developers/api-overview",
+  "https://help.docupilot.app/create-document/api-and-webhook-integration",
+  "https://www.docupilot.com/document-automation-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api-us1.docupilot.app/accounts/user/me/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "docupilot.com"
+}

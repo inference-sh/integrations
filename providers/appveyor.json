@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "ci.appveyor.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "APPVEYOR_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://ci.appveyor.com/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and acts on an account's CI projects, builds, deployments and artifacts, which usually belong to a team or company, though individuals can hold accounts too.",
+  "free_tier": "Open-source plan: FREE, with unlimited public projects, 1 concurrent job, 5 self-hosted jobs and community support.",
+  "price_note": "Basic $29/month (1 private project), Pro $59/month, Premium $99/month; extra concurrent job $50/month, extra self-hosted job $10/month.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.appveyor.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ci builds, projects, deployments, artifacts",
+ "docs_url": "https://www.appveyor.com/docs/api",
+ "drift": [],
+ "key": "appveyor",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "AppVeyor",
+ "notes": "Bearer token in Authorization header. A user-level (v2) key can access any account the user can reach, but request paths must then be prefixed with /api/account/. Default response is JSON; XML is available via the Accept header. Self-hosted AppVeyor Server would use its own host.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for API access; tokens are created on the API keys page of the AppVeyor account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.appveyor.com/docs/api",
+   "https://toolkit-sdk.dev/docs/tools/appveyor",
+   "https://www.appveyor.com/docs/deployment/github",
+   "https://documentation.sailpoint.com/entro/help/supported-secrets/specific-secrets/appveyor-api-token.html",
+   "https://github.com/damacus/appveyor-api",
+   "https://github.com/appveyor/ci/issues/1277",
+   "https://github.com/seandepagnier/weatherfax_pi/issues/134",
+   "https://www.agenticfabriq.com/integrations/appveyor",
+   "https://www.appveyor.com/docs/how-to/git-push",
+   "https://www.appveyor.com/blog/page/13",
+   "https://api.apis.guru/v2/specs/appveyor.com/1.0.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15892
+ },
+ "slug": "appveyor",
+ "sources": [
+  "https://www.appveyor.com/docs/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://ci.appveyor.com/api/roles"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "appveyor.com"
+}

@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "api.geocod.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "GEOCODIO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dash.geocod.io/apikey",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Geocoding and data appends return the same answers for anyone's key; no personal or org account data is read.",
+  "free_tier": "2,500 lookups free daily (first 2,500 lookups/day are free; no credit card required until the free tier is exceeded)",
+  "price_note": "Pay-as-you-go: $1 / 1,000 lookups after the free tier; Flex plans from $325/month, Unlimited from $1,350/month",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.geocod.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "geocoding, reverse geocoding, data appends",
+ "docs_url": "https://www.geocod.io/docs",
+ "drift": [],
+ "key": "geocodio",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Geocodio",
+ "notes": "Docs list auth as api_key query parameter or Authorization header (header format not shown in fetched excerpt). Base URL https://api.geocod.io/v2/. Keys can be scoped to endpoints (e.g. Lists API) and IP-restricted. On-premises version uses its own host and key.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; API keys created in dashboard at dash.geocod.io/apikey",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.geocod.io/docs",
+   "https://apis.apievangelist.com/store/geocodio-forward-geocoding-api",
+   "https://apis.io/providers/geocodio",
+   "https://www.geocod.io/how-to-navigate-the-geocodio-dashboard",
+   "https://www.geocod.io/guides/on-premises",
+   "https://docs.cyberark.com/manage/latest/en/identity/applications/trusted-apps/geocodio",
+   "https://corsair.dev/integrations/geocodio"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17911
+ },
+ "slug": "geocodio",
+ "sources": [
+  "https://www.geocod.io/docs",
+  "https://www.geocod.io/how-to-navigate-the-geocodio-dashboard"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.geocod.io/v2/geocode?q=1109+N+Highland+St,+Arlington+VA"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "geocod.io"
+}

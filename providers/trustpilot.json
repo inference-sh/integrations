@@ -1,0 +1,123 @@
+{
+ "api_hosts": [
+  "api.trustpilot.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TRUSTPILOT_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "TRUSTPILOT_API_SECRET",
+    "label": "API secret (for private endpoints)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://support.trustpilot.com/hc/en-us/articles/207309867-How-to-use-Trustpilot-APIs#create-an-api-application-2",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "client_credentials",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "If you\u2019re a Trustpilot for Business user, you can sign up to the API module add-on and use the Trustpilot for Business API.",
+  "api_access_url": "https://developers.trustpilot.com/api-module-overview",
+  "billed_party": "connected_account",
+  "billed_party_quote": "This feature is included in Enterprise. Premium plans can access it with the API Module add-on.",
+  "billed_party_url": "https://help.trustpilot.com/s/article/How-to-use-Trustpilot-APIs?language=en_US",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free plan exists for Trustpilot for Business (claim profile, 50 invitations/month), but API access is not included; it is an add-on (Plus/Premium) or included in Enterprise.",
+  "price_note": "API module add-on tiers of 200,000 / 1,000,000 / unlimited calls per year (add-on price not stated). Enterprise includes Tier 1. Plans from $319/month per domain (Plus), billed annually.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://business.trustpilot.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a business's own Trustpilot for Business data: its business unit, reviews, and invitations.",
+   "free_tier": "Free plan: 50 review invitations per month. The pages do not say the API is included in the Free plan.",
+   "price_note": "API module is an add-on for Trustpilot for Business users, in tiers of 200,000 / 1,000,000 / unlimited calls per year (tier price not stated). Enterprise includes Tier 1. Paid plans start from $319/month per domain, billed annually (Plus).",
+   "pricing_model": "subscription",
+   "pricing_url": "https://developers.trustpilot.com/api-module-overview"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "business reviews, invitations, review replies",
+ "docs_url": "https://developers.trustpilot.com/authentication",
+ "drift": [],
+ "key": "trustpilot",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Trustpilot",
+ "notes": "Public endpoints use the apikey header only. Private endpoints need an OAuth bearer token (client_credentials with Basic API_KEY:SECRET, or authorization code). The authorization endpoint URL is not stated on the fetched pages, so it is left null. Password grant is deprecated.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires after 100 hours, refresh token after 30 days; refreshing too often returns 429.",
+  "required_scopes": [],
+  "revocation_endpoint": "https://api.trustpilot.com/v1/oauth/oauth-business-users-for-applications/revoke",
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.trustpilot.com/v1/oauth/oauth-business-users-for-applications/accesstoken",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "Needs a Trustpilot Business account with the API module (Enterprise or Premium add-on); application is created in the Business portal, giving an API key (client ID) and secret.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nexla.com/user-guides/connectors/trustpilot_api",
+   "https://developers.trustpilot.com/authentication",
+   "https://docs.airbyte.com/integrations/sources/trustpilot",
+   "https://github.com/bruin-data/ingestion-index/blob/main/results/trustpilot.md",
+   "https://developers.trustpilot.com/build-a-partner-integration",
+   "https://apis.io/scopes/trustpilot/trustpilot-scopes",
+   "https://www.lobstr.io/blog/trustpilot-reviews-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22236
+ },
+ "slug": "trustpilot",
+ "sources": [
+  "https://developers.trustpilot.com/authentication",
+  "https://developers.trustpilot.com/build-a-partner-integration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.trustpilot.com/v1/business-units/find?name=trustpilot.com"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "trustpilot.com"
+}

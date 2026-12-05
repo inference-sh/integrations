@@ -1,0 +1,141 @@
+{
+ "api_hosts": [
+  "api.bluebeam.com",
+  "api.bluebeamstudio.de",
+  "api.bluebeamstudio.com.au",
+  "api.bluebeamstudio.co.uk",
+  "api.bluebeamstudio.se"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "If you're a Bluebeam customer or channel partner developing integrations, you and your development team must have an active Core, Complete, or Max plan.",
+  "api_access_url": "https://support.bluebeam.com/integrations/develop-integrations.html",
+  "billed_party": "connected_account",
+  "billed_party_quote": "you'll need two or more BBIDs: one per region, each set up with a unique email address and a Core, Complete, or Max plan assigned to that region.",
+  "billed_party_url": "https://support.bluebeam.com/integrations/multi-region-integrations.html",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "No separate API charge is listed. Developer Portal access requires an active Core ($330), Complete ($440) or Max ($590 introductory) plan, per user billed annually; Basics ($260) is not eligible. Software partners may request NFR subscriptions.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.bluebeam.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on Studio Projects and Sessions, which are shared project workspaces. Calls run as the signed-in user via OAuth, and plans are bought and administered per organization (Org Admin).",
+   "free_tier": null,
+   "price_note": "No separate API charge is listed. Developer Portal access requires an active Core, Complete, or Max subscription (Basics is not eligible). Core is $330 per user per year on the US pricing page.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.bluebeam.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "studio projects, sessions, markups",
+ "docs_url": "https://support.bluebeam.com/developer/authentication-guide.html",
+ "drift": [],
+ "key": "bluebeam",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Bluebeam",
+ "notes": "Regional hosts: US api.bluebeam.com, DE api.bluebeamstudio.de, AU api.bluebeamstudio.com.au, UK api.bluebeamstudio.co.uk, SE api.bluebeamstudio.se; authorize/token URLs shown only for US, other regions presumably use the same paths on their host (not confirmed). No userinfo endpoint documented; identity taken from the userName field (user's email) in the token response per older BBDN docs. Bearer must be capitalized. Doc example shows scope 'full_prime', likely a typo for full_user.",
+ "oauth": {
+  "account_id": "{{token.userName}}",
+  "authorization_endpoint": "https://api.bluebeam.com/oauth2/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_prime",
+   "offline_access"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{token.userName}}",
+  "name_template": "{{token.userName}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "offline_access scope required for refresh_token; access token valid 60 min; refresh token rotates on each use and expires if unused for 7 days (support portal) / 60 days (older BBDN docs).",
+  "required_scopes": [
+   "offline_access"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.bluebeam.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "full access to user-owned Studio projects and sessions",
+    "key": "bluebeam.studio",
+    "name": "Studio full access",
+    "scopes": [
+     "full_user"
+    ]
+   },
+   {
+    "description": "access automated jobs in Studio projects",
+    "key": "bluebeam.jobs",
+    "name": "Studio jobs",
+    "scopes": [
+     "jobs"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create app in My Apps at developers.bluebeam.com (BBID login, active Core/Complete/Max plan, regions US/AU/DE/UK/SE); apps start in Sandbox, only owner account can authenticate until Production approval is granted.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.bluebeam.com/fr/developer/getting-started-dev-portal.html",
+   "https://support.bluebeam.com/fi/developer/getting-started-dev-portal.html",
+   "https://support.bluebeam.com/developer/authentication-guide.html",
+   "https://bbdn.bluebeam.com/articles/app-management",
+   "https://bbdn.bluebeam.com/articles/getting-started",
+   "https://support.bluebeam.com/fi/developer/authentication-guide.html",
+   "https://bbdn.bluebeam.com/articles/authentication",
+   "https://support.bluebeam.com/it/developer/authentication-guide.html",
+   "https://support.bluebeam.com/developer/getting-started-dev-portal.html",
+   "https://apis.apievangelist.com/store/bluebeam-documents-api",
+   "https://www.trycaddi.com/integrations/bluebeam/api",
+   "https://support.bluebeam.com/integrations/develop-integrations.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23124
+ },
+ "slug": "bluebeam",
+ "sources": [
+  "https://support.bluebeam.com/developer/authentication-guide.html",
+  "https://support.bluebeam.com/developer/getting-started-dev-portal.html",
+  "https://bbdn.bluebeam.com/articles/authentication",
+  "https://bbdn.bluebeam.com/articles/app-management"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.bluebeam.com/publicapi/v1/sessions"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "bluebeam.com"
+}

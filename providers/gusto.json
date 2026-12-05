@@ -1,0 +1,62 @@
+{
+ "api_hosts": [
+  "api.gusto.com",
+  "api.gusto-demo.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "hr",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "payroll, employees, companies, compensation",
+ "docs_url": "https://docs.gusto.com/app-integrations/docs/authentication",
+ "key": "gusto",
+ "leave_out_reason": "Partner-only: all integrations must be vetted and approved by Gusto before production credentials are issued, and no production test accounts exist (demo environment only). Per-company access tokens come from partner flows, and the identity endpoint (/v1/me) was deprecated in favor of a token-info endpoint, so no verified identity lookup is available from these pages.",
+ "mcp": null,
+ "name": "Gusto",
+ "notes": "Date-based versioning via X-Gusto-API-Version header. Access tokens expire in 2 hours; refresh tokens rotate (the previous one is revoked on first use of the new access token). System access tokens are obtained via POST /oauth/token with grant_type system_access. Tokens are strict (single company). Legacy API Token auth deprecated as of v2024-04-01. Authorization endpoint and token details are not confirmed on the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "200 requests per minute per application-user pair; 429 on excess",
+ "registration": "partner",
+ "registration_note": "Create an app in the Gusto Developer Portal (demo works self-serve); production requires pre-approval application and QA by Gusto Partnerships.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.gusto.com/app-integrations/v2026-02-01/docs/version-upgrade-guide",
+   "https://docs.gusto.com/embedded-payroll/v2024-03-01/docs/api-versioning",
+   "https://docs.gusto.com/embedded-payroll/docs/api-fundamentals",
+   "https://docs.gusto.com/app-integrations/v2024-03-01/docs/getting-custom-fields",
+   "https://docs.gusto.com/embedded-payroll/docs/pagination",
+   "https://docs.gusto.com/embedded-payroll/docs/getting-started",
+   "https://docs.gusto.com/app-integrations/docs/authentication",
+   "https://embedded.gusto.com/blog/payroll-api-capabilities-payroll-data-management",
+   "https://docs.gusto.com/app-integrations/docs/oauth2",
+   "https://docs.gusto.com/app-integrations/docs/introduction",
+   "https://engineering.gusto.com/a-practical-guide-to-building-secure-sso-33c863a05b53",
+   "https://gusto.com/product/integrations/gusto_cli",
+   "https://apis.apievangelist.com/store/gusto-bank-accounts-api",
+   "https://www.trycaddi.com/integrations/gusto/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21977
+ },
+ "slug": "gusto",
+ "sources": [
+  "https://docs.gusto.com/embedded-payroll/docs/getting-started",
+  "https://docs.gusto.com/app-integrations/docs/authentication",
+  "https://docs.gusto.com/embedded-payroll/docs/pagination",
+  "https://docs.gusto.com/app-integrations/v2026-02-01/docs/version-upgrade-guide"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "gusto.com"
+}

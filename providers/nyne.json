@@ -1,0 +1,57 @@
+{
+ "api_hosts": [
+  "api.nyne.ai"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "data",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "person and company enrichment, search",
+ "docs_url": "https://api.nyne.ai/documentation/authentication",
+ "key": "nyne-ai",
+ "leave_out_reason": "data API needs two credentials per call (X-API-Key plus X-API-Secret); the OAuth flow only covers the hosted MCP server and uses dynamic client registration, so no customer-registered OAuth app exists",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.nyne.ai/mcp"
+ },
+ "name": "Nyne.ai",
+ "notes": "Keys are a key+secret pair created at nyne.ai/api-keys and sent as X-API-Key and X-API-Secret headers. The secret is shown only once. Keys are workspace-scoped and authorized per product (enrichment, search, newsfeed). A key can optionally be locked to an IP allow-list. MCP OAuth endpoints are https://api.nyne.ai/mcp/oauth/authorize and https://api.nyne.ai/mcp/oauth/token, with rotating refresh tokens. An older page at nyne.ai/index.php/api-reference describes a different Bearer-key scheme on /v1/, which conflicts with the current docs and was ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100/min, 1,000/hour per key",
+ "registration": "none",
+ "registration_note": "The MCP OAuth flow relies on Dynamic Client Registration; no self-serve app registration page is documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.nyne.ai/documentation/authentication",
+   "https://api.nyne.ai/documentation/mcp/quickstart",
+   "https://api.nyne.ai/documentation/mcp",
+   "https://api.nyne.ai/documentation",
+   "https://nyne.ai/index.php/api-reference",
+   "https://cybrlink.dev/integrations/nyne-ai"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14423
+ },
+ "slug": "nyne",
+ "sources": [
+  "https://api.nyne.ai/documentation/authentication",
+  "https://api.nyne.ai/documentation/mcp/quickstart",
+  "https://api.nyne.ai/documentation/mcp",
+  "https://api.nyne.ai/documentation"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "nyne.ai"
+}

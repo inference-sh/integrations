@@ -1,0 +1,162 @@
+{
+ "api_hosts": [
+  "api.smartsheet.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SMARTSHEET_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "Smartsheet > Account > Personal Settings > API Access",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "The Smartsheet API enables you to programmatically access and manage your organization's Smartsheet resources. Required plan: Business, Enterprise, or Advanced Work Management",
+  "api_access_url": "https://developers.smartsheet.com/api/smartsheet/introduction",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Required plan: Business, Enterprise, or Advanced Work Management",
+  "billed_party_url": "https://developers.smartsheet.com/api/smartsheet/introduction",
+  "changed": [],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "No free API tier. The pricing page offers a 30-day free trial of the product (\"30 days free, no credit card required\"), and the Pro plan has no API access.",
+  "judged": "The quote states the API requires a Business, Enterprise, or Advanced Work Management plan, all paid, with no free plan listed.",
+  "price_note": "Pro and Business are priced per Member/month, with Business the entry plan for API access. The pricing page text is garbled, so exact USD figures (Pro about $9 yearly, Business about $19 yearly) are uncertain. Enterprise and Advanced Work Management are custom priced. No separate API charge is shown.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.smartsheet.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": [
+   "api_access=plan_gated (quote not on the pages)"
+  ]
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "Sheets, rows, workspaces and users belong to the customer's Smartsheet account, and the pages tie capacity limits and access to the account's subscription plan.",
+   "free_tier": null,
+   "price_note": "Pro $9 per Member/month, Business $19 per Member/month (the pricing page text is garbled, so these figures are the likely readings of the discounted yearly and monthly rates). Enterprise and Advanced Work Management are custom priced. The pages show no separate API charge.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.smartsheet.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "sheets, rows, workspaces, users",
+ "docs_url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+ "drift": [],
+ "key": "smartsheet",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Smartsheet",
+ "notes": "Smartsheet Gov and Europe regions use separate tokens and likely separate hosts (not stated in pages). Token endpoint URL and client auth details come from a third-party page (stitchflow), so client_auth/token_request are unconfirmed.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://app.smartsheet.com/b/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "READ_SHEETS",
+   "READ_USERS",
+   "READ_CONTACTS",
+   "READ_SIGHTS"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.firstName}} {{user.lastName}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires after 7 days; refresh_token used to obtain new token.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.smartsheet.com/2.0/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.smartsheet.com/2.0/users/me",
+  "write_capabilities": [
+   {
+    "description": "insert and modify sheet data and create sheets",
+    "key": "smartsheet.sheets",
+    "name": "Edit sheets",
+    "scopes": [
+     "WRITE_SHEETS",
+     "CREATE_SHEETS"
+    ]
+   },
+   {
+    "description": "share sheets with other users",
+    "key": "smartsheet.share",
+    "name": "Share sheets",
+    "scopes": [
+     "SHARE_SHEETS"
+    ]
+   },
+   {
+    "description": "create and manage workspaces and folders",
+    "key": "smartsheet.workspaces",
+    "name": "Manage workspaces",
+    "scopes": [
+     "ADMIN_WORKSPACES"
+    ]
+   },
+   {
+    "description": "create, update and delete webhooks",
+    "key": "smartsheet.webhooks",
+    "name": "Manage webhooks",
+    "scopes": [
+     "ADMIN_WEBHOOKS"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "300 requests per minute per token",
+ "registration": "review",
+ "registration_note": "Register for Developer Tools at developers.smartsheet.com/register with a licensed account; Smartsheet must activate it, then create an app in Developer Tools to get client ID and secret.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dev.to/zuplo/a-developers-guide-to-the-smartsheet-api-23k9",
+   "https://mindcloud.co/docs/universal/rest/smartsheet/latest/introduction/authentication",
+   "https://apis.io/security/smartsheet/smartsheet-authentication",
+   "https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication",
+   "https://www.activepieces.com/blog/smartsheet-api-rate-limits-auth-and-examples-2026",
+   "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+   "https://github.com/smartsheet-samples/oauth-flow-sample-node",
+   "https://www.stitchflow.com/user-management/smartsheet/api",
+   "https://www.smartsheet.com/content-center/managing-work/it-management/authentication-mastery-smartsheet-api",
+   "https://community.smartsheet.com/en/discussion/88243/smartsheet-app-authorization",
+   "https://mcp.smartsheet.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22132
+ },
+ "slug": "smartsheet",
+ "sources": [
+  "https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication",
+  "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.smartsheet.com/2.0/users/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "smartsheet.com"
+}

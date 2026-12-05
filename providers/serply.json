@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.serply.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "SERPLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.serply.io",
+  "key_prefix": null,
+  "param_name": "X-Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Serply returns Google search, news, maps and similar public web results; any account's key gets the same answers and no one's private data is read.",
+  "free_tier": "2,500 free credits for every new account, no card required, good for 30 days across any of the Serply APIs",
+  "price_note": "Prepaid credit packs from $5 for 2,500 credits ($2.00 per 1,000), falling to $0.75 per 1,000 at the Pro pack (500,000 credits for $375) and above; 1 credit = 1 successful uncached request.",
+  "pricing_model": "credits",
+  "pricing_url": "https://serply.io/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "google search, news, maps results",
+ "docs_url": "https://serply.io/docs/guides/authentication",
+ "drift": [],
+ "key": "serply",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://api.serply.io/mcp"
+ },
+ "name": "Serply",
+ "notes": "Each call spends credits (2,500 free credits on signup). Optional headers X-Proxy-Location and X-User-Agent. Hosted MCP takes the key in X-Api-Key header.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Plan-dependent; x-ratelimit-requests-limit and x-ratelimit-requests-remaining headers; 429 when exceeded",
+ "registration": "none",
+ "registration_note": "No OAuth; API key created in the Serply dashboard (app.serply.io).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://serply.io/docs/guides/authentication",
+   "https://anythingmcp.com/guides/connect-serply-to-muse",
+   "http://marketplace.dify.ai/plugin/langgenius/websearch",
+   "https://corsair.dev/integrations/serply",
+   "https://serply.io",
+   "https://docs.commercetools.com/learning-developer-essentials/authentication-authorization/scopes",
+   "https://relevanceai.com/integrations/serply",
+   "https://tavily.com/knowledge/company/0fLXFRf2kmJ2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16925
+ },
+ "slug": "serply",
+ "sources": [
+  "https://serply.io/docs/guides/authentication",
+  "https://serply.io"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.serply.io/v1/search/?q=test"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "serply.io"
+}

@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "rest.boxhero-app.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BOXHERO_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "BoxHero desktop web app: Settings > Integrations",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "While BoxHero does not charge a fee to use the API or integrations, third-party services integrated with BoxHero may have their own pricing structures.",
+  "api_access_url": "https://www.boxhero.io/resources/integration",
+  "billed_party": "none",
+  "billed_party_quote": "While BoxHero does not charge a fee to use the API or integrations, third-party services integrated with BoxHero may have their own pricing structures.",
+  "billed_party_url": "https://www.boxhero.io/resources/integration",
+  "changed": [
+   "price_note: Business Plan '$30/team/month or $288/year' -> '$24/team/month, $288 annually' because the pricing page states $24 per team/month with $288 annually (the $30 figure appears only on the Sortly comparison page and is inconsistent with $288/year)."
+  ],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "The API is available on every plan, including the free Personal Plan and the free trial.",
+  "price_note": "No API fee. The team's own plan is billed separately: the Business Plan is $24 per team/month ($288 annually), with add-ons of $5 per member, $10 per 1,000 items, and $10 per 10 locations per month.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.boxhero.io/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a team's inventory, items, orders, partners and transactions. BoxHero stores all of this inside a Team workspace, and the API token and rate limits are per team.",
+   "free_tier": "\"BoxHero does not charge a fee to use the API or integrations\" and \"You can access the API on any BoxHero plan.\" The Personal Plan is also free forever (1 member, 100 items, 1 location).",
+   "price_note": "The API itself has no charge. The team's own plan is billed separately, with the Business Plan at $30/team/month or $288/year, plus add-ons.",
+   "pricing_model": "free",
+   "pricing_url": "https://www.boxhero.io/resources/integration"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "inventory items, transactions, partners, orders",
+ "docs_url": "https://www.boxhero.io/docs/developers/api/authentication",
+ "drift": [],
+ "key": "boxhero",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BoxHero",
+ "notes": "Token is bound to a single team; issue one token per team. Revoked tokens may work up to 60 seconds due to caching.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "5 queries per second per endpoint; limits per team",
+ "registration": "none",
+ "registration_note": "no OAuth; API token issued in app under Settings > Integrations, bound to one team",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.boxhero.io/docs/developers/api/authentication",
+   "https://www.boxhero.io/docs/developers/api/quickstart",
+   "https://www.boxhero.io/docs/developers/api/reference/partners/create-partner",
+   "https://www.boxhero.io/docs/developers/api/reference/items/list-items",
+   "https://www.boxhero.io/docs/developers/api/reference/bundles/get-bundle",
+   "https://www.boxhero.io/docs/faq/integrations-and-api/api",
+   "https://www.boxhero.io/blog/terminology-guide",
+   "https://www.boxhero.io/docs/developers",
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/b/boxHero/universal-api/actions/update-partner.md"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20861
+ },
+ "slug": "boxhero",
+ "sources": [
+  "https://www.boxhero.io/docs/developers/api/authentication",
+  "https://www.boxhero.io/docs/developers/api/quickstart",
+  "https://www.boxhero.io/docs/developers/api/reference/items/list-items",
+  "https://www.boxhero.io/docs/faq/integrations-and-api/api",
+  "https://www.boxhero.io/docs/developers"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://rest.boxhero-app.com/v1/teams/linked"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "boxhero.io"
+}

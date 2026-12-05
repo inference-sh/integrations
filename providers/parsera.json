@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.parsera.org"
+ ],
+ "api_key": {
+  "env_names": [
+   "PARSERA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://parsera.org",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Parsera scrapes and extracts data from any public URL the caller supplies; it reads no account's own data, so any key gets the same service.",
+  "free_tier": "Starter plan: Free, 100 credits, 2 scrapers; \"Start free with 100 credits \u2014 no card needed.\"",
+  "price_note": "Professional $29/month for 3,500 credits; pay-as-you-go $10 per 1,000 credits; AI Extraction costs 5 credits per URL.",
+  "pricing_model": "credits",
+  "pricing_url": "https://parsera.org"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ai web scraping and extraction",
+ "docs_url": "https://parsera.org/docs/api/scrapers",
+ "drift": [],
+ "key": "parsera",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Parsera",
+ "notes": "Key sent as X-API-KEY header. Scrapers API supports sync and async runs. A third-party page mentions OAuth for Parsera, but no vendor page confirms it. Unrelated company parsera.io exists (fund administration).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app; API key obtained by logging in at parsera.org",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://parsera.org/docs/integrations/n8n",
+   "https://docs.ubby.ai/en/connectors/parsera",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://github.com/raznem/parsera",
+   "https://parsera.org/docs/api/scrapers",
+   "https://developers.facebook.com/documentation/facebook-login/guides/access-tokens",
+   "https://tavily.com/knowledge/company/6tXr34DVsmqU",
+   "https://help.bms.kaseya.com/help/Content/Service%20Desk/bms-email-parser-oauth-2-0-for-microsoft-o365.html",
+   "https://forums.pega.com/t/how-to-create-oauth-2-0-access-token-to-call-pega-api/9477",
+   "https://tavily.com/knowledge/company/7FWsD9nYtLEI"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19390
+ },
+ "slug": "parsera",
+ "sources": [
+  "https://parsera.org/docs/integrations/n8n",
+  "https://parsera.org/docs/api/scrapers",
+  "https://github.com/raznem/parsera"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.parsera.org/v1/scrapers"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "parsera.org"
+}

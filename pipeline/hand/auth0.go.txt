@@ -1,0 +1,10 @@
+		// Auth0: per_customer. Each tenant's Management API: create a Machine to Machine application in the tenant's dashboard, authorize it for the Auth0 Management API with the scopes it needs, and give its client id and secret here with the tenant's domain (acme.us.auth0.com, or a custom domain).
+		// The token request names the Management API as its audience (https://{domain}/api/v2/), per auth0.com/docs/secure/tokens/access-tokens/management-api-access-tokens/get-management-api-access-tokens-for-production. A custom domain is not under .auth0.com: bind it on the vault.
+		app("auth0", "Auth0", "users, roles, applications, tenant settings", "https://auth0.com/docs/secure/tokens/access-tokens/management-api-access-tokens/get-management-api-access-tokens-for-production", shared.AuthMethod{
+			OmitScopeParam: true,
+			TokenEndpoint:  "https://{{domain}}/oauth/token",
+			ClientAuth:     shared.AuthMethodClientAuthBody,
+			TokenParams:    map[string]map[string]string{"client_credentials": {"audience": "https://{{domain}}/api/v2/"}},
+			AppKeys:        []shared.AuthMethodAppKey{{Name: "domain", Label: "Tenant domain", Placeholder: "acme.us.auth0.com"}},
+			VarsHook:       "app_fields",
+		}),

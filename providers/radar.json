@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "api.radar.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "RADAR_SECRET_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.radar.com/settings",
+  "key_prefix": "prj_live_sk_",
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "api_access_quote": "Radar does not currently offer a free tier. Every plan starts with a quote based on your expected usage, and teams can start with a technical validation period to see the value firsthand.",
+  "api_access_url": "https://radar.com/pricing",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "All Radar plans are annual commitments, with usage billed at the rates below and discounts that increase with volume.",
+  "billed_party_url": "https://radar.com/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "mixed",
+  "free_tier": null,
+  "price_note": "No free tier; annual commitments quoted by sales. Core Maps from $0.50 per 1,000 API calls, Premium Maps and Reveal from $2.00 per 1,000 API calls, tracking solutions from $0.02 to $0.04 per monthly tracked user.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://radar.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "paid_only",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "mixed",
+   "data_scope_why": "Geocoding, maps and routing return public answers for any key, while geofences, users and location tracking operate on the customer organization's own app and tracked-user data.",
+   "free_tier": null,
+   "price_note": "Radar's pricing page says it has no free tier and all plans are annual commitments quoted by sales. Core Maps starts at $0.50 per 1,000 API calls, Premium Maps at $2.00 per 1,000 API calls, and tracking and geofencing SDKs at $0.02 per monthly tracked user.",
+   "pricing_model": "per_request",
+   "pricing_url": "https://www.radar.io/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "geocoding, geofences, users, location tracking",
+ "docs_url": "https://docs.radar.com/fundamentals/authentication-and-access",
+ "drift": [],
+ "key": "radar",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Radar",
+ "notes": "Key is sent raw in the Authorization header with no Bearer prefix, per the curl example. Secret keys (prj_live_sk_ / prj_test_sk_) are needed for management endpoints; publishable keys (pk) only for client-side endpoints. The test key prefix prj_test_sk_ is inferred from the pk example, not stated for sk.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "users endpoints 10 req/s default; track 1 req/s per device",
+ "registration": "none",
+ "registration_note": "no OAuth; API keys (publishable and secret, test and live) found on the dashboard Settings page",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://radar.com/documentation/api",
+   "https://docs.radar.com/api/fundamentals",
+   "https://docs.radar.com/api/events",
+   "https://docs.radar.com/fundamentals/authentication-and-access",
+   "https://docs.radar.com/api/users",
+   "https://docs.radar.com/faqs",
+   "https://docs.radar.com/geo-compliance/overview",
+   "https://docs.radar.com/api",
+   "https://docs.radar.com/api/tracking",
+   "https://www.revenirdata.com/data-products/radar/api/docs/authentication",
+   "https://developer.hashicorp.com/vault-radar/cloud/api/authenticate",
+   "https://apis.io/providers/radar-io",
+   "https://github.com/RADAR-base/RADAR-RestApi"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21740
+ },
+ "slug": "radar",
+ "sources": [
+  "https://radar.com/documentation/api",
+  "https://docs.radar.com/api/fundamentals",
+  "https://docs.radar.com/fundamentals/authentication-and-access",
+  "https://docs.radar.com/api/users",
+  "https://docs.radar.com/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.radar.io/v1/users"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "radar.com"
+}

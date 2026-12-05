@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  ".nocrm.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "NOCRM_API_KEY",
+   "NOCRM_SUBDOMAIN"
+  ],
+  "extra_fields": [
+   {
+    "key": "NOCRM_SUBDOMAIN",
+    "label": "Account subdomain",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://YOUR_SUBDOMAIN.nocrm.io/admin (Admin Panel > Integrations > API > API Keys)",
+  "key_prefix": null,
+  "param_name": "X-API-KEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "A full REST API is available for all customers using the Expert and Dream editions",
+  "api_access_url": "https://help.nocrm.io/en/articles/40-direct-integrations-with-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "All our plans are priced per user/seat. This way, you only pay for the people who actually need access to noCRM nothing more.",
+  "billed_party_url": "https://www.nocrm.io/en/pricing",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "No free API tier. Every plan has a 15-day free trial (no credit card required) with full access to all features, extendable to 30 days by adding payment details. After the trial the account is paused until you subscribe.",
+  "price_note": "Starter $13/user/month billed annually, Expert $26, Dream $39. The API needs Expert or higher, so about $26/user/month billed annually. Quota is 2,000 requests/day per account.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.nocrm.io/en/blog/nocrm-vs-freshsales-crm",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API accesses the data of a noCRM account (leads, users, pipelines). An admin-generated API key acts as the account's first admin, and user tokens act within the rights of one user in the org's account.",
+   "free_tier": "Every plan comes with a 15-day free trial (no credit card required), extended to 30 days when payment details are added. No free API tier is stated.",
+   "price_note": "All plans are priced per user/seat (Starter, Expert, Dream). A blog page says the entry-level plan starts at $13 per user per month. The API docs list a 403 'upgrade_edition' error and a 2000 requests/day quota.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.nocrm.io/en/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "leads, pipeline steps, comments, activities",
+ "docs_url": "https://www.nocrm.io/api",
+ "drift": [],
+ "key": "nocrm",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "noCRM.io",
+ "notes": "Per-tenant host https://SUBDOMAIN.nocrm.io/api/v2. API key acts with admin rights. Alternative X-USER-TOKEN header (valid 30 days) from log_as or login. Partner API requires an extra X-API-PARTNER-KEY, not needed for normal use. The usefulapi MCP server is third-party, so it is not listed as official.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "2000 requests per day per account; 429 with API-RETRY-AFTER and API-LIMIT-RESET headers",
+ "registration": "none",
+ "registration_note": "No OAuth flow documented; admin generates an API key in Admin > Integrations > API. A per-user token can be obtained via the log_as endpoint (API key) or the login endpoint (basic auth).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nexla.com/user-guides/connectors/nocrm_api",
+   "https://mcpservers.org/servers/usefulapi-io-nocrm-io",
+   "https://mindcloud.co/docs/universal/rest/nocrm-io/latest/introduction/authentication",
+   "https://www.nocrm.io/api",
+   "https://www.nocrm.io/voip-solutions-integration",
+   "https://github.com/nocrm-io/salesforce-connector",
+   "https://docs.stackai.com/integrations/catalog/nocrm.io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18387
+ },
+ "slug": "nocrm",
+ "sources": [
+  "https://www.nocrm.io/api",
+  "https://www.nocrm.io/voip-solutions-integration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://YOUR_SUBDOMAIN.nocrm.io/api/v2/ping"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "nocrm.io"
+}

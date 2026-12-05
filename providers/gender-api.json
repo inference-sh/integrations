@@ -1,0 +1,79 @@
+{
+ "api_hosts": [
+  "gender-api.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GENDER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://gender-api.com/en/account",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Looks up gender from a submitted name or email against a shared name database; no account's data is read, and any key gets the same answers.",
+  "free_tier": "100 free requests / month, no credit card required",
+  "price_note": "After the free 100 lookups, you pay per lookup as a monthly plan or a one-off package valid 12 months; one gender lookup costs one credit. Exact prices are not shown in the page text.",
+  "pricing_model": "credits",
+  "pricing_url": "https://gender-api.com/en/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "gender prediction from names and emails",
+ "docs_url": "https://gender-api.com/en/api-docs/v2",
+ "drift": [],
+ "key": "gender",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Gender API",
+ "notes": "Homepage example shows key as query parameter on gender-api.com/get. Legacy docs also show gender-api.io host; v2 docs page not fetched so the v2 host and any bearer-header auth are unconfirmed. Account URL inferred from the site's login link.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 free requests per month; credit-based plans",
+ "registration": "none",
+ "registration_note": "no OAuth; API key issued from account after free signup",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/gender-api",
+   "https://gender-api.com",
+   "https://gender-api.io/en/api-docs",
+   "https://namsor.app/api-documentation/gender-api",
+   "https://www.unifyapps.com/docs/unify-integrations/gender-api",
+   "https://curity.io/resources/learn/scopes-vs-claims",
+   "https://developer.healthgorilla.com/reference/oauth-20-authentication",
+   "https://developers.google.com/identity/protocols/oauth2/scopes",
+   "https://www.javadoc.io/static/com.nimbusds/oauth2-oidc-sdk/5.0-alpha3/com/nimbusds/openid/connect/sdk/claims/Gender.html",
+   "https://developer.okta.com/docs/api/openapi/okta-oauth/guides/overview"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22726
+ },
+ "slug": "gender-api",
+ "sources": [
+  "https://gender-api.com",
+  "https://gender-api.io/en/api-docs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://gender-api.com/get?name=elizabeth"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "gender-api.com"
+}

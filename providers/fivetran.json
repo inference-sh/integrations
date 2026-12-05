@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "api.fivetran.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FIVETRAN_API_KEY",
+   "FIVETRAN_API_SECRET"
+  ],
+  "extra_fields": [
+   {
+    "key": "FIVETRAN_API_SECRET",
+    "label": "API secret",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://fivetran.com/docs/developer-resources/rest-api/getting-started/authentication",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "The Fivetran REST API is available on all Fivetran plans, including your free trial.",
+  "api_access_url": "https://fivetran.com/docs/developer-resources/rest-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Only pay for the data you use each month. Each new connection comes with a 14-day free trial.",
+  "billed_party_url": "https://www.fivetran.com/pricing",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the REST API docs say it is available on all plans, including the free trial, and the Free plan includes Standard features and REST API up to its usage limits. The pricing page's Standard bullet for REST API is a feature listing, not a gate.",
+   "billed_party: kept connected_account because API calls are not charged. Cost comes from the customer's own MAR usage on its plan, not from API requests."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Free plan: Access Standard Plan features, free up to 500,000 monthly active rows (MAR) for connections, 3,500 MAR for activations, 5,000 monthly model runs (MMR) for transformations",
+  "judged": "The quote says the API is available on all plans, including the free trial, but it doesn't name a free plan, and the trial mention doesn't establish a permanent free tier.",
+  "price_note": "Billing is by monthly active rows; a $5 base charge applies to standard connections with usage between 1 MAR and 1M MAR (not on the Free plan). The page does not state a per-row rate.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.fivetran.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The Fivetran REST API manages an account's connections, destinations, groups and sync control, which are the customer organization's data pipelines.",
+   "free_tier": "Free plan: 500,000 monthly active rows (MAR) for connections, 3,500 MAR for activations, 5,000 monthly model runs (MMR) for transformations, with no time limit and no credit card required.",
+   "price_note": "The Standard plan and above include access to the Fivetran REST API, and the Free plan gives Standard features up to its usage limits. Billing is by monthly active rows with a $5 base charge per standard connection with 1 MAR to 1M MAR, and the page does not state a per-row rate.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://www.fivetran.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "connections, destinations, groups, sync control",
+ "docs_url": "https://fivetran.com/docs/developer-resources/rest-api/getting-started",
+ "drift": [],
+ "key": "fivetran",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fivetran",
+ "notes": "Key and secret are sent together as HTTP Basic credentials (key as username, secret as password), so two values are needed per call. Scoped, service account and system key types exist. The Iceberg REST Catalog is a separate service at polaris.fivetran.com and uses OAuth client credentials. GET /v1/metadata/connectors is public. test_endpoint left null because no authenticated identity endpoint appears on the fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth app; users generate an API key and secret in their Fivetran account (user menu > API Key)",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://fivetran.com/docs/developer-resources/rest-api/api-tools",
+   "https://fivetran.com/docs/developer-resources/rest-api/getting-started",
+   "https://nhimg.org/fivetran-security-guide",
+   "https://docs.open-metadata.org/v2.1.x/connectors/pipeline/fivetran",
+   "https://fivetran.com/docs/connectors/applications/gainsight-customer-success/setup-guide",
+   "https://fivetran.com/docs/connectors/applications/sap-concur/setup-guide",
+   "https://www.pulumi.com/registry/packages/fivetran/api-docs/connector",
+   "https://fivetran.com/docs/developer-resources/rest-api/changelog",
+   "https://fivetran.com/docs/connectors/applications/salesforce/setup-guide/create-local-app"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21659
+ },
+ "slug": "fivetran",
+ "sources": [
+  "https://fivetran.com/docs/developer-resources/rest-api/getting-started",
+  "https://fivetran.com/docs/developer-resources/rest-api/api-tools"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "fivetran.com"
+}

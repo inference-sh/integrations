@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "esignatures.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ESIGNATURES_SECRET_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://esignatures.com/docs/api (API page after logging into your eSignatures.com account; Automation & API page)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "paid_only",
+  "api_access_quote": "The same transparent, pay-per-use pricing applies whether you send via the dashboard, API or automations.",
+  "api_access_url": "https://esignatures.com",
+  "billed_party": "key_or_app_owner",
+  "billed_party_quote": "You pay a flat fee per contract sent, whether you use the dashboard, the API, or automations, and there are no monthly subscription fees or setup charges.",
+  "billed_party_url": "https://esignatures.com",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free test accounts with full functionality; test contracts are free and stamped \"demo\". This is a sandbox only. Real contracts need prepaid credits.",
+  "price_note": "$0.49 per contract sent from prepaid credits ($50 minimum, down to about $0.20 at volume); $0.09 per SMS; $2.99 per live photo ID verification. No monthly fees.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://esignatures.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "paid_only",
+   "billed_party": "key_or_app_owner",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API key belongs to a company's eSignatures.com account and acts on its contracts, templates and signers, which are the account's own business documents.",
+   "free_tier": "No free API tier. Test contracts sent with \"test\": \"yes\" are free and stamped \"demo\"; free test accounts have full functionality.",
+   "price_note": "$0.49 per contract sent from prepaid credits ($50 minimum, down to about $0.20 at volume); $0.09 per SMS; $2.99 per live photo ID verification. No monthly fees.",
+   "pricing_model": "per_unit",
+   "pricing_url": "https://esignatures.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contracts, templates, signers, signing links",
+ "docs_url": "https://esignatures.com/docs/api",
+ "drift": [],
+ "key": "esignatures",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://esignatures.com/mcp"
+ },
+ "name": "eSignatures.com",
+ "notes": "Secret Token is sent as the HTTP Basic username with an empty password, or as a ?token= query parameter. Browser requests are blocked by CORS. The data centre is selectable (US, CA, AU, EU, UK), but regional API hosts are not documented on the fetched pages. Use test:yes on contract creation to avoid fees. No safe read-only test endpoint is documented.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "adaptive rate limiting; avoid polling GET /api/contracts, use webhooks",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; the secret token is copied from the API page after login. The hosted MCP server at esignatures.com/mcp uses OAuth, but no endpoints are documented on the fetched pages.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://esignatures.com/docs/api",
+   "https://mcpservers.org/servers/esignaturescom/mcp-server-esignatures",
+   "https://www.esignly.com/electronic-signature/the-architect-s-decision-comparing-esignature-api-authentication-models-oauth-2-0-api-keys-jwt-for-enterprise-security-and-non-repudiation.html",
+   "https://esignatures.com",
+   "https://esignatures.com/docs/about_us",
+   "https://www.youtube.com/watch?v=q9B8UMSdwAk"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20638
+ },
+ "slug": "esignatures",
+ "sources": [
+  "https://esignatures.com/docs/api",
+  "https://esignatures.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "esignatures.com"
+}

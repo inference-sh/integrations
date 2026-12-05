@@ -1,0 +1,99 @@
+{
+ "api_hosts": [
+  "api.algodocs.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ALGODOCS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.algodocs.com/restapi",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "No credit card required. Process up to 50 pages per month on the Forever Free plan.",
+  "api_access_url": "https://algodocs.com/top-5-data-extraction-tools-in-2025",
+  "billed_party": "connected_account",
+  "billed_party_quote": "All plans include: unlimited extractors, OCR, API access, integrations, data export formats, and multi-user support.",
+  "billed_party_url": "https://algodocs.com/pricing",
+  "changed": [
+   "billed_party: key_or_app_owner -> connected_account because the API key is generated from the customer's own registered account (\"Register for a free account and generate your Secret API key\") and API access is included in all plans, so the usage rides the customer's own subscription and credits, not the platform's. The API key is the customer's own, so we would not pay unless we supplied our own key."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Forever Free plan: process up to 50 pages per month, no credit card required",
+  "price_note": "Business Plan $175/mo or $1,925/yr (up to 3,500 pages/month); a blog post says the basic plan starts at $23/mo with 300 monthly credits. One credit is used per page processed.",
+  "pricing_model": "credits",
+  "pricing_url": "https://algodocs.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free_tier",
+   "billed_party": "key_or_app_owner",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API processes documents uploaded to the customer's AlgoDocs workspace (extractors, users, roles, webhooks), so the data belongs to the account's organization.",
+   "free_tier": "Forever Free plan: process up to 50 pages per month, no credit card required. All plans include API access.",
+   "price_note": "Business Plan $175/mo or $1,925/yr (up to 3,500 pages/month); a blog post says the basic plan starts at $23/mo with 300 monthly credits. One credit is used per page processed.",
+   "pricing_model": "credits",
+   "pricing_url": "https://algodocs.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "extract structured data from documents",
+ "docs_url": "https://api.algodocs.com",
+ "drift": [],
+ "key": "algodocs",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "AlgoDocs",
+ "notes": "The x-api-key header is the simplest option. Basic auth with email:api_key is also accepted. The base URL is https://api.algodocs.com/v1. Processing is asynchronous, so poll the extracted_data endpoint after upload.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration is documented. Create a Secret API key at app.algodocs.com/restapi. A help page mentions OAuth 2.0 support, but no endpoints are published.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://toolkit-sdk.dev/docs/tools/algo-docs",
+   "https://api.algodocs.com",
+   "https://mindcloud.co/docs/universal/rest/algodocs/latest",
+   "https://algodocs.com/help",
+   "https://algodocs.com/help/integrations/integrate-your-application-with-algodocs-via-api",
+   "https://portable.io/connectors/algodocs/snowflake",
+   "https://openconnector.dev/integrations/algodocs",
+   "https://docs.fastn.ai/connectors/catalog/docs-knowledge"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19365
+ },
+ "slug": "algodocs",
+ "sources": [
+  "https://api.algodocs.com",
+  "https://algodocs.com/help/integrations/integrate-your-application-with-algodocs-via-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.algodocs.com/v1/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "algodocs.com"
+}

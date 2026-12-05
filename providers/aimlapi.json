@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.aimlapi.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AIML_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://aimlapi.com/app/keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "A gateway to chat, image, video and audio models; anyone's API key gets the same model outputs and no personal or organization account data is read.",
+  "free_tier": null,
+  "price_note": "Pay-as-you-go with top-ups from $20 to $20,000; 2,000,000 credits = $1; per-model rates such as Kimi K3.1 Pro at $2 input / $10 output per 1M tokens.",
+  "pricing_model": "credits",
+  "pricing_url": "https://help.aimlapi.com/article/22-managing-your-subscription"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "chat, image, video, audio models",
+ "docs_url": "https://docs.aimlapi.com/quickstart/simple-model",
+ "drift": [],
+ "key": "ai-ml",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.aimlapi.com/mcp"
+ },
+ "name": "AI/ML API",
+ "notes": "Base URL https://api.aimlapi.com or https://api.aimlapi.com/v1; OpenAI-compatible, Bearer token in Authorization header. Keys don't expire. The MCP server supports OAuth 2.1 + PKCE with dynamic client registration, or a Bearer key. Key management is also available via API.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; OAuth is only for the MCP server via dynamic client registration.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.aimlapi.com/quickstart/mcp",
+   "https://aimlapi.com",
+   "https://docs.aimlapi.com/quickstart/simple-model",
+   "https://help.aimlapi.com/article/19-how-to-create-an-api-key",
+   "https://docs.aimlapi.com/glossary/concepts",
+   "https://docs.aimlapi.com/quickstart/supported-sdks",
+   "https://docs.aimlapi.com/quickstart/toolbox",
+   "https://code.ml.ai/docs/reference/api",
+   "https://github.com/aimlapi",
+   "https://apis.io/providers/aimlapi",
+   "https://x6.ai/en/docs/api/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23601
+ },
+ "slug": "aimlapi",
+ "sources": [
+  "https://docs.aimlapi.com/quickstart/mcp",
+  "https://aimlapi.com",
+  "https://docs.aimlapi.com/quickstart/simple-model",
+  "https://help.aimlapi.com/article/19-how-to-create-an-api-key",
+  "https://docs.aimlapi.com/glossary/concepts",
+  "https://docs.aimlapi.com/quickstart/supported-sdks"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "aimlapi.com"
+}

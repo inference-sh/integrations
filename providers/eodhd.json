@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "eodhd.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "EODHD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://eodhd.com/cp/dashboard",
+  "key_prefix": null,
+  "param_name": "api_token",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Market data (prices, fundamentals, news) is the same for any API key; the key only identifies the subscriber's plan and quota, not an account's own data.",
+  "free_tier": "Free plan: 20 API calls per day, plus 500 welcome-bonus calls, past year of data, personal use, no credit card required; a demo key works on six tickers.",
+  "price_note": "Paid plans from $19.99/mo; paid plans get 100,000 API calls per day by default. Extra API calls can be bought separately.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://eodhd.com/financial-apis/quick-start-with-our-financial-data-apis"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "stock prices, fundamentals, financial data",
+ "docs_url": "https://eodhd.com/financial-apis/quick-start-with-our-financial-data-apis",
+ "drift": [],
+ "key": "eodhd",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.eodhd.com/v2/mcp"
+ },
+ "name": "EODHD",
+ "notes": "The REST API takes the token as the api_token query parameter. The base host is inferred from the documented paths (/api/...) and is not stated explicitly in the fetched pages, so confirm it. The streaming host is ws.eodhistoricaldata.com and the OpenAPI spec says /history is served from the real-time host. The MCP v1 server at https://mcp.eodhd.com/v1/mcp accepts the key via ?apikey=, an Authorization header or an X-API-Key header. The MCP v2 server has a built-in OAuth 2.1 server with PKCE, but it is for MCP clients only, so no endpoints are recorded. An apis.io page mentions 12 OAuth scopes, but it is not a vendor source and was not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Daily API-call quota and rate limits depend on the plan; MCP calls count against the same quota.",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; the user copies a personal API token from the dashboard after a free signup. OAuth 2.1 exists only on the MCP v2 server, with dynamic client registration.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://eodhd.com/financial-apis/mcp-server-for-financial-data-by-eodhd",
+   "https://eodhd.com/financial-apis/quick-start-with-our-financial-data-apis",
+   "https://github.com/EodHistoricalData/eodhd-openapi",
+   "https://eodhd.com/financial-apis-blog/eodhd-mcp-server-update-75-tools-oauth-and-api-versioning",
+   "https://eodhd.com/lp/eodhd-mcp-server",
+   "https://apis.io/scopes/eodhd/eodhd-scopes",
+   "https://medium.datadriveninvestor.com/i-let-claude-screen-3-000-stocks-using-the-eodhd-api-heres-what-made-the-cut-a6a44a887c31",
+   "https://eodhd.com/financial-apis-blog",
+   "https://www.scalekit.com/connectors/eodhdmcp",
+   "https://mcp.eodhd.com/v1/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24389
+ },
+ "slug": "eodhd",
+ "sources": [
+  "https://eodhd.com/financial-apis/mcp-server-for-financial-data-by-eodhd",
+  "https://eodhd.com/financial-apis/quick-start-with-our-financial-data-apis",
+  "https://github.com/EodHistoricalData/eodhd-openapi",
+  "https://eodhd.com/lp/eodhd-mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "eodhd.com"
+}

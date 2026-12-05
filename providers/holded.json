@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "api.holded.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HOLDED_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.holded.com/home#settings:/api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "The API is available on all paid plans. It is not available on the Free plan.",
+  "api_access_url": "https://help.holded.com/en/articles/6896051-how-to-generate-and-use-the-holded-api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Depending on your commercial terms, there is a monthly limit based on your subscription plan.",
+  "billed_party_url": "https://help.holded.com/en/articles/6896051-how-to-generate-and-use-the-holded-api",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "No free API access: the help center says the API is not available on the Free (Light) plan. Paid plans can be tried free for 14 days with no credit card.",
+  "price_note": "Paid plans start at $19/month (Starter); API included with a monthly call quota per plan (Starter 500, Basic 2,000, Standard 7,500, Advanced 30,000, Premium 100,000+). Excess calls are billed at 2,00 \u20ac per 1,000 on the first tier.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.holded.com/developers/rate-limiting",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "An API key identifies a company's Holded account and reads and writes its invoices, contacts, products, ledger entries and bank movements.",
+   "free_tier": "No free API access: the help article says the API is available on all paid plans and not on the Free (Light) plan. The Light plan itself is free, with no monthly fee.",
+   "price_note": "Paid plans start at $19/month (Starter); the API is included with a monthly call quota per plan (Starter 500, Basic 2,000, Standard 7,500, Advanced 30,000, Premium 100,000+). Overage costs $2.00 per 1,000 calls at the first tier.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.holded.com/en-us/developers/rate-limiting"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "invoices, contacts, products, accounting",
+ "docs_url": "https://www.holded.com/developers/authentication",
+ "drift": [],
+ "key": "holded",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Holded",
+ "notes": "v2 API uses Bearer keys with scoped permissions (e.g. sales:invoices.read); missing scope returns 403. Key is shown only once. Key prefixes (pat_ / sk_live_) appear only on non-vendor pages, so key_prefix left null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth; user generates a scoped API key in Holded Settings \u2192 API",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.holded.com/developers/authentication",
+   "https://www.holded.com/en-us/developers/authentication",
+   "https://holded.com/developers/authentication",
+   "https://www.maesn.com/integrations/holded",
+   "https://github.com/iamsamuelfraga/mcp-holded",
+   "https://nezhahq.github.io/en_US/guide/q14.html",
+   "https://developers.archilogic.com/space-api/oauth"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14824
+ },
+ "slug": "holded",
+ "sources": [
+  "https://www.holded.com/developers/authentication",
+  "https://www.holded.com/en-us/developers/authentication",
+  "https://holded.com/developers/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.holded.com/api/v2/invoices"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "holded.com"
+}

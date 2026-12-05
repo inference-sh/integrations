@@ -1,0 +1,90 @@
+{
+ "api_hosts": [
+  "api.massive.com",
+  "api.polygon.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "POLYGON_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://massive.com/dashboard/keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Market data (stocks, options, indices, forex, crypto, futures) is the same for any API key; it reads no personal or organization account data.",
+  "free_tier": "Free Basic tier of every product, REST only, 5 requests a minute per asset class, no credit card (\"Free tier \u00b7 5 req/min \u00b7 no credit card\")",
+  "price_note": "Business Stocks plan is $2,499/month billed monthly; individual paid tier prices are not shown in the given pages.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://massive.com/business"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "stock, options, forex, crypto market data",
+ "docs_url": "https://polygon.io/docs/rest/quickstart",
+ "drift": [],
+ "key": "polygon",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.massive.com"
+ },
+ "name": "Polygon.io (Massive)",
+ "notes": "Polygon.io was rebranded Massive on 2025-10-30. api.polygon.io still works in parallel but is expected to be phased out. The key can be sent as an Authorization: Bearer header or as an apiKey query parameter. The MCP server uses OAuth with PKCE against auth.massive.com (authorize https://auth.massive.com/oauth2/auth, token https://auth.massive.com/oauth2/token, scopes openid, offline_access, account), but the docs only give a shared Grok client ID, so it is not a general OAuth registration. The MCP URL is taken from the mcp.massive.com host on the stocks page and has no confirmed path.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free tier 5 req/min; higher on paid plans",
+ "registration": "none",
+ "registration_note": "API key is found in the dashboard after signup; free tier exists. OAuth is only documented for the remote MCP server, not for the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://polygon.io/docs/rest",
+   "https://polygon.io/docs/rest/quickstart#next-steps",
+   "https://polygon.io/docs/rest/quickstart",
+   "https://polygon.io/blog/polygon-is-now-massive",
+   "http://polygon.io/blog/polygon-is-now-massive",
+   "https://polygon.io/docs/ai-tools/clients/grok",
+   "https://polygon.io/blog/announcing-docs-v2",
+   "https://polygon.io/stocks",
+   "https://apis.io/apis/massive-com/polygonio-crypto-api",
+   "https://apis.io/apis/massive-com/polygonio-forex-api",
+   "https://apis.io/apis/massive-com/polygonio-stocks-api",
+   "https://apis.io/apis/massive-com/polygonio-futures-api",
+   "https://apis.io/security/massive-com/polygon-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23777
+ },
+ "slug": "polygon",
+ "sources": [
+  "https://polygon.io/docs/rest",
+  "https://polygon.io/docs/rest/quickstart",
+  "https://polygon.io/blog/polygon-is-now-massive",
+  "https://polygon.io/docs/ai-tools/clients/grok",
+  "https://polygon.io/stocks"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.massive.com/v3/reference/dividends?limit=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "massive.com"
+}

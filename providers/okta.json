@@ -1,0 +1,172 @@
+{
+ "api_hosts": [
+  ".okta.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "OKTA_API_TOKEN",
+   "OKTA_ORG_URL"
+  ],
+  "extra_fields": [
+   {
+    "key": "OKTA_ORG_URL",
+    "label": "Okta org URL",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Admin Console > Security > API > Tokens",
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "SSWS "
+ },
+ "auth_options": [
+  "client_credentials",
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "connected_account",
+  "billed_party_quote": "Okta's Workforce Identity solutions are sold as suites on a per-user, per-month basis and are billed annually.",
+  "billed_party_url": "https://www.okta.com/pricing",
+  "changed": [
+   "api_access: plan_gated -> unknown because no page states that the Management API (users, groups, apps, system logs) requires a particular paid plan. The pages only say API Access Management, a separate OAuth product, is an add-on, and that a free Integrator plan exists. Nothing quotable decides whether the management API itself is gated or free to call."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Okta Integrator Free Plan: explore platform capabilities in a non-production environment for up to 10 active users; the trial does not expire, but orgs deactivate after 180 days of inactivity unless you submit an app to the OIN.",
+  "judged": "The quote is empty, so it shows nothing about whether a free plan includes API access.",
+  "price_note": "Workforce suites per user/month, billed annually: Starter from $6, Essentials from $17; $1,500 annual contract minimum. Customer Identity Enterprise base $3,000/month billed annually.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.okta.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The Okta Management API reads and acts on a company's Okta org: its users, groups, apps and system logs.",
+   "free_tier": "Okta Integrator Free Plan: explore the platform in a non-production environment for up to 10 active users. The plan does not expire, but orgs deactivate after inactivity unless you submit an app to the OIN.",
+   "price_note": "Workforce suites are billed per user/month: Starter from $6, Essentials from $17. Customer Identity starts at $3,000/month for the Enterprise base, billed annually.",
+   "pricing_model": "seat",
+   "pricing_url": "https://www.okta.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "users, groups, apps, system logs",
+ "docs_url": "https://developer.okta.com/docs/guides/create-an-api-token/main/",
+ "drift": [
+  "host {yourOktaDomain} unreachable"
+ ],
+ "key": "okta",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Okta",
+ "notes": "Management API with an SSWS API token (Authorization: SSWS <token>) on the org host; Okta recommends OAuth service apps instead. Custom org domains are not under .okta.com: bind them on the vault.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "basic",
+  "default_scopes": [
+   "okta.users.read",
+   "okta.groups.read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Okta domain",
+   "placeholder": "acme.okta.com",
+   "var": "yourOktaDomain",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Client credentials: no refresh token; access token expires in an hour, request a new one.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://{yourOktaDomain}/oauth2/v1/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create, update and delete users",
+    "key": "okta.users",
+    "name": "Manage users",
+    "scopes": [
+     "okta.users.manage"
+    ]
+   },
+   {
+    "description": "create, update and delete groups",
+    "key": "okta.groups",
+    "name": "Manage groups",
+    "scopes": [
+     "okta.groups.manage"
+    ]
+   },
+   {
+    "description": "create, update and delete apps",
+    "key": "okta.apps",
+    "name": "Manage apps",
+    "scopes": [
+     "okta.apps.manage"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Customer admin installs an API service integration (or creates an app) in their own Okta org to get client ID and secret; no central approval needed for own org.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://devforum.okta.com/t/rest-api-create-user-returns-a-list-of-users-when-using-http-not-https/8526",
+   "https://developer.okta.com/docs/reference/core-okta-api",
+   "https://devforum.okta.com/t/custom-web-application-with-okta-rest-api-integration/30244",
+   "https://learning.okta.com/path/explore-the-okta-data-model-via-the-okta-core-api",
+   "https://developer.okta.com/docs/api",
+   "https://developer.okta.com/docs/guides/build-api-integration/main",
+   "https://devforum.okta.com/t/getting-a-403-when-attempting-to-exchange-an-authorization-code-for-an-access-token/1151",
+   "https://devforum.okta.com/t/okta-api-authentication/21779",
+   "https://developer.okta.com/docs/reference/api/authn",
+   "https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main",
+   "https://developer.okta.com/docs/guides/implement-oauth-for-okta/main",
+   "https://developer.okta.com/docs/guides/create-an-api-token/main",
+   "https://devforum.okta.com/t/get-okta-users-api-with-sessiontoken/15157",
+   "https://developer.okta.com/docs/concepts/oauth-claims",
+   "https://devforum.okta.com/t/okta-com-oauth2-v1-token-issues/26969",
+   "https://developer.okta.com/docs/guides/set-up-token-exchange/main",
+   "https://developer.okta.com/docs/concepts/oauth-openid",
+   "https://apis.io/providers/okta",
+   "https://quizlet.com/772019661/okta-developer-cert-flash-cards"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22497
+ },
+ "slug": "okta",
+ "sources": [
+  "https://developer.okta.com/docs/guides/create-an-api-token/main/"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://{yourOktaDomain}/api/v1/users?limit=1"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "okta.com"
+}

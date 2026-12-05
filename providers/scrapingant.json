@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "api.scrapingant.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SCRAPINGANT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.scrapingant.com/dashboard",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "ScrapingAnt fetches arbitrary public web pages for whoever holds the API key; no personal or organizational account data is read.",
+  "free_tier": "Free plan with 10,000 API credits per month, one concurrent API request, no card required.",
+  "price_note": "Paid plans start at $19/month (Enthusiast, 100,000 credits); Startup is $49/month for 500,000 credits. A plain request costs 1 credit, a JS-rendered request 10, and failed requests cost 0.",
+  "pricing_model": "credits",
+  "pricing_url": "https://scrapingant.com/scraperapi-alternative"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping, headless browser, markdown extraction",
+ "docs_url": "https://docs.scrapingant.com/request-response-format",
+ "drift": [],
+ "key": "scrapingant",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ScrapingAnt",
+ "notes": "Official docs show x-api-key as a query parameter; the header form appears on a third-party page and the key docs mention 'parameter or header'. Proxy mode (proxy.scrapingant.com) uses the API key as password. Endpoints: /v2/general, /v2/markdown, /v2/extract, /v2/extended. Docs mention an MCP server page but its URL was not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API token is found on the dashboard and can be regenerated on the Profile page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.scrapingant.com/request-response-format",
+   "https://publicapi.dev/scraping-ant-api",
+   "https://docs.scrapingant.com/api-basics",
+   "https://scrapeops.io/proxy-providers/scrapingant/python-scrapingant-proxy-api-guide",
+   "https://docs.scrapingant.com/api-key-security",
+   "https://operator.io/integrations/scrapingant",
+   "https://mindcloud.co/apps/hubspot/integrations/scrapingant",
+   "https://claw-link.dev/openclaw/scrapingant"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13584
+ },
+ "slug": "scrapingant",
+ "sources": [
+  "https://docs.scrapingant.com/request-response-format",
+  "https://docs.scrapingant.com/api-basics",
+  "https://docs.scrapingant.com/api-key-security"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "scrapingant.com"
+}

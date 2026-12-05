@@ -1,0 +1,121 @@
+{
+ "api_hosts": [
+  "api.gocardless.com",
+  "api-sandbox.gocardless.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GOCARDLESS_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://manage.gocardless.com/developers",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on a merchant's GoCardless account (mandates, payments, customers, payouts), so the data belongs to the business, not an individual.",
+  "free_tier": "No API fee: \"No set-up cost and a simple REST API to build from.\" GoCardless \"only charges you for transactions collected and any optional monthly Add-ons you have selected.\"",
+  "price_note": "US Standard plan: 0.5% + $0.05 per transaction, capped at $5 (1.5% + $0.05 international). Advanced is 0.75% + $0.05 and Premium 0.9% + $0.05.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://gocardless.com/en-us/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "mandates, payments, customers, payouts",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://docs.gocardless.com/docs/api-reference/oauth-reference",
+ "drift": [],
+ "key": "gocardless",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "GoCardless",
+ "notes": "Requests also need a GoCardless-Version header (e.g. 2015-07-06). OAuth is aimed at partners acting for merchant accounts; the token response returns organisation_id and email, but no userinfo endpoint is documented. Sandbox uses connect-sandbox.gocardless.com. A merchant access token created in the dashboard is the usual way to call the API directly.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://connect.gocardless.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_only"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token is permanent; no refresh token. A new authorization disables the existing token.",
+  "required_scopes": [
+   "read_only"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://connect.gocardless.com/oauth/access_token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "set up mandates, create payments and make other changes",
+    "key": "gocardless.write",
+    "name": "Read and write",
+    "scopes": [
+     "read_write"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an app in the GoCardless dashboard developer section (sandbox or live) to get client_id and client_secret; some endpoints are restricted unless payment pages are approved.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.gocardless.com/docs/api-reference/oauth-reference",
+   "https://gocardless.com/blog/new-api-release",
+   "https://developer.gocardless.com/llms.txt",
+   "https://gocardless.com/blog/an-introduction-to-our-api",
+   "https://docs.gocardless.com/docs/api-reference",
+   "https://developer.gocardless.com/partners/connecting-your-users#using\\_the\\_oauth\\_flow",
+   "https://docs.gocardless.com/docs/partner-integrations/connect-your-merchants",
+   "https://developer.gocardless.com/partners/connecting-your-users",
+   "https://www.scalekit.com/blog/gocardless-mcp-vs-api",
+   "https://docs.nexla.com/user-guides/connectors/go_cardless_api",
+   "https://apis.io/providers/gocardless",
+   "https://mindcloud.co/docs/universal/rest/gocardless/latest"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20172
+ },
+ "slug": "gocardless",
+ "sources": [
+  "https://docs.gocardless.com/docs/api-reference/oauth-reference",
+  "https://docs.gocardless.com/docs/api-reference",
+  "https://gocardless.com/blog/an-introduction-to-our-api",
+  "https://developer.gocardless.com/partners/connecting-your-users"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "gocardless.com"
+}

@@ -1,0 +1,109 @@
+{
+ "api_hosts": [
+  "api.linklyhq.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LINKLY_API_KEY",
+   "LINKLY_WORKSPACE_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "LINKLY_WORKSPACE_ID",
+    "label": "Workspace ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://app.linklyhq.com (Settings \u2192 API Keys / API Access)",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes links, click analytics and webhooks inside a Linkly workspace (workspace_id), which belongs to the customer's team or brand.",
+  "free_tier": "Free plan: 100 links/month and 500 clicks/month, no card required, with access to the link, analytics and webhook APIs. The Analytics API allows 100 requests/month on free.",
+  "price_note": "Paid plans are flat-rate subscriptions; the pricing page shows Free at $0 and Starter as annual only, but lists no paid prices. The review page (not the vendor's pricing page) gives Pro at $39/mo and Business at $129/mo. Exceeding limits on paid plans auto-adds add-on packs.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://linklyhq.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "short links, click analytics, conversions",
+ "docs_url": "https://linklyhq.com/support/api",
+ "drift": [],
+ "key": "linkly",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.linklyhq.com"
+ },
+ "name": "Linkly",
+ "notes": "The API key is sent as the api_key query parameter and the workspace_id goes in the request body or path. The OAuth endpoints come from a Microsoft custom-connector page. Scopes, userinfo and the app registration process are not documented, so oauth stays a lead only. The MCP URL comes from a hint and was not fetched. The mindcloud.co and apis.io pages are third-party and were not used as sources.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.linklyhq.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "A refresh URL exists at the token endpoint; rotation and expiry are not documented.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.linklyhq.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "Link endpoints 20 req/s per workspace (200/s on request); Analytics API 200 queries/hour per the support page (the marketing page states different figures).",
+ "registration": "review",
+ "registration_note": "The Microsoft connector page says the client ID and secret are issued by Linkly, so an OAuth app is not self-serve. No registration page is documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/linkly/0.0.5/introduction/authentication",
+   "https://linklyhq.com/url-shortener-api",
+   "https://apis.io/providers/linklyhq-com",
+   "https://mindcloud.co/docs/universal/rest/linkly/0.0.5",
+   "https://linklyhq.com/support/api",
+   "https://learn.microsoft.com/en-us/connectors/linkly",
+   "https://linklyhq.com/release-notes",
+   "https://mindcloud.co/apps/hubspot/integrations/linkly",
+   "https://mcp.linklyhq.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19311
+ },
+ "slug": "linkly",
+ "sources": [
+  "https://linklyhq.com/url-shortener-api",
+  "https://linklyhq.com/support/api",
+  "https://learn.microsoft.com/en-us/connectors/linkly",
+  "https://linklyhq.com/release-notes"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "linklyhq.com"
+}

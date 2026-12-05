@@ -1,0 +1,100 @@
+{
+ "api_hosts": [
+  "app.tryordinal.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ORDINAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "workspace settings in the Ordinal app (API keys section)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "| API Access | Included | Included | Included |  |",
+  "api_access_url": "https://www.tryordinal.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Subscription fees are billed in advance on a monthly or annual basis, depending on your selected billing cycle",
+  "billed_party_url": "https://www.tryordinal.com/terms-of-service",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the API is a plan feature, but the pricing table lists API Access as Included on Starter, Pro and Growth, so it is not restricted to a single higher plan. However, no permanent free plan exists, only a 14-day trial, so plan_gated is arguably the better fit. I kept free_tier as the nearest label but confidence is low."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "No permanent free plan; \"No credit card needed for our 14-day free trial!\" (trial gives full access to Pro features, including API)",
+  "judged": "The quote is a table row with no column headers, so it doesn't show which plans the 'Included' entries belong to or that any of them is a free plan.",
+  "price_note": "Per-workspace plans: Starter $95/month ($85 billed annually), Pro $265/month ($235 billed annually); 4 social profiles included, extra profiles $20/month each. Users are not priced per seat on Pro.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.tryordinal.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages a workspace's posts, profiles, approvals, labels and analytics, and keys are created in workspace or company settings, so the data belongs to the team's workspace rather than one person.",
+   "free_tier": "No free plan. Ordinal offers a 14-day free trial with no credit card needed.",
+   "price_note": "Per-workspace plans: Starter $95/month ($85 billed annually), Pro $265/month ($235 billed annually); extra social profiles $20/month each. Pricing is not per user.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.tryordinal.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "posts, profiles, approvals, analytics",
+ "docs_url": "https://docs.tryordinal.com/api/introduction",
+ "drift": [],
+ "key": "ordinal",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Ordinal",
+ "notes": "Base URL https://app.tryordinal.com/api/v1. Other fetched pages (Hiro, Magic Eden ordinals APIs, generic OAuth articles) are unrelated to Ordinal the social media tool and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "100 requests per minute per workspace, shared across all API keys; 429 on exceed",
+ "registration": "none",
+ "registration_note": "API key created in workspace settings; no OAuth app documented",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.tryordinal.com/api/introduction",
+   "https://workos.com/docs/pipes/providers",
+   "https://medium.com/@mk.muhammadkhoirudin/the-ultimate-beginners-guide-to-api-key-security-with-real-net-code-f520ed93d29b",
+   "https://www.hiro.so/ordinals-api",
+   "https://docs.magiceden.io/reference/ordinals-api-keys",
+   "https://cdn-docs.pingidentity.com/archive/pdf/am/6.5/AM-6.5-Oauth2-Guide.pdf",
+   "https://duendesoftware.com/blog/20260421-why-a-standard-jwt-access-token-matters",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://medium.com/@nishada/oauth-2-0-zero-to-hero-70ab2eb61b9d",
+   "https://startwithidentity.com/standards/oauth-2-0"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22706
+ },
+ "slug": "ordinal",
+ "sources": [
+  "https://docs.tryordinal.com/api/introduction"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.tryordinal.com/api/v1/workspace"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "tryordinal.com"
+}

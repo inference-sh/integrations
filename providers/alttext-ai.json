@@ -1,0 +1,91 @@
+{
+ "api_hosts": [
+  "alttext.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "ALTTEXT_AI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://alttext.ai/account/api_keys",
+  "key_prefix": null,
+  "param_name": "X-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API generates alt text for whatever images the caller submits, so it reads no account's own data and any key gets the same kind of answer from the AI model.",
+  "free_tier": "Every new account starts with 25 free credits\u2014no credit card required.",
+  "price_note": "Plans from $5/mo for 100 credits (one credit per image); credit packs are 50 credits for $3; Platinum is $229/mo for 10,000 credits.",
+  "pricing_model": "credits",
+  "pricing_url": "https://alttext.ai/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ai alt text for images",
+ "docs_url": "https://alttext.ai/apidocs",
+ "drift": [],
+ "key": "alttext-ai",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": null
+ },
+ "name": "AltText.ai",
+ "notes": "API base is https://alttext.ai/api/v1 (POST /images, POST /images/bulk_create) with X-API-Key header. The Magento extension uses an OAuth integration internally but it is not a public OAuth flow. The official MCP server exists (/solutions/mcp) but its URL was not on the fetched pages. The apidocs page content did not render, so the test endpoint is unknown.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "enterprise pages claim per-key rate limiting; no numbers stated",
+ "registration": "none",
+ "registration_note": "API keys are created in the account under API Keys; no OAuth app registration documented for general use",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://alttext.ai/solutions/custom",
+   "https://alttext.ai/enterprise",
+   "https://alttext.ai",
+   "https://alttext.ai/docs",
+   "https://alttext.ai/apidocs",
+   "https://alttext.ai/solutions/bulk",
+   "https://alttext.ai/docs/integrations/other",
+   "https://alttext.ai/docs/integrations/magento",
+   "https://alttext.ai/docs/webui/account",
+   "https://alttext.ai/agent-setup",
+   "https://alttext.ai/docs/integrations/wordpress",
+   "https://alttext.ai/docs/troubleshooting",
+   "https://alttext.ai/blog/shopify-commerce-agent-writes-alt-text",
+   "https://alttext.ai/llms.txt",
+   "https://toolkit-sdk.dev/docs/tools/alt-text-ai",
+   "https://alttext.ai/docs/integrations/storyblok",
+   "https://www.youtube.com/watch?v=W4PPak4bDbg",
+   "https://wordpress.org/plugins/alttext-ai",
+   "https://www.scalekit.com/connectors/alttextai"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20718
+ },
+ "slug": "alttext-ai",
+ "sources": [
+  "https://alttext.ai/solutions/custom",
+  "https://alttext.ai/enterprise",
+  "https://alttext.ai/solutions/bulk",
+  "https://alttext.ai/docs/integrations/magento"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "alttext.ai"
+}

@@ -1,0 +1,127 @@
+{
+ "api_hosts": [
+  ".coupahost.com",
+  "supplier.coupahost.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "billed_party: connected_account -> unknown because no page states who pays for API calls. The Core API pages say the API reads and writes the customer's own instance data, and a key comes from the customer's Coupa admin, but none says the API rides the customer's plan or contract. The supplier portal API's 402 'Insufficient tokens. You have exhausted your API usage tokens. Please purchase tokens.' suggests some API calls are metered, which contradicts connected_account. No page states the price or the payer, so unknown is the only label a quote can support.",
+   "api_access: unknown -> unknown (unchanged) because the pages never say whether API access is free, paid or plan-gated. The 402 error example hints at token-metered use on the supplier API, but nothing decides it.",
+   "pricing_model: unknown -> unknown (unchanged) because the token and credit pricing is not tied to API calls. The credit packs on the pricing page ('150 for $500, 500 for $1,500') are for AI invoice uploads."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "Supplier network Basic plan is free and includes Invoicing, Orders, and Payments plus 10 free AI-powered invoice uploads. The pages do not say this covers API calls.",
+  "price_note": "Supplier network plans: Verified $549 USD/Year, Advanced $4,800 USD/Year. These are not API prices.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://supplier.coupa.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The Coupa Core API reads and writes a customer company's own procurement records (contracts, purchase orders, invoices, suppliers, expenses) in its Coupa instance.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "unknown",
+   "pricing_url": null
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "client_credentials",
+ "description": "invoices, purchase orders, suppliers, expenses",
+ "docs_url": "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/get-started-with-the-api",
+ "drift": [
+  "host {instance_name}.coupahost.com unreachable"
+ ],
+ "key": "coupa",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Coupa",
+ "notes": "Pages state the Core API authenticates via OpenID Connect/OAuth 2.0 per customer instance at {instance_name}.coupahost.com/api/{resource}. The token endpoint, scopes and grant type were not on the fetched pages, so they are left null (the earlier attempt's endpoint and scopes are unverified here). The Supplier Portal REST API (supplier.coupahost.com/api/v1) uses Bearer tokens, with scopes like csp.orders.read, and is available only on request or with a custom subscription.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Coupa instance name",
+   "placeholder": "companyname",
+   "var": "instance_name",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": null,
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [
+  "client_credentials without https token endpoint"
+ ],
+ "rate_limits": "Supplier Portal API: 100 requests per minute",
+ "registration": "per_customer",
+ "registration_note": "customer admin creates an OAuth 2.0/OIDC client in their own Coupa instance; no vendor approval stated in fetched pages",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://compass.coupa.com/en-us/products/total-spend-management-platform/integration-playbooks-and-resources/other-integration-playbooks/invoicing-platform-integration/build-your-integration/using-the-api",
+   "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/get-started-with-the-api",
+   "https://docs.coupa.com/en/developer-documentation/coupa-supplier-portal-rest-api/coupa-supplier-portal-rest-api-overview",
+   "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/coupa-core-api-overview",
+   "https://compass.coupa.com/en-us/products/product-documentation/suppliers/supplier-integration-resources/api-endpoint-for-supplier-csp-invites",
+   "https://docs.coupa.com/en/developer-documentation/coupa-supplier-portal-rest-api/coupa-supplier-portal-rest-api/invoices-api/get-invoices",
+   "https://docs.coupa.com/en/developer-documentation/coupa-supplier-portal-rest-api/coupa-supplier-portal-rest-api/orders-api/get-orders",
+   "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/resources/shared-resources/attachments-api",
+   "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/oauth-2.0-and-oidc",
+   "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/oauth-2.0-and-oidc/set-up-an-openid-connect-client",
+   "https://compass.coupa.com/en-us/products/total-spend-management-platform/integration-playbooks-and-resources/integration-knowledge-articles/oauth-2.0-getting-started-with-coupa-api",
+   "https://compass.coupa.com/en-us/products/total-spend-management-platform/integration-playbooks-and-resources/other-integration-playbooks/erp-integration-adapters/build-your-integration/integration-methods/coupa-rest-api-integration",
+   "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/oauth-2.0-and-oidc/netsuite-oauth-setup",
+   "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/oauth-2.0-and-oidc/openid-connect-clients",
+   "https://compass.coupa.com/en-us/products/total-spend-management-platform/integration-playbooks-and-resources/integration-knowledge-articles/oauth-2.0-for-call-outs",
+   "https://docs.coupa.com/en/developer-documentation/coupa-supplier-portal-rest-api/coupa-supplier-portal-rest-api/set-up-authentication-for-the-coupa-supplier-portal-rest-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23600
+ },
+ "slug": "coupa",
+ "sources": [
+  "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/get-started-with-the-api",
+  "https://docs.coupa.com/en/developer-documentation/coupa-supplier-portal-rest-api/coupa-supplier-portal-rest-api-overview",
+  "https://docs.coupa.com/en/developer-documentation/coupa-supplier-portal-rest-api/coupa-supplier-portal-rest-api/orders-api/get-orders",
+  "https://compass.coupa.com/en-us/products/total-spend-management-platform/integration-playbooks-and-resources/other-integration-playbooks/invoicing-platform-integration/build-your-integration/using-the-api"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "coupa.com"
+}

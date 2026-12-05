@@ -1,0 +1,131 @@
+{
+ "api_hosts": [
+  "api.wistia.com",
+  "upload.wistia.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WISTIA_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://my.wistia.com (Account Settings > API Access, Account Owner only)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key",
+  "basic"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Tokens are created by the Account Owner and cover the whole Wistia account (videos, folders, stats), so the API reads and acts on the company's video workspace.",
+  "free_tier": "Free plan at $0/mo: 25 GB storage, 1 user, 200 GB bandwidth, 3,000+ lifetime credits. Developer Plan: 'Start hosting for free' up to 25GB storage and 200GB bandwidth.",
+  "price_note": "No separate API fee. The API rides the account's plan: Business $79/mo billed annually; Developer Plan is pay-as-you-go at a $25/mo platform fee plus storage and bandwidth usage once past 25GB storage or 200GB bandwidth.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://wistia.com/pricing/developer-plan"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "videos, projects, media stats, uploads",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://docs.wistia.com/docs/authenticating-with-oauth2",
+ "drift": [],
+ "key": "wistia",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Wistia",
+ "notes": "API tokens are created in Settings > API Access with chosen permissions; also supported as HTTP Basic (user 'api') or api_password param. OAuth token request params (client_id, client_secret, grant_type) were truncated in the page; client_auth/token_request assumed. The Wistia MCP server exists per support article but its URL was not given. Upload API accepts only query-param tokens.",
+ "oauth": {
+  "account_id": "{{callback.account_id}}",
+  "authorization_endpoint": "https://app.wistia.com/oauth/authorize",
+  "callback_params": [
+   "account_id",
+   "account_url",
+   "account_name",
+   "contact_id",
+   "contact_name",
+   "contact_email"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "all:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{callback.contact_email}}",
+  "name_template": "{{callback.account_name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh token returned with each access token response; stays the same until user re-authorizes.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.wistia.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "upload media via the API",
+    "key": "wistia.upload",
+    "name": "Media upload",
+    "scopes": [
+     "media:upload"
+    ]
+   },
+   {
+    "description": "anything the API allows, read and write",
+    "key": "wistia.all",
+    "name": "Full access",
+    "scopes": [
+     "all:all"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "600 requests/minute per account; 429 with Retry-After",
+ "registration": "review",
+ "registration_note": "Account > Settings > OAuth Applications > New Application; OAuth2 not enabled for all accounts, contact Wistia support to enable.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.wistia.com/docs/authenticating-with-oauth2",
+   "https://github.com/wistia/wistia-open-docs/blob/master/_posts/data-api.md",
+   "https://www.youtube.com/watch?v=o0UzfH6KNM4",
+   "https://mindcloud.co/docs/universal/rest/wistia/latest/introduction/authentication",
+   "https://docs.searchunify.com/Content/Content-Sources/Wistia-API.htm",
+   "https://apis.io/scopes/wistia/wistia-scopes",
+   "https://stackone-60.mintlify.app/connectors/wistia/changelog",
+   "https://stackone-60.mintlify.app/connectors/wistia/guides/link-account/oauth-2-0",
+   "https://support.wistia.com/en/articles/8931683-developer-resources-and-apis"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15110
+ },
+ "slug": "wistia",
+ "sources": [
+  "https://docs.wistia.com/docs/authenticating-with-oauth2",
+  "https://github.com/wistia/wistia-open-docs/blob/master/_posts/data-api.md",
+  "https://support.wistia.com/en/articles/8931683-developer-resources-and-apis"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.wistia.com/v1/projects.json"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "wistia.com"
+}

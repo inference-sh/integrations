@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.jotform.com",
+  "eu-api.jotform.com",
+  "hipaa-api.jotform.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "JOTFORM_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.jotform.com/myaccount/api",
+  "key_prefix": null,
+  "param_name": "APIKEY",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "mixed",
+  "data_scope_why": "An API key reads and writes the key owner's own account (forms, submissions, webhooks), which may be a personal or a company account; the data belongs to whichever account the key was created in.",
+  "free_tier": "Starter (Free) plan: 1,000 API requests per day, with no time limit. Paid plans raise the limit: Bronze 10,000, Silver 50,000, Gold 100,000, Enterprise unlimited.",
+  "price_note": "Starter $0 per month with no time limit; Bronze $34, Silver $39, Gold $99 per month billed annually; Enterprise custom. The page that states these prices covers Jotform's plans in general, not the API specifically.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.jotform.com/help/406-daily-api-call-limits"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forms, submissions, webhooks, form data",
+ "docs_url": "https://api.jotform.com/docs",
+ "drift": [],
+ "key": "jotform",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Jotform",
+ "notes": "Key can also be sent as ?apiKey= query param. Keys have Read or Full access permission (default Read). Regional hosts: EU and HIPAA; Enterprise can use custom domain/subdomain API URL. Docs mention a JS SDK login (JF.login) that yields the user's API key, not a standard OAuth flow.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "daily limit by plan: Starter 1,000; Bronze 10,000; Silver 50,000; Gold 100,000; Enterprise unlimited (resets midnight EST)",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; users create an API key in My Account > API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.jotform.com/docs",
+   "https://www.jotform.com/developers/integrations",
+   "https://www.jotform.com/help/253-how-to-create-a-jotform-api-key",
+   "https://www.jotform.com/answers/26635381-api-external-api-call-to-fetch-data-to-jotform-sheets",
+   "https://www.jotform.com/answers/7863011-how-does-jotform-api-authentication-works",
+   "https://www.jotform.com/answers/33845351-salesforce-sandbox-connection-oauth-approval-error-during-authentication",
+   "https://www.jotform.com/form-templates/oauth-20-authorization-code-access-request",
+   "https://www.jotform.com/answers/4620423-can-i-use-oauth-2-with-your-api",
+   "https://www.jotform.com/mcp",
+   "https://apis.io/security/jotform/jotform-authentication",
+   "https://tray.ai/documentation/connectors/service/jotform",
+   "https://www.activepieces.com/blog/jotform-api-integration-in-2026-key-limits-first-request",
+   "https://apix-drive.com/en/blog/other/jotform-api-integration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21603
+ },
+ "slug": "jotform",
+ "sources": [
+  "https://api.jotform.com/docs",
+  "https://www.jotform.com/help/253-how-to-create-a-jotform-api-key",
+  "https://www.jotform.com/developers/integrations"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.jotform.com/user"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "jotform.com"
+}

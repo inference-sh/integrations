@@ -1,0 +1,104 @@
+{
+ "api_hosts": [
+  "v3.recurly.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RECURLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.recurly.com/go/integrations/api_keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "billed_party: connected_account -> unknown because no page quote states who pays for API calls. The pages show the API is used with the merchant's own Recurly account, but they say nothing about API charges or how the account is billed.",
+   "pricing_model: unknown -> unknown (no change). The pages describe how merchants price their own plans, not how Recurly charges for its service or API."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null,
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a merchant's Recurly site (accounts, plans, subscriptions, invoices), which is the company's billing data, not one person's.",
+   "free_tier": "Signing up and implementing Recurly is free, and new accounts get a sandbox environment. The pages do not say the production API itself has a free tier.",
+   "price_note": "The FAQ says Recurly offers Starter (a usage-based plan) and Custom plans, with a link to its Pricing page, but gives no price. The comparison page says it charges a flat monthly fee plus a percentage of subscription revenue.",
+   "pricing_model": "unknown",
+   "pricing_url": "https://recurly.com/faqs"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscriptions, invoices, accounts, plans, billing",
+ "docs_url": "https://docs.recurly.com/recurly-subscriptions/docs/api-keys",
+ "drift": [],
+ "key": "recurly",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "Recurly",
+ "notes": "Key is sent as HTTP Basic username with empty password. v3.recurly.com host and Basic auth come from the apis.io summary, not a vendor page. The Python client documents an EU region option, but the EU host is not stated in the pages, so it is not listed. The Compass MCP server is OAuth-protected and its URL is not given. Keys grant full account access.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; private API key created in Integrations > API Credentials by a user with Integration permission.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/recurly",
+   "https://docs.recurly.com/recurly-subscriptions/docs/api-keys",
+   "https://docs.recurly.com/recurly-subscriptions/v2.29/docs/api-keys",
+   "https://recurly-client-python.readthedocs.io",
+   "https://docs.recurly.com/recurly-subscriptions/docs/getting-started",
+   "https://www.campaigncreators.com/integration-products/hubspot-recurly-integration-1?hs_amp=true",
+   "https://docs.recurly.com/recurly-subscriptions/v1.2.2/docs/using-a-token",
+   "https://www.cdata.com/kb/tech/recurly-cloud-perplexity-mac-desktop.rst",
+   "https://truto.one/blog/oauth-app-ownership-explained-how-to-switch-unified-api-providers-without-re-authenticating-customers",
+   "https://recurly.com/developers/api-v2/spec/v2.29.yaml"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20486
+ },
+ "slug": "recurly",
+ "sources": [
+  "https://docs.recurly.com/recurly-subscriptions/docs/api-keys",
+  "https://recurly-client-python.readthedocs.io",
+  "https://docs.recurly.com/recurly-subscriptions/docs/getting-started"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "recurly.com"
+}

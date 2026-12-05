@@ -1,0 +1,135 @@
+{
+ "api_hosts": [
+  "api.rechargeapps.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "RECHARGE_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.getrecharge.com/docs/recharge-api-key",
+  "key_prefix": null,
+  "param_name": "X-Recharge-Access-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Robust and flexible API",
+  "api_access_url": "https://rechargepayments.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Depending on the plan you select, your total monthly charges will include a fixed monthly fee, plus variable fees based on your usage in the most recent billing cycle.",
+  "billed_party_url": "https://rechargepayments.com/pricing",
+  "changed": [
+   "api_access: plan_gated -> unknown because the pricing page lists 'Robust and flexible API' under the Subscription Platform features, but it never says API access is blocked without a paid plan. Only the Checkouts endpoint is explicitly restricted (Pro or Custom license). The pages also don't state that every plan, trial included, gets API tokens, so the quote does not decide the label.",
+   "price_note: dropped the claim that the JS SDK and Storefront API are limited to certain plans because no provided page supports it. Added the Checkouts API license restriction, which the API token page states."
+  ],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "60-day free trial of the Starter plan; no fees are charged during the trial. No free API tier is stated.",
+  "price_note": "Starter $149/mo plus 1.50% + 20\u00a2 per transaction; Scale $499/mo plus 1.25% + 20\u00a2 per transaction; Custom is volume-based. The Checkouts API needs a Pro or Custom license.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://rechargepayments.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a merchant store's subscriptions, customers, orders and charges, and the merchant's own store owner creates the API token.",
+   "free_tier": "No free API tier. Recharge offers a 60-day free trial of the Starter plan, with no fees during the trial.",
+   "price_note": "API access comes with the merchant's Recharge plan: Starter is $149/mo plus 1.50% + 20\u00a2 per transaction, and Scale is $499/mo plus 1.25% + 20\u00a2 per transaction. The JS SDK and Storefront API are limited to certain plans.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://support.rechargepayments.com/hc/en-us/articles/360008682914-Recharge-billing-and-pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "subscriptions, customers, orders, charges",
+ "docs_url": "https://developer.rechargepayments.com/v2/authentication",
+ "drift": [],
+ "key": "recharge",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Recharge",
+ "notes": "Send X-Recharge-Version: v2 (or 2021-11) header. Token scopes are configurable per token (read_*/write_*). Authorization URL is documented without a state/redirect_uri param; OAuth is partner-only so API key chosen. Test endpoint /store inferred from the resource list (Store, read_store scope).",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://admin.rechargeapps.com/partners/app/{CLIENT_ID}/install",
+  "callback_params": [
+   "code",
+   "shop_domain",
+   "myshopify_domain",
+   "mybigcommerce_domain"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {
+   "myshopify_domain": "store name"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "Store name",
+   "placeholder": "snowdevil",
+   "var": "shop_domain",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "refresh_token returned with access token; refresh via grant_type=refresh_token at the same token endpoint. Expiry not stated.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://www.admin.rechargeapps.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "leaky bucket per token; see API Rate Limits doc",
+ "registration": "partner",
+ "registration_note": "OAuth apps are created in the Recharge Partner admin (Apps > Create an app); requires acceptance into the Agency or Technology Partner program. Merchants can generate API tokens directly in Recharge admin.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.rechargepayments.com/2021-01/authentication",
+   "https://docs.getrecharge.com/docs/api-security",
+   "https://www.rechargebilling.com/api.php",
+   "https://developer.rechargepayments.com",
+   "https://successtopup.com/recharge-api-documentation",
+   "https://docs.getrecharge.com/docs/partner-apps",
+   "https://apis.io/scopes/shellrecharge/shellrecharge-scopes",
+   "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+   "https://docs.pagerduty.com/developer/oauth-functionality"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20730
+ },
+ "slug": "recharge",
+ "sources": [
+  "https://developer.rechargepayments.com",
+  "https://developer.rechargepayments.com/2021-01/authentication",
+  "https://docs.getrecharge.com/docs/api-security",
+  "https://docs.getrecharge.com/docs/partner-apps"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.rechargeapps.com/store"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "rechargepayments.com"
+}

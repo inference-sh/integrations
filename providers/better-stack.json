@@ -1,0 +1,109 @@
+{
+ "api_hosts": [
+  "uptime.betterstack.com",
+  "incidents.betterstack.com",
+  "betterstack.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BETTERSTACK_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://betterstack.com/settings/global-api-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "The free tier includes 10 monitors, 1 status page, and a meaningful allocation of telemetry data.",
+  "api_access_url": "https://betterstack.com/community/comparisons/better-stack-vs-gatus",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [
+   "api_access: unknown -> free_tier because the pages state a free tier with 10 monitors, 1 status page and telemetry allocation, and an account on the free tier is not described as lacking API access; the pages list 'API access \u2713 (Terraform provider available)' without gating it",
+   "billed_party: connected_account -> unknown because no page says who bears API call charges; the pages describe usage-based pricing on the account (data volume, responders, monitors) but never tie it to API calls, key owner or connected account, so no deciding quote exists",
+   "pricing_model: unknown -> unknown because the pricing is a mix of per-unit data volume and per-responder seats, and no page states a single API pricing model"
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "10 monitors, 1 status page, and a meaningful allocation of telemetry data",
+  "price_note": "Responders $29/month (unlimited phone/SMS); monitors $0.21/month each; logs and traces $0.10/GB ingestion + $0.05/GB/month retention; metrics $0.50/GB/month; error tracking $0.000050 per exception.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://betterstack.com/community/comparisons/better-stack-vs-uptime-com",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and manages a team's monitors, incidents, on-call schedules and logs, which belong to the company's Better Stack workspace.",
+   "free_tier": "Free plan: 10 monitors, 10 heartbeats, 1 status page; 30 GB of metrics included free each month. These are product plan limits, and no page says the API itself is free or charged.",
+   "price_note": "Responders $29/month; extra 50 monitors $21/month; logs and traces $0.10/GB ingestion + $0.05/GB/month retention; metrics $0.50/GB/month (EU).",
+   "pricing_model": "unknown",
+   "pricing_url": "https://betterstack.com/docs/logs/billing-for-metrics"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "monitors, incidents, on-call, logs",
+ "docs_url": "https://betterstack.com/docs/getting-started/integrations/api",
+ "drift": [],
+ "key": "better-stack",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.betterstack.com"
+ },
+ "name": "Better Stack",
+ "notes": "Global token works across all teams and products (use team_id query param); team-based tokens are scoped per application (Incidents or Telemetry). Tokens carry no scopes. The Telemetry host (telemetry.betterstack.com) is not stated on the fetched pages, so it is a guess and should be verified. The Cloud API uses separate per-data-center addresses. The MCP server also accepts an API token as bearer.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "OAuth exists only for the MCP server (dynamic client registration, public clients, no secret); REST APIs accept static bearer API tokens only.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/security/betterstack/betterstack-authentication",
+   "https://www.scalekit.com/blog/betterstack-mcp-vs-api",
+   "https://veryfront.com/docs/cloud/integrations/betterstack",
+   "https://betterstack.com/docs/getting-started/integrations/api",
+   "https://toolkit-sdk.dev/docs/tools/better-stack",
+   "https://github.com/eddiejaoude/StackDash/issues/420",
+   "https://apis.io/providers/betterstack",
+   "https://docs.stackone.com/connectors/betterstack/guides/link-account/oauth-2-0",
+   "https://github.com/api-evangelist/betterstack",
+   "https://mcp.betterstack.com"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21770
+ },
+ "slug": "better-stack",
+ "sources": [
+  "https://betterstack.com/docs/getting-started/integrations/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://incidents.betterstack.com/api/v2/monitors"
+ },
+ "tier": 1,
+ "unverified": [
+  "host=telemetry.betterstack.com"
+ ],
+ "website": "betterstack.com"
+}

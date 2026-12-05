@@ -1,0 +1,114 @@
+{
+ "api_hosts": [
+  "api.whop.com",
+  "sandbox-api.whop.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "WHOP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://whop.com/dashboard/developer",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key acts on a seller's business account: its products, memberships, payments, checkout and payouts. It does not read one person's private account.",
+  "free_tier": "\"Whop is 100% free to sign up\" with \"no monthly or SaaS fee\"; the pages show no separate charge for API calls.",
+  "price_note": "Pay-as-you-go: 2.7% + $0.30 per transaction, with no setup fees or monthly costs. This is a payment processing fee, not an API fee.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://whop.com/network/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "products, memberships, payments, checkout, payouts",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://docs.whop.com/developer/guides/auth-scoping",
+ "drift": [],
+ "key": "whop",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Whop",
+ "notes": "Account API keys (per business) and App API keys (across installing accounts) both sent as Bearer. Separate sandbox (sandbox.whop.com, sandbox-api.whop.com) shares nothing with production. Base URL https://api.whop.com/api/v1; optional Api-Version-Date header. OAuth 2.1 + PKCE with OIDC; token request is JSON and the client secret handling is not shown in the fetched examples. Userinfo URL not stated on fetched pages.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.whop.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "openid",
+   "profile",
+   "email"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Refresh token returned with access token; rotation and expiry not stated in fetched pages.",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.whop.com/oauth/token",
+  "token_request": "json",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an OAuth app in whop.com/dashboard/developer (or via the Create App API) and add exact redirect URIs; no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.whop.com/developer/guides/auth-scoping",
+   "https://apis.apievangelist.com/store/whop-checkout-configurations-api",
+   "https://docs.whop.com/developer/quickstart",
+   "https://docs.whop.com/developer/concepts",
+   "https://github.com/whopio/whop-saas-starter",
+   "https://docs.whop.com/developer/guides/chat/oauth",
+   "https://docs.whop.com/developer/guides/chat/authentication",
+   "https://docs.whop.com/developer/guides/oauth",
+   "https://developer.whoop.com/docs/developing/oauth",
+   "https://www.youtube.com/watch?v=IxHvtgImKqE"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21992
+ },
+ "slug": "whop",
+ "sources": [
+  "https://docs.whop.com/developer/guides/auth-scoping",
+  "https://docs.whop.com/developer/quickstart",
+  "https://docs.whop.com/developer/concepts",
+  "https://docs.whop.com/developer/guides/oauth",
+  "https://docs.whop.com/developer/guides/chat/oauth",
+  "https://docs.whop.com/developer/guides/chat/authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "whop.com"
+}

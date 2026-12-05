@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.app.shortcut.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "SHORTCUT_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.shortcut.com/settings/account/api-tokens",
+  "key_prefix": null,
+  "param_name": "Shortcut-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a workspace's stories, epics, iterations, objectives and docs, which belong to the customer's Shortcut Organization. Tokens give access to the user's account within that workspace.",
+  "free_tier": "The free version of Shortcut is available for teams of up to 10 people. The pricing page lists API and Webhook Access as a plan feature and the trial includes the API. Nothing on the pages states whether the Free plan includes it.",
+  "price_note": "Team Plan $8.50/user/month billed annually ($10 monthly); Business Plan $12/user/month billed annually ($16 monthly); Enterprise is custom. There is no separate API charge.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.shortcut.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "stories, epics, iterations, objectives, docs",
+ "docs_url": "https://developer.shortcut.com/api/rest/v3",
+ "drift": [],
+ "key": "shortcut",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Shortcut",
+ "notes": "The token goes in the Shortcut-Token header. A token query parameter is deprecated. The apis.io page mentions OAuth 2.0 and an official hosted MCP server, but the vendor pages fetched give no URLs for either, so they are left null. The v4 API is workspace-scoped and OAuth-based for agent apps. Tokens give full account access.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "200 requests per minute; over the limit returns 429",
+ "registration": "none",
+ "registration_note": "API tokens are created per user in account settings. The client library says agent apps use per-workspace OAuth, but the fetched pages give no endpoints or registration steps.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/shortcut-software",
+   "https://developer.shortcut.com/api/rest/v3",
+   "https://talk.automators.fm/t/oauth-2-0-in-shortcuts/1910",
+   "https://frontegg.com/blog/oauth",
+   "https://github.com/useshortcut/shortcut-client-js",
+   "https://apis.io/scopes/shortcut-software/shortcut-software-scopes",
+   "https://developer.vanta.com/docs/concepts/authentication",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://www.scalekit.com/oauth-authentication",
+   "https://mcp.shortcut.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23218
+ },
+ "slug": "shortcut",
+ "sources": [
+  "https://developer.shortcut.com/api/rest/v3",
+  "https://github.com/useshortcut/shortcut-client-js"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "shortcut.com"
+}

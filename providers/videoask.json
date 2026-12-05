@@ -1,0 +1,55 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "videoasks, responses, contacts",
+ "docs_url": "https://www.videoask.com/help/integrations/360039126292-videoask-api",
+ "key": "videoask",
+ "leave_out_reason": "Fetched vendor pages document only a temporary API token and developer app registration (client_secret, refresh tokens). They give no authorization or token endpoint, no API host, and no identity endpoint. The previous attempt's endpoints are not on any vendor page, and its token endpoint was reported dead. The full API reference is a Postman doc that was not fetched.",
+ "mcp": null,
+ "name": "VideoAsk",
+ "notes": "The temporary token comes from Account & Org > API > Copy code and is regenerated on page refresh, so it is not a durable key. OAuth endpoints are not stated on the fetched pages. The API docs are at documenter.getpostman.com/view/291373/SWTEdwrG. Revisit once endpoints can be confirmed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Account & Org settings > API > Create a developer app > Register new app; the client_secret is shown once. Refresh tokens are generated from the app page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.videoask.com",
+   "https://www.videoask.com/help/integrations/360039934691-connect-videoask-to-thousands-of-other-apps-with-zapier",
+   "https://www.videoask.com/help/tracking/360040307552-use-variables-hidden-fields-to-add-contact-information-to-your-videoask-url",
+   "https://www.videoask.com/help/integrations/360039126292-videoask-api",
+   "https://www.videoask.com/help/tracking/360044540211-how-to-use-variables",
+   "https://videoask.com/help/integrations/360039126292-videoask-api",
+   "https://help.videoask.com/help/integrations/4402593727508-track-job-applicants-in-greenhouse",
+   "https://www.videoask.com/help/integrations/4402593727508-track-job-applicants-in-greenhouse",
+   "https://www.videoask.com/help/how-it-works/17174522317716-how-to-find-everything-in-your-videoask-account",
+   "https://www.videoask.com",
+   "https://community.typeform.com/integrate-your-videoask-58",
+   "https://ask.thenextsales.nl/help/integrations/360039126292-videoask-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19677
+ },
+ "slug": "videoask",
+ "sources": [
+  "https://www.videoask.com/help/integrations/360039126292-videoask-api",
+  "https://developers.videoask.com",
+  "https://www.videoask.com/help/how-it-works/17174522317716-how-to-find-everything-in-your-videoask-account"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "videoask.com"
+}

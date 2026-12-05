@@ -1,0 +1,88 @@
+{
+ "api_hosts": [
+  "hcti.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "HCTI_API_ID",
+   "HCTI_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "HCTI_API_ID",
+    "label": "API ID (Basic Auth username)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://htmlcsstoimage.com/dashboard/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API renders HTML, URLs or templates sent in the request into images and PDFs; it doesn't read any third-party account's data, so any key gets the same service.",
+  "free_tier": "Every account includes 50 images each month; no credit card required.",
+  "price_note": "Basic is $14/month for 1,000 images, Pro $149/month, Scale $749/month; optional overages are $10/1,000 images.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://htmlcsstoimage.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "render images and pdfs from html",
+ "docs_url": "https://docs.htmlcsstoimage.com/getting-started/using-the-api/api-keys",
+ "drift": [],
+ "key": "html-css-to-image",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": null
+ },
+ "name": "HTML/CSS to Image",
+ "notes": "HTTP Basic auth: API ID is the username and API key is the password. This is a fixed long-lived credential pair, so it is treated as api_key with an extra id field. Both the image API and the Management API use it, with per-key permissions. The MCP docs page exists but its URL was not in the fetched pages, so mcp.url is null. The Management API host was not stated and is not listed.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; API ID and API key are created in the dashboard. OAuth is only used for MCP connections.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.htmlcsstoimage.com/getting-started/using-the-api/api-keys",
+   "https://html2img.com",
+   "https://htmlcsstoimage.com",
+   "https://relevanceai.com/integrations/html-css-to-image",
+   "https://apis.io/providers/htmlcsstoimage",
+   "https://tools.ietf.org/html/rfc6749",
+   "https://community.intersystems.com/post/intersystems-iris-open-authorization-framework-oauth-2-0-implementation-part-3",
+   "https://docs.x.com/fundamentals/authentication/oauth-2-0/user-access-token",
+   "https://www.freecodecamp.org/news/oauth-2-0-guide-for-backend-developers",
+   "https://auth0.com/docs/authenticate/protocols/oauth",
+   "https://mcp.hcti.io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20122
+ },
+ "slug": "htmlcsstoimage",
+ "sources": [
+  "https://docs.htmlcsstoimage.com/getting-started/using-the-api/api-keys",
+  "https://htmlcsstoimage.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "htmlcsstoimage.com"
+}

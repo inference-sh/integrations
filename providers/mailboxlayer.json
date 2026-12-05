@@ -1,0 +1,76 @@
+{
+ "api_hosts": [
+  "apilayer.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILBOXLAYER_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://mailboxlayer.com/product",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "It validates whatever email address is passed in against syntax, MX/SMTP and provider databases; it reads no account's data, and any key gets the same answers.",
+  "free_tier": "Free Plan: 100 API requests per month, a \"trial version\" without a time limit, for non-commercial use.",
+  "price_note": "Paid plans start at USD 14.99/month (Basic, 5,000 requests); overage is billed per call (e.g. $0.011992 on Basic) after the quota is exceeded.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://mailboxlayer.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "email validation, deliverability and disposable detection",
+ "docs_url": "https://docs.apilayer.com/mailboxlayer/docs/api-documentation",
+ "drift": [],
+ "key": "mailboxlayer",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Mailboxlayer",
+ "notes": "Base endpoint apilayer.net/api/check seen in a third-party blog (http); HTTPS only on paid plans per the APIs.io listing. The query parameter name access_key is not stated on the fetched pages, so it is an assumption and should be verified. Bulk check is on higher tiers. Operated by APILayer; docs also at docs.apilayer.com.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Monthly request quota by plan (free 100, Basic 5,000, Pro Plus 50,000, Enterprise Plus 250,000).",
+ "registration": "none",
+ "registration_note": "No OAuth; access key issued on signup (free plan available) at mailboxlayer.com.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/mailboxlayer",
+   "https://blogs.embarcadero.com/how-to-validate-and-verify-email-ids-using-mailboxlayer-api",
+   "https://apis.io/security/mailboxlayer/mailboxlayer-authentication",
+   "https://github.com/apilayer/mailboxlayer-API",
+   "https://docs.apilayer.com/mailboxlayer/docs/api-documentation",
+   "https://aiemaily.com/blog/best-mailbox-api-tools-for-developers",
+   "https://www.usebouncer.com/mailboxlayer"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19502
+ },
+ "slug": "mailboxlayer",
+ "sources": [
+  "https://github.com/apilayer/mailboxlayer-API"
+ ],
+ "sources_dropped": [
+  "https://docs.apilayer.com/mailboxlayer/docs/api-documentation"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [
+  "api_key.param_name=access_key"
+ ],
+ "website": "mailboxlayer.com"
+}

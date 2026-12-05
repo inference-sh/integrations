@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "api.twilio.com",
+  "messaging.twilio.com",
+  "pricing.twilio.com",
+  "webhooks.twilio.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "TWILIO_API_KEY",
+   "TWILIO_API_SECRET",
+   "TWILIO_ACCOUNT_SID"
+  ],
+  "extra_fields": [
+   {
+    "key": "TWILIO_API_SECRET",
+    "label": "API key secret",
+    "sensitive": true
+   },
+   {
+    "key": "TWILIO_ACCOUNT_SID",
+    "label": "Account SID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://www.twilio.com/docs/iam/api-keys/keys-in-console",
+  "key_prefix": "SK",
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "client_credentials",
+  "oauth_user"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "A Twilio account is a company's communications workspace (its phone numbers, messages, call logs); the API acts on that account's own resources, not one person's private account.",
+  "free_tier": "Free trial with no credit card required; Conversations API: first 200 monthly active users free (\"Up to 200 | Free\"); Functions: 10,000 free invocations.",
+  "price_note": "SMS starts at $0.0083 per message sent or received plus carrier fees; Conversations API starts at $0.05 per active user per month; phone numbers from $1.15/month.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.twilio.com/en-us/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sms, voice calls, phone numbers",
+ "docs_url": "https://www.twilio.com/docs/iam/api",
+ "drift": [],
+ "key": "twilio",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "none",
+  "official": true,
+  "url": "https://mcp.twilio.com/docs"
+ },
+ "name": "Twilio",
+ "notes": "Basic auth uses the API key SID as username and the secret as password, so two values go on each call, plus the Account SID for SDKs. Standard keys cannot access the /Accounts or /Keys endpoints. The OAuth client credentials token endpoint is https://oauth.twilio.com/v2/token (1 hour tokens). The hosted MCP server is documentation-search only and cannot execute API calls. Other Twilio products use their own subdomains, so api_hosts is not exhaustive.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "concurrency limits; HTTP 429 with error 20429; Twilio-Concurrent-Requests header",
+ "registration": "self_serve",
+ "registration_note": "OAuth apps are created in the Twilio Console; the overview page lists a client credentials grant and an authorization code grant, but the pages give no authorize or token endpoints for authorization code. API keys are created in Console under Account > API keys & tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://github.com/openai/plugins/blob/main/plugins/twilio-developer-kit/skills/twilio-security-api-auth/SKILL.md",
+   "https://www.twilio.com/en-us/changelog/oauth-apis-ga",
+   "https://www.twilio.com/docs/iam/oauth-apps/overview",
+   "https://www.scalekit.com/blog/twilio-mcp-vs-api",
+   "https://www.twilio.com/docs/iam/api",
+   "https://www.twilio.com/docs/segment/partners/enable-with-segment",
+   "https://www.twilio.com/docs/segment/connections/oauth",
+   "https://www.twilio.com/docs/usage/webhooks/webhook-auth-profiles",
+   "https://www.twilio.com/docs/usage/billing/usage-api-guide",
+   "https://www.twilio.com/docs/iam/oauth-apps/org-oauth-apps",
+   "https://api.apis.guru/v2/specs/twilio.com/api/1.42.0/openapi.json",
+   "https://api.apis.guru/v2/specs/twilio.com/twilio_accounts_v1/1.42.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23013
+ },
+ "slug": "twilio",
+ "sources": [
+  "https://www.twilio.com/docs/iam/api",
+  "https://www.twilio.com/docs/iam/oauth-apps/overview",
+  "https://www.twilio.com/en-us/changelog/oauth-apis-ga"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.twilio.com/2010-04-01/Accounts.json?PageSize=20"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "twilio.com"
+}

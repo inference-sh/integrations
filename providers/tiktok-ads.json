@@ -1,0 +1,51 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "marketing",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "campaigns, ad groups, ads, reporting",
+ "docs_url": "https://docs.owox.com/packages/connectors/src/sources/tik-tok-ads/credentials",
+ "key": "tiktok-ads",
+ "leave_out_reason": "The vendor pages fetched were mostly third-party (OWOX, YouTube, a blog, apis.io). They show the Marketing API uses an app-review OAuth flow that returns a long-lived access token, with a JSON-only token exchange at business-api.tiktok.com. The vendor pages that were fetched (developers.tiktok.com) cover the separate TikTok Login Kit / Display API, not the Ads API, so exact Ads authorize and API host details are not confirmed from vendor pages. A 'tiktok' slug already exists, which may cover this.",
+ "mcp": null,
+ "name": "TikTok Ads (Marketing API)",
+ "notes": "The existing slug 'tiktok' may already cover this product. The vendor pages fetched here describe the Login Kit (www.tiktok.com/v2/auth/authorize/, 2h access token, 180d rotating refresh token), which is a different API from the Ads API. Third-party sources say the Marketing API token exchange is JSON-only at business-api.tiktok.com/open_api/v1.3/oauth2/access_token/ with app_id, secret and auth_code, and that the token does not expire. Those claims are unverified against vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "Per third-party guides, apps are created in the TikTok for Business developer portal (business-api.tiktok.com/portal) and require review, which can take several days. Not confirmed on a vendor page in this run.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.owox.com/packages/connectors/src/sources/tik-tok-ads/credentials",
+   "https://developers.tiktok.com/doc/oauth-user-access-token-management",
+   "https://www.youtube.com/watch?v=NdpdLaHX-sk",
+   "https://www.digitalapplied.com/blog/official-ads-mcp-servers-meta-google-tiktok-2026-playbook",
+   "https://developers.tiktok.com/doc/login-kit-overview",
+   "https://apis.io/scopes/tiktok-ads/tiktok-ads-scopes",
+   "https://www.rapidevelopers.com/bubble-integrations/tiktok-ads",
+   "https://logto.io/oauth-providers-explorer/tiktok",
+   "https://developers.tiktok.com/doc/login-kit-manage-user-access-tokens"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20655
+ },
+ "slug": "tiktok-ads",
+ "sources": [
+  "https://developers.tiktok.com/doc/oauth-user-access-token-management",
+  "https://developers.tiktok.com/doc/login-kit-overview"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "business-api.tiktok.com"
+}

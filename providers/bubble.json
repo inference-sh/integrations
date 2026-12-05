@@ -1,0 +1,54 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "app data and backend workflows",
+ "docs_url": "https://manual.bubble.io/help-guides/integrations/api/the-bubble-api/authentication/how-to-authenticate",
+ "key": "bubble",
+ "leave_out_reason": "Bubble's Data and Workflow APIs are per-app endpoints served from each customer's own app URL (the pages give only a placeholder, [Your-App-URL]). No fixed host or API hosts are documented. Auth is a bearer token from an admin API key or a user login, and the pages don't say where it is created. The pages also don't give a self-hosted-style instance URL field. An OAuth flow exists only where the customer's app acts as the provider, and that is per-app, not a vendor-wide sign-in.",
+ "mcp": null,
+ "name": "Bubble",
+ "notes": "Incoming API uses 'Authorization: Bearer <token>', where the token is an admin API key or a user token from an API login call. The base URL is the customer's own app URL and is not templated in the supplied pages, so no api_hosts were written. Bubble apps can also act as an OAuth provider at [App-URL]/version-test/api/1.1/oauth/authorize and .../oauth/access_token, but that is per-app and not a vendor sign-in. The API Connector pages cover outbound calls only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Each Bubble app enables its own Data API and Workflow API in app settings; admin API tokens are generated per app.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://manual.bubble.io/help-guides/integrations/api/the-api-connector/authentication",
+   "https://manual.bubble.io/core-resources/api/the-api-connector/authentication",
+   "https://manual.bubble.io/help-guides/integrations/api/the-api-connector",
+   "https://manual.bubble.io/core-resources/application-settings/api",
+   "https://manual.bubble.io/help-guides/integrations/api/the-bubble-api/authentication/how-to-authenticate",
+   "https://forum.bubble.io/t/how-to-login-to-bubble-using-google-oauth-extension/344804",
+   "https://forum.bubble.io/t/trouble-with-scopes-in-user-agent-authorization/187927",
+   "https://forum.bubble.io/t/no-access-token-oauth2/374612",
+   "https://manual.bubble.io/core-resources/api/the-bubble-api/the-data-api/authentication",
+   "https://www.rapidevelopers.com/bubble-tutorial/document-api-workflows-external-users-bubble",
+   "https://www.lightningventures.com.au/blog/how-to-build-api-connectors-in-bubble",
+   "https://www.youtube.com/watch?v=EHACeJkCeTw"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22807
+ },
+ "slug": "bubble",
+ "sources": [
+  "https://manual.bubble.io/help-guides/integrations/api/the-bubble-api/authentication/how-to-authenticate",
+  "https://manual.bubble.io/core-resources/application-settings/api"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "bubble.io"
+}

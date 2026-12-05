@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "castingwords.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CASTINGWORDS_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://castingwords.com/customer/info",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a customer's CastingWords account, and it orders, cancels and downloads that account's own transcripts, balance and webhook, and the page frames it as part of a company's workflow.",
+  "free_tier": "Only the CastingWords account and API key are free; the page lists no free transcription or free API usage.",
+  "price_note": "Per minute of audio: AI Transcription $0.25, Budget $1.00, Professional $1.50, Expert $2.50. API orders use the same prices as the site.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://castingwords.com/audio-transcription.html"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "order transcripts, download transcripts, webhooks",
+ "docs_url": "https://castingwords.com/docs/developer/SimpleAPI.html",
+ "drift": [],
+ "key": "castingwords",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "CastingWords",
+ "notes": "Base URL https://castingwords.com/store/API4/. The key goes in the URL query or in the JSON POST body (preferred by the vendor), so it is not sent as a header. Failures are signalled by HTTP status codes. Orders placed on billing hold still return HTTP 200.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; secret API key retrieved from the account page at castingwords.com/customer/info",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/castingwords/latest",
+   "https://openconnector.dev/docs/tools/castingwords",
+   "https://castingwords.com/docs/developer/SimpleAPI.html",
+   "https://www.verslay.com/connection-guides/castingwords",
+   "https://castingwords.com/support/transcription-api.html",
+   "https://claw-link.dev/hermes/castingwords",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://mindcloud.co/docs/universal/rest/castingwords/latest/actions/order-verbatim-with-timestamps",
+   "https://rakazo.com/integrations/castingwords"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16728
+ },
+ "slug": "castingwords",
+ "sources": [
+  "https://castingwords.com/docs/developer/SimpleAPI.html",
+  "https://castingwords.com/support/transcription-api.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://castingwords.com/store/API4/prepay_balance"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "castingwords.com"
+}

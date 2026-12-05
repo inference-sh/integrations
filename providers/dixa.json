@@ -1,0 +1,105 @@
+{
+ "api_hosts": [
+  "dev.dixa.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "DIXA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Dixa Settings > Manage > Integrations > API Tokens > Add API token (admin only, choose Dixa API version)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": null,
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": null,
+  "changed": [
+   "api_access: plan_gated -> unknown because no page says the API requires a paid plan, or that it is free or paid. The pages only say an admin creates an API token in a Dixa account, which does not decide plan gating.",
+   "billed_party: connected_account -> unknown because no page states who pays for API use. Token creation inside the customer's own Dixa organization suggests the customer account, but no quote settles it.",
+   "pricing_model: seat -> unknown because no fetched page mentions pricing, seats, or per-call charges."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null,
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API token is generated inside a Dixa organization and reads and acts on that org's conversations, agents, teams and queues.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "seat",
+   "pricing_url": null,
+   "unverified": "api_access=plan_gated billed_party=connected_account"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "conversations, agents, teams, queues",
+ "docs_url": "https://docs.dixa.io/docs/tutorial-create-an-api-token",
+ "drift": [],
+ "key": "dixa",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Dixa",
+ "notes": "Base URL https://dev.dixa.io/v1 (not app.dixa.io). Token permissions are scoped when created. Test endpoint /agents/me comes from a third-party page (stitchflow), so it is unconfirmed by Dixa docs. Pagination uses pageToken.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "429 on exceed; numeric limits not published",
+ "registration": "none",
+ "registration_note": "no OAuth app; admin creates API token in Settings > Integrations > API Tokens",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dlthub.com/context/source/dixa",
+   "https://www.stitchflow.com/user-management/dixa/api",
+   "https://apis.io/security/dixa/dixa-authentication",
+   "https://docs.dixa.io/docs/tutorial-create-an-api-token",
+   "https://docs.maia.ai/docs/components/dixa",
+   "https://docs.dixa.io/docs/custom-cards/authorization-oauth",
+   "https://linear.app/integrations/dixa",
+   "https://www.pabbly.com/connect/integrations/dixa/avaza-oauth2-0",
+   "https://portable.io/connectors/dixa/snowflake"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15481
+ },
+ "slug": "dixa",
+ "sources": [
+  "https://docs.dixa.io/docs/tutorial-create-an-api-token"
+ ],
+ "sources_dropped": [
+  "https://dlthub.com/context/source/dixa",
+  "https://www.stitchflow.com/user-management/dixa/api",
+  "https://docs.maia.ai/docs/components/dixa"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://dev.dixa.io/v1/agents/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "dixa.io"
+}

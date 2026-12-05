@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "api.rocketreach.co"
+ ],
+ "api_key": {
+  "env_names": [
+   "ROCKETREACH_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://rocketreach.co/account (Account Settings > API Usage & Settings > Generate API Key)",
+  "key_prefix": null,
+  "param_name": "Api-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API looks up contact and company records from RocketReach's own database; it does not read or act on the key owner's personal or org account data, and any key gets the same answers.",
+  "free_tier": "Free accounts received three free credit sets in total, not a monthly allowance; the free tier is for the web app, and the API rate-limits page says to email api@rocketreach.co for an API plan if you are not on a paid plan.",
+  "price_note": "Self-serve plans start at Essentials $27/month billed annually ($329/year) or $49/month billed monthly; API plans use Lookups & Exports or Universal Credits with no published per-credit price.",
+  "pricing_model": "credits",
+  "pricing_url": "https://rocketreach.co/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "contact emails, phones, company firmographics lookup",
+ "docs_url": "https://knowledgebase.rocketreach.co/hc/en-us/articles/33969455800091-How-do-I-Get-Started-with-RocketReach-API",
+ "drift": [],
+ "key": "rocketreach",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.rocketreach.co/mcp"
+ },
+ "name": "RocketReach",
+ "notes": "Generating a new key invalidates the previous one. API lookups consume export credits. Paid plan needed for API access (free account has 5 lookups). Use v2 endpoints only. Docs at docs.rocketreach.co. Header name Api-Key is from a third-party review (frontal.so) not the vendor pages, which only say 'request header'.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "global 10 req/s; per-plan per-endpoint minute/day/month limits; 429 with Retry-After",
+ "registration": "none",
+ "registration_note": "No public OAuth app registration; API key generated in Account Settings > API Usage & Settings. The OAuth is only for the hosted MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://frontal.so/gtm-apis/enrichment-apis/rocketreach-api-review",
+   "https://knowledgebase.rocketreach.co/hc/en-us/articles/33969455800091-How-do-I-Get-Started-with-RocketReach-API",
+   "https://apis.io/providers/rocketreach",
+   "https://rocketreach.co/api",
+   "https://docs.rocketreach.co/reference/rocketreach-api",
+   "https://apis.io/scopes/rocketreach/rocketreach-scopes",
+   "https://knowledgebase.rocketreach.co/hc/en-us/articles/52429486409115-Connect-AI-tools-to-the-RocketReach-MCP",
+   "https://portable.io/connectors/rocketreach/redshift",
+   "https://mcp.ai/rocket_reach"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17554
+ },
+ "slug": "rocketreach",
+ "sources": [
+  "https://knowledgebase.rocketreach.co/hc/en-us/articles/33969455800091-How-do-I-Get-Started-with-RocketReach-API",
+  "https://rocketreach.co/api",
+  "https://docs.rocketreach.co/reference/rocketreach-api",
+  "https://knowledgebase.rocketreach.co/hc/en-us/articles/52429486409115-Connect-AI-tools-to-the-RocketReach-MCP"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.rocketreach.co/api/v2/account/"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "rocketreach.co"
+}

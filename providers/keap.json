@@ -1,0 +1,122 @@
+{
+ "api_hosts": [
+  "api.infusionsoft.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "KEAP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Keap app: profile icon > Settings > API > Personal Access Tokens or Service Account Keys",
+  "key_prefix": null,
+  "param_name": "X-Keap-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "crm",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "Create custom integrations for apps that do not have Zapier support * Get email support from Keap at no additional cost * Utilize Keap's free developer partner program",
+  "api_access_url": "https://keap.com/solutions/integrations",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API keys allow external tools, integrations, and custom-built applications to securely connect to your account and access your data.",
+  "billed_party_url": "https://help.infusionsoft.com/hc/en-us/articles/44637898916493-Create-API-Keys-for-Third-Party-Integrations",
+  "changed": [
+   "api_access: unknown -> free_tier because the pages show no per-call API charge and an API is available to customers. It is part of the Keap account, with a free developer program and a 14-day free trial. The decisive quote is weak: no page says outright that API access is included or free. Confidence is medium-low. Alternatively this could stay unknown.",
+   "price_note: corrected rate limits because the claim cited 25/sec and 125,000/day from a 2017 forum thread about OAuth apps. The current help page says PAT/SAK keys are limited to 10/sec, 240/min and 30,000/day, and that OAuth2 limits are higher."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial, no credit card required (trial limits: email sending limit of 25, no payment processing, no texts). No separate API charge is stated.",
+  "price_note": "Keap plans start at $299/mo (billed $2,988/year); no separate API pricing is shown. Keys are limited to 10 queries/sec, 240/min, 30,000/day.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://keap.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "connected_account",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The Keap API reads and writes a business's CRM data (contacts, orders, tasks, automations), and the account belongs to the company, not to one person.",
+   "free_tier": null,
+   "price_note": "Keap's pricing page lists plans starting at $299/mo (billed $2,988/year). The vendor pages do not show separate API pricing, and a Keap forum thread cites default API rate limits of 25 per second and 125,000 per day.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://keap.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "contacts, orders, tasks, marketing automation",
+ "docs_url": "https://help.infusionsoft.com/hc/en-us/articles/44637898916493-Create-API-Keys-for-Third-Party-Integrations",
+ "drift": [],
+ "key": "keap",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Keap",
+ "notes": "Legacy API keys disabled Oct 31, 2024. Only scope reported by a third party is 'full'; not confirmed on a vendor page, so scopes left empty. PAT/SAK are meant for first-party use only. Legacy infusionsoft.com domain is intentional for API. Scope param and client auth style not confirmed on vendor pages; the community post shows credentials in the token request body.",
+ "oauth": {
+  "account_id": "{{user.sub}}",
+  "authorization_endpoint": "https://accounts.infusionsoft.com/app/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.given_name}} {{user.family_name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token valid 24 hours; refresh token valid 45 days and rotates on every refresh (access and refresh tokens both change).",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.infusionsoft.com/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.infusionsoft.com/crm/rest/v1/oauth/connect/userinfo",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": "PAT/SAK: 10/sec, 240/min, 30,000/day; OAuth apps: about 25/sec per app (third-party report)",
+ "registration": "self_serve",
+ "registration_note": "Register a developer app at keys.developer.keap.com to get client id and secret; third-party integrations are directed to OAuth2 authorization code flow.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://integration.keap.com/t/developer-account-and-api-keys/93856",
+   "https://www.stitchflow.com/user-management/keap/api",
+   "https://help.infusionsoft.com/hc/en-us/articles/44637898916493-Create-API-Keys-for-Third-Party-Integrations",
+   "https://github.com/api-evangelist/keap",
+   "https://integration.keap.com/t/api-authentication/91017",
+   "https://apis.io/scopes/keap/keap-scopes",
+   "https://pathfix.com/integrations/infusionsoft-by-keap",
+   "https://integration.keap.com/t/problem-getting-access-token/22182",
+   "https://docs.uipath.com/integration-service/automation-cloud/latest/user-guide/uipath-keap-keap-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19506
+ },
+ "slug": "keap",
+ "sources": [
+  "https://integration.keap.com/t/developer-account-and-api-keys/93856",
+  "https://help.infusionsoft.com/hc/en-us/articles/44637898916493-Create-API-Keys-for-Third-Party-Integrations",
+  "https://integration.keap.com/t/api-authentication/91017"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.infusionsoft.com/crm/rest/v1/oauth/connect/userinfo"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "keap.com"
+}

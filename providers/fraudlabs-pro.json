@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "api.fraudlabspro.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FRAUDLABS_PRO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.fraudlabspro.com/checkout-micro",
+  "key_prefix": null,
+  "param_name": "key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API screens a merchant's own orders and transactions under the merchant's FraudLabs Pro account and license key; it is business account data, not one person's private data.",
+  "free_tier": "Micro plan: FREE, no credit card required, 500 queries/mo (up to 500 orders validated free every month), for sales under 25K USD/mo; includes 10 free SMS verification credits.",
+  "price_note": "Paid plans are monthly subscriptions by query volume: Mini $29.95/mo (1,500 queries), Small $99.95/mo (5,000), Medium $249.95/mo (25,000), Large $499.95/mo (100,000), Enterprise $1,249.95/mo (500,000). SMS add-on credits start at $20 for 100.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.fraudlabspro.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "order fraud screening, sms verification",
+ "docs_url": "https://www.fraudlabspro.com/developer/api/screen-order",
+ "drift": [],
+ "key": "fraudlabs-pro",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "FraudLabs Pro",
+ "notes": "Key is sent as the 'key' parameter (form body on POST /v2/order/screen, query string on GET /v2/verification/result). Free plan: 500 validations/month. Sandbox mode is for paid users only. No documented lightweight test endpoint.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key issued after free sign-up at fraudlabspro.com/checkout-micro",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.fraudlabspro.com",
+   "https://www.fraudlabspro.com/quick-start-guide",
+   "https://shuffler.io/apps/X/integrations/FraudLabs_Pro_SMS_Verification",
+   "https://mindcloud.co/docs/universal/rest/fraudlabs-pro/latest",
+   "https://www.fraudlabspro.com/developer/api/get-sms-verification-result",
+   "https://publicapi.dev/fraud-labs-pro-api",
+   "https://www.fraudlabspro.com/features",
+   "https://wordpress.org/plugins/fraudlabs-pro-for-woocommerce",
+   "https://api.apis.guru/v2/specs/fraudlabspro.com/fraud-detection/1.1/openapi.json",
+   "https://api.apis.guru/v2/specs/fraudlabspro.com/sms-verification/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17589
+ },
+ "slug": "fraudlabs-pro",
+ "sources": [
+  "https://www.fraudlabspro.com",
+  "https://www.fraudlabspro.com/quick-start-guide",
+  "https://www.fraudlabspro.com/developer/api/get-sms-verification-result",
+  "https://www.fraudlabspro.com/features"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "fraudlabspro.com"
+}

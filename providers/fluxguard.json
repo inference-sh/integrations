@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "api.fluxguard.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FLUXGUARD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Fluxguard org settings (https://fluxguard.com/how-to-guides/use-our-api)",
+  "key_prefix": null,
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "analytics",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key is created in org settings and reads and acts on the org's own monitored sites, pages, webhooks and categories.",
+  "free_tier": "The FAQ mentions a free plan that keeps 3 versions per page. It does not state the free plan's credit allotment, and the API pages say nothing about API access by plan.",
+  "price_note": "1 credit per page crawled; optional features add credits (enhanced proxy +4, AI summaries +3 to +5). Paid plans are sold by monthly credit allotment (Periscope 10k, Telescope 25k). No dollar prices appear on the pages given.",
+  "pricing_model": "credits",
+  "pricing_url": "https://fluxguard.com/faq"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "website change monitoring pages, sites, webhooks",
+ "docs_url": "https://fluxguard.com/how-to-guides/use-our-api",
+ "drift": [],
+ "key": "fluxguard",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Fluxguard",
+ "notes": "API is documented as beta. Responses are JSON. Request parameters are sent as JSON bodies.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API keys are created in org settings.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://fluxguard.com/how-to-guides/use-our-api",
+   "https://openconnector.dev/docs/tools/fluxguard",
+   "https://claw-link.dev/hermes/fluxguard",
+   "https://workos.com/docs/pipes/providers",
+   "https://mindcloud.co/docs/universal/rest/fluxguard/latest",
+   "https://portable.io/connectors/fluxguard/postgresql",
+   "https://claw-link.dev/openclaw/fluxguard",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://www.agenticfabriq.com/integrations/fluxguard"
+  ],
+  "pipeline": "research.py",
+  "tokens": 12058
+ },
+ "slug": "fluxguard",
+ "sources": [
+  "https://fluxguard.com/how-to-guides/use-our-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.fluxguard.com/account"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "fluxguard.com"
+}

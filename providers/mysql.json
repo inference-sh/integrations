@@ -1,0 +1,50 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [],
+ "category": "data",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "not_a_vendor",
+ "description": "relational database tables via rest",
+ "docs_url": "https://dev.mysql.com/doc/dev/mysql-rest-service/latest/restApi.html",
+ "key": "mysql",
+ "leave_out_reason": "MySQL is a self-hosted database server with no central vendor API or hosts. MySQL REST Service runs on the customer's own server, so the endpoint and auth are per-deployment. Its wire protocol auth is user/password, not an API key or OAuth.",
+ "mcp": null,
+ "name": "MySQL",
+ "notes": "Database engine, not a hosted SaaS API. MRS example URLs are localhost only. OpenID Connect in MySQL is Enterprise-only server-side token validation, not an OAuth app flow. Cloud-hosted variants (e.g. Google Cloud SQL) belong to other providers.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No vendor-hosted OAuth app registration; MRS endpoints and auth providers are configured per self-hosted deployment.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.cloud.google.com/sql/docs/mysql/admin-api/how-tos/authorizing",
+   "https://stackoverflow.com/questions/17399621/how-to-generate-an-api-key-for-mysql-php-webservice",
+   "https://mindcloud.co/docs/universal/rest/mysql/latest/introduction/authentication",
+   "https://dev.mysql.com/doc/dev/mysql-rest-service/latest/restApi.html",
+   "https://kritimyantra.com/blogs/mysql-2610-whats-new-in-rest-apis-authentication-and-database-performance",
+   "https://darutk.medium.com/oauth-2-0-and-openid-connect-implementation-in-laravel-authlete-4d32802ab335",
+   "https://community.fabric.microsoft.com/t5/Desktop/managing-OAuth-2-0-in-power-query-using-mysql-database/td-p/3611739",
+   "https://dev.mysql.com/blog-archive/openid-connect-oauth2-jwt-authentication-support-in-mysql",
+   "https://dev.mysql.com/doc/refman/9.3/en/openid-pluggable-authentication.html",
+   "https://blog.dreamfactory.com/oauth-scope-naming-7-best-practices"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20899
+ },
+ "slug": "mysql",
+ "sources": [
+  "https://dev.mysql.com/doc/dev/mysql-rest-service/latest/restApi.html",
+  "https://dev.mysql.com/doc/refman/9.3/en/openid-pluggable-authentication.html"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "mysql.com"
+}

@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.agenty.com",
+  "api.agenty.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "AGENTY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://agenty.com/docs/api-keys/88",
+  "key_prefix": null,
+  "param_name": "apikey",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API scrapes, screenshots and extracts from arbitrary public web pages the caller specifies; it does not read a person's or organization's account data, though agents and results live in the caller's own Agenty account.",
+  "free_tier": "Create your free account with 100 pages credit and AI access to start building scraping agents for any website",
+  "price_note": "Cloud plans from $29 for up to 5,000 pages (Basic); pay-as-you-go browser API credits: /v1/scrape 1, /v1/screenshot 2, /v1/extract 5 credits per request; only successful requests billed, credits never expire.",
+  "pricing_model": "credits",
+  "pricing_url": "https://agenty.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping agents, screenshots, data extraction",
+ "docs_url": "https://agenty.com/docs/api",
+ "drift": [],
+ "key": "agenty",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Agenty",
+ "notes": "Cloud API v2 (api.agenty.com) takes the key as an apikey query param. The newer Browser API (api.agenty.ai/v1) uses an Authorization: Bearer header per the homepage curl example, so placement differs by host. OpenAPI specs are at api.agenty.com/openapi.json and api.agenty.ai/openapi.json. Key format and prefix are not documented; the example keys are 32-char hex strings.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "no OAuth documented; API keys created in account and managed via /v2/apikeys",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://agenty.com/docs/api-keys/88",
+   "https://apis.io/providers/agenty-im",
+   "https://agenty.com/docs/api",
+   "https://agenty.com",
+   "https://agenty.com/docs/agenty-api/72",
+   "https://logto.io/oauth-providers-explorer/x",
+   "https://adk.dev/tools-custom/authentication",
+   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
+   "https://stytch.com/blog/ai-agent-authentication-methods",
+   "https://www.scalekit.com/blog/oauth-ai-agents-architecture"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18956
+ },
+ "slug": "agenty",
+ "sources": [
+  "https://agenty.com/docs/api-keys/88",
+  "https://agenty.com/docs/api",
+  "https://agenty.com/docs/agenty-api/72",
+  "https://agenty.com"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.agenty.com/v2/apikeys"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "agenty.com"
+}

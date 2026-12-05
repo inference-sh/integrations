@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "www.virustotal.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "VIRUSTOTAL_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.virustotal.com/gui/my-apikey",
+  "key_prefix": null,
+  "param_name": "x-apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Reputation lookups on files, URLs, domains and IPs return the same crowdsourced answers for any key; no customer account data is read.",
+  "free_tier": "Public API is available to everyone at no cost after signing up for VirusTotal Community and getting an API key; limited to 500 requests per day and 4 requests per minute, non-commercial use only.",
+  "price_note": "Paid Private/Premium API is quoted on request (usage-based). VT Lite starts from $5k per year for low API volumes. Enterprise packages run to $198K and $350K per year.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://docs.virustotal.com/reference/public-vs-premium-api"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "file, url, domain, ip reputation lookups",
+ "docs_url": "https://docs.virustotal.com/reference/authentication",
+ "drift": [],
+ "key": "virustotal",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://ai.virustotal.com/mcp"
+ },
+ "name": "VirusTotal",
+ "notes": "API v3 base URL is https://www.virustotal.com/api/v3 (from an OpenAPI listing on a third-party site, so host is medium confidence). Legacy v2 passed apikey as a parameter, which is outdated. The hosted MCP server also accepts a VTAI Agent Token as a Bearer, separate from the REST API key. No test endpoint was documented on the fetched vendor pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Free MCP/agent quota: 60 queries per 60 seconds, 1,000 per UTC day (REST limits not stated in fetched pages)",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the VirusTotal API; users get a personal API key after registering a free account. OAuth exists only on the hosted MCP server (ai.virustotal.com), not the REST API.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.nexla.com/user-guides/connectors/virustotal_api",
+   "https://docs.virustotal.com/reference/authentication",
+   "https://apis.apievangelist.com/store/virustotal-ioc-investigation-popular-threat-categories-api",
+   "https://publicapi.dev/virus-total-api",
+   "https://docs.virustotal.com/docs/please-give-me-an-api-key",
+   "https://github.com/VirusTotal/virustotal-mcp/blob/main/docs/hosted-clients.md",
+   "https://github.com/VirusTotal/virustotal-mcp/blob/main/docs/additional-clients.md",
+   "https://portable.io/connectors/virustotal/snowflake",
+   "https://ai.virustotal.com/connect/mcp?client=claude&transport=http"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17834
+ },
+ "slug": "virustotal",
+ "sources": [
+  "https://docs.virustotal.com/reference/authentication",
+  "https://docs.virustotal.com/docs/please-give-me-an-api-key",
+  "https://github.com/VirusTotal/virustotal-mcp/blob/main/docs/hosted-clients.md",
+  "https://ai.virustotal.com/connect/mcp?client=claude&transport=http"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "virustotal.com"
+}

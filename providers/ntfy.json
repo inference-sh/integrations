@@ -1,0 +1,84 @@
+{
+ "api_hosts": [
+  "ntfy.sh"
+ ],
+ "api_key": {
+  "env_names": [
+   "NTFY_ACCESS_TOKEN",
+   "NTFY_SERVER_URL"
+  ],
+  "extra_fields": [
+   {
+    "key": "NTFY_SERVER_URL",
+    "label": "Server URL",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "ntfy account settings (access tokens) or self-hosted server",
+  "key_prefix": "tk_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "none"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "Publishing and polling act on topics tied to the user's own notifications and account; topics are the user's own channels, not an org workspace or public dataset.",
+  "free_tier": "\"You may use the Service without creating an account or subscribing to a paid plan. Free usage is subject to rate limits and other restrictions.\"",
+  "price_note": "Supporter $5/month (annual billing; $6 monthly), Pro $10/month ($12 monthly), Business $20/month ($25 monthly); paid plans raise rate limits and allow topic reservations.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://ntfy.sh"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "publish and poll push notifications",
+ "docs_url": "https://docs.ntfy.sh/publish",
+ "drift": [],
+ "key": "ntfy",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ntfy",
+ "notes": "Self-hosted servers use their own host, so api_hosts should include the user's server host. Basic auth (username/password) also supported. Public topics work without a credential. Replay responses are capped at 10 MB per topic.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "ntfy.sh limits requests per visitor and per account; daily bandwidth budget applies",
+ "registration": "none",
+ "registration_note": "no OAuth; access tokens created in ntfy account settings or on self-hosted server; public topics need no credential",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://gethomepage.dev/widgets/services/ntfy",
+   "https://github.com/NekoLuka/ntfy-api-docs",
+   "https://developer.shopware.com/nexus/nodes/actions/ntfy.html",
+   "https://docs.ntfy.sh/subscribe/api",
+   "https://docs.ntfy.sh/publish",
+   "https://beszel.dev/guide/notifications/ntfy",
+   "https://ntfy.sh/docs/config",
+   "https://github.com/binwiederhier/ntfy/blob/main/docs/config.md"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20873
+ },
+ "slug": "ntfy",
+ "sources": [
+  "https://docs.ntfy.sh/publish",
+  "https://docs.ntfy.sh/subscribe/api",
+  "https://ntfy.sh/docs/config"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ntfy.sh"
+}

@@ -1,0 +1,128 @@
+{
+ "api_hosts": [
+  "api.planetscale.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PLANETSCALE_SERVICE_TOKEN_ID",
+   "PLANETSCALE_SERVICE_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "PLANETSCALE_SERVICE_TOKEN_ID",
+    "label": "Service token ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://planetscale.com/docs/api/reference/service-tokens",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": "ServiceToken "
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages an organization's databases, branches, deploy requests and passwords through service tokens or OAuth. It does not read the data inside the databases.",
+  "free_tier": null,
+  "price_note": "Docs say PlanetScale no longer offers a free plan (formerly Developer/Hobby); single-node Postgres starts at $5/month and Metal at $50/month. The API itself has no separate charge or price.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://planetscale.com/docs/planetscale-plans"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "databases, branches, deploy requests, passwords",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://planetscale.com/docs/api/reference/getting-started-with-planetscale-api",
+ "drift": [],
+ "key": "planetscale",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PlanetScale",
+ "notes": "Service token header format is 'ServiceToken {tokenid}:{tokenvalue}' (from a third-party OpenAPI profile, not confirmed on the vendor pages fetched). Token carries two parts (id and value) in one header value. OAuth token request takes params as query string on POST. The API gives no access to the data inside databases. Authorize scopes are configured on the app, not passed in the authorize URL.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://auth.planetscale.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_user",
+   "read_organizations",
+   "read_databases"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires_in 2592000 (30 days); refresh_token returned, refresh step 3b not shown in the fetched page.",
+  "required_scopes": [
+   "read_user"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://auth.planetscale.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and modify database branches",
+    "key": "planetscale.branches",
+    "name": "Branches",
+    "scopes": [
+     "write_branches"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth app created in org Settings > OAuth applications; the 2022 launch post described a limited beta waitlist, current docs show self-serve creation.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://planetscale.com/docs/api/reference/getting-started-with-planetscale-api",
+   "https://apis.apievangelist.com/store/planetscale-cluster-sizes-api",
+   "https://planetscale.com/blog/introducing-planetscale-api-and-oauth-applications",
+   "https://planetscale.com/docs/api/reference/oauth",
+   "https://planetscale.com/docs/api/planetscale-api-oauth-applications",
+   "https://planetscale.com/docs/api/reference/create_branch",
+   "https://planetscale.com/docs/api/reference/list_cluster_size_skus",
+   "https://planetscale.com/docs/api/reference/oauth-access-scopes",
+   "https://mcp.pscale.dev/mcp/planetscale"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23485
+ },
+ "slug": "planetscale",
+ "sources": [
+  "https://planetscale.com/docs/api/reference/getting-started-with-planetscale-api",
+  "https://planetscale.com/docs/api/reference/oauth",
+  "https://planetscale.com/blog/introducing-planetscale-api-and-oauth-applications",
+  "https://planetscale.com/docs/api/planetscale-api-oauth-applications",
+  "https://planetscale.com/docs/api/reference/create_branch",
+  "https://planetscale.com/docs/api/reference/list_cluster_size_skus"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "planetscale.com"
+}

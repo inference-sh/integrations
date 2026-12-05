@@ -1,0 +1,52 @@
+{
+ "api_hosts": [
+  "api.brandwatch.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange"
+ ],
+ "category": "marketing",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "social listening mentions, queries, projects",
+ "docs_url": "https://developers.brandwatch.com/docs/authenticate",
+ "key": "brandwatch",
+ "leave_out_reason": "Consumer Research API uses an OAuth password grant (username + password traded for a 1-year token) with no consent flow or app registration for third parties, so it is effectively key_exchange. Only Regular/Admin users can authenticate. Social Media Management API keys are gated behind an account manager and signed API terms, and their docs are on Apiary.",
+ "mcp": null,
+ "name": "Brandwatch",
+ "notes": "Two separate API families: Consumer Research (api.brandwatch.com, password grant with client_id brandwatch-api-client, grant_type=api-password, token expires_in about 1 year, optional platform_client_id for org switching) and Social Media Management (formerly Falcon.io). SMM keys can't be used on Consumer Research and vice versa. Facts about SMM come from third-party pages, not from vendor pages I read directly.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "30 requests per 10 minutes per client (Consumer Research)",
+ "registration": "none",
+ "registration_note": "No OAuth app registration; credentials are a Brandwatch user's login. SMM API keys must be enabled via the account manager.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://twitterapi.io/blog/brandwatch-api",
+   "https://dlthub.com/context/source/brandwatch",
+   "https://pipeline.zoominfo.com/sales/brandwatch-api",
+   "https://developers.brandwatch.com/docs/authenticate",
+   "https://developers.brandwatch.com/v1.0/docs/logging-in"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14953
+ },
+ "slug": "brandwatch",
+ "sources": [
+  "https://developers.brandwatch.com/docs/authenticate",
+  "https://developers.brandwatch.com/v1.0/docs/logging-in"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.brandwatch.com/projects/summary"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "brandwatch.com"
+}

@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "api.crustdata.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CRUSTDATA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://crustdata.com",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Crustdata serves a shared database of people and company profiles; any customer's key gets the same answers and no account's own data is read.",
+  "free_tier": "Every new account starts with $20 in free credits, so you can test the API on your own use case before you buy.",
+  "price_note": "Search 0.03 credits per result; person enrich from 1 credit (up to 4 with add-ons); company enrich from 2 credits; enterprise plans from four figures a month.",
+  "pricing_model": "credits",
+  "pricing_url": "https://crustdata.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "company and people data enrichment, search",
+ "docs_url": "https://docs.crustdata.com/openapi-specs/2025-11-01/introduction",
+ "drift": [],
+ "key": "crustdata",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.crustdata.com/mcp"
+ },
+ "name": "Crustdata",
+ "notes": "Every request also needs the x-api-version: 2025-11-01 header. Some live and contact endpoints are enterprise-only. The MCP server accepts OAuth or an API key as a bearer token. The key issuance page is only the dashboard home (crustdata.com); the exact settings path was not stated. The test endpoint is left null because no GET endpoint is documented; /account/credits exists but its method was not stated.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per account, shared by all keys; person/company enrich 15 req/min, identify 5-30 req/min on self-serve; live endpoints lower",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; keys come from the Crustdata dashboard after self-serve signup. OAuth is only used for the hosted MCP server.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://supergood.ai/api-report-card/crustdata",
+   "https://docs.crustdata.com/openapi-specs/2025-11-01/introduction",
+   "https://leadocean.io/blog/crustdata-vs-snov-io",
+   "https://docs.crustdata.com/person-docs/enrichment/introduction",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://saastr.ai/apireport/crustdata",
+   "https://crustdata.com/mcp-server",
+   "https://frontal.so/gtm-apis/alternatives/crustdata-alternatives",
+   "https://docs.crustdata.com/api-reference/company-apis/identify-a-company-from-name-domain-id-or-profile-url"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19705
+ },
+ "slug": "crustdata",
+ "sources": [
+  "https://docs.crustdata.com/openapi-specs/2025-11-01/introduction",
+  "https://docs.crustdata.com/person-docs/enrichment/introduction",
+  "https://docs.crustdata.com/api-reference/company-apis/identify-a-company-from-name-domain-id-or-profile-url",
+  "https://crustdata.com/mcp-server"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 1,
+ "unverified": [],
+ "website": "crustdata.com"
+}

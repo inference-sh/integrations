@@ -1,0 +1,59 @@
+{
+ "api_hosts": [
+  "graph.microsoft.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "storage",
+ "confidence": "medium",
+ "covered_by": "microsoft",
+ "decision": "covered_by",
+ "description": "files, folders, drives, sharing links",
+ "docs_url": "https://learn.microsoft.com/en-us/graph/onedrive-concept-overview",
+ "key": "one-drive",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "OneDrive for Business",
+ "notes": "OneDrive for Business is accessed through Microsoft Graph with Microsoft Entra ID OAuth, so it is a product of the existing microsoft provider. Delegated and app-only (client credentials) flows are both supported for OneDrive for Business. Vendor pages for this run were mostly third-party; the Microsoft Learn URL is cited only as linked from them and was not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Throttled by resource units: 1,250 to 6,250 per app per tenant per minute; 3,000 requests per user per 5 minutes; HTTP 429 with Retry-After.",
+ "registration": "self_serve",
+ "registration_note": "App registered in Azure portal (Entra ID) app registrations; delegated permissions need user consent, application permissions need admin consent.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.filestack.com/docs/tutorials/onedrive-for-business",
+   "https://www.scalekit.com/blog/onedrive-mcp-vs-api",
+   "https://www.trycaddi.com/integrations/onedrive/api",
+   "https://www.youtube.com/watch?v=qOmeSDUNg_Q",
+   "https://www.rapidevelopers.com/bubble-integrations/onedrive",
+   "https://help.alteryx.com/dataprep/en/platform/connections/connection-tasks/configure-connectivity/enable-oauth-2-0-authentication/oauth-2-0-for-onedrive.html",
+   "https://github.com/OneDrive/onedrive-api-docs/issues/119",
+   "https://community.dynamics.com/blogs/post?postid=482f2d14-b77c-4426-a0d0-feeec1d04b92",
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-onedrive-oauth2-setup.html",
+   "https://www.youtube.com/watch?v=NljQx11YqNY",
+   "https://integrations.sh/specs/microsoft-graph/files.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23147
+ },
+ "slug": "microsoft",
+ "sources": [],
+ "sources_dropped": [
+  "https://www.filestack.com/docs/tutorials/onedrive-for-business",
+  "https://www.scalekit.com/blog/onedrive-mcp-vs-api",
+  "https://www.trycaddi.com/integrations/onedrive/api",
+  "https://www.rapidevelopers.com/bubble-integrations/onedrive",
+  "https://help.alteryx.com/dataprep/en/platform/connections/connection-tasks/configure-connectivity/enable-oauth-2-0-authentication/oauth-2-0-for-onedrive.html"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "microsoft.com"
+}

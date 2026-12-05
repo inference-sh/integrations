@@ -1,0 +1,102 @@
+{
+ "api_hosts": [
+  "app.datarobot.com",
+  "app.eu.datarobot.com",
+  "app.jp.datarobot.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "DATAROBOT_API_TOKEN",
+   "DATAROBOT_ENDPOINT"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.datarobot.com (user menu > API keys and tools > Personal API keys > Create new key)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "self_hosted": true,
+  "url_field": "DATAROBOT_ENDPOINT",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "",
+  "api_access_url": "",
+  "billed_party": "unknown",
+  "billed_party_quote": "",
+  "billed_party_url": "",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null,
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "unknown",
+   "billed_party": "unknown",
+   "confidence": "low",
+   "data_scope": "organization",
+   "data_scope_why": "The API acts on an organization's DataRobot workspace (models, deployments, datasets, predictions) with access governed by users, groups and deployments within the org.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "unknown",
+   "pricing_url": null
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "models, deployments, predictions, datasets",
+ "docs_url": "https://docs.datarobot.com/en/docs/api/dev-learning/api-quickstart.html",
+ "drift": [],
+ "key": "datarobot",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "DataRobot",
+ "notes": "Base URL is the UI hostname plus /api/v2. Regional SaaS hosts: US app.datarobot.com, EU app.eu.datarobot.com, JP app.jp.datarobot.com (from CLI docs). Self-Managed platform uses the organization's own URL. API key sent as Authorization: Bearer. Test endpoint not stated on fetched pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration for third parties; users create personal API keys in the DataRobot UI (API keys and tools). Inbound OAuth is admin-configured IdP token exchange, not an authorization-code flow.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.datarobot.com/en/docs/api/cli/commands/auth.html",
+   "https://docs.datarobot.com/en/docs/api/dev-learning/inbound-oauth-tokens.html",
+   "https://docs.datarobot.com/en/docs/api/dev-learning/api-quickstart.html",
+   "https://docs.datarobot.com/en/docs/platform/admin/security/inbound-oauth.html",
+   "https://docs.datarobot.com/en/docs/agentic-ai/agentic-develop/agentic-authentication.html",
+   "https://genai.datarobot.com/api/drmcpbase/oauth_scopes",
+   "https://docs.datarobot.com/en/docs/platform/admin/security/secure-config.html",
+   "https://apis.apievangelist.com/store/datarobot-datarobot-api-api",
+   "https://docs.datarobot.com/en/docs/reference/glossary/index.html",
+   "https://apis.io/apis/datarobot/datarobot-datarobot-api-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23105
+ },
+ "slug": "datarobot",
+ "sources": [
+  "https://docs.datarobot.com/en/docs/api/dev-learning/api-quickstart.html",
+  "https://docs.datarobot.com/en/docs/api/cli/commands/auth.html",
+  "https://docs.datarobot.com/en/docs/api/dev-learning/inbound-oauth-tokens.html",
+  "https://docs.datarobot.com/en/docs/platform/admin/security/inbound-oauth.html"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "datarobot.com"
+}

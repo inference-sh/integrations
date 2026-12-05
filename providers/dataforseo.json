@@ -1,0 +1,57 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "marketing",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "serp, keywords, backlinks, on-page data",
+ "docs_url": null,
+ "key": "dataforseo",
+ "leave_out_reason": "Auth is HTTP Basic with two credentials per call (API login + API password), no OAuth for the REST API. The pages fetched are third-party or video pages, not vendor docs, and no API host is stated.",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.dataforseo.com"
+ },
+ "name": "DataForSEO",
+ "notes": "One credential pair works across all DataForSEO APIs. The MCP URL path is not confirmed (the aggregator page only says remote MCP at mcp.dataforseo.com over streamable HTTP with OAuth). The vendor API host was not on any fetched page, so it is left empty. The Google Search Console and SE Ranking pages are unrelated to this vendor and were not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Up to 2000 API calls per minute; X-RateLimit-Limit and X-RateLimit-Remaining headers",
+ "registration": "self_serve",
+ "registration_note": "Sign up at dataforseo.com; API login and API password appear in the dashboard API Access section (password shown 24h, then resendable by email).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.io/providers/dataforseo",
+   "https://www.youtube.com/watch?v=9T5AjYXJU0E",
+   "https://www.youtube.com/watch?v=xGipqUzNLfQ",
+   "https://developers.google.com/webmaster-tools/v1/how-tos/authorizing",
+   "https://seranking.com/api.html",
+   "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "https://medium.com/@shoaib.alam/what-is-oauth-2-0-and-how-it-works-90a3ee752de1",
+   "https://frontegg.com/blog/oauth-scopes",
+   "https://auth0.com/blog/oauth2-access-tokens-and-principle-of-least-privilege",
+   "https://mcp.dataforseo.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20012
+ },
+ "slug": "dataforseo",
+ "sources": [],
+ "sources_dropped": [
+  "https://apis.io/providers/dataforseo",
+  "https://www.youtube.com/watch?v=9T5AjYXJU0E",
+  "https://www.youtube.com/watch?v=xGipqUzNLfQ"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "dataforseo.com"
+}

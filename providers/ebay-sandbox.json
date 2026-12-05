@@ -1,0 +1,125 @@
+{
+ "api_hosts": [
+  "api.sandbox.ebay.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "free_tier",
+  "api_access_quote": "New accounts include a free access tier - No time limit -- always free! - 5,000 API calls per day",
+  "api_access_url": "https://developer.ebay.com/signin?tab=register",
+  "billed_party": "none",
+  "billed_party_quote": "You will not incur production charges by purchasing and selling items in the Sandbox.",
+  "billed_party_url": "https://developer.ebay.com/develop/tools/sandbox",
+  "changed": [
+   "api_access: free -> free_tier because the page describes a free access tier capped at 5,000 calls per day, with a separate premium tier offering higher limits"
+  ],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": "Free access tier, no time limit: 5,000 API calls per day, simulated buying and selling in eBay's Sandbox, support forums, API reference docs. Developers Program membership is free.",
+  "price_note": "Premium access tier (Developer Technical Support, higher API call limits) is offered to all members; no price is stated on the pages.",
+  "pricing_model": "free",
+  "pricing_url": "https://developer.ebay.com/signin?tab=register",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "high",
+   "data_scope": "personal",
+   "data_scope_why": "Sandbox API acts on test users' own accounts (listings, orders, test buyers and sellers) with fictional money; no real org or public data is involved.",
+   "free_tier": "New accounts include a free access tier: \"No time limit -- always free!\", 5,000 API calls per day, and simulate buying and selling in eBay's Sandbox. In Sandbox, \"you have essentially unlimited calls.\"",
+   "price_note": "Membership is free; a premium access tier with higher limits and developer technical support exists, but no price is stated. Application Growth Check for higher limits is free of charge.",
+   "pricing_model": "free",
+   "pricing_url": "https://developer.ebay.com/signin?tab=register"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "sandbox listings, orders, test users",
+ "docs_url": "https://developer.ebay.com/support/knowledge-base/5075",
+ "drift": [],
+ "key": "ebay",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "eBay (Sandbox)",
+ "notes": "redirect_uri must be the RuName, not a URL. Auth code is URL-encoded and must be URL-decoded before token exchange. Identity API (buy identity) returns userID for the user token, but its exact endpoint URL is not stated in the fetched pages, so identifier is left null. Sandbox keys do not work in production; production uses different hosts. Client credentials grant also exists for application tokens.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://auth.sandbox.ebay.com/oauth2/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access token expires in 7200s; refresh token lasts about 18 months (47304000s) and is not rotated (refresh response returns refresh_token N/A).",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.sandbox.ebay.com/identity/v1/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [
+  "no identity (identifier)",
+  "hand check 2026-12-04: identity endpoint response not documented on vendor pages (Outreach root /api/v2 fields; eBay identity reference empty; Workday docs behind customer login)"
+ ],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Join the eBay Developers Program, generate Sandbox keyset under Application Keys; user tokens need an OAuth-enabled RuName (redirect) from the User tokens page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.ebay.com/develop/guides/sell/using-ebay-restful-apis",
+   "https://developer.ebay.com/develop/tools/sandbox",
+   "https://developer.ebay.com/develop/api/buy/identity_api",
+   "https://developer.ebay.com/devzone/xml/docs/Concepts/MakingACall.html",
+   "https://developer.ebay.com/Devzone/post-order/concepts/makingacall.html",
+   "https://developer.ebay.com/api-docs/static/oauth-credentials.html",
+   "https://developer.ebay.com/support/knowledge-base/5075",
+   "https://developer.ebay.com/support/kb-article?KBid=456",
+   "https://developer.ebay.com/develop/guides/get-started-with-ebay-apis/get-started-with-ebay-apis",
+   "https://community.ebay.com/forum/token-messaging-sandbox-related-issues-57963/topic/i-had-issue-regarding-access-token-apis-467578",
+   "https://community.ebay.com/forum/account-inventory-catalog-and-compliance-57960/topic/how-do-i-add-an-api-scope-to-my-app-467218",
+   "https://community.ebay.com/t5/RESTful-Sell-APIs-Fulfillment/c-eBay-Utility-going-round-in-circles-trying-to-handle-multiple/m-p/33594201/highlight/true",
+   "https://community.ebay.com/forum/fulfillment-57961/topic/c-ebay-utility-going-round-in-circles-trying-to-handle-multiple-scopes-oauthtokens-etc-467166?focus_post=1795001",
+   "https://community.ebay.com/forum/token-messaging-sandbox-related-issues-57963/topic/where-do-i-find-ebay-authorize-uri-and-token-uri-467376",
+   "https://apidog.com/blog/ebay-api",
+   "https://stackoverflow.com/questions/58244736/how-to-get-oauth-token-from-ebay-api-using-express-node-javascript",
+   "https://webkul.com/blog/creating-ebay-developer-sandbox-account",
+   "https://developer.ebay.com/devzone/xml/docs/howto/tokens/gettingtokens.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21526
+ },
+ "slug": "ebay-sandbox",
+ "sources": [
+  "https://developer.ebay.com/api-docs/static/oauth-credentials.html",
+  "https://developer.ebay.com/support/knowledge-base/5075",
+  "https://developer.ebay.com/develop/tools/sandbox",
+  "https://developer.ebay.com/develop/api/buy/identity_api",
+  "https://developer.ebay.com/develop/guides/sell/using-ebay-restful-apis"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ebay.com"
+}

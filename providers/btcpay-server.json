@@ -1,0 +1,104 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "BTCPAY_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "BTCPAY_STORE_ID",
+    "label": "Store ID",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://docs.btcpayserver.org/Developers/api/authentication",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "self_hosted": true,
+  "url_field": "BTCPAY_URL",
+  "value_prefix": "token "
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "payments",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "BTCPay Server is free to use and completely open-source, so developers or security auditors can always inspect the quality of the code.",
+  "api_access_url": "https://docs.btcpayserver.org/BTCPayVsOthers",
+  "billed_party": "none",
+  "billed_party_quote": "There are no processing or subscription fees. BTCPay Server is free to use and completely open-source",
+  "billed_party_url": "https://docs.btcpayserver.org/BTCPayVsOthers",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "The software and its Greenfield API are free and open-source; there are no merchant, subscription, transfer or software fees.",
+  "price_note": "Software is free. The merchant only pays for hosting, such as a VPS at under $10/mo, or uses a third-party host (free or paid). Bitcoin network fees still apply to payments.",
+  "pricing_model": "free",
+  "pricing_url": "https://docs.btcpayserver.org/BTCPayVsOthers",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API manages a merchant's own BTCPay instance (stores, invoices, payment requests, webhooks), which is business data. It is not one person's account and not public data.",
+   "free_tier": "BTCPay Server is free to use and open-source. The pages say there are no processing or subscription fees, and the API is part of the software.",
+   "price_note": "Software is free. The merchant only pays for hosting, such as a VPS at under $10/mo, or uses a third-party host (free or paid). Bitcoin network fees still apply to payments.",
+   "pricing_model": "free",
+   "pricing_url": "https://docs.btcpayserver.org/BTCPayVsOthers"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "invoices, stores, payment requests, webhooks",
+ "docs_url": "https://docs.btcpayserver.org/Developers/api/authentication",
+ "drift": [],
+ "key": "btcpay-server",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BTCPay Server",
+ "notes": "Self-hosted; the API base is the user's own instance URL ({BTCPAY_URL}/api/v1). Authorization scheme is the nonstandard 'token'. Keys carry per-permission and per-store scoping. The interactive authorization flow just issues an API key, so this is not OAuth. No fixed cloud host is documented. The legacy BitPay-compatible API uses BitId signing and is not covered here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Basic authentication is rate limited; other limits not stated",
+ "registration": "per_customer",
+ "registration_note": "Self-hosted: each user creates an API key under Account > Manage account > API keys on their own instance; an interactive authorization flow at /api-keys/authorize on the instance returns a key via form POST (not OAuth).",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.btcpayserver.org/Developers/api/authentication",
+   "https://docs.btcpayserver.org/Development/ecommerce-integration-guide",
+   "https://docs.btcpayserver.org/Developers/api",
+   "https://docs.btcpayserver.org/API/Greenfield/v1",
+   "https://docs.btcpayserver.org/CustomIntegration",
+   "https://plugin-builder.btcpayserver.org/docs",
+   "https://apis.apievangelist.com/store/btcpay-authorization-api",
+   "https://context7.com/btcpayserver/btcpayserver",
+   "https://apis.io/providers/btcpay"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20236
+ },
+ "slug": "btcpay-server",
+ "sources": [
+  "https://docs.btcpayserver.org/Developers/api/authentication",
+  "https://docs.btcpayserver.org/Development/ecommerce-integration-guide",
+  "https://docs.btcpayserver.org/Developers/api",
+  "https://docs.btcpayserver.org/API/Greenfield/v1",
+  "https://docs.btcpayserver.org/CustomIntegration"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "btcpayserver.org"
+}

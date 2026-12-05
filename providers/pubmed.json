@@ -1,0 +1,107 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "NCBI_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.ncbi.nlm.nih.gov/account/settings/",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "none"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free",
+  "api_access_quote": "There is no subscription for the PubMed database. PubMed is freely accessible, but it is a literature citation database rather than a full-text provider.",
+  "api_access_url": "https://support.nlm.nih.gov/kbArticle?pn=KA-03306",
+  "billed_party": "none",
+  "billed_party_quote": "There is no subscription for the PubMed database. PubMed is freely accessible, but it is a literature citation database rather than a full-text provider.",
+  "billed_party_url": "https://support.nlm.nih.gov/kbArticle?pn=KA-03306",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "public",
+  "free_tier": "PubMed is freely accessible; E-utilities are described as a public API to the NCBI Entrez system, and bulk PubMed data can be downloaded for free from the FTP server.",
+  "price_note": null,
+  "pricing_model": "free",
+  "pricing_url": "https://support.nlm.nih.gov/kbArticle?pn=KA-03306",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "free",
+   "billed_party": "none",
+   "confidence": "low",
+   "data_scope": "public",
+   "data_scope_why": "PubMed/E-utilities return public biomedical literature records; any key gets the same answers and no personal or organization account data is read.",
+   "free_tier": null,
+   "price_note": null,
+   "pricing_model": "free",
+   "pricing_url": null,
+   "unverified": "api_access=free billed_party=none"
+  }
+ ],
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "biomedical literature search and citations",
+ "docs_url": "https://pubmed.ncbi.nlm.nih.gov/download",
+ "drift": [],
+ "key": "pubmed",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PubMed",
+ "notes": "The fetched pages do not state the E-utilities host or the Citation Matcher API root; the API root value was blank on the help page. api_hosts is left empty rather than guessed. The key is optional, and the 3 vs 10 requests/sec figures come from a university libguide, not an NCBI page.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": "E-utilities: 3 requests/sec without a key, 10 requests/sec with a key. Citation Matcher: 3 requests/sec, with the project name in the User-Agent header.",
+ "registration": "self_serve",
+ "registration_note": "Create an API key in My NCBI account settings; the key is optional and only raises the rate limit.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://pubmed.ncbi.nlm.nih.gov/help",
+   "https://pubmed.ncbi.nlm.nih.gov/36648161",
+   "https://pubmed.ncbi.nlm.nih.gov/35543460",
+   "https://pubmed.ncbi.nlm.nih.gov/download",
+   "https://pubmed.ncbi.nlm.nih.gov/about",
+   "https://pubmed.ncbi.nlm.nih.gov?otool=itwlsaslib",
+   "https://pubmed.ncbi.nlm.nih.gov",
+   "https://pubmed.ncbi.nlm.nih.gov/20799139",
+   "https://pubmed.ncbi.nlm.nih.gov/39771704",
+   "https://pubmed.ncbi.nlm.nih.gov/38257673",
+   "https://pubmed.ncbi.nlm.nih.gov/37514853",
+   "https://pubmed.ncbi.nlm.nih.gov/37884584",
+   "https://pubmed.ncbi.nlm.nih.gov/29946431",
+   "https://pubmed.ncbi.nlm.nih.gov/29295339",
+   "https://pubmed.ncbi.nlm.nih.gov?28052071=",
+   "https://github.com/datons/CC",
+   "https://www.bitlore.in/docs/pubmed",
+   "https://apis.apievangelist.com/store/pubmed-search-api",
+   "https://apis.apievangelist.com/store/pubmed-retrieval-api",
+   "https://libguides.ucmerced.edu/pubmed/api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24604
+ },
+ "slug": "pubmed",
+ "sources": [
+  "https://pubmed.ncbi.nlm.nih.gov/help",
+  "https://pubmed.ncbi.nlm.nih.gov/download"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "pubmed.ncbi.nlm.nih.gov"
+}

@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "api.conversiontools.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "CONVERSION_TOOLS_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://conversiontools.io/profile",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "The API converts files the caller submits and holds no account-specific business data; any key gets the same conversion service.",
+  "free_tier": "Free Forever plan: 100 API conversions per month (max 10 per day), 20 MB file limit, unlimited sandbox mode, 100 AI credits per month",
+  "price_note": "Paid API plans: $6/month (50 MB / 1,000 calls), $18/month (100 MB / 2,000), $45/month (500 MB / 5,000); extra AI credits from $5 for 500",
+  "pricing_model": "tiered subscription",
+  "pricing_url": "https://conversiontools.io/api-pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "file format conversion tasks and downloads",
+ "docs_url": "https://conversiontools.io/api-documentation",
+ "drift": [],
+ "key": "conversion-tools",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://conversiontools.io/docs/mcp"
+ },
+ "name": "Conversion Tools",
+ "notes": "Page URL for the MCP server is given but the page was not fetched, so its auth type is unconfirmed (assumed token). Sandbox mode via \"sandbox\": true in task options does not count against quota. OpenAPI spec at https://api.conversiontools.io/openapi.yaml. Other fetched pages (Convert.com, Kit, Lofty, Fern, Swagger) belong to different vendors and were ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Plan quotas: free 100 API calls/month; paid tiers up to 5,000 calls; poll task status no more than once per 5-10 seconds",
+ "registration": "none",
+ "registration_note": "No OAuth app; API token is generated automatically with the account and shown on the Profile page.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.convert.com",
+   "https://developers.kit.com/api-reference/authentication",
+   "https://conversiontools.io/api-documentation",
+   "https://buildwithfern.com/post/api-authentication-integration-tools-oauth-claude",
+   "https://mindcloud.co/docs/universal/rest/conversion-tools/0.0.8/introduction/requests",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://developer.lofty.com/authentication/oauth2",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://www.1password.dev/users-api/authorization",
+   "https://developer.sumup.com/tools/authorization/oauth#authorization-scopes"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21593
+ },
+ "slug": "conversion-tools",
+ "sources": [
+  "https://conversiontools.io/api-documentation"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.conversiontools.io/v1/"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "conversiontools.io"
+}

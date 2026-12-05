@@ -1,0 +1,80 @@
+{
+ "api_hosts": [
+  "api.mailersend.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MAILERSEND_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.mailersend.com/help/managing-api-tokens",
+  "key_prefix": "mlsn.",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a MailerSend account and acts on that account's sending domains, templates, webhooks and email activity, which are the organization's sending data.",
+  "free_tier": "Free plan: \"Free forever\", up to 500 emails a month with a daily limit of 100 emails, including Email API and SMTP relay, and 100 daily API requests.",
+  "price_note": "Hobby is $7/month flat for 5,000 emails; Starter is from $35/month and Professional from $110/month, scaling with email volume. Extra emails above the plan quota are billed per 1,000 (Hobby $1.50, Starter and Professional from $1.30).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.mailersend.com/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "transactional email, domains, templates, analytics",
+ "docs_url": "https://developers.mailersend.com/general",
+ "drift": [],
+ "key": "mailersend",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "MailerSend",
+ "notes": "Tokens expire in 24 hours by default unless an expiration date is set when creating them. Tokens carry scopes such as email_full and domains_read, and a missing scope returns MS40301. The token list endpoint needs the tokens_full scope, so it is a poor test endpoint for narrowly scoped tokens. The CLI page says it supports OAuth login, but the vendor pages give no endpoints for it, so the oauth block is left null. Key prefix mlsn. is taken from the CLI example and the token-creation response preview.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No public OAuth app registration documented; the CLI mentions OAuth login but no authorization endpoints are on vendor pages. API tokens are created in the dashboard under Developer Tools > API tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.mailersend.com/general",
+   "https://developers.mailersend.com/api/v1/account/tokens",
+   "https://www.cdata.com/kb/tech/mailersend-ssis-setup.rst",
+   "https://cli.nylas.com/guides/mailersend-vs-nylas",
+   "https://www.mailersend.com/help/managing-api-tokens",
+   "https://apis.io/scopes/mailersend/mailersend-scopes",
+   "https://www.agenticfabriq.com/integrations/mailersend",
+   "https://developers.mailersend.com/tools/cli",
+   "https://mcp.mailersend.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19766
+ },
+ "slug": "mailersend",
+ "sources": [
+  "https://developers.mailersend.com/general",
+  "https://developers.mailersend.com/api/v1/account/tokens",
+  "https://www.mailersend.com/help/managing-api-tokens",
+  "https://developers.mailersend.com/tools/cli"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.mailersend.com/v1/token"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "mailersend.com"
+}

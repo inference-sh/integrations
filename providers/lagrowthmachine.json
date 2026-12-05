@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  "apiv2.lagrowthmachine.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "LAGROWTHMACHINE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.lagrowthmachine.com (All settings > Integrations & API > API)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "The API is included in the Pro and Ultimate plans. On the Basic plan, you can add it as a paid add-on.",
+  "api_access_url": "https://lagrowthmachine.com/integrations/api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Only enrichment does: 5 credits for an email, 1 for a LinkedIn profile, 5 for both.",
+  "billed_party_url": "https://lagrowthmachine.com/integrations/api",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": null,
+  "price_note": "API included from Pro at \u20ac120/identity/month (\u20ac100 billed yearly) and Ultimate \u20ac180 (\u20ac150 yearly); paid add-on on Basic (\u20ac60/identity/month). Enrichment via API uses plan credits: 5 per email, 1 per LinkedIn profile, 5 for both. No free plan after 14-day trial.",
+  "pricing_model": "seat",
+  "pricing_url": "https://lagrowthmachine.com/integrations/api",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and drives a company's La Growth Machine workspace (campaigns, audiences, leads, inbox, members), authenticated with a workspace API key.",
+   "free_tier": null,
+   "price_note": "API is included in Pro (\u20ac120/identity/month, \u20ac100 billed yearly) and Ultimate (\u20ac180, \u20ac150 yearly); on Basic (\u20ac60/identity/month) it is a paid add-on. Only enrichment uses credits: 5 for an email, 1 for a LinkedIn profile, 5 for both.",
+   "pricing_model": "seat",
+   "pricing_url": "https://lagrowthmachine.com/integrations/api"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "outreach campaigns, leads, audiences, inbox",
+ "docs_url": "https://lagrowthmachine.com/integrations/api",
+ "drift": [],
+ "key": "lagrowthmachine",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.lagrowthmachine.com"
+ },
+ "name": "La Growth Machine",
+ "notes": "Base URL https://apiv2.lagrowthmachine.com/flow. Auth via Authorization: Bearer key or x-api-key header. Enrichment consumes credits (1 for LinkedIn, 5 for email or full).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "50 calls per 10 seconds per key",
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented for the REST API; the key is copied from All settings > Integrations & API > API (Pro/Ultimate plans, add-on on Basic). The hosted MCP uses OAuth sign-in but no public OAuth endpoints are documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://lagrowthmachine.com/integrations/api",
+   "https://university.clay.com/docs/la-growth-machine-integration-overview",
+   "https://lagrowthmachine.com/integrations/n8n",
+   "https://docs.stackone.com/connectors/lagrowthmachine/guides/link-account/api-key",
+   "https://lagrowthmachine.com/integrations/make",
+   "https://www.agenticfabriq.com/integrations/la_growth_machine",
+   "https://github.com/LaGrowthMachine/gtm-system",
+   "https://lagrowthmachine.com/mcp",
+   "https://cybrlink.dev/integrations/lagrowthmachine"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20161
+ },
+ "slug": "lagrowthmachine",
+ "sources": [
+  "https://lagrowthmachine.com/integrations/api",
+  "https://lagrowthmachine.com/integrations/n8n",
+  "https://lagrowthmachine.com/integrations/make",
+  "https://github.com/LaGrowthMachine/gtm-system"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://apiv2.lagrowthmachine.com/flow/members"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "lagrowthmachine.com"
+}

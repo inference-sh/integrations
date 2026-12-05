@@ -1,0 +1,81 @@
+{
+ "api_hosts": [
+  "hypeauditor.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HYPEAUDITOR_CLIENT_ID",
+   "HYPEAUDITOR_API_TOKEN"
+  ],
+  "extra_fields": [
+   {
+    "key": "HYPEAUDITOR_CLIENT_ID",
+    "label": "Client ID (sent as X-Auth-Id header)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "Request from support@hypeauditor.com (no self-serve page documented)",
+  "key_prefix": null,
+  "param_name": "X-Auth-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "marketing",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API returns analytics on public creator profiles (227M+ creators across six platforms), including creators who haven't connected to the app; any customer's key gets the same data.",
+  "free_tier": null,
+  "price_note": "API access sold on its own from $200 per month, or included in a HypeAuditor plan (Basic from $299/month billed annually); each operation has a set credit cost. Test access only via sales (sandbox credentials and trial credits).",
+  "pricing_model": "credits",
+  "pricing_url": "https://hypeauditor.com/api-integration"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "influencer analytics, discovery, audience reports",
+ "docs_url": "https://hypeauditor.readme.io/reference/basic",
+ "drift": [],
+ "key": "hypeauditor",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "HypeAuditor",
+ "notes": "Two credentials per call: X-Auth-Id (Client ID) and X-Auth-Token (API token). API token changes when the account password changes. All requests are POST to https://hypeauditor.com/api/method/{endpoint}. Version is set via the optional v parameter. API access is credit-based and sold through sales.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "under 100 requests per minute",
+ "registration": "none",
+ "registration_note": "No OAuth app; Client ID and API token are requested from HypeAuditor support or sales.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.verslay.com/connection-guides/hypeauditor",
+   "https://improvado.io/docs/hypeauditor",
+   "https://hypeauditor.readme.io/reference/basic",
+   "https://influencers.club/compare/hypeauditor-api-vs-influencers-club-api",
+   "https://apify.com/nabeelbaghoor/influencer-search-audience-analytics-api/api/mcp",
+   "https://portable.io/connectors/hypeauditor/bigquery",
+   "https://hypeagent.io/hypeauditor-claude"
+  ],
+  "pipeline": "research.py",
+  "tokens": 10644
+ },
+ "slug": "hypeauditor",
+ "sources": [
+  "https://hypeauditor.readme.io/reference/basic"
+ ],
+ "sources_dropped": [
+  "https://improvado.io/docs/hypeauditor"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "hypeauditor.com"
+}

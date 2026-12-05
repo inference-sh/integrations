@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  "api.cloudflare.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLOUDFLARE_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dash.cloudflare.com/profile/api-tokens",
+  "key_prefix": "cfut_",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "cloud",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API manages the customer's own Cloudflare account resources (zones, DNS records, Workers, security settings), which usually belong to a company account.",
+  "free_tier": "The pages don't state API call pricing. The rate limits page lists 1200 requests per 5 minutes per user or account token with no charge mentioned. The Free plan includes DNS, CDN and WAF, and Workers Free allows 100,000 requests per day.",
+  "price_note": "Pages show no per-call API charge. Costs come from the account's own plan or usage: Pro $25/mo billed monthly, Business $250/mo billed monthly, Workers Paid from $5/mo.",
+  "pricing_model": "free",
+  "pricing_url": "https://www.cloudflare.com/plans"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "dns, zones, workers, security settings",
+ "docs_url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token",
+ "drift": [],
+ "key": "cloudflare",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Cloudflare",
+ "notes": "API tokens are the recommended method; legacy Global API Key uses X-Auth-Email + X-Auth-Key headers. Account-owned tokens also exist. OAuth clients are new (public clients with token_endpoint_auth_method none, or client_secret_basic); scopes listed via GET /oauth/scopes; OAuth access tokens prefixed cfoat_. No userinfo endpoint confirmed, so identity fields left null.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://dash.cloudflare.com/oauth2/auth",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "zone.read",
+   "dns.read",
+   "offline_access"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "offline_access scope needed when refresh_token grant enabled; access token expires_in 57600 in example; rotation not stated.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://dash.cloudflare.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "OAuth clients can be created under Manage Account > OAuth clients in the dashboard (self-managed OAuth clients feature); API tokens created under My Profile > API Tokens.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://dev.to/roobia/como-usar-las-apis-de-cloudflare-5fc8",
+   "https://developers.cloudflare.com/fundamentals/oauth",
+   "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth",
+   "https://apis.io/providers/cloudflare",
+   "https://developers.cloudflare.com/fundamentals/api/get-started/create-token",
+   "https://zenn.dev/oymk/articles/ffa19916adf5a3?locale=en",
+   "https://developers.cloudflare.com/api/resources/iam/subresources/oauth_scopes/methods/list",
+   "https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client",
+   "https://github.com/cloudflare/workers-oauth-provider",
+   "https://www.ubitools.com/cloudflare-oauth-client",
+   "https://bindings.mcp.cloudflare.com/mcp",
+   "https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23239
+ },
+ "slug": "cloudflare",
+ "sources": [
+  "https://developers.cloudflare.com/fundamentals/oauth",
+  "https://developers.cloudflare.com/fundamentals/api/get-started/create-token",
+  "https://developers.cloudflare.com/api/resources/iam/subresources/oauth_scopes/methods/list",
+  "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.cloudflare.com/client/v4/user/tokens/verify"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "cloudflare.com"
+}

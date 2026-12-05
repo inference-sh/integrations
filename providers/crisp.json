@@ -1,0 +1,95 @@
+{
+ "api_hosts": [
+  "api.crisp.chat"
+ ],
+ "api_key": {
+  "env_names": [
+   "CRISP_TOKEN_IDENTIFIER",
+   "CRISP_TOKEN_KEY",
+   "CRISP_WEBSITE_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "CRISP_WEBSITE_ID",
+    "label": "Website ID",
+    "sensitive": false
+   },
+   {
+    "key": "CRISP_TOKEN_IDENTIFIER",
+    "label": "Token identifier",
+    "sensitive": true
+   },
+   {
+    "key": "CRISP_TOKEN_KEY",
+    "label": "Token key",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://docs.crisp.chat/guides/rest-api/authentication",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "basic"
+ ],
+ "category": "support",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The Crisp API reads and acts on a workspace's conversations, contacts, helpdesk articles and campaigns, which belong to the company that owns the workspace.",
+  "free_tier": "Free plan: $0, 'Free Forever', 2 seats, 100 customer profiles, website chat widget, shared inbox, Chat SDKs, no AI credits. The pages do not state API access per plan, other than 'Enhanced rate limits' listed on Plus.",
+  "price_note": "Flat per-workspace subscription: Free $0, Mini $45/mo, Essentials $95/mo, Plus $295/mo; extra agents $10/mo on Plus. No separate API price is listed.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://crisp.chat/en/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "conversations, contacts, helpdesk articles, campaigns",
+ "docs_url": "https://docs.crisp.chat/guides/rest-api/authentication",
+ "drift": [],
+ "key": "crisp",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Crisp",
+ "notes": "Two credentials are paired: identifier:key sent as HTTP Basic, plus an X-Crisp-Tier header (plugin, or per the website token docs). The website_id is part of the URL path. Tokens are permanent and not short-lived. One third-party page claims OAuth, but no vendor page confirms it. The quickstart documents a development token that works only on the trusted workspace.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Website token: 10,000 req/day; plugin token: 5,000 req/day by default (configurable)",
+ "registration": "self_serve",
+ "registration_note": "No public OAuth flow documented. Website tokens are generated in the Crisp app (Settings > Workspace Settings > Advanced configuration). Plugin tokens come from the Crisp Marketplace, and some scopes need approval.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://mindcloud.co/docs/universal/rest/crisp/latest",
+   "https://www.verslay.com/connection-guides/crisp",
+   "https://docs.crisp.chat/guides/rest-api/authentication",
+   "https://kie.ai/model/recraft/crisp-upscale.md",
+   "https://docs.crisp.chat/guides/rest-api/quickstart",
+   "https://docs.crisp.chat/guides/plugins/token-scopes",
+   "https://advancedformintegration.com/funnel-builder-to-crisp",
+   "https://developer.zendesk.com/documentation/authentication/viewing-oauth-tokens",
+   "https://docs.content.bloomreach.com/build/crisp-api/introduction-config/introduction",
+   "https://clonepartner.com/blog/crisp-alternatives-2026-pricing-features-migration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20464
+ },
+ "slug": "crisp",
+ "sources": [
+  "https://docs.crisp.chat/guides/rest-api/authentication",
+  "https://docs.crisp.chat/guides/rest-api/quickstart",
+  "https://docs.crisp.chat/guides/plugins/token-scopes"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "crisp.chat"
+}

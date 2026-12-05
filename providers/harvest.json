@@ -1,0 +1,116 @@
+{
+ "api_hosts": [
+  "api.harvestapp.com",
+  "id.getharvest.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "HARVEST_ACCESS_TOKEN",
+   "HARVEST_ACCOUNT_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "HARVEST_ACCOUNT_ID",
+    "label": "Account ID (sent as Harvest-Account-Id header)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://id.getharvest.com/developers",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on a Harvest account's time entries, projects, clients, invoices and expenses, which belong to the company account. Requests carry a Harvest-Account-Id header.",
+  "free_tier": "Free plan: 'for individuals looking to get started with tracking time', limited to 1 seat and 2 projects. API use isn't charged separately.",
+  "price_note": "Teams from $9/seat/month billed annually ($11 monthly); Enterprise from $14/seat/month billed annually ($17.50 monthly). Flex billing adds usage charges for active projects, clients, tasks and invoicing above an allowance.",
+  "pricing_model": "seat",
+  "pricing_url": "https://www.getharvest.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "time tracking, projects, invoices, expenses",
+ "detected": [
+  "oauth metadata matches"
+ ],
+ "docs_url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication",
+ "drift": [],
+ "identity_pass": "https://api.harvestapp.com/v2/users/me",
+ "key": "harvest",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Harvest",
+ "notes": "Harvest (getharvest.com) time tracking, not Greenhouse Harvest API. Every request needs a Harvest-Account-Id header and a User-Agent. Scope is returned in the callback (harvest:{ACCOUNT_ID}), not requested via a scope param. Token endpoint returns 201. The userinfo identity URL is not stated in the fetched pages, though /v2/users/me is used as the test endpoint.",
+ "oauth": {
+  "account_id": "{{user.id}}",
+  "authorization_endpoint": "https://id.getharvest.com/oauth2/authorize",
+  "callback_params": [
+   "code",
+   "state",
+   "scope"
+  ],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.first_name}} {{user.last_name}}",
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Refresh token grant supported; access token expires_in 1209600 seconds (14 days). Refresh response shows same refresh_token returned. Requires a User-Agent header.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://id.getharvest.com/api/v2/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": "https://api.harvestapp.com/v2/users/me",
+  "write_capabilities": []
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an OAuth2 application in the Developers section of Harvest ID (id.getharvest.com/developers); no approval mentioned.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://clonepartner.com/blog/migrating-off-greenhouse-harvest-api-v3-export-ats-migration-guide",
+   "https://harvestdocs.greenhouse.io/docs/authentication",
+   "https://help.getharvest.com/api-v1/authentication/authentication/oauth",
+   "https://community.developer.atlassian.com/t/harvest-external-auth/57815",
+   "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication",
+   "https://www.scalekit.com/blog/greenhouse-mcp-vs-api",
+   "https://harvestdocs.greenhouse.io/docs/harvest-partner-oauth",
+   "https://apis.io/scopes/daily-harvest/daily-harvest-scopes",
+   "https://www.youtube.com/watch?v=YMFblL_EjIU"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24551
+ },
+ "slug": "harvest",
+ "sources": [
+  "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication",
+  "https://help.getharvest.com/api-v1/authentication/authentication/oauth",
+  "https://help.getharvest.com/api-v2/users-api/users/users"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.harvestapp.com/v2/users/me"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "getharvest.com"
+}

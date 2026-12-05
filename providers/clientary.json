@@ -1,0 +1,108 @@
+{
+ "api_hosts": [
+  ".clientary.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "CLIENTARY_API_TOKEN",
+   "CLIENTARY_SUBDOMAIN"
+  ],
+  "extra_fields": [
+   {
+    "key": "CLIENTARY_SUBDOMAIN",
+    "label": "Account subdomain",
+    "sensitive": false
+   }
+  ],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "oauth_user"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "unknown",
+  "api_access_quote": "API access comes with every Clientary account.",
+  "api_access_url": "https://www.clientary.com/api",
+  "billed_party": "connected_account",
+  "billed_party_quote": "API access comes with every Clientary account. Every user within an account has their own individual token.",
+  "billed_party_url": "https://www.clientary.com/api",
+  "changed": [
+   "api_access: plan_gated -> free_tier because the API page says access comes with every account, so no particular paid plan is required. The only free element is the 14-day trial, so this label is a loose fit and the API has no separate free tier. Under the stated definitions, the API is free to call and rides the subscription, which could also be read as 'free'. Plan_gated is wrong either way."
+  ],
+  "confidence": "low",
+  "data_scope": "organization",
+  "free_tier": "14-day free trial on every plan, no credit card required; API access comes with every account, with no separate API charge",
+  "judged": "The quote says every account includes API access but never mentions a free plan, so it doesn't show that a free (non-trial, non-paid) plan exists or includes the API.",
+  "price_note": "Basic $19/mo (1 user), Team $39/mo (3 users), Agency $59/mo (5 users); Agency adds users at $10/mo each. No separate API charge.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.clientary.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a business's own Clientary account data (clients, invoices, time, projects), which belongs to the business workspace.",
+   "free_tier": "No free plan is named on the pricing page. There is a 14-day free trial on every plan, no credit card required.",
+   "price_note": "Plans from $19/mo (Basic, 1 user), Team $39/mo (3 users), Agency $59/mo (5 users); Agency adds users at $10/mo each. The API terms don't list a separate API charge.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://www.clientary.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "invoices, clients, time tracking",
+ "docs_url": "https://www.clientary.com/api",
+ "drift": [],
+ "key": "clientary",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Clientary",
+ "notes": "Each user has an individual API token. HTTP Basic Auth sends the token as both username and password. Requests need an Accept: application/json header or a .json suffix on the URL. The API host is per-account: {yourdomain}.clientary.com/api/v2. The issued_at URL is not given on the fetched pages, so it is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "OAuth 2.0 authorization code with PKCE exists, but the page gives no app registration steps or endpoints; discovery is under /.well-known/ on the account domain.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.clientary.com/api",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://www.skillsdirectory.com/skills/membranedev-clientary",
+   "https://www.verslay.com/connection-guides/clientary",
+   "https://docs-cpm.dataguard.com/docs/api-authentication",
+   "https://workos.com/guide/client-credentials",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://www.pabbly.com/connect/integrations/amazon-seller-central-legacy/clientary",
+   "https://www.ibm.com/docs/en/wam/wm-api-gateway/10.15.0?topic=ia-securing-apis-using-oauth-20-in-api-gateway-using-third-party-authorization-server"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19472
+ },
+ "slug": "clientary",
+ "sources": [
+  "https://www.clientary.com/api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://{yourdomain}.clientary.com/api/v2/clients"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "clientary.com"
+}

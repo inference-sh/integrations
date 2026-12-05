@@ -1,0 +1,75 @@
+{
+ "api_hosts": [
+  "apipie.ai"
+ ],
+ "api_key": {
+  "env_names": [
+   "APIPIE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://apipie.ai/profile/api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "ai",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "LLM, image, voice and embedding aggregator; anyone's key gets the same model answers and no third-party account data is read.",
+  "free_tier": null,
+  "price_note": "Pay as you go: provider cost plus a flat 5%; no subscription, seats or minimums (example: $1,000 credits + $50 = $1,050).",
+  "pricing_model": "credits",
+  "pricing_url": "https://apipie.ai"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "openai-compatible llm aggregator, chat, images, embeddings",
+ "docs_url": "https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/apipie",
+ "drift": [],
+ "key": "apipie-ai",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "APIpie AI",
+ "notes": "OpenAI-compatible base URL https://apipie.ai/v1. Bearer placement is inferred from OpenAI SDK usage (api_key passed as OpenAI key). Pay-as-you-go at provider cost plus 5%. Key-level overrides such as locked model and temperature are supported. Vendor pages do not state a test endpoint or rate limits.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; users create API keys in the APIpie dashboard after adding credit.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/apipie",
+   "https://apipie.ai/docs/integrations/agent-frameworks/composio",
+   "https://toolkit-sdk.dev/docs/tools/apipie-ai",
+   "https://apipie.ai",
+   "https://github.com/apipie/apipie-rails",
+   "https://api7.ai/learning-center/api-101/oauth-2.0-secure-api-access",
+   "https://docs.apigee.com/api-platform/security/oauth/working-scopes",
+   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
+   "https://www.oauth.com/oauth2-servers/creating-documentation"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20046
+ },
+ "slug": "apipie",
+ "sources": [
+  "https://apipie.ai",
+  "https://apipie.ai/docs/integrations/agent-frameworks/composio"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "apipie.ai"
+}

@@ -1,0 +1,125 @@
+{
+ "api_hosts": [
+  "api.ouraring.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Without an active membership, you cannot access the Oura API, but you can still download your personal data through the Membership Hub.",
+  "api_access_url": "https://support.ouraring.com/hc/articles/4409086524819-Oura-Membership",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Gen3 and later users without active Oura Membership can't access their data through the Oura API.",
+  "billed_party_url": "https://support.ouraring.com/hc/articles/4415266939155-The-Oura-API",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "personal",
+  "free_tier": null,
+  "price_note": "No API fee is stated. The user's Oura Membership is $5.99/month or $69.99/year in the US, with one free month for new members. Gen3 and later users without an active membership cannot access their data through the API. The API agreement reserves the right to charge API fees in the future.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://support.ouraring.com/hc/articles/4409086524819-Oura-Membership",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "personal",
+   "data_scope_why": "The API reads each Oura user's own ring data (sleep, activity, readiness, heart rate) via their OAuth consent; the data is personal health data.",
+   "free_tier": null,
+   "price_note": "No API fee is stated. The user's Oura Membership is $5.99/month or $69.99/year in the US. Gen3 and older users without an active membership cannot access their data through the API. The API agreement reserves the right to charge API fees in the future.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://support.ouraring.com/hc/pl/articles/4415266939155-API-Oura"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "sleep, activity, readiness, heart rate data",
+ "docs_url": "https://cloud.ouraring.com/docs/authentication",
+ "drift": [],
+ "key": "oura",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Oura",
+ "notes": "The pages show no userinfo endpoint, so identity fields are null. The docs note that client_id and client_secret can be sent in the body or via HTTP Basic. PKCE is recommended, not required. An alternative authorization URL, https://developer.ouraring.com/authorize, is offered for new clients. Personal Access Tokens are marked deprecated. The scope redirect param is deprecated.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://cloud.ouraring.com/oauth/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "basic",
+  "default_scopes": [
+   "email",
+   "personal",
+   "daily",
+   "heartrate",
+   "workout",
+   "tag",
+   "session",
+   "spo2"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "refresh_token grant is supported (grant_type=refresh_token). The pages shown do not state rotation or refresh token expiry. The access token response includes expires_in.",
+  "required_scopes": [
+   "personal"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.ouraring.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [
+  "no identity (identifier)"
+ ],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an app under My Applications at cloud.ouraring.com/oauth/applications; the pages do not mention an approval requirement.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.ouraring.com/docs/authentication",
+   "https://api.ouraring.com/docs/authentication#the-server-side-flow",
+   "https://cloud.ouraring.com/docs/authentication#the-server-side-flow",
+   "https://cloud.ouraring.com/docs/error-handling",
+   "https://api.ouraring.com/docs/error-handling",
+   "https://cloud.ouraring.com/docs/authentication",
+   "https://support.ouraring.com/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCBPhagIEBDoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCBM6208DBDoLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSIyL2hjL2VuLXVzL2FydGljbGVzLzQ0MTUyNjY5MzkxNTUtVGhlLU91cmEtQVBJBjsIVDoJcmFua2kI--d7f3b4b780444c7d7b6c2ea506f57a900a297872",
+   "https://support.ouraring.com/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCBPhagIEBDoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCJOKz4%2B8CToLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSIyL2hjL2VuLXVzL2FydGljbGVzLzQ0MTUyNjY5MzkxNTUtVGhlLU91cmEtQVBJBjsIVDoJcmFua2kJ--24f90a945137f55b1555413c6c44a65b9581ec86",
+   "https://cloud.ouraring.com/v2/docs",
+   "https://dlthub.com/context/source/ouraring-data",
+   "https://tryterra.co/blog/oura-api-ai-apps-access-permissions-commercial-restrictions",
+   "https://jsr.io/@pinta365/oura-api",
+   "https://printingpress.dev/library/health/oura"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19834
+ },
+ "slug": "oura",
+ "sources": [
+  "https://cloud.ouraring.com/docs/authentication",
+  "https://api.ouraring.com/docs/authentication",
+  "https://cloud.ouraring.com/docs/error-handling"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "ouraring.com"
+}

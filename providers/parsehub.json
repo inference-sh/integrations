@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "www.parsehub.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "PARSEHUB_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.parsehub.com/account",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "The API key belongs to one ParseHub user account and reads and runs that account's own scraping projects, runs and extracted data.",
+  "free_tier": "FREE plan: no credit card required, 200 pages per run, 5 public projects, data retention for 14 days. The API limits page says the free plan allows up to 100 queued runs.",
+  "price_note": "Paid plans start at $189 per month (Standard: 10,000 pages per run, 20 private projects); $599 per month for the next tier (unlimited pages per run, 120 private projects).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.parsehub.com/pricing"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "web scraping projects, runs, extracted data",
+ "docs_url": "https://www.parsehub.com/docs/ref/api/v2",
+ "drift": [
+  "source gone https://www.parsehub.com/docs/ref/api/v2"
+ ],
+ "key": "parsehub",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ParseHub",
+ "notes": "API key is sent as api_key query param on GET and as a form body field on POST. Per-project token is part of the URL path, not a credential. The docs don't list a simple account-level endpoint for testing, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "5 requests/second, queued up to 25/second, then 429",
+ "registration": "none",
+ "registration_note": "No OAuth; API key is shown on the account page at parsehub.com/account.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.parsehub.com/hc/en-us/articles/223858607-Connect-to-the-ParseHub-API",
+   "https://www.parsehub.com/docs/ref/api/v2",
+   "https://help.parsehub.com/hc/en-us/articles/218181017-Access-your-API-key-Project-Token",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://docs.axelor.com/connect-help-center/docs/HTML/en/apps/it-and-development/parsehub.html",
+   "https://help.parsehub.com/hc/en-us/articles/217751808-API-Tutorial-How-to-get-run-data-using-Python-Flask",
+   "https://stackshare.io/stackups/authy-vs-parsehub",
+   "https://stackshare.io/stackups/parsehub-vs-tinfoil-security"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14381
+ },
+ "slug": "parsehub",
+ "sources": [
+  "https://help.parsehub.com/hc/en-us/articles/223858607-Connect-to-the-ParseHub-API",
+  "https://www.parsehub.com/docs/ref/api/v2",
+  "https://help.parsehub.com/hc/en-us/articles/218181017-Access-your-API-key-Project-Token"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "parsehub.com"
+}

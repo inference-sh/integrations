@@ -1,0 +1,94 @@
+{
+ "api_hosts": [
+  "public.missiveapp.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "MISSIVE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Missive Preferences > API tab > Create a new token",
+  "key_prefix": "missive_pat-",
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "Productive, $24/user/month: up to 50 users, integrations, rules, API access, AI Assistant.",
+  "api_access_url": "https://missiveapp.com/compare/shortwave-email-vs-missive",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Three subscription plans are available: Starter, Productive, and Business. All are billed per active user.",
+  "billed_party_url": "https://missiveapp.com/docs/administration/billing-and-plans",
+  "changed": [],
+  "confidence": "high",
+  "data_scope": "organization",
+  "free_tier": "Free 30-day trial of the Productive plan (no credit card required, up to 25 users); no permanent free plan.",
+  "price_note": "API & MCP access starts at the Productive plan, $24/user/month billed yearly ($30 monthly); Starter $14 and Business $36 per user/month yearly.",
+  "pricing_model": "seat",
+  "pricing_url": "https://missiveapp.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "high",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and acts on a team workspace's shared inboxes, conversations, contacts, drafts and tasks, which belong to the organization's Missive account.",
+   "free_tier": "No free plan; a 30-day free trial with no credit card required (Productive features).",
+   "price_note": "API & MCP access is listed from the Productive plan at $24/user/month (billed yearly); Starter is $14 and Business is $36 per user/month.",
+   "pricing_model": "seat",
+   "pricing_url": "https://missiveapp.com/pricing"
+  }
+ ],
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "shared inbox conversations, contacts, drafts, tasks",
+ "docs_url": "https://missiveapp.com/docs/developers/rest-api",
+ "drift": [],
+ "key": "missive",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Missive",
+ "notes": "Tokens are personal (no org-level token) and give access to every account the user can access, including shared accounts. POST bodies must be sent as application/json. Base URL is https://public.missiveapp.com/v1. The key prefix comes from the vendor's example request. Rate limits are on a separate page that was not fetched.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Personal API token created in Missive Preferences > API; requires an organization on the Productive plan. No OAuth app registration is documented.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://missiveapp.com/docs/developers/rest-api",
+   "https://docs.nexla.com/user-guides/connectors/missive_api",
+   "https://mindcloud.co/docs/universal/rest/missive/latest/introduction/authentication",
+   "https://truto.one/integrations/detail/missive",
+   "https://apis.io/apis/missive/missive-analytics-api",
+   "https://aiemailassistants.com/tools/missive",
+   "https://fivetran.com/docs/connectors/applications/sap-concur/setup-guide",
+   "https://missiveapp.com/blog-category/engineering",
+   "https://www.freecodecamp.org/news/oauth-2-0-guide-for-backend-developers",
+   "https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21690
+ },
+ "slug": "missive",
+ "sources": [
+  "https://missiveapp.com/docs/developers/rest-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "missiveapp.com"
+}

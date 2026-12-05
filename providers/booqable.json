@@ -1,0 +1,103 @@
+{
+ "api_hosts": [
+  ".booqable.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BOOQABLE_API_KEY",
+   "BOOQABLE_COMPANY_SLUG"
+  ],
+  "extra_fields": [
+   {
+    "key": "BOOQABLE_COMPANY_SLUG",
+    "label": "Company slug (subdomain)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://{company}.booqable.com/employees/current",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "signed_jwt"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "api_access_quote": "API access Use the Booqable API to build custom integrations and workflows.",
+  "api_access_url": "https://booqable.com/pricing",
+  "billed_party": "connected_account",
+  "billed_party_quote": "Functionalities of the Services may differ depending on the Service Plan and Additional Features agreed between Parties.",
+  "billed_party_url": "https://booqable.com/agreement",
+  "changed": [],
+  "confidence": "medium",
+  "data_scope": "organization",
+  "free_tier": "Free 14-day trial with full access, no credit card required. No permanent free plan is listed.",
+  "price_note": "Plans from 29/month (Start), 20% off yearly plans. API access is listed on the Grow plan highlights on the homepage. Custom plan starts at 349.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://booqable.com/pricing",
+  "rechecked": "2026-12-05",
+  "voided": []
+ },
+ "commercial_history": [
+  {
+   "api_access": "plan_gated",
+   "billed_party": "connected_account",
+   "confidence": "medium",
+   "data_scope": "organization",
+   "data_scope_why": "The API reads and writes a rental company's own orders, products, customers and availability at its company-specific endpoint ({company_slug}.booqable.com/api/4/).",
+   "free_tier": "Only a 14-day free trial with full access, no credit card required. There is no free API tier.",
+   "price_note": "Plans start at 29/month on the Start plan, with 20% off yearly plans. The homepage lists 'API access' under the Grow plan highlights, and the pricing page lists it as a plan feature.",
+   "pricing_model": "subscription",
+   "pricing_url": "https://booqable.com/pricing"
+  }
+ ],
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "rental orders, products, customers, availability",
+ "docs_url": "https://developers.booqable.com",
+ "drift": [],
+ "key": "booqable",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Booqable",
+ "notes": "Per-company host https://{company_slug}.booqable.com/api/4/ (JSON:API). Legacy v1 at /api/1 used ?api_key= query param. Access tokens carry the permissions of the user that created them. Optional single-use signed requests (ES256, RS256, HS256) are also supported.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app documented; access tokens are created in account settings at {company}.booqable.com/employees/current.",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.booqable.com/v1.html",
+   "https://help.booqable.com/en/articles/4325485-how-to-create-an-api-key",
+   "https://developers.booqable.com",
+   "https://github.com/api-evangelist/booqable",
+   "https://help.booqable.com/en/articles/3325519-getting-started-with-the-booqable-api-and-zapier",
+   "https://reinforcedx.com/integrations/booqable",
+   "https://www.scalekit.com/connectors/booqable",
+   "https://jentic.com/apis/booqable.com/booqable"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16971
+ },
+ "slug": "booqable",
+ "sources": [
+  "https://developers.booqable.com",
+  "https://developers.booqable.com/v1.html",
+  "https://help.booqable.com/en/articles/4325485-how-to-create-an-api-key",
+  "https://help.booqable.com/en/articles/3325519-getting-started-with-the-booqable-api-and-zapier"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": 2,
+ "unverified": [],
+ "website": "booqable.com"
+}

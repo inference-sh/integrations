@@ -1,0 +1,77 @@
+{
+ "api_hosts": [
+  "finnhub.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "FINNHUB_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://finnhub.io/dashboard",
+  "key_prefix": null,
+  "param_name": "X-Finnhub-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Stock quotes, fundamentals, forex and crypto data are market data; any valid API key gets the same answers and no personal or org account data is read.",
+  "free_tier": "Free plan: $0/month, 60 API calls/minute, US coverage, websocket for 50 symbols, company news 1 year, EPS surprises 4 quarters",
+  "price_note": "Paid market data plans from $49.99/month (Basic, billed quarterly, 150 calls/min); fundamentals $50/month/market; All-in-One $3500/month; Enterprise by quote.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://finnhub.io/pricing"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "stock quotes, company fundamentals, forex, crypto",
+ "docs_url": "https://finnhub.io/docs/api/authentication",
+ "drift": [],
+ "key": "finnhub",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Finnhub",
+ "notes": "Key can also be sent as the 'token' query parameter. The docs nav lists a Finnhub MCP Server page, but its details were not fetched, so mcp is null. The dashboard URL is inferred from the dlthub description (key is on the dashboard after signup), not stated verbatim as a URL. The test endpoint is one of the documented endpoints (/stock/symbol), but its exchange parameter was not confirmed from the pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free plan 60 calls/min; 30 calls/sec hard cap",
+ "registration": "none",
+ "registration_note": "no OAuth; API key issued after free signup on finnhub.io dashboard",
+ "researched_at": "2026-12-04",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://public-api.org/api/498/finnhub",
+   "https://finnhub.io/docs/api",
+   "https://dlthub.com/context/source/finnhub",
+   "https://edgrapi.com/blog/finnhub-api",
+   "https://apis.io/providers/finnhub",
+   "https://pkg.go.dev/github.com/Finnhub-Stock-API/finnhub-go",
+   "https://finnhub.io/docs/api/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23166
+ },
+ "slug": "finnhub",
+ "sources": [
+  "https://finnhub.io/docs/api"
+ ],
+ "sources_dropped": [
+  "https://dlthub.com/context/source/finnhub"
+ ],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://finnhub.io/api/v1/stock/symbol?exchange=US"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "finnhub.io"
+}
