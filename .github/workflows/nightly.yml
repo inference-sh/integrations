@@ -47,6 +47,10 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
+      - name: API key
+        # Research and commercial facts go through inference.sh; without the
+        # key every record fails on its own ("run 'belt login' first").
+        run: '[ -n "$INFERENCE_API_KEY" ] || { echo "::error::the INFERENCE_API_KEY secret is not set"; exit 1; }'
       - name: Install belt
         run: curl -fsSL https://cli.inference.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Discover
@@ -87,6 +91,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
           git add providers state catalogue.yaml
-          git commit -q -m "nightly ${{ github.run_id }}: $(git diff --cached --name-only -- providers | wc -l) records" -F report.md
+          # git takes -m or -F, not both: the title and the report as one file.
+          { echo "nightly ${{ github.run_id }}: $(git diff --cached --name-only -- providers | wc -l) records"; echo; cat report.md; } > "$RUNNER_TEMP/msg"
+          git commit -q -F "$RUNNER_TEMP/msg"
           git push -f origin HEAD:refs/heads/nightly/${{ github.run_id }}
           echo "branch: nightly/${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
