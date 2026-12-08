@@ -49,6 +49,15 @@ jobs:
           python-version: '3.12'
       - name: Install belt
         run: curl -fsSL https://cli.inference.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Check the inference.sh key
+        # Research and commercial facts run Tavily and a model on inference.sh;
+        # without the key every record fails, so stop here and say why.
+        run: |
+          if [ -z "$INFERENCE_API_KEY" ]; then
+            echo "::error::secret INFERENCE_API_KEY is not set (an inference.sh API key; research runs Tavily and a model through it)"
+            exit 1
+          fi
+          belt me >/dev/null || { echo "::error::INFERENCE_API_KEY is set but inference.sh rejects it"; exit 1; }
       - name: Discover
         run: python3 pipeline/discover.py providers queue-new.json --limit "$BUDGET"
       - name: Detect
@@ -87,6 +96,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
           git add providers state catalogue.yaml
-          git commit -q -m "nightly ${{ github.run_id }}: $(git diff --cached --name-only -- providers | wc -l) records" -F report.md
+          { echo "nightly ${{ github.run_id }}: $(git diff --cached --name-only -- providers | wc -l) records"; echo; cat report.md; } > msg.txt
+          git commit -q -F msg.txt
           git push -f origin HEAD:refs/heads/nightly/${{ github.run_id }}
           echo "branch: nightly/${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
