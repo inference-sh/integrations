@@ -1,0 +1,89 @@
+{
+ "api_hosts": [
+  "getyoutubetranscript.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "GETYOUTUBETRANSCRIPT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://getyoutubetranscript.com/developers",
+  "key_prefix": "sk_live_",
+  "param_name": "x-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Reads public YouTube data (transcripts, search, channel, playlist and video metadata, comments); any API key gets the same answers and no user account data is accessed.",
+  "free_tier": "A free account starts with 100 free credits, shared with transcripts and the API (website signups receive them when they start the card trial)",
+  "price_note": "Monthly $5/mo for 1,000 credits, Starter $19/mo for 7,500, Pro $49/mo for 25,000, Scale $99/mo for 60,000; top-ups at $2.50 per 1,000 credits; 1 credit = 1 transcript or request",
+  "pricing_model": "credits",
+  "pricing_url": "https://getyoutubetranscript.com/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-11",
+  "domains": [
+   "getyoutubetranscript.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://getyoutubetranscript.com/privacy-policy",
+  "terms_url": "https://getyoutubetranscript.com/terms-and-conditions"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "YouTube transcripts, search, channel, playlist and video data",
+ "docs_url": "https://getyoutubetranscript.com/docs",
+ "drift": [],
+ "key": "getyoutubetranscript",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://getyoutubetranscript.com/api/mcp"
+ },
+ "name": "GetYouTubeTranscript",
+ "notes": "The REST API (base https://getyoutubetranscript.com/api/v1, OpenAPI spec at https://getyoutubetranscript.com/openapi.json) takes the key as x-api-key or Authorization: Bearer. The hosted MCP server supports OAuth with open dynamic client registration (protected-resource metadata at https://getyoutubetranscript.com/.well-known/oauth-protected-resource) and also accepts the same API key as a Bearer header. GET /api/v1/credits is free and returns the key's balance.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "plan-based; 200 requests/min on Monthly, 300 on Starter, 400 on Pro, 600 on Scale",
+ "registration": "none",
+ "registration_note": "No OAuth app registration for the REST API; keys are created at https://getyoutubetranscript.com/developers. MCP clients register themselves through dynamic client registration.",
+ "researched_at": "2026-12-11",
+ "researched_by": {
+  "model": "anthropic/claude-opus-5-5",
+  "pages": [
+   "https://getyoutubetranscript.com/openapi.json",
+   "https://getyoutubetranscript.com/youtube-mcp-server",
+   "https://getyoutubetranscript.com/.well-known/integrations.json",
+   "https://getyoutubetranscript.com/.well-known/oauth-protected-resource",
+   "https://getyoutubetranscript.com/pricing"
+  ],
+  "pipeline": "manual",
+  "tokens": null
+ },
+ "slug": "getyoutubetranscript",
+ "sources": [
+  "https://getyoutubetranscript.com/docs",
+  "https://getyoutubetranscript.com/openapi.json",
+  "https://getyoutubetranscript.com/youtube-mcp-server",
+  "https://getyoutubetranscript.com/pricing"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://getyoutubetranscript.com/api/v1/credits"
+ },
+ "tier": 2,
+ "unverified": [],
+ "website": "getyoutubetranscript.com"
+}
