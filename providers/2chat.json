@@ -4,10 +4,10 @@
  ],
  "api_key": {
   "env_names": [
-   "TWOCHAT_API_KEY"
+   "TWO_CHAT_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://app.2chat.io/developers?tab=api-access",
+  "issued_at": "https://app.2chat.io/developers",
   "key_prefix": null,
   "param_name": "X-User-API-Key",
   "placement": "header",
@@ -18,42 +18,18 @@
  ],
  "category": "communication",
  "commercial": {
-  "api_access": "unknown",
-  "api_access_quote": "Each of 2Chat's plans comes with an allotted API credit that will allow you to use the API either directly or by the use of an integration.",
-  "api_access_url": "https://help.2chat.io/en/articles/9688954-how-api-usage-is-billed",
+  "api_access": "paid_only",
   "billed_party": "connected_account",
-  "billed_party_quote": "Each of 2Chat's plans comes with an allotted API credit that will allow you to use the API either directly or by the use of an integration.",
-  "billed_party_url": "https://help.2chat.io/en/articles/9688954-how-api-usage-is-billed",
-  "changed": [
-   "api_access: plan_gated -> unknown-leaning free_tier is not supported; set to free_tier is weak. Pages show the API is included in every plan with an allotted credit pool and extra credits can be bought, so it is not gated to certain plans; but no page shows a free plan, so the decisive label is uncertain",
-   "billed_party: connected_account kept because the API credits ride the customer's own plan and the customer buys extra credits; the customer's account pays, not us as key owner"
-  ],
-  "confidence": "low",
+  "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "Each plan includes an allotted monthly API credit pool (1 credit per API use); trial accounts exist. The pages do not state a plan-free API tier explicitly.",
-  "judged": "The quote says each plan includes API credit but never states that a free plan exists or is among those plans, so it does not show free-plan API access.",
-  "price_note": "Extra QR WhatsApp connections are $20 per unit beyond plan; verification credit packs from US$10 for 10,000. Plan prices are on the pricing page, not shown.",
+  "data_scope_why": "The API key acts on a 2Chat account's WhatsApp conversations, contacts, tags, teams and channels, which are a business workspace's data.",
+  "free_tier": null,
+  "price_note": "Each plan includes an allotted pool of API credits and each API call deducts 1 credit (searching conversations costs 5). Extra QR-code WhatsApp connections cost $20 each on the Basic plan. The pages do not state plan prices or any free tier.",
   "pricing_model": "credits",
-  "pricing_url": "https://help.2chat.io/en/articles/9688954-how-api-usage-is-billed",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://help.2chat.io/en/articles/9688954-how-api-usage-is-billed"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "low",
-   "data_scope": "organization",
-   "data_scope_why": "The API uses an account's API key to act on that account's own WhatsApp numbers, contacts, messages and SMS numbers; the data belongs to the customer's 2Chat workspace.",
-   "free_tier": null,
-   "price_note": null,
-   "pricing_model": "credits",
-   "pricing_url": null,
-   "unverified": "api_access=plan_gated billed_party=connected_account"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "2chat.io",
    "2chat.co"
@@ -62,12 +38,33 @@
   "privacy_url": "https://2chat.co/legal/privacy-policy",
   "terms_url": "https://2chat.co/legal/terms-of-service"
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "whatsapp messages, contacts, sms, calls",
+ "description": "whatsapp messages, contacts, channels, templates",
  "docs_url": "https://developers.2chat.co/docs/API/authentication",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "api.p.2chat.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "TWOCHAT_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.2chat.io/developers?tab=api-access",
+    "key_prefix": null,
+    "param_name": "X-User-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "2chat",
  "leave_out_reason": null,
  "mcp": {
@@ -76,43 +73,40 @@
   "url": "https://mcp.2chat.io/mcp"
  },
  "name": "2Chat",
- "notes": "The REST API uses a single X-User-API-Key header. Calling it from a browser is blocked by CORS, so keep calls server-side. The MCP server is OAuth 2.1 only, with PKCE S256 and dynamic client registration.",
+ "notes": "API host api.p.2chat.io is confirmed from the Voice SDK page (/open/ paths). Each call may cost API credits. The MCP server is OAuth 2.1 only, with PKCE and DCR. The Voice SDK exchanges the API key for a short-lived JWT, which is only for the browser softphone.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app registration for the REST API; the API key is created in the app's Developers section. OAuth exists only on the MCP server via dynamic client registration.",
- "researched_at": "2026-12-04",
+ "registration_note": "No customer-registrable OAuth app documented; the OAuth 2.1 flow is only for the MCP server with dynamic client registration. REST API uses a key from the Developers section.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://developers.2chat.co/docs/API/authentication",
    "https://developers.2chat.co/docs/MCP/setup",
-   "https://developers.2chat.co/docs/API/Virtual-Phone-Numbers/requirements",
-   "https://developers.2chat.co/docs/category/api",
+   "https://developers.2chat.co/docs/Voice-SDK/authentication",
+   "https://developers.2chat.co/docs/API/authentication",
+   "https://mindcloud.co/docs/universal/rest/2chat/latest",
    "https://help.2chat.io/en/articles/7830948-where-can-you-find-the-api-key-in-2chat",
-   "https://portable.io/connectors/2chat/postgresql",
-   "https://swiftask.ai/ai-integration/2chat",
    "https://developers.google.com/workspace/chat/authenticate-authorize",
-   "https://devcommunity.x.com/t/pay-per-use-app-receives-xchat-webhooks-but-2-chat-returns-incorrect-project-403/270490"
+   "https://docs.openchatstudio.com/api/getting_started_with_oauth",
+   "https://devcommunity.x.com/t/pay-per-use-app-receives-xchat-webhooks-but-2-chat-returns-incorrect-project-403/270490",
+   "https://developers.google.com/workspace/chat/authenticate-authorize-chat-user.md.txt"
   ],
   "pipeline": "research.py",
-  "tokens": 9920
+  "tokens": 23798
  },
  "slug": "2chat",
  "sources": [
-  "https://developers.2chat.co/docs/API/authentication",
   "https://developers.2chat.co/docs/MCP/setup",
-  "https://developers.2chat.co/docs/category/api",
+  "https://developers.2chat.co/docs/Voice-SDK/authentication",
+  "https://developers.2chat.co/docs/API/authentication",
   "https://help.2chat.io/en/articles/7830948-where-can-you-find-the-api-key-in-2chat"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://api.p.2chat.io/open/info"
- },
- "tier": 2,
+ "test_endpoint": null,
+ "tier": null,
  "unverified": [],
  "website": "2chat.io"
 }

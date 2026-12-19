@@ -20,36 +20,17 @@
  "category": "finance",
  "commercial": {
   "api_access": "free",
-  "api_access_quote": "No, Altoviz API access is 100% free for developers.",
-  "api_access_url": "https://developer.altoviz.com/docs/api/resources/faq",
   "billed_party": "none",
-  "billed_party_quote": "L\u2019API Altoviz est gratuite pour les d\u00e9veloppeurs, m\u00eame pour l\u2019\u00e9dition gratuite de l\u2019application, Altoviz Free.",
-  "billed_party_url": "https://altoviz.com/fr/blog/2023/09/api-developpeur-altoviz-developer-hub",
-  "changed": [],
   "confidence": "high",
   "data_scope": "organization",
-  "free_tier": "The API is 100% free for developers (\"No setup fee, no subscription, no royalties\"), including on the free Altoviz Free edition of the app.",
-  "price_note": "API: free. The paid Altoviz app plans (Starter, Booster at 30 \u20ac HT/month per comparison page) are not required for API use; Altoviz Free is free forever.",
+  "data_scope_why": "The API reads and writes a business's own Altoviz account data (customers, products, invoices, quotes), reached with that account's API key.",
+  "free_tier": "The API is \"100% free for developers\": \"No setup fee, no subscription, no royalties.\" It is also usually free for users, since the Altoviz Free plan is free forever.",
+  "price_note": "API is free. The Altoviz app has a free plan; paid plans start at 10,00 \u20ac / mois (Starter) and 20,00 \u20ac / mois (Booster), excl. VAT.",
   "pricing_model": "free",
-  "pricing_url": "https://altoviz.com/fr/tarifs",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://developer.altoviz.com/docs/api/quick-start"
  },
- "commercial_history": [
-  {
-   "api_access": "free",
-   "billed_party": "none",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and writes a business's own Altoviz invoicing account (invoices, quotes, customers, products), authenticated with that account's API key.",
-   "free_tier": "The API is 100% free for developers: \"No setup fee, no subscription, no royalties.\" The Altoviz app also has a free plan, \"gratuit et pour toujours\".",
-   "price_note": "API: free. The paid Altoviz app plan (Booster) is 30 \u20ac HT per month, but the pages do not say the API requires it.",
-   "pricing_model": "free",
-   "pricing_url": "https://developer.altoviz.com"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "altoviz.com"
   ],
@@ -57,47 +38,64 @@
   "privacy_url": null,
   "terms_url": null
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "invoices, quotes, customers, products",
- "docs_url": "https://developer.altoviz.com/docs/authentication",
- "drift": [
-  "source gone https://developer.altoviz.com/docs/authentication"
+ "description": "customers, products, invoices, quotes",
+ "docs_url": "https://developer.altoviz.com/docs/api/guides/authentication",
+ "history": [
+  {
+   "api_hosts": [
+    "api.altoviz.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ALTOVIZ_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.altoviz.com/go/settings/apis",
+    "key_prefix": null,
+    "param_name": "x-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
  ],
  "key": "altoviz",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Altoviz",
- "notes": "The key is shown only once at creation. Alternatives: HTTP basic auth with user 'apikey' and the key as password, or an 'apikey' query parameter (discouraged because it leaks into logs).",
+ "notes": "Key also accepted via basic auth (user 'apikey', key as password) or an 'apikey' query parameter (discouraged). A developer blog snippet mentions OAuth 2.0 but no endpoints are documented, so OAuth is left null. Developer access is stated to be free.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; API keys are created in the Altoviz app under Settings, API access.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app registration documented; API key created in the Altoviz app under Settings, API access.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://developer.altoviz.com/docs/authentication",
    "https://developer.altoviz.com/docs/api/guides/authentication",
+   "https://developer.altoviz.com/docs/authentication",
+   "https://developer.altoviz.com/docs/api/quick-start",
+   "https://api.staging.altoviz.com",
    "https://developer.altoviz.com/blog",
-   "https://dlthub.com/context/source/altoviz",
-   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
-   "https://portable.io/connectors/altoviz/snowflake",
-   "https://www.notis.ai/integrations/altoviz/blackbaud",
-   "https://mazaal.ai/apps/altoviz/integrations/jira",
-   "https://developer.altoviz.com"
+   "https://workos.com/docs/pipes/providers",
+   "https://developer.altoviz.com",
+   "https://developer.altoviz.com/api"
   ],
   "pipeline": "research.py",
-  "tokens": 13600
+  "tokens": 10728
  },
  "slug": "altoviz",
  "sources": [
-  "https://developer.altoviz.com/docs/authentication",
   "https://developer.altoviz.com/docs/api/guides/authentication",
-  "https://developer.altoviz.com/blog",
-  "https://developer.altoviz.com"
+  "https://developer.altoviz.com",
+  "https://developer.altoviz.com/blog"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -105,7 +103,7 @@
   "method": "GET",
   "url": "https://api.altoviz.com/hello"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "altoviz.com"
 }

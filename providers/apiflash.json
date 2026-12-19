@@ -20,18 +20,20 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "high",
+  "confidence": "low",
   "data_scope": "public",
-  "data_scope_why": "Screenshots of any public URL; no user account data is read, and any key gets the same results for a given URL.",
-  "free_tier": "Free Plan: $0/month, 100 screenshots per month, no credit card required",
-  "price_note": "Lite $7/month for 1,000 screenshots; Medium $35/month for 10,000; Large $180/month for 100,000; custom Enterprise.",
+  "data_scope_why": "Captures screenshots of any public URL supplied by the caller; no user or org account data is read, and any key gets the same results.",
+  "free_tier": null,
+  "price_note": null,
   "pricing_model": "subscription",
-  "pricing_url": "https://apiflash.com"
+  "pricing_url": null,
+  "unverified": "api_access=free_tier billed_party=key_or_app_owner"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
-   "apiflash.com"
+   "apiflash.com",
+   "dlthub.com"
   ],
   "found_by": "home page",
   "privacy_url": "https://apiflash.com/privacy_policy",
@@ -40,48 +42,73 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "website screenshots via chrome api",
- "docs_url": "https://apiflash.com/documentation",
- "drift": [],
+ "description": "website screenshots via headless chrome",
+ "docs_url": "https://dlthub.com/context/source/apiflash",
+ "history": [
+  {
+   "api_hosts": [
+    "api.apiflash.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "APIFLASH_ACCESS_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://apiflash.com/dashboard/access_keys",
+    "key_prefix": null,
+    "param_name": "access_key",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "apiflash",
  "leave_out_reason": null,
  "mcp": null,
  "name": "ApiFlash",
- "notes": "Access key goes in the access_key query param (GET) or form body (POST). The api.apiflash.com host and quota endpoint come from a third-party page (publicapi.dev) and the MindCloud page's mention of a Get Quota action, not from a vendor page, hence medium confidence. The vendor documentation states the access_key parameter but the fetched text did not show the host.",
+ "notes": "Access key is sent as the access_key query parameter on GET or as a form field on POST, not in a header. Sources are third-party pages that describe the vendor API, not apiflash.com itself, so confidence is medium. The quota endpoint returns limit, remaining and reset.",
  "oauth": null,
- "problems": [],
- "rate_limits": "20 requests/second, burst 400; monthly quota per plan, 402 when exceeded",
- "registration": "none",
- "registration_note": "No OAuth; access key is created automatically at signup and managed in the dashboard Access Keys page.",
- "researched_at": "2026-12-04",
+ "problems": [
+  "no vendor sources",
+  "was ready; new research disagrees"
+ ],
+ "rate_limits": "20 requests/second, burst 400; repeated identical failing requests limited to 5 per hour",
+ "registration": "self_serve",
+ "registration_note": "Sign up at apiflash.com; an access key is generated automatically on account creation and shown in the dashboard.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://dlthub.com/context/source/apiflash",
    "https://mindcloud.co/docs/universal/rest/apiflash/latest/introduction/authentication",
+   "https://botize.com/en/api-credentials/apiflash",
    "https://publicapi.dev/api-flash-api",
-   "https://apiflash.com/faq",
-   "https://apiflash.com/documentation",
-   "https://www.scalekit.com/connectors/apiflash",
-   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
-   "https://treblle.com/blog/oauth-2.0-for-apis",
-   "https://buildwithfern.com/post/api-authentication-integration-tools-oauth-claude",
-   "https://apis.io/scopes"
+   "https://docs.flashstart.com/pt/documentacao-da-api-para-desenvolvedores",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://authenticationandauthorizationapi.docs.apiary.io",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-token-authorization/post",
+   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request"
   ],
   "pipeline": "research.py",
-  "tokens": 21298
+  "tokens": 22451
  },
  "slug": "apiflash",
- "sources": [
-  "https://apiflash.com/documentation",
-  "https://apiflash.com/faq"
+ "sources": [],
+ "sources_dropped": [
+  "https://dlthub.com/context/source/apiflash",
+  "https://publicapi.dev/api-flash-api"
  ],
- "sources_dropped": [],
- "status": "ready",
+ "status": "hold",
  "test_endpoint": {
   "method": "GET",
   "url": "https://api.apiflash.com/v1/urltoimage/quota"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "apiflash.com"
 }

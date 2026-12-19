@@ -17,41 +17,20 @@
   "api_key",
   "basic"
  ],
- "category": "data",
+ "category": "ai",
  "commercial": {
   "api_access": "free_tier",
-  "api_access_quote": "No credit card required. Process up to 50 pages per month on the Forever Free plan.",
-  "api_access_url": "https://algodocs.com/top-5-data-extraction-tools-in-2025",
-  "billed_party": "connected_account",
-  "billed_party_quote": "All plans include: unlimited extractors, OCR, API access, integrations, data export formats, and multi-user support.",
-  "billed_party_url": "https://algodocs.com/pricing",
-  "changed": [
-   "billed_party: key_or_app_owner -> connected_account because the API key is generated from the customer's own registered account (\"Register for a free account and generate your Secret API key\") and API access is included in all plans, so the usage rides the customer's own subscription and credits, not the platform's. The API key is the customer's own, so we would not pay unless we supplied our own key."
-  ],
-  "confidence": "medium",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
   "data_scope": "organization",
-  "free_tier": "Forever Free plan: process up to 50 pages per month, no credit card required",
-  "price_note": "Business Plan $175/mo or $1,925/yr (up to 3,500 pages/month); a blog post says the basic plan starts at $23/mo with 300 monthly credits. One credit is used per page processed.",
+  "data_scope_why": "The API runs a customer's own AlgoDocs account (extractors, folders, uploaded documents) via API key; it is the account holder's workspace data, not public or one person's personal data.",
+  "free_tier": "Free plan: $0/mo, up to 50 pages/month (600 pages/year); API access is included in all plans.",
+  "price_note": "Starter $35/mo (500 pages/month); Professional $84/mo (1,500 pages); Business $175/mo (3,500 pages); each processed page uses one credit; Enterprise is custom.",
   "pricing_model": "credits",
-  "pricing_url": "https://algodocs.com/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://algodocs.com/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "free_tier",
-   "billed_party": "key_or_app_owner",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API processes documents uploaded to the customer's AlgoDocs workspace (extractors, users, roles, webhooks), so the data belongs to the account's organization.",
-   "free_tier": "Forever Free plan: process up to 50 pages per month, no credit card required. All plans include API access.",
-   "price_note": "Business Plan $175/mo or $1,925/yr (up to 3,500 pages/month); a blog post says the basic plan starts at $23/mo with 300 monthly credits. One credit is used per page processed.",
-   "pricing_model": "credits",
-   "pricing_url": "https://algodocs.com/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "algodocs.com"
   ],
@@ -62,39 +41,60 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "extract structured data from documents",
+ "description": "document data extraction, extractors, folders",
  "docs_url": "https://api.algodocs.com",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "api.algodocs.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ALGODOCS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.algodocs.com/restapi",
+    "key_prefix": null,
+    "param_name": "x-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "algodocs",
  "leave_out_reason": null,
  "mcp": null,
  "name": "AlgoDocs",
- "notes": "The x-api-key header is the simplest option. Basic auth with email:api_key is also accepted. The base URL is https://api.algodocs.com/v1. Processing is asynchronous, so poll the extracted_data endpoint after upload.",
+ "notes": "Also accepts Basic auth with email:api_key. Processing is asynchronous; poll extracted_data after upload. Base URL https://api.algodocs.com/v1.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app registration is documented. Create a Secret API key at app.algodocs.com/restapi. A help page mentions OAuth 2.0 support, but no endpoints are published.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; secret API key generated at app.algodocs.com/restapi after free signup.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://toolkit-sdk.dev/docs/tools/algo-docs",
    "https://api.algodocs.com",
+   "https://toolkit-sdk.dev/docs/tools/algo-docs",
+   "https://www.unifyapps.com/docs/unify-integrations/algodocs",
    "https://mindcloud.co/docs/universal/rest/algodocs/latest",
-   "https://algodocs.com/help",
-   "https://algodocs.com/help/integrations/integrate-your-application-with-algodocs-via-api",
    "https://portable.io/connectors/algodocs/snowflake",
+   "https://docs.fastn.ai/connectors/catalog/docs-knowledge",
    "https://openconnector.dev/integrations/algodocs",
-   "https://docs.fastn.ai/connectors/catalog/docs-knowledge"
+   "https://algodocs.com/help",
+   "https://developers.alfadocs.cloud"
   ],
   "pipeline": "research.py",
-  "tokens": 19365
+  "tokens": 23543
  },
  "slug": "algodocs",
  "sources": [
-  "https://api.algodocs.com",
-  "https://algodocs.com/help/integrations/integrate-your-application-with-algodocs-via-api"
+  "https://api.algodocs.com"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -102,7 +102,7 @@
   "method": "GET",
   "url": "https://api.algodocs.com/v1/me"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "algodocs.com"
 }

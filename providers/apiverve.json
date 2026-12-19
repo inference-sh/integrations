@@ -7,7 +7,7 @@
    "APIVERVE_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://apiverve.com",
+  "issued_at": "https://dashboard.apiverve.com/apikey",
   "key_prefix": null,
   "param_name": "x-api-key",
   "placement": "header",
@@ -22,64 +22,91 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Validation, lookup and utility APIs return the same answers for any key; they read no account's own data.",
-  "free_tier": "The free plan includes 200 API credits per month and a rate limit of 5 requests per minute. It's designed for evaluation and non-commercial use, with some data fields limited to sample values.",
-  "price_note": "Starter $29.99/mo for 200,000 credits; Pro $99.99/mo for 1,000,000; Mega $299.99/mo for 4,000,000. Most calls cost 2 credits, and some cost more.",
+  "data_scope_why": "Utility, validation and lookup APIs (email validator, dad jokes, DNS, geolocation) where any key gets the same answers; no account's data is read.",
+  "free_tier": "Free plan: 200 credits per month, 5 req/min, renews monthly (not a timed trial), no credit card required.",
+  "price_note": "Starter $29.99/mo for 200,000 credits; Pro $99.99/mo for 1,000,000; Mega $299.99/mo for 4,000,000. Most calls cost 2 credits, heavier ones more.",
   "pricing_model": "credits",
   "pricing_url": "https://apiverve.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "apiverve.com"
   ],
-  "found_by": "home page",
-  "privacy_url": null,
+  "found_by": "home page + search",
+  "privacy_url": "https://studio.apiverve.com/use-cases/privacy",
   "terms_url": null
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "validation, lookup and utility apis",
- "docs_url": "https://docs.apiverve.com",
- "drift": [],
+ "description": "utility, validation and lookup data apis",
+ "docs_url": "https://docs.apiverve.com/authentication",
+ "history": [
+  {
+   "api_hosts": [
+    "api.apiverve.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "APIVERVE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://apiverve.com",
+    "key_prefix": null,
+    "param_name": "x-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "apiverve",
  "leave_out_reason": null,
- "mcp": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.apiverve.com/v1/mcp"
+ },
  "name": "APIVerve",
- "notes": "Docs state there is no OAuth flow. One key for 388+ APIs, uniform status/error/data envelope. Key examples show prefixes av_live_ and sk_live_ inconsistently, so key_prefix left null. Other pages fetched (Axonius Verve Security Center, Verve Group, AmpVerve) are unrelated products. Test endpoint not confirmed, since every call consumes credits.",
+ "notes": "Key is a UUID. Alternates accepted: Authorization: Bearer, and ?apikey= on GET only. A missing or malformed key returns an HTML 403 from the edge, not 401. The analytics endpoint is documented as a free key check, but its URL was cut off, so test_endpoint is null. MCP server supports OAuth 2.0 PKCE with dynamic client registration (authorize https://api.apiverve.com/authorize, token https://api.apiverve.com/token), but this is for MCP clients, not a general app-registration flow.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Credit-based pool across all APIs; rate limits and 429 handling documented at docs.apiverve.com/rate-limits (not fetched).",
- "registration": "none",
- "registration_note": "No OAuth; keys created after free signup on apiverve.com (200 credits/month, no card).",
- "researched_at": "2026-12-04",
+ "rate_limits": "plan-based credits, rate limit and concurrency; 429 for rate limit or out of credits",
+ "registration": "self_serve",
+ "registration_note": "Sign up at dashboard.apiverve.com; a key is generated immediately, no card or approval. The REST API has no OAuth; OAuth exists only on the MCP server.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://docs.apiverve.com/authentication",
+   "https://docs.apiverve.com/quickstart",
+   "https://glama.ai/mcp/servers/apiverve/mcp-server",
    "https://docs.apiverve.com",
-   "https://docs.axonius.com/docs/verve-security-center",
-   "https://docs.digitalturbine.com/dt-fairbid/fairbid-sdk/supported-networks/network-integration-guides/verve-group",
-   "https://www.ampverve.com/api-docs",
-   "https://apiverve.com",
-   "https://freeapihub.com/apis/oauth-2-0-api",
-   "https://blog.apiverve.com/post/api-authentication-best-practices",
-   "https://tessl.io/registry/skills/github/membranedev/application-skills/verve",
-   "https://developers.outreach.io/api/oauth"
+   "https://apiverve.com/marketplace/seovalidator",
+   "https://github.com/apiverve/mcp-server",
+   "https://docs.apiverve.com/studio",
+   "https://markdowntohtml.apiverve.com",
+   "https://blog.apiverve.com/post/api-authentication-best-practices"
   ],
   "pipeline": "research.py",
-  "tokens": 21648
+  "tokens": 23483
  },
  "slug": "apiverve",
  "sources": [
+  "https://docs.apiverve.com/authentication",
+  "https://docs.apiverve.com/quickstart",
   "https://docs.apiverve.com",
-  "https://apiverve.com",
-  "https://blog.apiverve.com/post/api-authentication-best-practices"
+  "https://apiverve.com/marketplace/seovalidator",
+  "https://github.com/apiverve/mcp-server"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "apiverve.com"
 }

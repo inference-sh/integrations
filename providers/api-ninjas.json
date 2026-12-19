@@ -4,7 +4,7 @@
  ],
  "api_key": {
   "env_names": [
-   "API_NINJAS_KEY"
+   "API_NINJAS_API_KEY"
   ],
   "extra_fields": [],
   "issued_at": "https://api-ninjas.com/register",
@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Reference, geocoding, weather and finance lookups return the same answers for any API key; no user account data is read.",
-  "free_tier": "Free plan: $0 / month, 3,000 API calls per month, 100 API calls per hour, evaluation and demo purposes only, no commercial use, attribution required",
-  "price_note": "Developer $39/mo billed annually (listed $59) for 100,000 calls/month; Business $99/mo for 1M; Professional $199/mo for 10M; Enterprise custom. Quota is a hard cap with no overage charges.",
+  "data_scope_why": "Facts, finance, geo and reference data; any API key gets the same answers and no account's private data is read.",
+  "free_tier": "Free plan: $0 / month, 3,000 API calls per month, 100 API calls per hour, evaluation and demo purposes only (no commercial use, attribution required), no payment information required.",
+  "price_note": "Paid plans start at Developer $59 $39 / month (100,000 calls/month); Business $99/month (1M calls); Professional $199/month (10M calls); Enterprise custom. Some endpoints are Premium only.",
   "pricing_model": "subscription",
   "pricing_url": "https://api-ninjas.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "api-ninjas.com"
   ],
@@ -37,44 +37,70 @@
   "privacy_url": "https://api-ninjas.com/privacy",
   "terms_url": "https://api-ninjas.com/tos"
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "weather, geocoding, finance, reference data lookups",
- "docs_url": "https://api-ninjas.com/blog/what-is-an-api-key",
- "drift": [],
+ "description": "facts, finance, geo and reference data",
+ "docs_url": "https://api-ninjas.com/api/facts",
+ "history": [
+  {
+   "api_hosts": [
+    "api.api-ninjas.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "API_NINJAS_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://api-ninjas.com/register",
+    "key_prefix": null,
+    "param_name": "X-Api-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "api-ninjas",
  "leave_out_reason": null,
- "mcp": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://api-ninjas.com/mcp"
+ },
  "name": "API Ninjas",
- "notes": "Key passed in X-Api-Key header on every request. Errors: invalid key may return HTTP 400 with {\"error\": \"Invalid API Key.\"}; 403 when plan lacks the endpoint. The toolkit-sdk.dev page is a third-party source, so it was not cited.",
+ "notes": "Free tier is non-commercial only; some parameters and fields are premium-only. The MCP page is linked from the site banner (/mcp), but its auth method was not verified, so the mcp auth value is a guess. The site's glossary describes OAuth only as a general concept, not as an API Ninjas feature.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Monthly quota per plan; requests denied with 429 once exceeded; some endpoints and parameters premium only.",
- "registration": "none",
- "registration_note": "No OAuth; sign up for a free account to get an API key instantly.",
- "researched_at": "2026-12-04",
+ "rate_limits": "monthly request quota per plan; requests denied once exceeded",
+ "registration": "self_serve",
+ "registration_note": "Sign up for a free account at api-ninjas.com/register to get an API key instantly; no OAuth.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://toolkit-sdk.dev/docs/tools/api-ninjas",
-   "https://api-ninjas.com/blog/what-is-an-api-key",
-   "https://api-ninjas.com/blog/best-security-practices-external-apis",
+   "https://api-ninjas.com/glossary",
    "https://api-ninjas.com/api/facts",
+   "https://api-ninjas.com/api/routingnumber",
    "https://apis.io/providers/api-ninjas-com",
+   "https://api-ninjas.com/tos",
    "https://www.ninjaone.com/docs/integrations/how-to-set-up-api-oauth-token",
    "https://apis.io/scopes/ninjaone/ninjaone-scopes",
-   "https://app.ninjarmm.com/apidocs-beta",
-   "https://help.usecure.io/en/articles/13376765-how-to-set-up-your-ninjaone-integration",
-   "https://api-ninjas.com/glossary"
+   "https://django-oauth-toolkit.readthedocs.io/en/stable/ninja.html",
+   "https://www.npmjs.com/package/ninjaone",
+   "https://www.youtube.com/watch?v=dQRUpDJwio4"
   ],
   "pipeline": "research.py",
-  "tokens": 18930
+  "tokens": 20424
  },
  "slug": "api-ninjas",
  "sources": [
-  "https://api-ninjas.com/blog/what-is-an-api-key",
-  "https://api-ninjas.com/api/facts"
+  "https://api-ninjas.com/api/facts",
+  "https://api-ninjas.com/api/routingnumber",
+  "https://api-ninjas.com/tos"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -82,7 +108,7 @@
   "method": "GET",
   "url": "https://api.api-ninjas.com/v1/factoftheday"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "api-ninjas.com"
 }

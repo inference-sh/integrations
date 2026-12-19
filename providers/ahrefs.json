@@ -7,49 +7,30 @@
    "AHREFS_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://app.ahrefs.com/account/api-keys",
+  "issued_at": "Account Settings > API Keys in the Ahrefs dashboard (Enterprise plan; owners/admins)",
   "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
   "value_prefix": null
  },
  "auth_options": [
-  "api_key",
-  "oauth_user"
+  "oauth_user",
+  "api_key"
  ],
  "category": "marketing",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "Using API v3 from any of the above methods is possible for Lite and higher subscription plans, and consume from the same API & Integrations limit.",
-  "api_access_url": "https://help.ahrefs.com/en/articles/6559232-about-api-v3",
   "billed_party": "connected_account",
-  "billed_party_quote": "Eligible paid plans include a monthly API unit allowance. On plans that support pay-as-you-go usage, additional units are automatically charged once the included limit is exceeded.",
-  "billed_party_url": "https://docs.ahrefs.com/en/api/docs/introduction",
-  "changed": [],
   "confidence": "medium",
   "data_scope": "mixed",
-  "free_tier": "Limited set of free test queries (e.g. target ahrefs.com, yep.com, firehose.com, or keyword 'ahrefs', 'yep', 'firehose'; capped at 100 results). Rank Tracker, Management and Public endpoints consume no units. Test queries need an API key from a paid plan.",
-  "price_note": "API requires Lite ($129/mo) or higher, which includes 200,000 API units/month; minimum cost per request is 50 units; extra units auto-charged on plans supporting pay-as-you-go.",
-  "pricing_model": "credits",
-  "pricing_url": "https://help.ahrefs.com/en/articles/6559232-about-api-v3",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "data_scope_why": "Most endpoints (Site Explorer, Keywords Explorer, SERP Overview, Batch Analysis) return public web SEO data about any domain or keyword. Others (Rank Tracker, Site Audit, Web Analytics, GSC Insights, Social Media Management) read the customer's own workspace projects and connected accounts.",
+  "free_tier": "Limited free test queries on any plan: free when the target is ahrefs.com, yep.com or firehose.com, or when the keyword is \"ahrefs\", \"yep\" or \"firehose\" (capped at 100 results). Public endpoints (AhrefsBot IP ranges) are free with no key.",
+  "price_note": "API is on eligible paid plans: Lite $129/mo (200,000 API units/mo, 100 rows per request), Standard $249/mo, Advanced $449/mo, Enterprise custom; the minimum cost for any request is 50 units.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://ahrefs.com/seo-api"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "mixed",
-   "data_scope_why": "The API reads public web-wide SEO data (backlinks, keywords, SERPs) for any target, and also the workspace's own Rank Tracker projects, Site Audit, and connected social accounts.",
-   "free_tier": "Free test queries on non-eligible plans: \"you'll still have access to a limited set of free test queries.\" Rank Tracker, Management, Public and some other endpoints consume no units.",
-   "price_note": "API is on eligible paid plans, starting at Lite ($129/mo) with 200,000 API units per month; pay-as-you-go units are charged automatically beyond the plan allowance. Minimum request cost is 50 units.",
-   "pricing_model": "credits",
-   "pricing_url": "https://ahrefs.com/blog/ahrefs-pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "ahrefs.com"
   ],
@@ -60,18 +41,62 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "backlinks, keywords, rank tracking, site audits",
+ "description": "seo data, backlinks, keywords, rankings",
  "docs_url": "https://docs.ahrefs.com/en/ahrefs-connect/docs/oauth-guide",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "api.ahrefs.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AHREFS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.ahrefs.com/account/api-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://app.ahrefs.com/web/oauth/authorize",
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "body",
+    "default_scopes": [
+     "apiv3-integration-apps"
+    ],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": true,
+    "refresh": "no refresh tokens; access token valid 1 year, then user must re-authorize",
+    "required_scopes": [
+     "apiv3-integration-apps"
+    ],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://ahrefs.com/oauth/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "ahrefs",
  "leave_out_reason": null,
- "mcp": {
-  "auth": "oauth",
-  "official": true,
-  "url": "https://api.ahrefs.com/mcp/mcp"
- },
+ "mcp": null,
  "name": "Ahrefs",
- "notes": "API v2 retired Nov 2025. API keys created by workspace owners/admins, expire after 1 year; API access needs Enterprise plan per some sources. Hosted MCP uses OAuth with dynamic client registration at https://api.ahrefs.com/mcp/register, scope apiv3-mcp, PKCE. Ahrefs Connect OAuth is partner-gated, so api_key chosen. Test endpoint /subscription/limits-and-usage is mentioned but full URL not confirmed.",
+ "notes": "Client secret only for web apps; desktop apps omit it. API key details come from a third-party summary (stitchflow), not the vendor docs; v2 API discontinued Nov 2025. No userinfo endpoint found, so identifier is null. API host api.ahrefs.com is from that summary too.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://app.ahrefs.com/web/oauth/authorize",
@@ -83,12 +108,14 @@
   "default_scopes": [
    "apiv3-integration-apps"
   ],
-  "extra_authorize_params": {},
+  "extra_authorize_params": {
+   "code_challenge_method": "s256"
+  },
   "identifier": null,
   "name_template": null,
   "per_tenant": null,
   "pkce": true,
-  "refresh": "no refresh tokens; access token valid 1 year, then user must re-authorize",
+  "refresh": "No refresh tokens issued. Access token valid 1 year; user must re-authorize after expiry.",
   "required_scopes": [
    "apiv3-integration-apps"
   ],
@@ -100,36 +127,36 @@
   "userinfo_url": null,
   "write_capabilities": []
  },
+ "oauth_pending_identity": true,
  "problems": [],
- "rate_limits": "API unit based; minimum 50 units per request; per-key unit caps",
- "registration": "partner",
- "registration_note": "Ahrefs Connect OAuth apps require an application form and approval (per third-party Frontegg doc); production needs Enterprise plan",
- "researched_at": "2026-12-04",
+ "rate_limits": "API unit based; minimum 50 units per request; usage can be capped per key",
+ "registration": "review",
+ "registration_note": "Ahrefs Connect section in Account settings gives client id/secret and redirect URI; app approval process is required for production.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.io/security/ahrefs/ahrefs-authentication",
-   "https://www.stitchflow.com/user-management/ahrefs/api",
-   "https://improvado.io/docs/ahrefs",
-   "https://docs.ahrefs.com/en/mcp/docs/gemini-enterprise",
-   "https://www.get-ryze.ai/how-to-connect-claude-code-to-ahrefs",
-   "https://apis.io/scopes/ahrefs/ahrefs-scopes",
+   "https://docs.ahrefs.com/uk/ahrefs-connect/docs/oauth-guide",
    "https://docs.ahrefs.com/en/ahrefs-connect/docs/oauth-guide",
-   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/ahrefs",
-   "https://api.ahrefs.com/mcp/mcp"
+   "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md",
+   "https://www.stitchflow.com/user-management/ahrefs/api",
+   "https://stitchflow.com/user-management/ahrefs/api",
+   "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide",
+   "https://docs.ahrefs.com/ko/ahrefs-connect/docs/oauth-guide",
+   "https://apis.io/scopes/ahrefs/ahrefs-scopes"
   ],
   "pipeline": "research.py",
-  "tokens": 19905
+  "tokens": 24686
  },
  "slug": "ahrefs",
  "sources": [
   "https://docs.ahrefs.com/en/ahrefs-connect/docs/oauth-guide",
-  "https://docs.ahrefs.com/en/mcp/docs/gemini-enterprise"
+  "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "ahrefs.com"
 }

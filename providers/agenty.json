@@ -8,10 +8,10 @@
    "AGENTY_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://agenty.com/docs/api-keys/88",
+  "issued_at": "https://cloud.agenty.com/settings/api-keys",
   "key_prefix": null,
-  "param_name": "apikey",
-  "placement": "query",
+  "param_name": null,
+  "placement": "bearer",
   "value_prefix": null
  },
  "auth_options": [
@@ -23,14 +23,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "The API scrapes, screenshots and extracts from arbitrary public web pages the caller specifies; it does not read a person's or organization's account data, though agents and results live in the caller's own Agenty account.",
-  "free_tier": "Create your free account with 100 pages credit and AI access to start building scraping agents for any website",
-  "price_note": "Cloud plans from $29 for up to 5,000 pages (Basic); pay-as-you-go browser API credits: /v1/scrape 1, /v1/screenshot 2, /v1/extract 5 credits per request; only successful requests billed, credits never expire.",
+  "data_scope_why": "The browser/scrape API fetches, renders and extracts content from any URL the caller supplies; it does not read a person's or organization's account data, so any key gets the same results for the same page.",
+  "free_tier": "Free trial: 1,000 credits (pricing page); every new account includes a 100 free monthly credit allowance (screenshot tool FAQ)",
+  "price_note": "API plans start at $29/month for 200K credits, extra credits billed per 1,000 ($0.15 on Basic, $0.10 Professional, $0.08 Business); 1 credit for a normal request, 5 with JavaScript rendering.",
   "pricing_model": "credits",
   "pricing_url": "https://agenty.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "agenty.com",
    "agenty.ai"
@@ -39,54 +39,74 @@
   "privacy_url": "https://agenty.com/privacy",
   "terms_url": "https://agenty.com/terms"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "web scraping agents, screenshots, data extraction",
- "docs_url": "https://agenty.com/docs/api",
- "drift": [],
+ "description": "web scraping agents, jobs, lists",
+ "docs_url": "https://www.agenty.com/docs/api",
+ "history": [
+  {
+   "api_hosts": [
+    "api.agenty.com",
+    "api.agenty.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "AGENTY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://agenty.com/docs/api-keys/88",
+    "key_prefix": null,
+    "param_name": "apikey",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "agenty",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Agenty",
- "notes": "Cloud API v2 (api.agenty.com) takes the key as an apikey query param. The newer Browser API (api.agenty.ai/v1) uses an Authorization: Bearer header per the homepage curl example, so placement differs by host. OpenAPI specs are at api.agenty.com/openapi.json and api.agenty.ai/openapi.json. Key format and prefix are not documented; the example keys are 32-char hex strings.",
+ "notes": "The v2 API (api.agenty.com/v2) documents Bearer auth. The older API docs and the browser automation API (api.agenty.ai) accept the key as an apikey query param or an X-Agenty-ApiKey header. agenty.im is an unrelated product (Colony token exchange) and was ignored.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "Browser API: 30/min Basic, 60/min Professional, 100/min Business; Enterprise by agreement",
  "registration": "none",
- "registration_note": "no OAuth documented; API keys created in account and managed via /v2/apikeys",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app; API key created in account Settings > API keys.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://agenty.com/docs/api-keys/88",
-   "https://apis.io/providers/agenty-im",
-   "https://agenty.com/docs/api",
-   "https://agenty.com",
+   "https://www.agenty.com/docs/api",
    "https://agenty.com/docs/agenty-api/72",
-   "https://logto.io/oauth-providers-explorer/x",
-   "https://adk.dev/tools-custom/authentication",
-   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
-   "https://stytch.com/blog/ai-agent-authentication-methods",
-   "https://www.scalekit.com/blog/oauth-ai-agents-architecture"
+   "https://agenty.com/docs/agenty-browser-api/197",
+   "https://www.agenty.com/docs/browser",
+   "https://apis.io/providers/agenty-im",
+   "https://agenty.im/developers",
+   "https://agenticcommerce.report/ai-agent-identity-authentication",
+   "https://auth0.com/blog/anatomy-of-an-oauth2-authorization-request",
+   "https://www.rfc-editor.org/info/rfc6749"
   ],
   "pipeline": "research.py",
-  "tokens": 18956
+  "tokens": 22648
  },
  "slug": "agenty",
  "sources": [
-  "https://agenty.com/docs/api-keys/88",
-  "https://agenty.com/docs/api",
+  "https://www.agenty.com/docs/api",
   "https://agenty.com/docs/agenty-api/72",
-  "https://agenty.com"
+  "https://agenty.com/docs/agenty-browser-api/197"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://api.agenty.com/v2/apikeys"
+  "url": "https://api.agenty.com/v2/agents?limit=1"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "agenty.com"
 }

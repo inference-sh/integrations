@@ -7,7 +7,7 @@
    "APIPIE_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://apipie.ai/profile/api-keys",
+  "issued_at": "https://apipie.ai/dashboard/profile/api-keys",
   "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
@@ -20,16 +20,16 @@
  "commercial": {
   "api_access": "paid_only",
   "billed_party": "key_or_app_owner",
-  "confidence": "medium",
+  "confidence": "low",
   "data_scope": "public",
-  "data_scope_why": "LLM, image, voice and embedding aggregator; anyone's key gets the same model answers and no third-party account data is read.",
+  "data_scope_why": "A unified LLM/embeddings/image routing API; anyone's key gets the same model answers and no account's personal or org data is read.",
   "free_tier": null,
-  "price_note": "Pay as you go: provider cost plus a flat 5%; no subscription, seats or minimums (example: $1,000 credits + $50 = $1,050).",
-  "pricing_model": "credits",
-  "pricing_url": "https://apipie.ai"
+  "price_note": "Pay as you go, no subscriptions; per-token input/output costs reported per model (APIpie's own pages are largely mirrored OpenRouter marketing copy with no concrete price list).",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://apipie.ai/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "apipie.ai",
    "librechat.ai"
@@ -41,45 +41,69 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "openai-compatible llm aggregator, chat, images, embeddings",
+ "description": "unified ai model routing, chat, embeddings",
  "docs_url": "https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/apipie",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "apipie.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "APIPIE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://apipie.ai/profile/api-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "apipie-ai",
  "leave_out_reason": null,
  "mcp": null,
  "name": "APIpie AI",
- "notes": "OpenAI-compatible base URL https://apipie.ai/v1. Bearer placement is inferred from OpenAI SDK usage (api_key passed as OpenAI key). Pay-as-you-go at provider cost plus 5%. Key-level overrides such as locked model and temperature are supported. Vendor pages do not state a test endpoint or rate limits.",
+ "notes": "OpenAI-compatible base URL https://apipie.ai/v1/ per LibreChat docs. Bearer placement is not confirmed on an apipie.ai page. Test endpoint (models list) not confirmed on an apipie.ai page, so left null. Sources are third-party, not vendor-owned apart from the dashboard link.",
  "oauth": null,
- "problems": [],
+ "problems": [
+  "no vendor sources",
+  "was ready; new research disagrees"
+ ],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; users create API keys in the APIpie dashboard after adding credit.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API key created in the APIpie dashboard under profile API keys.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/apipie",
-   "https://apipie.ai/docs/integrations/agent-frameworks/composio",
    "https://toolkit-sdk.dev/docs/tools/apipie-ai",
-   "https://apipie.ai",
-   "https://github.com/apipie/apipie-rails",
-   "https://api7.ai/learning-center/api-101/oauth-2.0-secure-api-access",
-   "https://docs.apigee.com/api-platform/security/oauth/working-scopes",
-   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
-   "https://www.oauth.com/oauth2-servers/creating-documentation"
+   "https://openconnector.dev/docs/tools/apipie-ai",
+   "https://docs.fastn.ai/connectors/catalog/ai-ml",
+   "https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/apipie",
+   "https://founders@metorial.com/docs/integrations/apipie-ai",
+   "https://apis.io/providers/apipie",
+   "https://developer.appypieautomate.ai/docs/authentication/oauth-v2",
+   "https://www.scalekit.com/connectors/apipie",
+   "https://apis.io/scopes/pydantic-ai/pydantic-ai-scopes",
+   "https://oneuptime.com/blog/post/2026-02-17-how-to-use-apigee-oauth-2-0-policies-to-secure-api-endpoints/view"
   ],
   "pipeline": "research.py",
-  "tokens": 20046
+  "tokens": 24726
  },
  "slug": "apipie",
- "sources": [
-  "https://apipie.ai",
-  "https://apipie.ai/docs/integrations/agent-frameworks/composio"
+ "sources": [],
+ "sources_dropped": [
+  "https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/apipie"
  ],
- "sources_dropped": [],
- "status": "ready",
+ "status": "hold",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "apipie.ai"
 }

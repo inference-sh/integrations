@@ -4,7 +4,7 @@
  ],
  "api_key": {
   "env_names": [
-   "APPOINTO_API_KEY"
+   "APPOINTO_API_TOKEN"
   ],
   "extra_fields": [],
   "issued_at": "Appointo app: Plans & Settings -> API access",
@@ -16,39 +16,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "productivity",
+ "category": "commerce",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "It\u2019s currently available in all paid plans.",
-  "api_access_url": "https://help.appointo.me/en/changelog/appointo-v1-api-is-now-live-26810",
   "billed_party": "connected_account",
-  "billed_party_quote": "Appointo V1 API is live now to fetch products, appointments, bookings and calendar availabilities etc. It\u2019s currently available in all paid plans.",
-  "billed_party_url": "https://help.appointo.me/en/changelog/appointo-v1-api-is-now-live-26810",
-  "changed": [],
   "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "Free plan on Shopify: unlimited bookings for one product, with variants unlimited. API is stated as available only in paid plans. A 2-week free trial of Pro is also offered.",
-  "price_note": "Pro plan $12/month, additional team members $6/month, 2-week free trial (appointo.me). A free plan exists but the API is for paid plans only.",
+  "data_scope_why": "The API reads and changes a Shopify merchant's own bookings, products, customers and subscriptions, which is the store's business data.",
+  "free_tier": "Free plan: unlimited bookings for one product (unlimited variants). Appointo's help page says the Free plan allows 1 product, while the Shopify listing says unlimited services. API access itself is stated to be available only on paid plans.",
+  "price_note": "Paid plans are subscriptions billed to the merchant's Shopify account, e.g. Pro R$80.46 BRL/month (about $14 USD per a third-party comparison), with usage charges for text/WhatsApp and a 2% charge on subscriptions/bundles. The only source for the API being limited to paid plans is the third-party UsefulAPI MCP page, not Appointo's own pages.",
   "pricing_model": "subscription",
-  "pricing_url": "https://www.appointo.me/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://help.appointo.me/en/category/plans-1rdwziy"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and acts on a merchant's own products, appointments, bookings and calendar availability in their Appointo/Shopify store account.",
-   "free_tier": "Appointo has a free plan with basic functionality, but the changelog says the V1 API is available only in paid plans.",
-   "price_note": "Pro plan listed at $12/month, with additional team members at $6/month and a 2-week free trial. The Shopify listing shows Pro at \u20ac12.91/month, with usage charges for text/WhatsApp and a 2% charge on subscriptions/bundles.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://appointo.me/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "appointo.me"
   ],
@@ -59,35 +40,57 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "bookings, products, appointment scheduling",
+ "description": "shopify bookings, products, appointments",
  "docs_url": "https://api-docs.appointo.me/quick-start",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "app.appointo.me"
+   ],
+   "api_key": {
+    "env_names": [
+     "APPOINTO_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "Appointo app: Plans & Settings -> API access",
+    "key_prefix": null,
+    "param_name": "APPOINTO-TOKEN",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "appointo",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Appointo",
- "notes": "Quick start example lists products with APPOINTO-TOKEN header.",
+ "notes": "Quick-start example uses GET https://app.appointo.me/api/products with APPOINTO-TOKEN header. A third-party MCP (UsefulAPI) exists but is not official, so mcp is null.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth documented; API key generated in Appointo app under Plans & Settings -> API access.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app; API key generated in Appointo app under Plans & Settings -> API access",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://api-docs.appointo.me/quick-start",
-   "https://tessl.io/registry/skills/github/membranedev/application-skills/appointo",
-   "https://docs.ubby.ai/en/connectors/appointo",
-   "https://openconnector.dev/integrations/appointo",
-   "https://getknit.dev/ipaas-connectors/appointo",
-   "https://shogo.ai/integrations/composio-appointo",
-   "https://corsair.dev/integrations/appointo",
-   "https://claw-link.dev/openclaw/appointo",
-   "https://api-docs.appointo.me"
+   "https://www.verslay.com/connection-guides/appointo",
+   "https://mcpservers.org/de/servers/usefulapi-io-appointo",
+   "https://api-docs.appointo.me",
+   "https://mcp.ai/appointo",
+   "https://sistava.com/en/integrations/appointo",
+   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+   "https://docs.fiorano.com/api/13.0/setting-up-oauth-2-0-authorization",
+   "https://www.appointo.me/integrations/api",
+   "https://developers.asana.com/docs/oauth"
   ],
   "pipeline": "research.py",
-  "tokens": 4514
+  "tokens": 20019
  },
  "slug": "appointo",
  "sources": [
@@ -100,7 +103,7 @@
   "method": "GET",
   "url": "https://app.appointo.me/api/products"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "appointo.me"
 }

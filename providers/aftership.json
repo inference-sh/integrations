@@ -7,52 +7,31 @@
    "AFTERSHIP_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://admin.aftership.com (Settings > API Keys)",
-  "key_prefix": null,
+  "issued_at": "https://organization.automizely.com/api-keys",
+  "key_prefix": "asat_",
   "param_name": "as-api-key",
   "placement": "header",
   "value_prefix": null
  },
  "auth_options": [
   "api_key",
-  "oauth_user",
-  "signed_jwt"
+  "signed_jwt",
+  "oauth_user"
  ],
  "category": "commerce",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "API access begins with Premium and higher-tier plans. This includes the ability to create API keys and use the Tracking API for shipment tracking",
-  "api_access_url": "https://support.aftership.com/en/tracking/articles/15703637-which-aftership-tracking-plans-include-api-access-for-shipment-tracking",
   "billed_party": "connected_account",
-  "billed_party_quote": "Billing is per shipment tracked rather than per API call, so your cost scales with tracked volume, not with how chatty your integration is.",
-  "billed_party_url": "https://www.aftership.com/blog/best-courier-tracking-api-developer-review",
-  "changed": [
-   "price_note: '$99/month for 1,000 shipments, Overage 1.3x' -> '$59/month annual (6,000 shipments/yr), $0.12 per extra shipment' because the pages provided state these figures and none state $99 or 1.3x; the $99 claim cannot be verified from these pages, and a price change is flagged for 17 Nov 2026"
-  ],
   "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "Free plan covers 50 shipments a month with the hosted tracking page and carrier-based delivery estimates, but no API access.",
-  "price_note": "Premium (API and webhooks) is $59/month on annual billing for 6,000 shipments a year ($70 monthly billing), $0.12 per extra shipment; Essentials has no API. Enterprise is custom. Sources conflict with the claim's $99/month figure, and the cited pages say list prices change on 17 November 2026.",
+  "data_scope_why": "The API acts on a merchant's own AfterShip organization account (its trackings, shipments, labels, carrier accounts, webhooks), with rate limits applied per organization.",
+  "free_tier": "Shopify app free plan: 10 Shipping shipments a month, shared with 50 Tracking shipments and 3 returns. The API itself is not on the free plan: \"An API is available on the Premium plan.\"",
+  "price_note": "Tracking API: Premium $70/month monthly or $59/month billed annually for 500 shipments a month. Shipping API: Premium $89/month monthly or $69/month annually. Extra shipments are billed at 1.3x the plan unit price.",
   "pricing_model": "subscription",
-  "pricing_url": "https://www.aftership.com/blog/aftership-api-vs-easypost-api",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.aftership.com/blog/tracking-api-comparison-developer-verdict"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and writes a merchant's own shipments, trackings and webhooks under the merchant's AfterShip account, so the data belongs to the organization.",
-   "free_tier": "Free plan covers about 50 shipments a month with hosted tracking page and carrier-based delivery estimates, but no API access (per AfterShip blog pages).",
-   "price_note": "Pricing page now lists Tracking Premium (API and webhooks) at $99/month for up to 1,000 shipments/month, with Essentials at $49 and no API; older blog pages quote Premium at $59/month. Overage is 1.3x the plan unit price.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://www.aftership.com/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-19",
   "domains": [
    "aftership.com"
   ],
@@ -64,36 +43,89 @@
  "covered_by": null,
  "decision": "api_key",
  "description": "shipment tracking, couriers, delivery estimates",
- "docs_url": "https://www.aftership.com/docs/tracking/quickstart/authentication/oauth/overview",
- "drift": [],
+ "docs_url": "https://www.aftership.com/docs/tracking/quickstart/authentication",
+ "history": [
+  {
+   "api_hosts": [
+    "api.aftership.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AFTERSHIP_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://admin.aftership.com (Settings > API Keys)",
+    "key_prefix": null,
+    "param_name": "as-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://apps.aftership.com/oauth/authorize",
+    "callback_params": [
+     "code",
+     "state",
+     "hmac",
+     "timestamp"
+    ],
+    "client_auth": "body",
+    "default_scopes": [
+     "aftership:tracking:read",
+     "aftership:courier:read",
+     "aftership:carrier_connection:read"
+    ],
+    "extra_authorize_params": {
+     "product": "aftership"
+    },
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": false,
+    "refresh": "access token expires in 30 days; a refresh token is issued",
+    "required_scopes": [],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": ",",
+    "token_endpoint": null,
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": [
+     {
+      "description": "create, update and delete shipment trackings",
+      "key": "aftership.tracking",
+      "name": "Tracking write",
+      "scopes": [
+       "aftership:tracking:write"
+      ]
+     }
+    ]
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "aftership",
  "leave_out_reason": null,
  "mcp": null,
  "name": "AfterShip",
- "notes": "OAuth is partner-only: the token endpoint is not stated on the fetched pages, so it is left null. HMAC-SHA256 SignString and RSA signing are also supported. The Tracking API base path is not confirmed in the pages; api.aftership.com is the host shown for the Members API.",
+ "notes": "API key is the normal path. HMAC-SHA256 and RSA-PSS signing are optional extra auth modes. OAuth authorization code flow is only for Partner Program public apps (the token endpoint was not on fetched pages, so left null). The webhook OAuth client-credentials page describes AfterShip calling the customer's own token URL, not AfterShip API auth. Only api.aftership.com is confirmed as an API host (from the Members API URL); the tracking base URL was not shown on the pages, so it is assumed to share that host.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://apps.aftership.com/oauth/authorize",
-  "callback_params": [
-   "code",
-   "state",
-   "hmac",
-   "timestamp"
-  ],
+  "callback_params": [],
   "client_auth": "body",
-  "default_scopes": [
-   "aftership:tracking:read",
-   "aftership:courier:read",
-   "aftership:carrier_connection:read"
-  ],
+  "default_scopes": [],
   "extra_authorize_params": {
-   "product": "aftership"
+   "product": "aftership",
+   "response_type": "code"
   },
   "identifier": null,
   "name_template": null,
   "per_tenant": null,
   "pkce": false,
-  "refresh": "access token expires in 30 days; a refresh token is issued",
+  "refresh": "Refresh step exists and returns the same response as the token exchange; details not shown in fetched pages.",
   "required_scopes": [],
   "revocation_endpoint": null,
   "scope_param_omitted": false,
@@ -101,48 +133,40 @@
   "token_endpoint": null,
   "token_request": "form",
   "userinfo_url": null,
-  "write_capabilities": [
-   {
-    "description": "create, update and delete shipment trackings",
-    "key": "aftership.tracking",
-    "name": "Tracking write",
-    "scopes": [
-     "aftership:tracking:write"
-    ]
-   }
-  ]
+  "write_capabilities": []
  },
  "problems": [],
- "rate_limits": "Members API: 10 requests per second per organization; HTTP 429 on breach",
+ "rate_limits": "Members API: 10 requests/second per organization; Tracking limits on the rate limit page (not fetched)",
  "registration": "partner",
- "registration_note": "OAuth apps are created in the AfterShip Partner Dashboard and are limited to Partner Program apps; the API key is the standard route.",
- "researched_at": "2026-12-04",
+ "registration_note": "OAuth apps are public apps created in the AfterShip Partner Dashboard (partner program); direct integrations use API keys from the API keys page.",
+ "researched_at": "2026-12-19",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://alloyautomation-245bf23e.mintlify.app/connectors/aftership",
-   "https://toolkit-sdk.dev/docs/tools/aftership",
-   "https://www.stitchflow.com/user-management/aftership/api",
    "https://www.aftership.com/docs/tracking/webhook/webhook-oauth2",
-   "https://www.aftership.com/docs/tracking/quickstart/authentication/oauth/overview",
-   "https://apis.io/scopes/aftership/aftership-scopes",
-   "https://www.aftership.com/docs/shipping/quickstart/authentication/oauth/getting-started",
-   "https://www.aftership.com/docs/tracking/quickstart/authentication/oauth/getting-started"
+   "https://www.stitchflow.com/user-management/aftership/api",
+   "https://www.aftership.com/docs/members/quickstart/authentication",
+   "https://www.aftership.com/docs/tracking/quickstart/authentication",
+   "https://www.aftership.com/docs/tracking/2025-01/quickstart/authentication",
+   "https://www.aftership.com/docs/tracking/quickstart/authentication/oauth/getting-started",
+   "https://www.aftership.com/docs/tracking/2026-07/quickstart/authentication/oauth/getting-started",
+   "https://www.aftership.com/docs/tracking/webhook/webhook-oauth2?undefined=",
+   "https://www.aftership.com/docs/tracking/2025-07/webhook/webhook-oauth2"
   ],
   "pipeline": "research.py",
-  "tokens": 24980
+  "tokens": 22545
  },
  "slug": "aftership",
  "sources": [
-  "https://www.aftership.com/docs/tracking/quickstart/authentication/oauth/overview",
-  "https://www.aftership.com/docs/tracking/quickstart/authentication/oauth/getting-started"
+  "https://www.aftership.com/docs/tracking/quickstart/authentication",
+  "https://www.aftership.com/docs/tracking/quickstart/authentication/oauth/getting-started",
+  "https://www.aftership.com/docs/tracking/webhook/webhook-oauth2",
+  "https://www.aftership.com/docs/members/quickstart/authentication"
  ],
- "sources_dropped": [
-  "https://www.stitchflow.com/user-management/aftership/api"
- ],
+ "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "aftership.com"
 }
