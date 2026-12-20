@@ -7,7 +7,7 @@
    "APIVERVE_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://apiverve.com",
+  "issued_at": "https://dashboard.apiverve.com/apikey",
   "key_prefix": null,
   "param_name": "x-api-key",
   "placement": "header",
@@ -22,64 +22,84 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Validation, lookup and utility APIs return the same answers for any key; they read no account's own data.",
-  "free_tier": "The free plan includes 200 API credits per month and a rate limit of 5 requests per minute. It's designed for evaluation and non-commercial use, with some data fields limited to sample values.",
-  "price_note": "Starter $29.99/mo for 200,000 credits; Pro $99.99/mo for 1,000,000; Mega $299.99/mo for 4,000,000. Most calls cost 2 credits, and some cost more.",
+  "data_scope_why": "Utility and data lookup APIs (validators, geolocation, converters, generators); any key gets the same answers and no account's data is read.",
+  "free_tier": "Free plan: 200 credits per month, renews monthly (not a trial), 5 req/min, no credit card required; all APIs accessible, attribution required and non-commercial use.",
+  "price_note": "Starter $29.99/mo for 200,000 credits; Pro $99.99/mo for 1,000,000; Mega $299.99/mo for 4,000,000; most calls cost 2 credits, failed calls not billed.",
   "pricing_model": "credits",
   "pricing_url": "https://apiverve.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-20",
   "domains": [
    "apiverve.com"
   ],
-  "found_by": "home page",
+  "found_by": "home page + search",
   "privacy_url": null,
   "terms_url": null
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "validation, lookup and utility apis",
- "docs_url": "https://docs.apiverve.com",
- "drift": [],
+ "description": "utility and data lookup apis",
+ "docs_url": "https://docs.apiverve.com/authentication",
+ "history": [
+  {
+   "api_hosts": [
+    "api.apiverve.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "APIVERVE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://apiverve.com",
+    "key_prefix": null,
+    "param_name": "x-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "apiverve",
  "leave_out_reason": null,
  "mcp": null,
  "name": "APIVerve",
- "notes": "Docs state there is no OAuth flow. One key for 388+ APIs, uniform status/error/data envelope. Key examples show prefixes av_live_ and sk_live_ inconsistently, so key_prefix left null. Other pages fetched (Axonius Verve Security Center, Verve Group, AmpVerve) are unrelated products. Test endpoint not confirmed, since every call consumes credits.",
+ "notes": "Key is a UUID. Also accepted: Authorization Bearer, and an apikey query param on GET. A missing or non-UUID key returns an HTML 403 from the edge, not a 401. The analytics endpoint is documented as a free key probe, but its URL was not shown in full, so test_endpoint is left null. Sub-keys, key scoping and an IP allow-list are available.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Credit-based pool across all APIs; rate limits and 429 handling documented at docs.apiverve.com/rate-limits (not fetched).",
+ "rate_limits": "plan-based credits, rate limit and concurrency; 429 for rate limit or out of credits",
  "registration": "none",
- "registration_note": "No OAuth; keys created after free signup on apiverve.com (200 credits/month, no card).",
- "researched_at": "2026-12-04",
+ "registration_note": "no OAuth; key is generated at signup in the dashboard, no approval or card needed",
+ "researched_at": "2026-12-20",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://docs.apiverve.com/authentication",
+   "https://docs.apiverve.com/quickstart",
    "https://docs.apiverve.com",
-   "https://docs.axonius.com/docs/verve-security-center",
-   "https://docs.digitalturbine.com/dt-fairbid/fairbid-sdk/supported-networks/network-integration-guides/verve-group",
-   "https://www.ampverve.com/api-docs",
-   "https://apiverve.com",
-   "https://freeapihub.com/apis/oauth-2-0-api",
    "https://blog.apiverve.com/post/api-authentication-best-practices",
-   "https://tessl.io/registry/skills/github/membranedev/application-skills/verve",
-   "https://developers.outreach.io/api/oauth"
+   "https://dlthub.com/context/source/api-verve",
+   "https://docs.apiverve.com/studio",
+   "https://github.com/apiverve/mcp-server",
+   "https://mcpmarket.com/zh/server/apiverve"
   ],
   "pipeline": "research.py",
-  "tokens": 21648
+  "tokens": 21059
  },
  "slug": "apiverve",
  "sources": [
-  "https://docs.apiverve.com",
-  "https://apiverve.com",
-  "https://blog.apiverve.com/post/api-authentication-best-practices"
+  "https://docs.apiverve.com/authentication",
+  "https://docs.apiverve.com/quickstart",
+  "https://docs.apiverve.com"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "apiverve.com"
 }
