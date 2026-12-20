@@ -1,7 +1,5 @@
 {
- "api_hosts": [
-  "api.ambeedata.com"
- ],
+ "api_hosts": [],
  "api_key": {
   "env_names": [
    "AMBEE_API_KEY"
@@ -22,14 +20,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Air quality, pollen and weather data for any location; any API key gets the same answers and no account's personal or org data is read.",
-  "free_tier": "Free trial on signup: 1000 API records/day for 15 days (an older blog post says 100 records/day for 15 days). Students and academics get a free 15-day API trial.",
-  "price_note": "No unit or entry price is stated; the pages mention only a free trial and a custom-priced Enterprise plan.",
-  "pricing_model": "unknown",
-  "pricing_url": "https://www.getambee.com/academic-student-program"
+  "data_scope_why": "Environmental data (air quality, pollen, weather) by latitude/longitude; any API key gets the same answers and no personal or org account data is read.",
+  "free_tier": "Free trial on signup: 1000 API records per day for 15 days (the weather guides say 100 calls per day for 15 days; the refund policy says 100 free API calls to test).",
+  "price_note": "Pay-as-you-go billed monthly for the total API calls used, or tiered/enterprise plans; no unit price is stated, only 'contact for custom pricing'.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://www.getambee.com/refund-policy"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-20",
   "domains": [
    "getambee.com",
    "ambeedata.com"
@@ -38,52 +36,73 @@
   "privacy_url": "https://www.getambee.com/privacy-policy",
   "terms_url": "https://www.getambee.com/terms-and-conditions"
  },
- "confidence": "high",
+ "confidence": "low",
  "covered_by": null,
  "decision": "api_key",
  "description": "air quality, pollen, weather data",
  "docs_url": "https://docs.ambeedata.com/apis/overview",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "api.ambeedata.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AMBEE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://api-dashboard.getambee.com",
+    "key_prefix": null,
+    "param_name": "x-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "ambee",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Ambee",
- "notes": "Docs overview lists /v3/aq, /v3/pollen, /v3/weather, fire, disasters, geocode, ili and solar endpoints. A docs MCP section exists but its URL was not on the fetched pages. A third-party article mentions OAuth 2.0, but the vendor docs state API key only.",
+ "notes": "Key is sent in request headers; header name x-api-key comes from a third-party connector guide, not Ambee's own pages. The API host is not stated in the supplied vendor pages, only paths such as /v3/aq/latest and /geocode/by-place, so api_hosts and test_endpoint are left empty. The key can be reset every 30 days; enterprise plans can generate multiple keys. A Medium article claims OAuth 2.0, which the vendor docs contradict.",
  "oauth": null,
- "problems": [],
+ "problems": [
+  "no api hosts",
+  "was ready; new research disagrees"
+ ],
  "rate_limits": null,
- "registration": "self_serve",
- "registration_note": "API key generated in the Ambee API Dashboard (api-dashboard.getambee.com) after signup; no OAuth app.",
- "researched_at": "2026-12-04",
+ "registration": "none",
+ "registration_note": "No OAuth; sign up at the Ambee API dashboard and copy the default private API key.",
+ "researched_at": "2026-12-20",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://toolkit-sdk.dev/docs/tools/ambee",
    "https://docs.ambeedata.com/apis/overview",
-   "https://openconnector.dev/docs/tools/ambee",
-   "https://www.codementor.io/@getambee/ambee-s-api-a-developer-s-handbook-for-leveraging-air-quality-data-29g8xo91jd",
-   "https://www.getambee.com/api/astronomy",
+   "https://docs.ambeedata.com/apis",
+   "https://mindcloud.co/docs/universal/rest/ambee/latest/introduction/authentication",
+   "https://docs.ambeedata.com/webhooks/overview",
    "https://medium.com/@liamjoness/ambees-air-quality-apis-for-digital-health-companies-7201b3b3fe1",
-   "https://doc.openidentityplatform.org/openam/admin-guide/chap-oauth2",
-   "https://developers.google.com/identity/protocols/oauth2/web-server",
-   "https://tavily.com/knowledge/company/xgCnxHf5eUst",
-   "https://developers.wrike.com/docs/oauth-20-authorization",
-   "https://oddball.io/how-to-implement-oauth-proof-key-for-code-exchange-in-flutter-web"
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://docs.protocolsoup.com/protocols/oauth2",
+   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-token-authorization/post"
   ],
   "pipeline": "research.py",
-  "tokens": 21579
+  "tokens": 21202
  },
  "slug": "ambee",
  "sources": [
   "https://docs.ambeedata.com/apis/overview",
-  "https://www.getambee.com/api/astronomy"
+  "https://docs.ambeedata.com/apis"
  ],
  "sources_dropped": [],
- "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://api.ambeedata.com/astronomical/solar-parameters/latest?lat=37.78229&lng=-122.39117"
- },
- "tier": 2,
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
  "unverified": [],
  "website": "getambee.com"
 }

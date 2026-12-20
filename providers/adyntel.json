@@ -14,7 +14,7 @@
     "sensitive": false
    }
   ],
-  "issued_at": "https://adyntel.com (Dashboard, profile settings under Integrations)",
+  "issued_at": "https://platform.adyntel.com",
   "key_prefix": null,
   "param_name": "api_key",
   "placement": "body",
@@ -27,16 +27,17 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "high",
+  "confidence": "low",
   "data_scope": "public",
-  "data_scope_why": "Returns public ad-library data (active Meta, Google, LinkedIn, TikTok ads) for any domain you supply; it reads no connected account's data, and anyone's key gets the same answers.",
-  "free_tier": "Start with 50 free credits. No credit card required. Search in the advertiser database is free; failed lookups and domains with no ads found cost nothing.",
-  "price_note": "Credits from $44 (5,000 credits); $321 for 50,000 credits; database export costs 5 credits per company; TikTok API is 1 credit per call. Credits never expire.",
+  "data_scope_why": "Returns publicly visible competitor ad data (Meta, Google, LinkedIn ad libraries) for any domain; no customer account data is read, and any key gets the same answers.",
+  "free_tier": null,
+  "price_note": null,
   "pricing_model": "credits",
-  "pricing_url": "https://www.adyntel.com/advertiser-database"
+  "pricing_url": null,
+  "unverified": "api_access=free_tier billed_party=key_or_app_owner"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-20",
   "domains": [
    "adyntel.com"
   ],
@@ -46,46 +47,76 @@
  },
  "confidence": "medium",
  "covered_by": null,
- "decision": "api_key",
- "description": "competitor google, meta, linkedin ads",
+ "decision": "leave_out",
+ "description": "competitor ads on google, meta, linkedin",
  "docs_url": "https://docs.adyntel.com/authorization",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "api.adyntel.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ADYNTEL_API_KEY",
+     "ADYNTEL_EMAIL"
+    ],
+    "extra_fields": [
+     {
+      "key": "ADYNTEL_EMAIL",
+      "label": "Account email",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://adyntel.com (Dashboard, profile settings under Integrations)",
+    "key_prefix": null,
+    "param_name": "api_key",
+    "placement": "body",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "adyntel",
- "leave_out_reason": null,
+ "leave_out_reason": "every call needs two credentials, the api_key and the account email, both sent in the JSON body, so it does not fit a single bound key",
  "mcp": null,
  "name": "Adyntel",
- "notes": "Every call needs both api_key and account email. Docs example shows the key in the query string, but the endpoint reference shows POST JSON bodies with api_key and email, so placement is ambiguous. Calls are credit-based (one page = one credit). Endpoints: POST /facebook, /google, /linkedin.",
+ "notes": "The OpenAPI page shows POST https://api.adyntel.com/facebook with api_key and email in the JSON body. The authorization page says the api_key goes in the query string, which conflicts with the OpenAPI page. Each scrape costs credits. A 204 means no ads and is not charged.",
  "oauth": null,
- "problems": [],
+ "problems": [
+  "was ready; new research disagrees"
+ ],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth; API key copied from the Adyntel dashboard, sent together with account email.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app for the API. The key is copied from the Integrations page of the dashboard.",
+ "researched_at": "2026-12-20",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.adyntel.com/authorization",
-   "https://truto.one/integrations/detail/adyntel",
+   "https://docs.corsair.dev/plugins/adyntel/overview",
    "https://docs.getcargo.ai/integration/adyntel",
-   "https://happycapy.ai/skills/adyntel-automation",
    "https://mindcloud.co/docs/universal/rest/adyntel/latest",
+   "https://truto.one/docs/integration-guides/adyntel",
    "https://www.siftree.com/integrations/adyntel",
-   "https://docs.adyntel.com/integrations/using-adyntel-in-hubspot",
    "https://docs.adyntel.com/openapi-docs/existing-endpoints",
-   "https://developer.lofty.com/authentication/oauth2"
+   "https://docs.adyntel.com/integrations/using-adyntel-in-hubspot"
   ],
   "pipeline": "research.py",
-  "tokens": 11006
+  "tokens": 18494
  },
  "slug": "adyntel",
  "sources": [
   "https://docs.adyntel.com/authorization",
-  "https://docs.adyntel.com/openapi-docs/existing-endpoints"
+  "https://docs.adyntel.com/openapi-docs/existing-endpoints",
+  "https://docs.adyntel.com/integrations/using-adyntel-in-hubspot"
  ],
  "sources_dropped": [],
- "status": "ready",
+ "status": "hold",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "adyntel.com"
 }

@@ -1,32 +1,21 @@
 {
  "api_hosts": [
-  "amplitude.com",
-  "analytics.eu.amplitude.com",
   "developer-api.amplitude.com",
   "developer-api.eu.amplitude.com"
  ],
  "api_key": {
   "env_names": [
-   "AMPLITUDE_API_KEY",
-   "AMPLITUDE_SECRET_KEY"
+   "AMPLITUDE_PAT"
   ],
-  "extra_fields": [
-   {
-    "key": "AMPLITUDE_SECRET_KEY",
-    "label": "Secret key (basic auth password)",
-    "sensitive": true
-   }
-  ],
-  "issued_at": "https://amplitude.com/docs/apis/authentication",
-  "key_prefix": null,
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": "amp_",
   "param_name": null,
-  "placement": "basic_user",
+  "placement": "bearer",
   "value_prefix": null
  },
  "auth_options": [
   "api_key",
-  "basic",
-  "oauth_user",
   "client_credentials"
  ],
  "category": "analytics",
@@ -35,14 +24,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API ingests events into and reads from a company's Amplitude project (analytics events, charts, flags), authenticated with a project API key; the data belongs to the org's workspace.",
-  "free_tier": "Free plan: \"2M Events/month forever\" with no credit card required, including unlimited seats, session replay, feature flags and AI Agents and MCP.",
-  "price_note": "Plus \"Starts at $0\" with the first 2M events/month free, then scales with event volume; Growth and Enterprise are custom event-based pricing. The comparison page cites ~$5,388/yr prepay at ~5M events.",
+  "data_scope_why": "The API ingests and reads a company's product analytics project data (events, charts, taxonomy), keyed by the project's API key within an organization account.",
+  "free_tier": "Free plan: \"2M Events/month forever\" with no credit card required; Plus: \"First 2M Events/month free.\"",
+  "price_note": "Plus \"Starts at $0\" with first 2M events/month free, then pay-as-you-go at the plan's per-unit rate; Growth and Enterprise are custom event-based pricing.",
   "pricing_model": "per_unit",
   "pricing_url": "https://amplitude.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-20",
   "domains": [
    "amplitude.com"
   ],
@@ -53,9 +42,40 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "product analytics events, charts, feature flags",
- "docs_url": "https://amplitude.com/docs/apis/authentication",
- "drift": [],
+ "description": "product analytics, taxonomy, feature flags, charts",
+ "docs_url": "https://amplitude.com/docs/apis/developer",
+ "history": [
+  {
+   "api_hosts": [
+    "amplitude.com",
+    "analytics.eu.amplitude.com",
+    "developer-api.amplitude.com",
+    "developer-api.eu.amplitude.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AMPLITUDE_API_KEY",
+     "AMPLITUDE_SECRET_KEY"
+    ],
+    "extra_fields": [
+     {
+      "key": "AMPLITUDE_SECRET_KEY",
+      "label": "Secret key (basic auth password)",
+      "sensitive": true
+     }
+    ],
+    "issued_at": "https://amplitude.com/docs/apis/authentication",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "amplitude",
  "leave_out_reason": null,
  "mcp": {
@@ -64,42 +84,40 @@
   "url": "https://mcp.amplitude.com/mcp"
  },
  "name": "Amplitude",
- "notes": "Event ingestion (HTTP V2 and Batch APIs) takes the project API key in the JSON body, with no secret. Export and Dashboard REST APIs use Basic auth with api_key:secret_key. The Developer API (developer-api.amplitude.com) uses a Bearer OAuth device-flow token or a PAT, and the device flow has no authorization-code endpoints, so oauth is null. MCP service accounts use client credentials at https://mcp.amplitude.com/token (scope all:read), Enterprise only. EU region has separate hosts. The api2.amplitude.com host is not stated in the fetched pages; it is the usual ingestion host and should be verified. The Event Streaming API itself is not covered by the fetched pages, apart from destinations scopes on the Developer API.",
+ "notes": "Developer API accepts a Bearer PAT (amp_...) or an OAuth device-flow token (token endpoint https://developer-api.amplitude.com/v1/auth/token, JSON body). The device flow has no client registration, so a PAT is used. EU region uses developer-api.eu.amplitude.com. The older Analytics API (amplitude.com, analytics.eu.amplitude.com) uses Basic auth with a project API key and secret key (two credentials), and is not covered by this record. MCP service accounts use client_credentials at https://mcp.amplitude.com/token (EU: mcp.eu.amplitude.com), scopes all:read / all:write, for the MCP server only.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No custom OAuth app registration documented; Developer API uses a device flow without a client secret, and PATs are the non-interactive option. API key and secret key come from Settings > Projects.",
- "researched_at": "2026-12-04",
+ "registration_note": "The Developer API OAuth is a device flow with no customer-registered app (no authorization-code flow documented). Users create a Personal Access Token instead; the pages don't say where in the UI.",
+ "researched_at": "2026-12-20",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://amplitude.com/docs/developers/cli/authentication",
-   "https://amplitude.com/docs/apis/authentication",
-   "https://docs.developers.amplitude.com/docs/en/apis/authentication",
    "https://amplitude.com/docs/apis/developer",
-   "https://apis.apievangelist.com/store/amplitude-dsar-api",
+   "https://docs.developers.amplitude.com/docs/en/developers/cli/authentication",
+   "https://amplitude.com/docs/developers/cli/authentication",
+   "https://amplitude.com/docs/apis%2Fdeveloper",
+   "https://apis.apievangelist.com/store/amplitude-analytics-api",
    "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/service-accounts",
-   "https://apis.apievangelist.com/store/amplitude-site-content-api",
-   "https://www.ferentin.com/integrations/amplitude",
-   "https://mcp.amplitude.com/mcp"
+   "https://amplitude.com/docs/developers%2Fcli%2Fauthentication"
   ],
   "pipeline": "research.py",
-  "tokens": 16662
+  "tokens": 22957
  },
  "slug": "amplitude",
  "sources": [
-  "https://amplitude.com/docs/apis/authentication",
   "https://amplitude.com/docs/apis/developer",
   "https://amplitude.com/docs/developers/cli/authentication",
   "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/service-accounts"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
- "tier": 1,
- "unverified": [
-  "host=api2.amplitude.com"
- ],
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://developer-api.amplitude.com/v1/context"
+ },
+ "tier": null,
+ "unverified": [],
  "website": "amplitude.com"
 }

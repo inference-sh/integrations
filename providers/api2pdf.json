@@ -1,7 +1,6 @@
 {
  "api_hosts": [
-  "v2.api2pdf.com",
-  "v2-xl.api2pdf.com"
+  "v2.api2pdf.com"
  ],
  "api_key": {
   "env_names": [
@@ -17,20 +16,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "devtools",
+ "category": "other",
  "commercial": {
   "api_access": "paid_only",
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Converts HTML, URLs and files that the caller sends into PDFs and images; it does not read any person's or organization's account data, and any key gets the same service.",
-  "free_tier": "One month of free credit for new accounts",
+  "data_scope_why": "It converts HTML, URLs and files that the caller sends into PDFs. It reads no account's data, so any key gets the same service.",
+  "free_tier": "One month of free credit for new accounts; after that every call is paid.",
   "price_note": "$1 a month, plus $0.001 per MB of bandwidth and $0.00019551 per second of compute; about $5.91 for 10,000 typical PDFs.",
   "pricing_model": "per_unit",
   "pricing_url": "https://www.api2pdf.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-20",
   "domains": [
    "api2pdf.com"
   ],
@@ -41,50 +40,70 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "generate and convert pdfs, extract documents",
- "docs_url": "https://www.api2pdf.com/Convert-Markdown-to-PDF-API-endpoint-now-available",
- "drift": [],
+ "description": "generate pdfs from html, urls, office files",
+ "docs_url": "https://www.api2pdf.com/how-to-use-api2pdfs-swaggerhub-to-get-the-most-out-of-our-support-team",
+ "history": [
+  {
+   "api_hosts": [
+    "v2.api2pdf.com",
+    "v2-xl.api2pdf.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "API2PDF_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://portal.api2pdf.com/register",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "api2pdf",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Api2Pdf",
- "notes": "Authorization header carries the raw key with no Bearer prefix. v2-xl host offers larger compute at extra cost. Generated files are hosted 24 hours. Balance and status utility endpoints exist, but their exact URLs were not on the fetched pages, so test_endpoint is null.",
+ "notes": "Key goes raw in the Authorization header (no Bearer prefix); GET requests may instead pass apikey as a query parameter. Older SDK examples use v2018.api2pdf.com, but the current docs and base URL are v2.api2pdf.com.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth; API key obtained by creating an account at portal.api2pdf.com",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; create an account at portal.api2pdf.com to get an API key.",
+ "researched_at": "2026-12-20",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.api2pdf.com/Convert-Markdown-to-PDF-API-endpoint-now-available",
-   "https://mcp.ai/api2pdf",
-   "https://hex.pm/packages/api2pdf/0.2.1/files/README.md",
-   "https://hexdocs.pm/api2pdf/readme.html",
-   "https://npm.im/package/api2pdf",
+   "https://toolkit-sdk.dev/docs/tools/api2pdf",
+   "https://www.api2pdf.com/how-to-use-api2pdfs-swaggerhub-to-get-the-most-out-of-our-support-team",
+   "https://mockoon.com/mock-samples/api2pdfcom",
    "https://central.ballerina.io/ballerinax/api2pdf/latest",
-   "https://www.api2pdf.com/Generate-PDFs-in-ASP-NET-Core-with-Api2Pdf",
-   "https://www.api2pdf.com/Extract-Data-from-PDFs-with-the-API2PDF-OpenDataLoader-API",
-   "https://www.api2pdf.com/Generate-PDFs-in-Go-with-Api2Pdf",
-   "https://www.npmjs.com/package/api2pdf",
-   "https://api.apis.guru/v2/specs/api2pdf.com/1.0.0/openapi.json"
+   "https://pypi.org/project/api2pdf",
+   "https://www.api2pdf.com/Convert-Pages-Behind-a-Login-to-PDF-Signed-Print-URLs-extraHTTPHeaders-and-WaitForSelector",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://www.zoho.com/pdfeditor/help/api/oauth-2.html",
+   "https://docs.webpdf.de/docs/9.0/server/security/oauth2"
   ],
   "pipeline": "research.py",
-  "tokens": 23359
+  "tokens": 21688
  },
  "slug": "api2pdf",
  "sources": [
-  "https://www.api2pdf.com/Convert-Markdown-to-PDF-API-endpoint-now-available",
-  "https://www.api2pdf.com/Generate-PDFs-in-ASP-NET-Core-with-Api2Pdf",
-  "https://www.api2pdf.com/Extract-Data-from-PDFs-with-the-API2PDF-OpenDataLoader-API"
+  "https://www.api2pdf.com/how-to-use-api2pdfs-swaggerhub-to-get-the-most-out-of-our-support-team",
+  "https://www.api2pdf.com/Convert-Pages-Behind-a-Login-to-PDF-Signed-Print-URLs-extraHTTPHeaders-and-WaitForSelector"
  ],
  "sources_dropped": [
-  "https://npm.im/package/api2pdf"
+  "https://pypi.org/project/api2pdf",
+  "https://central.ballerina.io/ballerinax/api2pdf/latest"
  ],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "api2pdf.com"
 }
