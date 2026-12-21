@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Utility and data lookup APIs (validators, geolocation, converters, generators); any key gets the same answers and no account's data is read.",
-  "free_tier": "Free plan: 200 credits per month, renews monthly (not a trial), 5 req/min, no credit card required; all APIs accessible, attribution required and non-commercial use.",
-  "price_note": "Starter $29.99/mo for 200,000 credits; Pro $99.99/mo for 1,000,000; Mega $299.99/mo for 4,000,000; most calls cost 2 credits, failed calls not billed.",
+  "data_scope_why": "Utility and data APIs (validation, weather, news, tax rates, etc.) return the same answers for any key and read no account's data.",
+  "free_tier": "Free plan: 200 credits per month, 5 requests/min, renews monthly, no credit card required (a real plan, not a timed trial). Free plan is non-commercial and requires attribution.",
+  "price_note": "Starter $29.99/mo for 200,000 credits; Pro $99.99/mo for 1,000,000; Mega $299.99/mo for 4,000,000. Most calls cost 2 credits, heavier ones up to 100.",
   "pricing_model": "credits",
   "pricing_url": "https://apiverve.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "apiverve.com"
   ],
@@ -40,7 +40,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "utility and data lookup apis",
+ "description": "utility and data apis, validation, weather",
  "docs_url": "https://docs.apiverve.com/authentication",
  "history": [
   {
@@ -62,43 +62,68 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.apiverve.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "APIVERVE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://dashboard.apiverve.com/apikey",
+    "key_prefix": null,
+    "param_name": "x-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "apiverve",
  "leave_out_reason": null,
  "mcp": null,
  "name": "APIVerve",
- "notes": "Key is a UUID. Also accepted: Authorization Bearer, and an apikey query param on GET. A missing or non-UUID key returns an HTML 403 from the edge, not a 401. The analytics endpoint is documented as a free key probe, but its URL was not shown in full, so test_endpoint is left null. Sub-keys, key scoping and an IP allow-list are available.",
+ "notes": "Key is a UUID. Also accepted: Authorization Bearer, and apikey query param on GET. A missing or malformed key returns an HTML 403 from the edge, not a 401. Free tier 200 credits/month. An MCP interface is mentioned but no URL was given.",
  "oauth": null,
  "problems": [],
- "rate_limits": "plan-based credits, rate limit and concurrency; 429 for rate limit or out of credits",
+ "rate_limits": "Plan-based rate limit and monthly credits; 429 on rate limit or out of credits; x-api-remaining-credits header",
  "registration": "none",
- "registration_note": "no OAuth; key is generated at signup in the dashboard, no approval or card needed",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth; key created free in dashboard.apiverve.com, no card or approval needed",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://docs.apiverve.com/authentication",
    "https://docs.apiverve.com/quickstart",
    "https://docs.apiverve.com",
    "https://blog.apiverve.com/post/api-authentication-best-practices",
    "https://dlthub.com/context/source/api-verve",
-   "https://docs.apiverve.com/studio",
+   "https://weatherforecast.apiverve.com",
+   "https://docs.apiverve.com/authentication",
+   "https://docs.apiverve.com/ref/totpgenerator",
    "https://github.com/apiverve/mcp-server",
-   "https://mcpmarket.com/zh/server/apiverve"
+   "https://docs.apiverve.com/studio"
   ],
   "pipeline": "research.py",
-  "tokens": 21059
+  "tokens": 22768
  },
  "slug": "apiverve",
  "sources": [
-  "https://docs.apiverve.com/authentication",
   "https://docs.apiverve.com/quickstart",
-  "https://docs.apiverve.com"
+  "https://docs.apiverve.com",
+  "https://docs.apiverve.com/authentication",
+  "https://weatherforecast.apiverve.com"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.apiverve.com/v1/analytics"
+ },
  "tier": null,
  "unverified": [],
  "website": "apiverve.com"

@@ -22,14 +22,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Text-to-speech generation: any key holder submits text and gets synthesized audio; no one's personal or organizational account data is read.",
-  "free_tier": "Registration is free and a trial account lets you check features before buying a plan; no free API tier is stated.",
-  "price_note": "API Access is listed only on the Premier plan, $149.90/month ($119.92/month billed yearly) for 4.5M characters per month; plans start at $14.90/month (Starter) without API.",
+  "data_scope_why": "The API turns submitted text into synthetic speech from AiVOOV's voice catalog; it reads no account's own data, so any key gets the same voices and answers.",
+  "free_tier": null,
+  "price_note": "API Access is listed only on the Premier plan: $149.90/month, or $119.92/month billed yearly ($1,439.04/yr). It includes 4.5M characters/month and applies rate limits. Starter begins at $14.90/month but does not include the API.",
   "pricing_model": "subscription",
   "pricing_url": "https://aivoov.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "aivoov.com",
    "github.com"
@@ -63,19 +63,39 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "aivoov.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AIVOOV_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://aivoov.com/user/my_profile",
+    "key_prefix": null,
+    "param_name": "X-API-KEY",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "aivoov",
  "leave_out_reason": null,
  "mcp": null,
  "name": "AiVOOV",
- "notes": "Base URL https://aivoov.com/api/v8/. Requests are form-encoded. Audio returned base64-encoded. The API lives on the main site host. Requires an account with character credits.",
+ "notes": "Base URL https://aivoov.com/api/v8/. Requests are form-data/urlencoded. Audio returned base64. Voices endpoint has a 20/day limit, so it is a poor health-check target. Requires an account with character credits.",
  "oauth": null,
  "problems": [],
- "rate_limits": "create 75 requests/min, GET endpoints 100/min, 5000 requests/day; voices endpoint limited to 20 calls/day",
+ "rate_limits": "create 75 req/min; GET endpoints 100 req/min; 5000 requests/day; voices endpoint 20 calls/day",
  "registration": "none",
- "registration_note": "no OAuth; API key from aivoov.com Profile page, API section; account needs character credits",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth; API key from aivoov.com Profile page -> API; account needs character credits",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -84,13 +104,13 @@
    "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/a/aiVOOV/universal-api/authentication.md",
    "https://github.com/aivoov/aivoov-api",
    "https://openconnector.dev/docs/tools/aivoov",
-   "https://sourceforge.net/software/application-development/integrates-with-aivoov",
-   "https://avvo.github.io/api-doc",
    "https://docs.scalekit.com/agentkit/connectors/aivoov",
-   "https://sourceforge.net/software/ai-agent-builders/integrates-with-aivoov"
+   "https://avvo.github.io/api-doc",
+   "https://sourceforge.net/software/ai-agent-builders/integrates-with-aivoov",
+   "https://apis.io/scopes/aiven/aiven-scopes"
   ],
   "pipeline": "research.py",
-  "tokens": 24352
+  "tokens": 24057
  },
  "slug": "aivoov",
  "sources": [

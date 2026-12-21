@@ -8,7 +8,7 @@
    "API_BIBLE_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://api.bible/sign-in",
+  "issued_at": "https://scripture.api.bible/admin/applications",
   "key_prefix": null,
   "param_name": "api-key",
   "placement": "header",
@@ -17,20 +17,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "data",
+ "category": "other",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Serves Bible text (translations, books, chapters, verses, search) that is the same for any API key; no user account data is involved.",
-  "free_tier": "Free Starter plan: $0 per month, 5,000 API calls per month, choice of up to 3 licensed Bibles for non-commercial use, plus hundreds of open access Bibles at no charge",
-  "price_note": "Pro plan starts at $29 / month with 150K API calls per month; Enterprise is custom. Each copyright Bible used commercially incurs an additional fee.",
-  "pricing_model": "tiered subscription",
+  "data_scope_why": "Serves Bible versions, books, passages and search; no user account data, any key gets the same content.",
+  "free_tier": "Starter plan: $0/month, 5,000 API calls per month, pick up to 3 copyrighted Bibles plus 350+ CC and public domain Bibles, strictly non-commercial use.",
+  "price_note": "Pro starts at $29+/month for 150K API calls/month; Enterprise is custom; commercial use of each copyright Bible costs an additional fee.",
+  "pricing_model": "subscription",
   "pricing_url": "https://docs.api.bible/quick-start/create-your-account"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "api.bible"
   ],
@@ -41,7 +41,7 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "bibles, books, chapters, verses, scripture search",
+ "description": "bible versions, books, passages, search",
  "docs_url": "https://docs.api.bible/quick-start/authentication",
  "history": [
   {
@@ -63,41 +63,62 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "rest.api.bible",
+    "api.scripture.api.bible"
+   ],
+   "api_key": {
+    "env_names": [
+     "API_BIBLE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://api.bible/sign-in",
+    "key_prefix": null,
+    "param_name": "api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "api-bible",
  "leave_out_reason": null,
  "mcp": null,
  "name": "API.Bible",
- "notes": "Two documented hosts: the current docs use rest.api.bible/v1, older docs use api.scripture.api.bible/v1. Free use is non-commercial; each key only sees Bibles licensed to it. Header name is api-key.",
+ "notes": "Two base hosts appear in the docs: the newer quick-start uses rest.api.bible and the older getting-started page uses api.scripture.api.bible. The older page says use is for non-commercial purposes. Access depends on the app and plan, and approval may be needed.",
  "oauth": null,
  "problems": [],
- "rate_limits": "older docs: 5,000 queries per day and 500 consecutive verses per request for non-commercial use",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth; sign up at api.bible and copy the API key from the dashboard (older docs mention an application approval step).",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth; create an account and app on API.Bible, and the key appears in the dashboard after approval.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://toolkit-sdk.dev/docs/tools/api-bible",
    "https://docs.api.bible/getting-started/authentication",
-   "https://mintlify.wiki/jjmbeba/your-bible/development/environment-variables",
    "https://docs.api.bible/quick-start/authentication",
-   "https://docs.api.bible/api-reference/getting-started",
-   "https://catalog.executor.sh/apps/apibible.json",
-   "https://developer.adobe.com/developer-console/docs/guides/authentication/UserAuthentication/ims",
-   "https://developer.1password.com/users-api/authorization",
-   "https://developer.zendesk.com/api-reference/sales-crm/authentication/introduction",
-   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens"
+   "https://api.bible/api-key-guide",
+   "https://dlthub.com/context/pipeline/bible-api-to-duckdb",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-scopes/get",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-token-authorization/post",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request"
   ],
   "pipeline": "research.py",
-  "tokens": 26886
+  "tokens": 20404
  },
  "slug": "api-bible",
  "sources": [
-  "https://docs.api.bible/quick-start/authentication",
   "https://docs.api.bible/getting-started/authentication",
-  "https://docs.api.bible/api-reference/getting-started"
+  "https://docs.api.bible/quick-start/authentication",
+  "https://api.bible/api-key-guide"
  ],
  "sources_dropped": [],
  "status": "ready",

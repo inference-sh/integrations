@@ -2,14 +2,12 @@
  "api_hosts": [
   ".algolia.net",
   ".dsn.algolia.net",
-  ".1.algolianet.com",
-  ".2.algolianet.com",
-  ".3.algolianet.com",
   "data.us.algolia.com"
  ],
  "api_key": {
   "env_names": [
-   "ALGOLIA_API_KEY"
+   "ALGOLIA_API_KEY",
+   "ALGOLIA_APPLICATION_ID"
   ],
   "extra_fields": [
    {
@@ -30,21 +28,20 @@
  "category": "data",
  "commercial": {
   "api_access": "free_tier",
-  "billed_party": "key_or_app_owner",
-  "confidence": "high",
+  "billed_party": "connected_account",
+  "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and writes the customer's own application indices and records (their search data), accessed via an application-level API key, not one person's account or public data.",
-  "free_tier": "Free plan: up to 50,000 records, 10,000 search requests per month and 5,000 recommend requests per month, free of charge; no credit card required; 5,000 crawls per month.",
-  "price_note": "Grow (pay as you go): 10K search requests/month included, then $0.50 per additional 1K requests; 100K records included, then $0.40 per additional 1K records. Grow Plus is $1.75 per additional 1K search requests.",
+  "data_scope_why": "The API reads and writes the customer's own Algolia application: its indices, records, settings and analytics. These belong to the account holder's organization, not to one person and not to the public.",
+  "free_tier": "Free plan: up to 50,000 Records, 10,000 Search Requests per month and 5,000 Recommend Requests per month free of charge; no credit card required.",
+  "price_note": "Grow: 10K search requests/month included, then $0.50 per additional 1K requests; 100K records included, then $0.40 per additional 1K records. Grow Plus charges $1.75 per additional 1K search requests.",
   "pricing_model": "per_unit",
   "pricing_url": "https://www.algolia.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "algolia.com",
-   "algolia.net",
-   "algolianet.com"
+   "algolia.net"
   ],
   "found_by": "home page",
   "privacy_url": "https://www.algolia.com/policies/privacy",
@@ -52,8 +49,8 @@
  },
  "confidence": "medium",
  "covered_by": null,
- "decision": "api_key",
- "description": "search indices, records, analytics, recommendations",
+ "decision": "leave_out",
+ "description": "search indices, records, settings, analytics",
  "docs_url": "https://www.algolia.com/doc/rest-api/search",
  "history": [
   {
@@ -83,44 +80,77 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    ".algolia.net",
+    ".dsn.algolia.net",
+    ".1.algolianet.com",
+    ".2.algolianet.com",
+    ".3.algolianet.com",
+    "data.us.algolia.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ALGOLIA_API_KEY"
+    ],
+    "extra_fields": [
+     {
+      "key": "ALGOLIA_APPLICATION_ID",
+      "label": "Application ID",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://dashboard.algolia.com/account/api-keys",
+    "key_prefix": null,
+    "param_name": "x-algolia-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "algolia",
- "leave_out_reason": null,
+ "leave_out_reason": "Two credentials per call (x-algolia-application-id plus x-algolia-api-key), and the API host is per application ID. The only OAuth documented is the CLI sign-in and an MCP resource; no public authorization-code app registration is documented in the fetched pages.",
  "mcp": null,
  "name": "Algolia",
- "notes": "Two headers are sent on every call: x-algolia-application-id (not secret) and x-algolia-api-key. The Application ID is part of the host. Ingestion API hosts are regional (data.us.algolia.com shown; other regions are not confirmed). The Crawler API uses basic auth with a separate crawler user ID and API key. The Monitoring API uses its own key. An Algolia MCP server is mentioned on third-party pages only, so it is not recorded here.",
+ "notes": "Every request needs both x-algolia-application-id and x-algolia-api-key headers. Fallback hosts are {APPLICATION_ID}-1/2/3.algolianet.com. The Ingestion API uses regional hosts such as data.us.algolia.com. The crawler uses separate credentials (crawler user ID and crawler API key).",
  "oauth": null,
- "problems": [],
+ "problems": [
+  "was ready; new research disagrees"
+ ],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No public OAuth app registration found in the fetched vendor pages; the CLI uses OAuth sign-in, but its app registration is not documented. API keys are created in the Algolia dashboard.",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth app registration documented; API keys are created in the Algolia dashboard.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://algolia.com/doc/rest-api/ingestion/create-authentication",
+   "https://www.algolia.com/doc/rest-api/ingestion/create-authentication",
    "https://www.algolia.com/doc/tools/cli/authentication",
    "https://www.algolia.com/doc/rest-api/search",
+   "https://www.algolia.com/blog/engineering/search-101-what-is-an-api-key-how-does-it-provide-api-security",
    "https://docs.nexla.com/user-guides/connectors/algolia_api",
-   "https://apis.io/security/algolia/algolia-authentication",
    "https://apis.io/scopes/algolia/algolia-scopes",
    "https://www.algolia.com/doc/tools/crawler/apis/configuration/login",
-   "https://apis.io/providers/algolia",
    "https://www.algolia.com/blog/engineering/we-rewrote-the-algolia-cli-for-ai-agents",
-   "https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/user-authentication"
+   "https://loadfocus.com/docs/da-dk/guides/load-testing/authorization-code-grant-type-oauth-2-0",
+   "https://saastr.ai/apireport/algolia"
   ],
   "pipeline": "research.py",
-  "tokens": 23673
+  "tokens": 21360
  },
  "slug": "algolia",
  "sources": [
   "https://www.algolia.com/doc/rest-api/search",
-  "https://www.algolia.com/doc/tools/cli/authentication",
-  "https://algolia.com/doc/rest-api/ingestion/create-authentication"
+  "https://www.algolia.com/doc/rest-api/ingestion/create-authentication",
+  "https://www.algolia.com/doc/tools/cli/authentication"
  ],
  "sources_dropped": [],
- "status": "ready",
+ "status": "hold",
  "test_endpoint": null,
  "tier": null,
  "unverified": [],

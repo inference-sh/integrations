@@ -4,10 +4,10 @@
  ],
  "api_key": {
   "env_names": [
-   "APPOINTO_API_KEY"
+   "APPOINTO_API_TOKEN"
   ],
   "extra_fields": [],
-  "issued_at": "Appointo app > Plans & Settings > API access",
+  "issued_at": "Appointo app: Plans & Settings -> API access",
   "key_prefix": null,
   "param_name": "APPOINTO-TOKEN",
   "placement": "header",
@@ -22,14 +22,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API token reads and changes a Shopify merchant's own bookings, products, availability and subscriptions, which belong to the store.",
-  "free_tier": "Free plan: unlimited bookings and services, email notifications, admin reschedule/cancel (Shopify listing). No API access on it: a third-party page says API access is available on paid Appointo plans.",
-  "price_note": "Pro plan $12/month as shown on appointo.me, with a higher $39/month tier; the Shopify listing shows Pro at R$80.46 BRL/month, plus usage charges for text/WhatsApp and a 2% charge on subscriptions/bundles.",
+  "data_scope_why": "The API reads and writes a Shopify merchant's bookings, products, availability and customer data, which belong to the store, not to one person.",
+  "free_tier": "Free plan: \"Unlimited Services, Unlimited Bookings\" on the Shopify listing. The help center says the free plan allows 1 product with unlimited variants. API access itself is not part of the free plan.",
+  "price_note": "Pro plan is $12/month on appointo.me (R$80.46 BRL/month on the Shopify listing), with extra usage charges for text/WhatsApp and a 2% charge on subscriptions/bundles. API access requires a paid plan, per a third-party MCP page.",
   "pricing_model": "subscription",
   "pricing_url": "https://www.appointo.me"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "appointo.me"
   ],
@@ -40,7 +40,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "shopify appointment bookings, products, availability",
+ "description": "shopify bookings, products, availability",
  "docs_url": "https://api-docs.appointo.me/quick-start",
  "history": [
   {
@@ -62,40 +62,61 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "app.appointo.me"
+   ],
+   "api_key": {
+    "env_names": [
+     "APPOINTO_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "Appointo app > Plans & Settings > API access",
+    "key_prefix": null,
+    "param_name": "APPOINTO-TOKEN",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "appointo",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Appointo",
- "notes": "Invalid token returns error_code invalid_api_token. Products list max limit 100. API access is stated (by a third party) to need a paid plan; not confirmed on vendor pages. Third-party MCP wrappers exist but are not official.",
+ "notes": "Token sent in APPOINTO-TOKEN header. API access reportedly requires a paid plan (per third-party MCP wrapper page, not the vendor). A UsefulAPI MCP server exists but is unofficial and not affiliated with Appointo, so it is omitted. The Apptoto and Fiorano pages are unrelated vendors and were ignored.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; API key generated in Appointo app under Plans & Settings -> API access.",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth documented; API token generated in the Appointo app under Plans & Settings -> API access.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://api-docs.appointo.me/quick-start",
-   "https://www.verslay.com/connection-guides/appointo",
+   "https://www.apptoto.com/apptoto-manual/article/connecting-apptoto-to-your-data/api-keys",
    "https://mcpservers.org/de/servers/usefulapi-io-appointo",
    "https://api-docs.appointo.me/reference/api-reference/products",
-   "https://mcp.ai/appointo",
+   "https://api-docs.appointo.me",
    "https://www.appointo.me/integrations/api",
-   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+   "https://www.scalekit.com/connectors/appointo",
    "https://docs.fiorano.com/api/13.0/setting-up-oauth-2-0-authorization",
-   "https://developer.1password.com/docs/users-api/authorization#request-an-access-token",
-   "https://medium.com/@fengliplatform/oauth-2-0-flow-in-brief-and-google-oauth-playground-quick-check-out-970bd89c9fcb"
+   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 22443
+  "tokens": 21948
  },
  "slug": "appointo",
  "sources": [
   "https://api-docs.appointo.me/quick-start",
   "https://api-docs.appointo.me/reference/api-reference/products",
+  "https://api-docs.appointo.me",
   "https://www.appointo.me/integrations/api"
  ],
  "sources_dropped": [],

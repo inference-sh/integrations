@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "AgentQL extracts structured data from any web page URL the caller supplies; it does not read a signed-in user's or organization's account data, and any API key gets the same extraction service.",
-  "free_tier": "Free trial: \"300 free API calls\", no credit card required; Starter plan: \"50 free API calls/month\" then $0.02 per call",
-  "price_note": "Starter $0/month then $0.02 per API call after 50 free calls; Professional $99/month with 10,000 calls, then $0.015 per call; remote browser $0.12/hr on Starter.",
+  "data_scope_why": "The API extracts structured data from any web page URL or HTML the caller supplies; it does not read a particular person's or organization's account data, so any key gets the same results for the same page.",
+  "free_tier": "Free trial: 300 free API calls, 10 API calls per minute, 1 hr of remote browser, 1 concurrent remote browser session, no credit card required. Starter also includes 50 free API calls/month.",
+  "price_note": "Starter $0/month plus $0.02 per API call after 50 free calls/month; Professional $99/month with 10,000 calls included, then $0.015 per call; remote browser $0.12/hr (Starter) or $0.10/hr (Professional).",
   "pricing_model": "per_request",
   "pricing_url": "https://www.agentql.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "agentql.com"
   ],
@@ -40,7 +40,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "extract structured data from web pages",
+ "description": "extract structured web data, browser sessions",
  "docs_url": "https://docs.agentql.com/rest-api/api-reference",
  "history": [
   {
@@ -62,43 +62,62 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.agentql.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AGENTQL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://dev.agentql.com/",
+    "key_prefix": null,
+    "param_name": "X-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "agentql",
  "leave_out_reason": null,
  "mcp": null,
  "name": "AgentQL",
- "notes": "Docs list POST /v1/query-data, /v1/query-document and /v1/tetra/sessions. Tetra browser sessions return a CDP URL on a *.tetra.agentql.com host. Usage endpoints are mentioned by a third party only, so no test endpoint is set.",
+ "notes": "Base URL https://api.agentql.com/v1. Endpoints: /v1/query-data, /v1/query-document, /v1/tetra/sessions. Tetra browser sessions return CDP URLs on *.tetra.agentql.com, which are sensitive runtime data. A usage endpoint exists only per a third-party connector page, with no path stated, so test_endpoint is left null.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth; API keys are created in the AgentQL Dev Portal (dev.agentql.com)",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth; API keys are created in the AgentQL Dev Portal at dev.agentql.com.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.io/security/agentql/agentql-authentication",
    "https://toolkit-sdk.dev/docs/tools/agentql",
    "https://dlthub.com/workspace/source/agentql-scraping-data-api",
+   "https://apis.io/security/agentql/agentql-authentication",
    "https://docs.agentql.com/rest-api/api-reference",
-   "https://apis.apievangelist.com/store/agentql-remote-browser-api",
+   "https://mindcloud.co/docs/universal/rest/agentql/latest",
    "https://dev.to/pockit_tools/ai-agent-authentication-authorization-how-to-secure-tool-calls-oauth-scopes-and-permissions-in-32ed",
    "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
-   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+   "https://geodocs.dev/vi/ai-agents/agent-authentication-documentation-spec",
    "https://developer.1password.com/docs/users-api/authorization#request-an-access-token",
-   "https://www.unipile.com/google-oauth-playground-guide"
+   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage"
   ],
   "pipeline": "research.py",
-  "tokens": 23292
+  "tokens": 21550
  },
  "slug": "agentql",
  "sources": [
   "https://docs.agentql.com/rest-api/api-reference"
  ],
  "sources_dropped": [
-  "https://dlthub.com/workspace/source/agentql-scraping-data-api",
-  "https://apis.apievangelist.com/store/agentql-remote-browser-api"
+  "https://dlthub.com/workspace/source/agentql-scraping-data-api"
  ],
  "status": "ready",
  "test_endpoint": null,

@@ -10,7 +10,7 @@
   "extra_fields": [
    {
     "key": "AIRCALL_API_ID",
-    "label": "API ID",
+    "label": "API ID (username)",
     "sensitive": false
    }
   ],
@@ -21,9 +21,8 @@
   "value_prefix": null
  },
  "auth_options": [
-  "api_key",
-  "basic",
-  "oauth_user"
+  "oauth_user",
+  "basic"
  ],
  "category": "communication",
  "commercial": {
@@ -31,14 +30,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API uses a company's Aircall account to read and act on its calls, contacts, users, numbers and teams, authenticated with the account's API key.",
+  "data_scope_why": "The API reads and manages a company's Aircall account data (calls, contacts, users, numbers); OAuth installs are made by company Admins and access is scoped to the company.",
   "free_tier": null,
-  "price_note": "The Messaging API (SMS/MMS) needs the Professional plan for direct API access. Message volume from the API and the app is combined on the invoice, and per-message fees are the same either way. No price is stated.",
+  "price_note": "No API fee is listed. Direct Messaging API access requires the Professional plan, and message volume from the API and the app is combined on the customer's invoice at identical per-message fees. Integrations can call the Messaging API on any plan.",
   "pricing_model": "subscription",
-  "pricing_url": "https://developer.aircall.io/docs/sms"
+  "pricing_url": "https://developer.aircall.io/tutorials/sending-sms-messages-with-aircall-api"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "aircall.io"
   ],
@@ -49,8 +48,8 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "calls, contacts, users, numbers, teams",
- "docs_url": "https://developer.aircall.io/docs/authentication",
+ "description": "calls, contacts, users, numbers",
+ "docs_url": "https://developer.aircall.io/docs/basic-authentication",
  "history": [
   {
    "api_hosts": [
@@ -105,13 +104,67 @@
     "write_capabilities": []
    },
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.aircall.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "AIRCALL_API_ID",
+     "AIRCALL_API_TOKEN"
+    ],
+    "extra_fields": [
+     {
+      "key": "AIRCALL_API_ID",
+      "label": "API ID",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://dashboard.aircall.io/integrations/api-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://dashboard.aircall.io/oauth/authorize",
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "body",
+    "default_scopes": [
+     "public_api"
+    ],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": false,
+    "refresh": "access_token is permanent and does not expire; no refresh token documented; a reinstall issues a new token. Authorization code valid 10 minutes.",
+    "required_scopes": [
+     "public_api"
+    ],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://api.aircall.io/v1/oauth/token",
+    "token_request": "json",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "aircall",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Aircall",
- "notes": "Basic auth: api_id is username, api_token is password (token shown once). OAuth is partner-only and admin-consented; one public_api scope gives full access. An apis.io page lists auth.aircall.io endpoints but vendor docs show dashboard.aircall.io/oauth/authorize and api.aircall.io/v1/oauth/token, which are used here.",
+ "notes": "Basic auth uses api_id as username and api_token as password (two values, but a fixed long-lived pair). OAuth is limited to Technology Partners, with a single public_api scope and an account-level admin-granted permanent token; the token request format (form vs json) is not stated in the pages, so json is a guess. The api_token is shown only once.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://dashboard.aircall.io/oauth/authorize",
@@ -128,7 +181,7 @@
   "name_template": null,
   "per_tenant": null,
   "pkce": false,
-  "refresh": "access_token is permanent and does not expire; no refresh token documented; a reinstall issues a new token. Authorization code valid 10 minutes.",
+  "refresh": "access_token is permanent; no refresh token documented",
   "required_scopes": [
    "public_api"
   ],
@@ -143,31 +196,30 @@
  "problems": [],
  "rate_limits": "60 requests per minute (per third-party summary)",
  "registration": "partner",
- "registration_note": "OAuth client_id/secret only issued by Aircall to approved Technology Partners (apply via partner signup or marketplace@aircall.io); basic API keys are self-serve in the dashboard.",
- "researched_at": "2026-12-20",
+ "registration_note": "OAuth client_id/secret issued by Aircall to Technology Partners after application and integration plan review; not self-serve.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developers.aircall.io/api-references",
+   "https://developer.aircall.io/api-references#search-contacts",
+   "https://developer.aircall.io/docs/plan-your-integration",
    "https://developer.aircall.io/docs/basic-authentication",
    "https://www.stitchflow.com/user-management/aircall/api",
-   "https://developer.aircall.io/docs/authentication",
-   "https://developer.aircall.io/docs/authentication.md",
    "https://developer.aircall.io/tutorials/how-aircall-oauth-flow-works",
+   "https://developer.aircall.io/api-references#block-numbers",
    "https://apis.io/scopes/aircall/aircall-scopes",
-   "https://developer.aircall.io/docs/oauth",
-   "https://developer.aircall.io/docs/weather-by-aircall"
+   "https://developer.aircall.io/docs/oauth"
   ],
   "pipeline": "research.py",
-  "tokens": 23652
+  "tokens": 23080
  },
  "slug": "aircall",
  "sources": [
   "https://developers.aircall.io/api-references",
+  "https://developer.aircall.io/docs/plan-your-integration",
   "https://developer.aircall.io/docs/basic-authentication",
-  "https://developer.aircall.io/docs/authentication",
-  "https://developer.aircall.io/tutorials/how-aircall-oauth-flow-works",
-  "https://developer.aircall.io/docs/oauth"
+  "https://developer.aircall.io/tutorials/how-aircall-oauth-flow-works"
  ],
  "sources_dropped": [],
  "status": "ready",

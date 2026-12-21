@@ -21,15 +21,15 @@
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
-  "data_scope": "public",
-  "data_scope_why": "The API scrapes, renders and extracts content from arbitrary public URLs; it is not tied to a person's or organization's account data, and any key gets the same results for the same URL.",
-  "free_tier": "Free trial: 1,000 credits",
-  "price_note": "API plans start at $29/month for 200K credits, then extra credits at $0.15 per 1K (Basic); Professional $99 for 1M, Business $249 for 3M. Credits per page vary: 1 for a normal request, 5 with JavaScript rendering, up to 75 for the unblocker.",
+  "data_scope": "organization",
+  "data_scope_why": "The API runs the account holder's own scraping agents, jobs, lists and schedules, and the browser endpoints fetch public web pages for that account; the account's data and credits belong to the customer's workspace.",
+  "free_tier": "Every account starts with a 7-day trial and 1,000 free credits",
+  "price_note": "Basic $29/month includes 200K credits; extra credits $0.15 per 1K (Professional $99 for 1M, Business $249 for 3M). JS rendering costs 5 credits per page; only successful requests are billed.",
   "pricing_model": "credits",
   "pricing_url": "https://agenty.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "agenty.com"
   ],
@@ -40,7 +40,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "web scraping agents, jobs, output data",
+ "description": "web scraping agents, jobs, lists, schedules",
  "docs_url": "https://www.agenty.com/docs/api",
  "history": [
   {
@@ -63,41 +63,61 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.agenty.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AGENTY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://cloud.agenty.com/settings/api-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "agenty",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Agenty",
- "notes": "Current 2.0 docs specify Authorization: Bearer {API_KEY}. Older docs also allow an apikey query parameter or X-Agenty-ApiKey header. The agenty.im site is an unrelated product and was ignored.",
+ "notes": "The v2 docs use Authorization: Bearer {API_KEY}. The older docs also allowed an apikey query parameter or an X-Agenty-ApiKey header. A separate Browser API spec is at api.agenty.ai/openapi.json, but its auth and host were not confirmed on the fetched pages.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; API key created in Agenty account Settings > API keys.",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth app; API key created in Settings > API keys after signing up for an Agenty account.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://www.agenty.com/docs/api",
    "https://agenty.com/docs/agenty-api/72",
-   "https://agenty.im/developers",
    "https://apis.io/providers/agenty-im",
-   "https://agenty.com/docs/api-keys/88",
+   "https://agenty.com/docs/api",
+   "https://agenta.ai/docs/guides/add-an-mcp-server",
    "https://agenticcommerce.report/ai-agent-identity-authentication",
-   "https://datatracker.ietf.org/doc/draft-jia-oauth-scope-aggregation",
    "https://auth0.com/blog/anatomy-of-an-oauth2-authorization-request",
-   "https://www.rfc-editor.org/info/rfc6749",
-   "https://hoop.dev/blog/oauth-scopes-ai-agents"
+   "https://github.com/matomo-org/plugin-OAuth2/blob/6.x-dev/README.md",
+   "https://hoop.dev/blog/oauth-scopes-ai-agents",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 21178
+  "tokens": 20034
  },
  "slug": "agenty",
  "sources": [
   "https://www.agenty.com/docs/api",
   "https://agenty.com/docs/agenty-api/72",
-  "https://agenty.com/docs/api-keys/88"
+  "https://agenty.com/docs/api"
  ],
  "sources_dropped": [],
  "status": "ready",
