@@ -23,14 +23,14 @@
   "billed_party": "none",
   "confidence": "high",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and writes a company's Altoviz invoicing data (customers, invoices, products, payments), which is accessed with that company's API key.",
-  "free_tier": "The API is \"100% free\" for developers: \"No setup fee, no subscription, no royalties.\" It is also free with the Altoviz Free edition of the app.",
-  "price_note": "API is 100% free; rate limit is 100 calls per minute per company. The Altoviz app itself has a free plan and paid plans (comparison pages cite 10 \u20ac to 30 \u20ac per month).",
+  "data_scope_why": "The API reads and writes a company's invoicing data (customers, invoices, quotes, products) in its Altoviz account, authenticated with that company's API key.",
+  "free_tier": "\"100% free\" for developers: \"No setup fee, no subscription, no royalties.\" The API is also available on the free Altoviz Free edition.",
+  "price_note": "API is free for developers and \"usually free for your users too\"; paid Altoviz app plans (Starter, Booster, Leader) are for app features, and the comparison page lists 10 \u20ac to 30 \u20ac per month.",
   "pricing_model": "free",
   "pricing_url": "https://developer.altoviz.com/docs/api/quick-start"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "altoviz.com"
   ],
@@ -41,7 +41,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "customers, invoices, products, payments",
+ "description": "customers, invoices, quotes, products",
  "docs_url": "https://developer.altoviz.com/docs/authentication",
  "history": [
   {
@@ -63,40 +63,61 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.altoviz.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ALTOVIZ_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.altoviz.com/go/settings/apis",
+    "key_prefix": null,
+    "param_name": "x-api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "altoviz",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Altoviz",
- "notes": "Key shown only once at creation. Basic auth also works (user 'apikey', key as password), and an apikey query parameter exists but is discouraged. The API is described as free for developers.",
+ "notes": "Key shown only once at creation. Basic auth also works (user 'apikey', key as password); an apikey query parameter is supported but discouraged.",
  "oauth": null,
  "problems": [],
- "rate_limits": "100 calls per minute per company; 429 with Retry-After header",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth; API key created in Altoviz app under Settings > API access.",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth; API key created in Altoviz app under Settings, API access.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developer.altoviz.com/docs/authentication",
    "https://dlthub.com/context/source/altoviz",
    "https://api.staging.altoviz.com",
-   "https://openconnector.dev/zh/docs/tools/altoviz",
-   "https://apis.apievangelist.com/store/altoviz-com-bank-accounts-api",
-   "https://developer.altoviz.com/docs/api/quick-start",
+   "https://apis.apievangelist.com/store/altoviz-com-purchaseinvoices-api",
+   "https://www.verslay.com/connection-guides/altoviz",
    "https://portable.io/connectors/altoviz/snowflake",
-   "https://github.com/corsairdev/corsair/issues/637",
-   "https://workos.com/docs/pipes/providers",
-   "https://developer.altoviz.com"
+   "https://www.authgear.com/post/what-is-oauth-2-0-and-how-it-works",
+   "https://developer.altoviz.com/docs/api/guides/authentication",
+   "https://developer.1password.com/docs/users-api/authorization#request-an-access-token",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 22401
+  "tokens": 22658
  },
  "slug": "altoviz",
  "sources": [
   "https://developer.altoviz.com/docs/authentication",
-  "https://developer.altoviz.com/docs/api/quick-start"
+  "https://developer.altoviz.com/docs/api/guides/authentication",
+  "https://api.staging.altoviz.com"
  ],
  "sources_dropped": [],
  "status": "ready",

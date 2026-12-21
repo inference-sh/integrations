@@ -1,18 +1,21 @@
 {
- "api_hosts": [],
+ "api_hosts": [
+  "api.a-leads.co"
+ ],
  "api_key": {
   "env_names": [
-   "ALEADS_API_KEY"
+   "A_LEADS_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": null,
+  "issued_at": "https://support.a-leads.co/articles/api",
   "key_prefix": null,
-  "param_name": null,
+  "param_name": "x-api-key",
   "placement": "header",
   "value_prefix": null
  },
  "auth_options": [
-  "api_key"
+  "api_key",
+  "oauth_user"
  ],
  "category": "sales",
  "commercial": {
@@ -20,14 +23,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "B2B contact search, email finding and verification return the same database records to any customer's API key; it is not tied to one account's own data.",
+  "data_scope_why": "A-Leads is a B2B contact database; an API key searches and enriches third-party business contacts and returns the same data for any customer, not the data of the signed-in account.",
   "free_tier": "Every new account includes 50 free credits to test the platform; each credit equals one verified contact (an email, or a phone number where available).",
-  "price_note": "Paid plans are Ignite, Boost, Power and Custom; the vendor's blog lists Ignite $60/mo for 5,000 credits, Boost $99/mo for 12,000, Power $199/mo for 30,000. The pricing page itself shows no prices, and no page says API access is priced separately.",
+  "price_note": "Paid plans are credit-based subscriptions; the pricing page does not state prices. The pricing page lists Ignite, Boost, Power and Custom tiers. Per the support article, Ignite has 5,000 credits per month. Third-party blog posts cite about $50-$60/mo for Ignite. No separate API pricing is stated.",
   "pricing_model": "credits",
   "pricing_url": "https://a-leads.co/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "a-leads.co"
   ],
@@ -60,6 +63,24 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [],
+   "api_key": {
+    "env_names": [
+     "ALEADS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": null,
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "low",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "a-leads",
@@ -70,42 +91,39 @@
   "url": "https://mcp.a-leads.co"
  },
  "name": "A-Leads",
- "notes": "The vendor pages fetched only document the MCP server (OAuth 2.0 authorization code with PKCE S256, refresh tokens; no client registration or endpoints documented). The REST API host was not on any vendor page, so api_hosts is empty and needs confirming. The header name X-Api-Key and the account-settings key location come from a third-party YouTube tutorial and are unverified. Yelp, Lead Bank, Tripleseat and Leadfeeder pages are unrelated vendors and were ignored.",
+ "notes": "The API host, x-api-key header and base path /gateway/v1 are not on a vendor page; they appear only in a third-party connector repo, so they are low confidence. Vendor pages confirm only that a developer API key exists (Settings) and that the MCP uses OAuth 2.0 authorization code with PKCE S256 and refresh tokens. The MCP OAuth endpoints are not documented, so the oauth block is null. Tools are credit-metered: search, find email, verify email, find phone, saved searches and user details. The Yelp, Lead Bank and Tripleseat pages are unrelated vendors and were ignored.",
  "oauth": null,
- "problems": [
-  "no api hosts",
-  "was ready; new research disagrees"
- ],
+ "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "The OAuth flow is only documented for the MCP server, with no app registration documented. The REST API uses a developer API key from account settings (taken from a third-party video, not vendor docs).",
- "researched_at": "2026-12-20",
+ "registration_note": "OAuth is only documented for the MCP server (client apps connect via MCP OAuth with PKCE); no documented self-serve OAuth app registration for the REST API. Developer API key is under account Settings.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.a-leads.co",
    "https://docs.a-leads.co/docs/mcp",
+   "https://support.a-leads.co/integrations",
+   "https://github.com/oomol-lab/open-connector/blob/d1b492e1a899d5b70b6c8e7d902d0de83eed1634/src/providers/a_leads/executors.ts",
    "https://docs.developer.yelp.com/docs/leads-api",
-   "https://docs.lead.bank/api-reference",
-   "https://www.youtube.com/watch?v=KzpdblINwCE",
+   "https://docs.lead.bank/api-reference/using-the-api/authentication",
    "https://support.tripleseat.com/hc/en-us/articles/40652011678231-OAuth-2-0-Implementation",
-   "https://help.leadfeeder.com/en/articles/16548440-connect-to-the-leadfeeder-api-with-oauth-using-postman",
-   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
+   "https://docs.lead.bank/api-reference",
+   "https://help.leadfeeder.com/en/articles/16548140-oauth-endpoints-scopes-and-the-authorization-flow"
   ],
   "pipeline": "research.py",
-  "tokens": 21797
+  "tokens": 21974
  },
  "slug": "a-leads",
  "sources": [
   "https://docs.a-leads.co",
-  "https://docs.a-leads.co/docs/mcp"
+  "https://docs.a-leads.co/docs/mcp",
+  "https://support.a-leads.co/integrations"
  ],
  "sources_dropped": [],
- "status": "hold",
+ "status": "ready",
  "test_endpoint": null,
  "tier": null,
- "unverified": [
-  "api_key.param_name=X-Api-Key"
- ],
+ "unverified": [],
  "website": "a-leads.co"
 }

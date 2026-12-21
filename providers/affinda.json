@@ -10,7 +10,7 @@
   ],
   "extra_fields": [],
   "issued_at": "https://app.affinda.com/settings",
-  "key_prefix": null,
+  "key_prefix": "aff_",
   "param_name": null,
   "placement": "bearer",
   "value_prefix": null
@@ -22,16 +22,16 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "high",
+  "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API parses documents the customer submits (resumes, invoices) into the customer's own Affinda workspace/organization; it does not read a personal account or public data.",
+  "data_scope_why": "The API parses documents (resumes, invoices) that the customer submits into the customer's own workspace; it reads no individual's personal account and no public data.",
   "free_tier": "A free account includes 200 credits to use within 14 days. No card needed.",
-  "price_note": "One credit processes one page; pay monthly by card at US$0.15 a page (up to 10,000 pages a month) or buy prepaid credits at US$0.20 each.",
+  "price_note": "US$0.15 a page billed monthly by card (up to 10,000 pages a month), or prepaid credits at US$0.20 each; one credit processes one page.",
   "pricing_model": "per_unit",
   "pricing_url": "https://www.affinda.com/extract/pricing-plans"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "affinda.com"
   ],
@@ -42,7 +42,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "document parsing, resumes, invoices extraction",
+ "description": "document parsing, resumes, invoices, extraction",
  "docs_url": "https://docs.affinda.com/reference/authentication",
  "history": [
   {
@@ -72,39 +72,62 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.affinda.com",
+    "api.us1.affinda.com",
+    "api.eu1.affinda.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AFFINDA_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.affinda.com/settings",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "affinda",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Affinda",
- "notes": "Key only works on the region where it was generated (AU/Global, US, EU). Max 3 keys per user; shown once; optional expiry. test_endpoint uses the global host; the US/EU hosts need the same path.",
+ "notes": "Regional hosts: AU/Global, US, EU. Key only works on the region where it was generated. Docs also show a {region}.affinda.com pattern in a deprecated endpoint page. Test endpoint uses the default AU host; US/EU accounts need their regional host and a required organization query parameter may apply.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth; API key created in Affinda web app user profile settings (Settings > API Keys)",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth; API keys created in the Affinda web app user profile settings (max 3 keys, optional expiry, shown once).",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://docs.affinda.com/api-reference/deprecated-end-points/get-usage-by-collection",
    "https://toolkit-sdk.dev/docs/tools/affinda",
    "https://dlthub.com/context/pipeline/affinda-to-duckdb",
    "https://docs.affinda.com/reference/getting-started",
    "https://docs.affinda.com/reference/authentication",
-   "https://apis.apievangelist.com/store/affinda-validation-results-api",
-   "https://developer.affinity.co/pages/external-api-v2/oauth-apps",
    "https://context7.com/websites/developer_affinity_co_pages_external-api-v2?redirectedFrom=%2Fwebsites%2Fdeveloper_affinity_co_v2",
+   "https://docs.affinidi.com/dev-tools/affinidi-tdk/java/packages/auth-provider",
    "https://www.affinda.com/extract/ai-connector",
-   "https://docs.affinidi.com/dev-tools/affinidi-tdk/dotnet/packages/auth-provider"
+   "https://docs.affinda.com/integrations/mcp-connector"
   ],
   "pipeline": "research.py",
-  "tokens": 21622
+  "tokens": 21436
  },
  "slug": "affinda",
  "sources": [
   "https://docs.affinda.com/reference/getting-started",
-  "https://docs.affinda.com/reference/authentication"
+  "https://docs.affinda.com/reference/authentication",
+  "https://docs.affinda.com/api-reference/deprecated-end-points/get-usage-by-collection"
  ],
  "sources_dropped": [],
  "status": "ready",

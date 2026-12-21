@@ -7,7 +7,7 @@
    "ASCORA_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "Administration > Integrations & API > API Settings > New Key",
+  "issued_at": "Administration > Integrations & API > API Settings (Administrators only)",
   "key_prefix": "ascora_",
   "param_name": "Auth",
   "placement": "header",
@@ -16,20 +16,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "other",
+ "category": "productivity",
  "commercial": {
   "api_access": "unknown",
-  "billed_party": "connected_account",
+  "billed_party": "unknown",
   "confidence": "low",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and writes a trade business's own Ascora account data (jobs, quotes, customers, suppliers, invoices), and keys are created by the account's Administrator.",
+  "data_scope_why": "The API reads and writes a trade business's own jobs, customers, quotes, invoices and suppliers, using an account-level Company Key or an Administrator-made Integration Key.",
   "free_tier": null,
-  "price_note": "Ascora plans are priced per user: Essentials $45/user, Elite $59/user, Enterprise custom, plus a one-time implementation fee. The pages do not state any separate charge for, or plan restriction on, API use.",
+  "price_note": "Ascora plans are published per full user per month: Essentials from $45/user, Elite from $59/user. The pages do not say whether API access is included in these plans or costs extra.",
   "pricing_model": "seat",
-  "pricing_url": "https://ascora.com.au/price"
+  "pricing_url": "https://ascora.com.au/compare/ascora-vs-jobber"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "ascora.com.au",
    "ascora.io"
@@ -41,7 +41,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "jobs, quotes, customers, bookings",
+ "description": "field service jobs, customers, invoicing",
  "docs_url": "https://ascora.io/kb/ascora-api-keys-the-auth-header-errors-and-ra",
  "history": [
   {
@@ -63,41 +63,61 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.ascora.com.au"
+   ],
+   "api_key": {
+    "env_names": [
+     "ASCORA_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "Administration > Integrations & API > API Settings > New Key",
+    "key_prefix": "ascora_",
+    "param_name": "Auth",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "ascora",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Ascora",
- "notes": "Header is named Auth with the raw key and no Bearer prefix; an Authorization header is not read. Integration Keys are 50 characters, with per-area Read/Write access and an expiry. A legacy single Company Key also exists. Errors are 400/403, never 401. A third-party MCP server by UsefulAPI exists but is not official.",
+ "notes": "Key is sent raw in an 'Auth' header, with no Bearer prefix; an 'Authorization' header is not read. Integration Keys are 50 chars, shown once, with per-area Read/Write access and an expiry. The older single Company Key still works (the Company Key's format is not stated; only Integration Keys are documented to start with ascora_). The API returns 400/403 rather than 401 for auth errors. Test endpoint not stated in the fetched pages, so left null.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Per account: 2,000 reads/min and 60,000/hour; 300 writes/min and 6,000/hour by default; 429 with Retry-After",
+ "rate_limits": "Per account across all keys: reads 2,000/min and 60,000/hr; writes 300/min and 6,000/hr; some endpoints have lower hourly limits. 429 with Retry-After.",
  "registration": "none",
- "registration_note": "No OAuth app; an Administrator creates an Integration Key under Administration > Integrations & API > API Settings.",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth; an Administrator creates an Integration Key in Administration > Integrations & API > API Settings.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://ascora.io/kb/ascora-api-keys-the-auth-header-errors-and-ra",
    "https://ascora.com.au/kb/ascora-api-keys-the-auth-header-errors-and-ra",
+   "https://mindcloud.co/docs/universal/rest/ascora/latest/introduction/authentication",
    "https://docs.dataddo.com/docs/ascora",
-   "https://ascora.com.au/Assets/Guides/AscoraApiGuide.pdf",
-   "https://mcpservers.org/de/servers/usefulapi-io-ascora",
-   "https://ascora.io/integrations/xero",
-   "https://mindcloud.co/docs/universal/rest/ascora/0.0.5/introduction/authentication",
-   "https://ascora.io/integrations/quickbooks"
+   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/a/ascora/universal-api/authentication.md",
+   "https://docs.oracle.com/pls/topic/lookup?ctx=en%2Fsolutions%2Fdeploy-veeam-for-ocvs&id=oci_customer_secret_keys",
+   "https://apim.docs.wso2.com/en/4.0.0/deploy-and-publish/deploy-on-gateway/choreo-connect/security/api-authorization/scope-validation"
   ],
   "pipeline": "research.py",
-  "tokens": 18441
+  "tokens": 18186
  },
  "slug": "ascora",
  "sources": [
   "https://ascora.io/kb/ascora-api-keys-the-auth-header-errors-and-ra",
-  "https://ascora.com.au/kb/ascora-api-keys-the-auth-header-errors-and-ra",
-  "https://ascora.com.au/Assets/Guides/AscoraApiGuide.pdf"
+  "https://ascora.com.au/kb/ascora-api-keys-the-auth-header-errors-and-ra"
  ],
- "sources_dropped": [],
+ "sources_dropped": [
+  "https://docs.dataddo.com/docs/ascora"
+ ],
  "status": "ready",
  "test_endpoint": null,
  "tier": null,

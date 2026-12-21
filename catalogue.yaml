@@ -23,12 +23,12 @@ abyssale:
 activecampaign:
   secrets:
   - ACTIVECAMPAIGN_API_KEY
-  - ACTIVECAMPAIGN_ACCOUNT
+  - ACTIVECAMPAIGN_API_URL
   auth:
     kind: api_key
     fields:
-    - key: ACTIVECAMPAIGN_ACCOUNT
-      label: Account name (base URL subdomain)
+    - key: ACTIVECAMPAIGN_API_URL
+      label: Account API URL (e.g. https://youraccount.api-us1.com)
       plain: true
     hosts:
     - .api-us1.com
@@ -54,7 +54,7 @@ activetrail:
     tos_uri: https://www.activetrail.co.il/terms_and_conditions/
     policy_uri: https://www.activetrail.co.il/privacy_policy/
   display_name: ActiveTrail
-  docs_url: https://www.activetrail.com/learn/articles/api-get-started
+  docs_url: https://webapi.mymarketing.co.il/api/docs/Guides
 acuity-scheduling:
   secrets:
   - ACUITY_API_KEY
@@ -63,7 +63,7 @@ acuity-scheduling:
     kind: api_key
     fields:
     - key: ACUITY_USER_ID
-      label: User ID
+      label: User ID (basic auth username)
       plain: true
     hosts:
     - acuityscheduling.com
@@ -132,30 +132,6 @@ adobe-sign:
     policy_uri: https://www.adobe.com/privacy/policies-business/esign.html
   display_name: Adobe Acrobat Sign
   docs_url: https://helpx.adobe.com/sign/web/developers/rest-apis/api.html
-adyen:
-  secrets:
-  - ADYEN_API_KEY
-  - ADYEN_LIVE_URL_PREFIX
-  auth:
-    kind: api_key
-    fields:
-    - key: ADYEN_LIVE_URL_PREFIX
-      label: Live URL prefix (Customer Area > Developers > API URLs > Prefix)
-      plain: true
-    hosts:
-    - checkout-test.adyen.com
-    - pal-test.adyen.com
-    - .checkout-live.adyenpayments.com
-    - .pal-live.adyenpayments.com
-    in: header
-    param_name: X-API-Key
-  provider:
-    name: Adyen
-    website: adyen.com
-    tos_uri: https://www.adyen.com/legal/adyen-terms-and-conditions
-    policy_uri: https://www.adyen.com/privacy-policy
-  display_name: Adyen
-  docs_url: https://docs.adyen.com/api-explorer/Checkout/72/overview
 affinda:
   secrets:
   - AFFINDA_API_KEY
@@ -262,10 +238,10 @@ ahrefs:
     tos_uri: https://ahrefs.com/legal/terms
     policy_uri: https://ahrefs.com/legal/plugin-privacy
   display_name: Ahrefs
-  docs_url: https://docs.ahrefs.com/en/api/docs/api-keys-creation-and-management
+  docs_url: https://docs.ahrefs.com/api/docs/api-keys-creation-and-management
 aimlapi:
   secrets:
-  - AIMLAPI_KEY
+  - AIMLAPI_API_KEY
   auth:
     kind: api_key
     hosts:
@@ -276,7 +252,7 @@ aimlapi:
     tos_uri: https://aimlapi.com/terms-and-conditions
     policy_uri: https://aimlapi.com/privacy-policy
   display_name: AI/ML API
-  docs_url: https://docs.aimlapi.com/quickstart/mcp
+  docs_url: https://docs.aimlapi.com/quickstart/setting-up
 aircall:
   secrets:
   - AIRCALL_API_TOKEN
@@ -285,7 +261,7 @@ aircall:
     kind: api_key
     fields:
     - key: AIRCALL_API_ID
-      label: API ID
+      label: API ID (username)
       plain: true
     hosts:
     - api.aircall.io
@@ -295,7 +271,7 @@ aircall:
     tos_uri: https://aircall.io/legal/
     policy_uri: https://aircall.io/privacy/
   display_name: Aircall
-  docs_url: https://developer.aircall.io/docs/authentication
+  docs_url: https://developer.aircall.io/docs/basic-authentication
 airtop:
   secrets:
   - AIRTOP_API_KEY
@@ -342,32 +318,6 @@ algodocs:
     policy_uri: https://algodocs.com/privacy-policy/
   display_name: AlgoDocs
   docs_url: https://api.algodocs.com
-algolia:
-  secrets:
-  - ALGOLIA_API_KEY
-  - ALGOLIA_APPLICATION_ID
-  auth:
-    kind: api_key
-    fields:
-    - key: ALGOLIA_APPLICATION_ID
-      label: Application ID
-      plain: true
-    hosts:
-    - .algolia.net
-    - .dsn.algolia.net
-    - .1.algolianet.com
-    - .2.algolianet.com
-    - .3.algolianet.com
-    - data.us.algolia.com
-    in: header
-    param_name: x-algolia-api-key
-  provider:
-    name: Algolia
-    website: algolia.com
-    tos_uri: https://www.algolia.com/policies/terms
-    policy_uri: https://www.algolia.com/policies/privacy
-  display_name: Algolia
-  docs_url: https://www.algolia.com/doc/rest-api/search
 all-images-ai:
   secrets:
   - ALL_IMAGES_API_KEY
@@ -413,7 +363,7 @@ alttext-ai:
     tos_uri: https://alttext.ai/terms
     policy_uri: https://alttext.ai/privacy
   display_name: AltText.ai
-  docs_url: https://alttext.ai/apidocs
+  docs_url: https://alttext.ai/docs/webui/account
 amara:
   secrets:
   - AMARA_API_KEY
@@ -432,10 +382,13 @@ amara:
   docs_url: https://apidocs.amara.org
 amplitude:
   secrets:
-  - AMPLITUDE_PAT
+  - AMPLITUDE_API_KEY
+  - AMPLITUDE_SECRET_KEY
   auth:
     kind: api_key
     hosts:
+    - amplitude.com
+    - analytics.eu.amplitude.com
     - developer-api.amplitude.com
     - developer-api.eu.amplitude.com
   provider:
@@ -444,7 +397,7 @@ amplitude:
     tos_uri: https://amplitude.com/terms
     policy_uri: https://amplitude.com/privacy
   display_name: Amplitude
-  docs_url: https://amplitude.com/docs/apis/developer
+  docs_url: https://amplitude.com/docs/apis/authentication
 anchor-browser:
   secrets:
   - ANCHOR_API_KEY
@@ -538,7 +491,7 @@ apiverve:
   docs_url: https://docs.apiverve.com/authentication
 appointo:
   secrets:
-  - APPOINTO_API_KEY
+  - APPOINTO_API_TOKEN
   auth:
     kind: api_key
     hosts:
@@ -609,20 +562,6 @@ ashby:
     policy_uri: https://www.ashbyhq.com/resources/privacy
   display_name: Ashby
   docs_url: https://developers.ashbyhq.com/reference/authentication
-asin-data:
-  secrets:
-  - ASIN_DATA_API_KEY
-  auth:
-    kind: api_key
-    hosts:
-    - api.asindataapi.com
-  provider:
-    name: ASIN Data API
-    website: trajectdata.com
-    tos_uri: https://trajectdata.com/traject-data-terms-of-service/
-    policy_uri: https://trajectdata.com/privacy-policy/
-  display_name: ASIN Data API
-  docs_url: https://docs.trajectdata.com/asindataapi/product-data-api/overview
 assemblyai:
   secrets:
   - ASSEMBLYAI_API_KEY
@@ -640,29 +579,6 @@ assemblyai:
     policy_uri: https://www.assemblyai.com/legal/privacy-policy
   display_name: AssemblyAI
   docs_url: https://www.assemblyai.com/docs/api-reference/overview
-auth0:
-  auth:
-    kind: oauth2
-    flow: client_credentials
-    hosts:
-    - .auth0.com
-    omit_scope_param: true
-    token_endpoint: https://{{domain}}/oauth/token
-    client_auth: body
-    token_params:
-      client_credentials:
-        audience: https://{{domain}}/api/v2/
-    app_keys:
-    - name: domain
-      label: Tenant domain
-      placeholder: acme.us.auth0.com
-    vars_hook: app_fields
-  provider:
-    name: Auth0
-    website: auth0.com
-    tos_uri: https://auth0.com/legal
-    policy_uri: https://auth0.com/your-privacy-choices
-  display_name: Auth0
 autobound:
   secrets:
   - AUTOBOUND_API_KEY
@@ -670,12 +586,14 @@ autobound:
     kind: api_key
     hosts:
     - signals.autobound.ai
+    in: header
+    param_name: X-API-KEY
   provider:
     name: Autobound
     website: autobound.ai
     policy_uri: https://www.autobound.ai/privacy-policy
   display_name: Autobound
-  docs_url: https://autobound-api.readme.io/docs/autobounds-mcp
+  docs_url: https://autobound-api.readme.io/docs/web-intent-integration
 ayrshare:
   secrets:
   - AYRSHARE_API_KEY
@@ -758,27 +676,12 @@ beaconcha:
     kind: api_key
     hosts:
     - beaconcha.in
+    - hoodi.beaconcha.in
   provider:
     name: beaconcha.in
     website: beaconcha.in
   display_name: beaconcha.in
-  docs_url: https://docs.beaconcha.in/api/overview
-beamer:
-  secrets:
-  - BEAMER_API_KEY
-  auth:
-    kind: api_key
-    hosts:
-    - api.getbeamer.com
-    in: header
-    param_name: Beamer-Api-Key
-  provider:
-    name: Beamer
-    website: getbeamer.com
-    tos_uri: https://www.getbeamer.com/terms-of-service
-    policy_uri: https://www.getbeamer.com/privacy-policy
-  display_name: Beamer
-  docs_url: https://www.getbeamer.com/help/how-to-install-beamer-using-our-api
+  docs_url: https://docs.beaconcha.in/api
 beehiiv:
   secrets:
   - BEEHIIV_API_KEY
@@ -793,6 +696,22 @@ beehiiv:
     policy_uri: https://www.beehiiv.com/privacy
   display_name: beehiiv
   docs_url: https://developers.beehiiv.com/oauth2
+benchmark-email:
+  secrets:
+  - BENCHMARK_EMAIL_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - .benchmarkemail.io
+    in: header
+    param_name: X-API-Key
+  provider:
+    name: Benchmark Email
+    website: benchmarkemail.com
+    tos_uri: https://www.benchmarkemail.com/terms-of-use/
+    policy_uri: https://www.benchmarkemail.com/privacy-policy/
+  display_name: Benchmark Email
+  docs_url: https://developers.benchmarkemail.io/authentication
 benzinga:
   secrets:
   - BENZINGA_API_KEY
@@ -804,7 +723,7 @@ benzinga:
     name: Benzinga
     website: benzinga.com
   display_name: Benzinga
-  docs_url: https://docs.benzinga.com/api-reference/authentication
+  docs_url: https://docs.benzinga.com/api-reference/authentication.md
 better-proposals:
   secrets:
   - BETTER_PROPOSALS_API_KEY
@@ -821,29 +740,13 @@ better-proposals:
     policy_uri: https://betterproposals.io/about/privacy
   display_name: Better Proposals
   docs_url: https://betterproposals.io/resources/api
-better-stack:
-  secrets:
-  - BETTERSTACK_API_TOKEN
-  auth:
-    kind: api_key
-    hosts:
-    - uptime.betterstack.com
-    - incidents.betterstack.com
-    - betterstack.com
-  provider:
-    name: Better Stack
-    website: betterstack.com
-    tos_uri: https://betterstack.com/terms
-    policy_uri: https://betterstack.com/privacy
-  display_name: Better Stack
-  docs_url: https://betterstack.com/docs/getting-started/integrations/api
 bettercontact:
   secrets:
   - BETTERCONTACT_API_KEY
   auth:
     kind: api_key
     hosts:
-    - api.bettercontact.rocks
+    - app.bettercontact.rocks
     in: header
     param_name: X-API-Key
   provider:
@@ -852,7 +755,7 @@ bettercontact:
     tos_uri: https://bettercontact.rocks/terms/
     policy_uri: https://bettercontact.rocks/privacy/
   display_name: BetterContact
-  docs_url: https://doc.bettercontact.rocks/quickstart
+  docs_url: https://doc.bettercontact.rocks/api-reference
 bigcommerce:
   secrets:
   - BIGCOMMERCE_ACCESS_TOKEN
@@ -865,6 +768,7 @@ bigcommerce:
       plain: true
     hosts:
     - api.bigcommerce.com
+    - api-b2b.bigcommerce.com
     in: header
     param_name: X-Auth-Token
   provider:

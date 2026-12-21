@@ -1,6 +1,7 @@
 {
  "api_hosts": [
-  "api.bigcommerce.com"
+  "api.bigcommerce.com",
+  "api-b2b.bigcommerce.com"
  ],
  "api_key": {
   "env_names": [
@@ -27,40 +28,17 @@
  "category": "commerce",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "Sign up for a free BigCommerce trial store to test API calls and build integrations without affecting live data.",
-  "api_access_url": "https://docs.bigcommerce.com",
   "billed_party": "connected_account",
-  "billed_party_quote": "All apps accessing the store share the store's quota. This prevents a single app from using the entire quota.",
-  "billed_party_url": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/rate-limits",
-  "changed": [
-   "api_access: plan_gated -> free_tier because the docs say API credentials come from any store, including a free trial or sandbox store, and the plans differ only in rate-limit quotas, not in API access. The pages show no plan that lacks API access.",
-   "billed_party: connected_account kept; no per-call charge exists, and the store's own subscription carries API use, so our cost is zero."
-  ],
   "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "Free trial store (and sandbox stores) to test API calls and build integrations; no credit card required.",
-  "judged": "The quote only describes API access through a free trial store for testing, not a free plan, so it does not show free-tier API access.",
-  "price_note": "No separate API charge is stated. API use rides the store's plan: Core $39/mo ($29/mo annual), Growth $105/mo, Scale $399/mo, Performance from $1,499/mo. Rate quotas are 150 per 30 sec for Core and Growth, 450 per 30 sec for Scale.",
+  "data_scope_why": "The API reads and acts on a merchant's store data (products, orders, customers), which belongs to the business that owns the store.",
+  "free_tier": null,
+  "price_note": "The API has no separate charge. Rate quotas depend on the store plan: Growth and Core get 20k requests per hour, and Scale gets 60k per hour. Store plans start at Core $39/mo ($29/mo billed annually), Growth $105/mo, and Scale $399/mo.",
   "pricing_model": "subscription",
-  "pricing_url": "https://www.bigcommerce.com/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.bigcommerce.com/dm/plan-pricing-updates-2026"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and writes a merchant's store data (products, orders, customers), which belongs to the business that owns the store.",
-   "free_tier": null,
-   "price_note": "No separate API charge is stated. API use comes with the store's plan, which starts at Core $39/mo ($29/mo annual), and rate quotas depend on the plan (Core and Growth 150 per 30 sec, Scale 450 per 30 sec).",
-   "pricing_model": "subscription",
-   "pricing_url": "https://www.bigcommerce.com/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "bigcommerce.com"
   ],
@@ -71,48 +49,92 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "products, orders, customers, store data",
+ "description": "stores, products, orders, customers",
  "docs_url": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "api.bigcommerce.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "BIGCOMMERCE_ACCESS_TOKEN",
+     "BIGCOMMERCE_STORE_HASH"
+    ],
+    "extra_fields": [
+     {
+      "key": "BIGCOMMERCE_STORE_HASH",
+      "label": "Store hash",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://login.bigcommerce.com/deep-links/manage/settings-list",
+    "key_prefix": null,
+    "param_name": "X-Auth-Token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "bigcommerce",
  "leave_out_reason": null,
  "mcp": null,
  "name": "BigCommerce",
- "notes": "Store-level API account gives a static, non-expiring access token (sent as X-Auth-Token, per a third-party-style page quoting API base https://api.bigcommerce.com/stores/{store_hash}/v3). App-level OAuth is a store-install flow (login.bigcommerce.com/oauth2/authorize and /oauth2/token per that page); the pages do not give full OAuth details, so the oauth block is left null. Account-level credentials exist for the GraphQL Account API.",
- "oauth": null,
+ "notes": "Store-level API account gives a static access token sent in X-Auth-Token; the store hash is in the API path (B2B API needs an X-Store-Hash header and uses api-b2b.bigcommerce.com). App OAuth is install-initiated (BigCommerce calls the app's /auth callback with a code, and the app POSTs to login.bigcommerce.com/oauth2/token), so there is no user-facing authorization endpoint. api.bigcommerce.com host is not shown on the fetched pages, so it is from general knowledge, not the pages.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access tokens are permanent; they do not expire by time. They are invalidated when the owner email changes or app scopes change, after which a fresh auth callback occurs.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://login.bigcommerce.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
  "problems": [],
  "rate_limits": null,
  "registration": "self_serve",
- "registration_note": "Store-level API accounts created in store control panel under Settings > Store-level API accounts; app-level OAuth apps created in the Developer Portal (build.bigcommerce.com).",
- "researched_at": "2026-12-04",
+ "registration_note": "Merchants create store-level API accounts in the store control panel (Settings > Store-level API accounts). App-level OAuth apps are created in the Developer Portal (build.bigcommerce.com); the code grant flow is initiated by the store on install.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts.md",
+   "https://developer.bigcommerce.com/docs/7d6e2f42cc496-guide-to-api-accounts",
    "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
-   "https://developer.bigcommerce.com/api-docs/getting-started/authentication",
-   "https://developer.bigcommerce.com/api-docs/getting-started/authentication/authenticating-bigcommerce-apis",
-   "https://developer.bigcommerce.com/api-docs/getting-started/authentication/rest-api-authentication",
-   "https://developer.bigcommerce.com/developer/docs/beta/powered-by/api-reference",
-   "https://www.youtube.com/watch?v=-9PMI_sbzqg",
-   "https://www.allanninal.dev/bigcommerce/oauth-token-invalid-after-scope-change",
    "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/auth",
-   "https://apis.io/scopes/bigcommerce/bigcommerce-scopes",
-   "https://docs.bigcommerce.com/_mcp/server",
-   "https://store-{store_hash}.mybigcommerce.com/graphql",
-   "https://store-{store_hash}.mybigcommerce.com/graphql"
+   "https://github.com/bigcommerce/dev-docs/blob/main/docs/api-docs/getting-started/rest-api-authentication.mdx",
+   "https://moldstud.com/articles/p-mastering-bigcommerce-api-authentication-essential-tips-for-new-developers",
+   "https://developer.bigcommerce.com/developer/api-reference/rest/admin/management/pickup-options/pickup/get-pickup",
+   "https://docs.knowi.com/hc/en-us/articles/52456539962131-BigCommerce"
   ],
   "pipeline": "research.py",
-  "tokens": 20823
+  "tokens": 19742
  },
  "slug": "bigcommerce",
  "sources": [
   "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
-  "https://developer.bigcommerce.com/api-docs/getting-started/authentication"
+  "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/auth"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "bigcommerce.com"
 }

@@ -1,20 +1,25 @@
 {
- "api_hosts": [
-  ".auth0.com"
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "signed_jwt"
  ],
+ "category": "security",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The Management and Authentication APIs act on a customer's Auth0 tenant (its users, applications, connections), which belongs to the organization that owns the tenant.",
-  "free_tier": "Free plan: no credit card needed, up to 25,000 monthly active users, 1,000 machine-to-machine authentications; free-tier limits are hard caps per the community answer.",
-  "price_note": "Essentials starts at $35/month (B2C) or $150/month (B2B) for 500 MAUs; Professional starts at $240/month (B2C) or $800/month (B2B), per the Auth0 blog (pricing page itself does not show dollar amounts in the excerpt).",
+  "data_scope_why": "The Auth0 Management and Authentication APIs act on a tenant's users, logins and configuration, which belong to the customer's organization.",
+  "free_tier": "Free plan: $0/month, no credit card needed, up to 25,000 monthly active users; Authentication API limit of 300 requests/minute per free tenant (community answer).",
+  "price_note": "Essentials $35/month and Professional $240/month (up to 500 MAU); Enterprise is contact-sales; M2M Tokens are a paid add-on on Professional.",
   "pricing_model": "subscription",
-  "pricing_url": "https://auth0.com/pricing"
+  "pricing_url": "https://auth0.com/auth0-vs-auth0"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "auth0.com"
   ],
@@ -22,18 +27,61 @@
   "privacy_url": "https://auth0.com/your-privacy-choices",
   "terms_url": "https://auth0.com/legal"
  },
- "confidence": "high",
- "decision": "client_credentials",
- "hand_row": "pipeline/hand/auth0.yaml",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "users, logins, tenant identity management",
+ "docs_url": "https://auth0.com/docs/api/authentication",
+ "history": [
+  {
+   "api_hosts": [
+    ".auth0.com"
+   ],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "client_credentials",
+   "oauth": {},
+   "researched_at": null
+  }
+ ],
  "key": "auth0",
+ "leave_out_reason": "Auth0 is an identity provider whose API lives on each customer's own tenant domain. The Management API needs a client_credentials token from that tenant, and the Authentication API is the sign-in layer itself. No fixed vendor host or static key exists, and the pages give no consent-based flow for third-party API access. Per-tenant client_credentials could be modelled, but the pages don't state the Management API audience or token URL path explicitly.",
+ "mcp": null,
  "name": "Auth0",
- "notes": "Hand row 2026-12-04: client credentials with audience https://{domain}/api/v2/.",
- "oauth": {},
- "problems": [],
+ "notes": "Base URL is https://{yourDomain}. Auth methods listed: access token, client assertion (private key JWT), client secret (Post or Basic), client ID only for public apps, mTLS. The pages say there is no static API-key scheme. Token and authorize endpoints should be read from the tenant's discovery document, so they are left null here.",
+ "oauth": null,
+ "problems": [
+  "was ready; new research disagrees"
+ ],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Applications are created in the customer's own tenant dashboard (manage.auth0.com); the domain, client ID and secret come from that tenant.",
+ "researched_at": "2026-12-21",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://auth0.com/docs/api/authentication",
+   "https://auth0.com/docs/api/authentication#get-token",
+   "https://greatapis.com/api/auth0",
+   "https://freeapihub.com/apis/auth0-authentication-api",
+   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
+   "https://deepwiki.com/auth0/docs/2.3-token-management",
+   "https://www.macnica.co.jp/en/business/security/manufacturers/okta/auth0_actions.html",
+   "https://auth0.com/blog/anatomy-of-an-oauth2-authorization-request",
+   "https://auth0.com/docs/authenticate/protocols/oauth",
+   "https://auth0.com/docs/authenticate/protocols/oauth?locale=en-us&tenant=dev-cp1xvpcs3gd4mykp%40us"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21218
+ },
  "slug": "auth0",
  "sources": [
-  "https://auth0.com/docs/secure/tokens/access-tokens/management-api-access-tokens/get-management-api-access-tokens-for-production"
+  "https://auth0.com/docs/api/authentication"
  ],
- "status": "ready",
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
  "website": "auth0.com"
 }

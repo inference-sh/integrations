@@ -2,16 +2,9 @@
  "api_hosts": [],
  "api_key": {
   "env_names": [
-   "AGILED_API_TOKEN",
-   "AGILED_API_BASE_URL"
+   "AGILED_API_TOKEN"
   ],
-  "extra_fields": [
-   {
-    "key": "AGILED_API_BASE_URL",
-    "label": "API base URL",
-    "sensitive": false
-   }
-  ],
+  "extra_fields": [],
   "issued_at": "https://docs.agiled.app/docs/developers/api-keys",
   "key_prefix": null,
   "param_name": null,
@@ -27,14 +20,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "Agiled is a business management platform; its API reads and writes a workspace's CRM contacts, deals, invoices, projects and tasks, which belong to the company.",
-  "free_tier": null,
-  "price_note": "No free plan (14-day free trial); API, webhooks and Zapier are on Pro and above, with Pro at $59/month billed annually for 3 seats (Starter $24/month annually has no API).",
+  "data_scope_why": "The API reads and writes a business workspace's contacts, deals, invoices, projects and tasks, using a workspace-generated API key.",
+  "free_tier": "No free plan; 14-day free trial that includes Business features.",
+  "price_note": "API access is included on Pro and above (Pro $59/month billed annually for 3 seats; Starter $24/month billed annually has no API). Extra seats $20/seat/month.",
   "pricing_model": "subscription",
-  "pricing_url": "https://agiled.app/compare/agiled-vs-airtable"
+  "pricing_url": "https://agiled.app/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "agiled.app"
   ],
@@ -42,10 +35,10 @@
   "privacy_url": "https://agiled.app/legal/privacy-policy",
   "terms_url": "https://agiled.app/legal/terms-of-service"
  },
- "confidence": "medium",
+ "confidence": "low",
  "covered_by": null,
  "decision": "api_key",
- "description": "contacts, deals, invoices, projects, tasks",
+ "description": "contacts, projects, tasks, invoices",
  "docs_url": "https://docs.agiled.app/docs/developers/authentication",
  "history": [
   {
@@ -67,43 +60,66 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [],
+   "api_key": {
+    "env_names": [
+     "AGILED_API_TOKEN",
+     "AGILED_API_BASE_URL"
+    ],
+    "extra_fields": [
+     {
+      "key": "AGILED_API_BASE_URL",
+      "label": "API base URL",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://docs.agiled.app/docs/developers/api-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "agiled",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Agiled",
- "notes": "The docs use $AGILED_API_BASE_URL and never state the actual host, so api_hosts and test_endpoint are left empty (the /public/v1/me path is documented, but not the host). Keys expire after 90 days, belong to one workspace, and are shown once. The docs mention OAuth-derived abilities (likely for AI-assistant connections), but no public OAuth endpoints are documented. A third-party page describes an older api_token query param plus a Brand header; that is not confirmed by Agiled's own docs. The Bynder and Agillic pages in the bundle are unrelated vendors and were ignored.",
+ "notes": "The API base URL is shown in Settings > API and the docs call it AGILED_API_BASE_URL; no host is stated, so api_hosts is empty and test_endpoint is null (the path is /public/v1/me). Keys expire after 90 days, belong to one workspace, and come as full-access or read-only presets. An MCP server URL exists in Settings > API but the URL is not given. A third-party page describes an older api_token query param plus Brand header scheme, which is not confirmed by the vendor docs.",
  "oauth": null,
  "problems": [
-  "no api hosts",
-  "was ready; new research disagrees"
+  "no api hosts"
  ],
- "rate_limits": "fair-use limits; details in API reference",
+ "rate_limits": "fair-use limits, details in API reference",
  "registration": "none",
- "registration_note": "No OAuth app registration documented; users create a bearer API key in Settings > API (Full access or Read only preset).",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth app registration documented; API keys are created in Settings > API by owners/admins. The auth page mentions OAuth-derived abilities, but no OAuth endpoints are documented.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.agiled.app/docs/developers/authentication",
    "https://docs.agiled.app/docs/developers/api-keys",
    "https://toolkit-sdk.dev/docs/tools/agiled",
+   "https://docs.agiled.app/docs/settings/api",
    "https://agiled.app/apps/api",
-   "https://docs.agiled.app/docs/developers",
-   "https://help.agiled.app/storage/97-how-to-set-up-google-drive-storage",
    "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
-   "https://developers.agillic.com/getting-started-with-apis",
-   "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage"
+   "https://community.developer.atlassian.com/t/oauth-2-0-3lo-granular-jira-software-scopes-present-in-token-but-rest-agile-1-0-returns-401-scope-does-not-match/100456",
+   "https://developer.okta.com/docs/guides/implement-oauth-for-okta/request-access-token"
   ],
   "pipeline": "research.py",
-  "tokens": 22159
+  "tokens": 21905
  },
  "slug": "agiled",
  "sources": [
   "https://docs.agiled.app/docs/developers/authentication",
   "https://docs.agiled.app/docs/developers/api-keys",
-  "https://docs.agiled.app/docs/developers",
+  "https://docs.agiled.app/docs/settings/api",
   "https://agiled.app/apps/api"
  ],
  "sources_dropped": [],

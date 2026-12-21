@@ -1,25 +1,15 @@
 {
  "api_hosts": [
-  "checkout-test.adyen.com",
-  "pal-test.adyen.com",
-  ".checkout-live.adyenpayments.com",
-  ".pal-live.adyenpayments.com"
+  "checkout-test.adyen.com"
  ],
  "api_key": {
   "env_names": [
-   "ADYEN_API_KEY",
-   "ADYEN_LIVE_URL_PREFIX"
+   "ADYEN_API_KEY"
   ],
-  "extra_fields": [
-   {
-    "key": "ADYEN_LIVE_URL_PREFIX",
-    "label": "Live URL prefix (Customer Area > Developers > API URLs > Prefix)",
-    "sensitive": false
-   }
-  ],
+  "extra_fields": [],
   "issued_at": "https://docs.adyen.com/development-resources/api-credentials#generate-api-key",
   "key_prefix": null,
-  "param_name": "X-API-Key",
+  "param_name": "x-API-key",
   "placement": "header",
   "value_prefix": null
  },
@@ -29,84 +19,101 @@
  ],
  "category": "payments",
  "commercial": {
-  "api_access": "paid_only",
-  "billed_party": "connected_account",
+  "api_access": "unknown",
+  "billed_party": "unknown",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API acts on a merchant company's own payments, refunds, captures and payment links through a company-level API key from the Customer Area.",
+  "data_scope_why": "Adyen's APIs (Management, Legal Entity Management, payments) act on a merchant or platform company's own accounts, stores, terminals, legal entities and balance accounts.",
   "free_tier": null,
-  "price_note": "No setup or monthly fees; pay per transaction with a fixed processing fee plus a payment-method fee (e.g. Interchange++ plus 0.60%). The page says the fees are indicative.",
+  "price_note": "Pricing page: each transaction costs a fixed processing fee ($0.13 shown) plus a payment-method fee, e.g. Interchange++ + 0.60% for some card schemes. No setup or monthly fees. Other Adyen products are priced separately. No separate API charge is stated.",
   "pricing_model": "per_unit",
-  "pricing_url": "https://www.adyen.com/pricing"
+  "pricing_url": "https://www.adyen.com/pricing?gad=1"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
-   "adyen.com",
-   "adyenpayments.com"
+   "adyen.com"
   ],
   "found_by": "home page",
   "privacy_url": "https://www.adyen.com/privacy-policy",
   "terms_url": "https://www.adyen.com/legal/adyen-terms-and-conditions"
  },
- "confidence": "medium",
+ "confidence": "low",
  "covered_by": null,
  "decision": "api_key",
- "description": "payments, payment links, refunds, captures",
- "docs_url": "https://docs.adyen.com/api-explorer/Checkout/72/overview",
- "drift": [
-  "host {prefix}-checkout-live.adyenpayments.com unreachable",
-  "host {prefix}-pal-live.adyenpayments.com unreachable"
+ "description": "payments, payment methods, payouts, balance accounts",
+ "docs_url": "https://docs.adyen.com/development-resources/api-authentication",
+ "history": [
+  {
+   "api_hosts": [
+    "checkout-test.adyen.com",
+    "pal-test.adyen.com",
+    ".checkout-live.adyenpayments.com",
+    ".pal-live.adyenpayments.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ADYEN_API_KEY",
+     "ADYEN_LIVE_URL_PREFIX"
+    ],
+    "extra_fields": [
+     {
+      "key": "ADYEN_LIVE_URL_PREFIX",
+      "label": "Live URL prefix (Customer Area > Developers > API URLs > Prefix)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://docs.adyen.com/development-resources/api-credentials#generate-api-key",
+    "key_prefix": null,
+    "param_name": "X-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
  ],
  "key": "adyen",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Adyen",
- "notes": "Live hosts are per-company, templated with a prefix from the Customer Area. Test hosts are fixed. The Classic Payments API is inactive; use the Checkout API. Other Adyen APIs (platforms, payouts, etc.) may use different hosts that were not covered by the pages fetched.",
+ "notes": "Pages show only the test host checkout-test.adyen.com. Live hosts are per-merchant (account-specific prefixes) and are not stated in the fetched pages, so they are not listed. Other APIs (Balance Platform, Transfers) use different hosts not stated here. Keys differ between test and live Customer Areas. Basic auth (ws_...@Company.X username plus password) is also supported. An API key can be tied to a web service user. Customer Area: ca-test.adyen.com and ca-live.adyen.com.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
- "registration": "none",
- "registration_note": "API credentials and API key are generated in the Customer Area (Developers > API credentials); no OAuth app needed for payments APIs.",
- "researched_at": "2026-12-04",
+ "registration": "partner",
+ "registration_note": "OAuth is only offered to partners building integrations for merchants; no self-serve public OAuth app. API credentials are created in the Customer Area under Developers > API credentials.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://docs.adyen.com/development-resources/live-endpoints",
-   "https://docs.adyen.com/api-explorer/Payment/51/overview",
-   "https://docs.adyen.com/api-explorer/Checkout/71/overview",
-   "https://docs.adyen.com/api-explorer/Checkout/72/overview",
-   "https://docs.adyen.com/online-payments/build-your-integration",
-   "https://www.adyen.com/en_GB/knowledge-hub/pay-by-link-for-developers",
-   "https://docs.adyen.com/online-payments/upgrade-your-integration/migrate-to-checkout-api",
    "https://docs.adyen.com/development-resources/security/api-security",
    "https://docs.adyen.com/development-resources/api-authentication",
+   "https://docs.adyen.com/payouts/payout-service/manage-access/api-credentials-web-service",
    "https://docs.adyen.com/development-resources/api-credentials",
-   "https://docs.adyen.com/platforms/manage-access/api-credentials-web-service",
-   "https://docs.adyen.com/development-resources/client-side-authentication",
-   "https://docs.adyen.com/business-accounts/oauth-flow",
-   "https://www.adyen.com/en_SG/knowledge-hub/webhook-security-oauth-2",
+   "https://docs.adyen.com/development-resources/api-authentication.md",
    "https://www.adyen.com/knowledge-hub/webhook-security-oauth-2",
-   "https://www.adyen.com/the-latest/secure-your-webhooks-with-oauth-2-0",
-   "https://docs.adyen.com/development-resources/webhooks/secure-webhooks",
-   "https://docs.adyen.com/development-resources/api-authentication#using-basic-authentication",
-   "https://docs.adyen.com/development-resources/api-authentication#api-key-authentication",
-   "https://docs.adyen.com/development-resources/mtls"
+   "https://www.adyen.com/en_SG/knowledge-hub/webhook-security-oauth-2",
+   "https://www.adyen.com/ja_JP/knowledge-hub/webhook-security-oauth-2",
+   "https://docs.adyen.com/business-accounts/oauth-flow",
+   "https://docs.adyen.com/development-resources/webhooks/secure-webhooks"
   ],
   "pipeline": "research.py",
-  "tokens": 21209
+  "tokens": 19725
  },
  "slug": "adyen",
  "sources": [
-  "https://docs.adyen.com/development-resources/live-endpoints",
-  "https://docs.adyen.com/api-explorer/Payment/51/overview",
-  "https://docs.adyen.com/api-explorer/Checkout/71/overview",
-  "https://docs.adyen.com/api-explorer/Checkout/72/overview"
+  "https://docs.adyen.com/development-resources/security/api-security",
+  "https://docs.adyen.com/development-resources/api-authentication",
+  "https://docs.adyen.com/development-resources/api-credentials",
+  "https://docs.adyen.com/payouts/payout-service/manage-access/api-credentials-web-service"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "adyen.com"
 }

@@ -23,14 +23,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "Ashby API reads and writes a company's recruiting data (candidates, jobs, applications, offers) in its own Ashby instance.",
+  "data_scope_why": "The API key is created by an Organization Admin and reads the company's recruiting data (candidates, jobs, applications, interviews) in its Ashby workspace.",
   "free_tier": null,
-  "price_note": "Ashby All-in-One example: $795/user/year per paid seat; Foundations plan (<100 employees) is priced by workforce-size tiers. The pages do not state a separate API charge.",
+  "price_note": "API keys are available on all plans (Foundations, Legacy Plus, Plus, Enterprise) with no separate API charge; the customer pays for its Ashby plan. Paid seats cost e.g. $795/user/year (All-in-One example); Foundations is tiered by workforce size.",
   "pricing_model": "seat",
   "pricing_url": "https://docs.ashbyhq.com/seat-based-pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "ashbyhq.com"
   ],
@@ -41,7 +41,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "candidates, applications, jobs, interviews, offers",
+ "description": "candidates, jobs, applications, interviews",
  "docs_url": "https://developers.ashbyhq.com/reference/authentication",
  "history": [
   {
@@ -63,42 +63,67 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.ashbyhq.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ASHBY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.ashbyhq.com/admin/api/credentials",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "ashby",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Ashby",
- "notes": "API key is the Basic auth username with blank password. Send header Accept: application/json; version=1. Endpoints are RPC-style POSTs like /candidate.list. A 403 with missing_endpoint_permission means the key lacks module permission. Optional X-On-Behalf-Of header needs the key's on-behalf-of permission. Third-party pages mention OAuth, but Ashby's own docs describe only API keys.",
+ "notes": "RPC-style API (/category.method), mostly POST with JSON bodies; send header Accept: application/json; version=1. Key is the Basic auth username with blank password. All permissions are off by default. X-On-Behalf-Of header is optional and needs a permission on the key. The apiKey.info test endpoint comes from a third-party connector page, not Ashby's own docs, so it is unconfirmed. A Morph connector page claims OAuth, but Ashby's docs and a third-party review state there is no OAuth, so that claim was ignored.",
  "oauth": null,
  "problems": [],
  "rate_limits": "1000 requests per minute per API key",
  "registration": "none",
  "registration_note": "No OAuth app; an Organization Admin creates an API key under Admin > Integrations > API Credentials with per-module read/write permissions.",
- "researched_at": "2026-12-20",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developers.ashbyhq.com/reference/authentication",
    "https://toolkit-sdk.dev/docs/tools/ashby",
-   "https://docs.nexla.com/user-guides/connectors/ashby_api",
+   "https://developers.ashbyhq.com/docs/introduction",
    "https://docs.ashbyhq.com/how-do-i-generate-an-api-key",
    "https://pipeline.zoominfo.com/sales/ashby-api",
    "https://docs.runmorph.dev/connectors/ashby",
-   "https://www.stitchflow.com/user-management/ashby/api",
-   "https://ash-authentication-oauth2-server.hexdocs.pm/AshAuthentication.Oauth2Server.html"
+   "https://ash-authentication-oauth2-server.hexdocs.pm/scopes.html",
+   "https://ash-authentication-oauth2-server.hexdocs.pm/AshAuthentication.Oauth2Server.html",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 23675
+  "tokens": 21291
  },
  "slug": "ashby",
  "sources": [
   "https://developers.ashbyhq.com/reference/authentication",
+  "https://developers.ashbyhq.com/docs/introduction",
   "https://docs.ashbyhq.com/how-do-i-generate-an-api-key"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
+ "test_endpoint": {
+  "method": "POST",
+  "url": "https://api.ashbyhq.com/apiKey.info"
+ },
  "tier": null,
  "unverified": [],
  "website": "ashbyhq.com"

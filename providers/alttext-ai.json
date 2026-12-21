@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "The API generates alt text for whatever images the caller submits, so it reads no account's own data and any key gets the same kind of answer from the AI model.",
-  "free_tier": "Every new account starts with 25 free credits\u2014no credit card required.",
-  "price_note": "Plans from $5/mo for 100 credits (one credit per image); credit packs are 50 credits for $3; Platinum is $229/mo for 10,000 credits.",
+  "data_scope_why": "The API generates alt text from images the caller submits using AI vision models; it reads no one's account data and anyone's key gets the same kind of answer.",
+  "free_tier": "Every new account starts with 25 free credits, no credit card required.",
+  "price_note": "Plans from $5/mo (Bronze, 100 credits/month) or $49/yr (1,200 credits); credit packs are 50 credits for $3; one credit per standard image.",
   "pricing_model": "credits",
   "pricing_url": "https://alttext.ai/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "alttext.ai"
   ],
@@ -40,61 +40,66 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "ai alt text for images",
- "docs_url": "https://alttext.ai/apidocs",
- "drift": [],
+ "description": "generate and manage image alt text",
+ "docs_url": "https://alttext.ai/docs/webui/account",
+ "history": [
+  {
+   "api_hosts": [
+    "alttext.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "ALTTEXT_AI_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://alttext.ai/account/api_keys",
+    "key_prefix": null,
+    "param_name": "X-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "alttext-ai",
  "leave_out_reason": null,
- "mcp": {
-  "auth": "api_key",
-  "official": true,
-  "url": null
- },
+ "mcp": null,
  "name": "AltText.ai",
- "notes": "API base is https://alttext.ai/api/v1 (POST /images, POST /images/bulk_create) with X-API-Key header. The Magento extension uses an OAuth integration internally but it is not a public OAuth flow. The official MCP server exists (/solutions/mcp) but its URL was not on the fetched pages. The apidocs page content did not render, so the test endpoint is unknown.",
+ "notes": "Base URL https://alttext.ai/api/v1/images and X-API-Key header come from the vendor's enterprise page example. Key types: site key and full access. The account endpoint path was not confirmed, so test_endpoint is null.",
  "oauth": null,
  "problems": [],
- "rate_limits": "enterprise pages claim per-key rate limiting; no numbers stated",
+ "rate_limits": "per-key rate limiting and credit limits; no daily caps on enterprise",
  "registration": "none",
- "registration_note": "API keys are created in the account under API Keys; no OAuth app registration documented for general use",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API keys are created in the account dashboard under Account: API Keys.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://alttext.ai/solutions/custom",
-   "https://alttext.ai/enterprise",
-   "https://alttext.ai",
-   "https://alttext.ai/docs",
-   "https://alttext.ai/apidocs",
-   "https://alttext.ai/solutions/bulk",
-   "https://alttext.ai/docs/integrations/other",
-   "https://alttext.ai/docs/integrations/magento",
-   "https://alttext.ai/docs/webui/account",
-   "https://alttext.ai/agent-setup",
-   "https://alttext.ai/docs/integrations/wordpress",
-   "https://alttext.ai/docs/troubleshooting",
-   "https://alttext.ai/blog/shopify-commerce-agent-writes-alt-text",
-   "https://alttext.ai/llms.txt",
    "https://toolkit-sdk.dev/docs/tools/alt-text-ai",
-   "https://alttext.ai/docs/integrations/storyblok",
-   "https://www.youtube.com/watch?v=W4PPak4bDbg",
-   "https://wordpress.org/plugins/alttext-ai",
-   "https://www.scalekit.com/connectors/alttextai"
+   "https://mindcloud.co/docs/universal/rest/alttext-ai/latest/introduction/authentication",
+   "https://alttext.ai/docs/webui/account",
+   "https://alttext.ai/enterprise",
+   "https://alttext.ai/docs/integrations/magento",
+   "https://reinforcedx.com/integrations/alttext-ai",
+   "https://www.columbia.edu/~alan/django-jsonapi-training/oauth2.html",
+   "https://alttext.ai/solutions/pinterest"
   ],
   "pipeline": "research.py",
-  "tokens": 20718
+  "tokens": 22230
  },
  "slug": "alttext-ai",
  "sources": [
-  "https://alttext.ai/solutions/custom",
+  "https://alttext.ai/docs/webui/account",
   "https://alttext.ai/enterprise",
-  "https://alttext.ai/solutions/bulk",
   "https://alttext.ai/docs/integrations/magento"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "alttext.ai"
 }

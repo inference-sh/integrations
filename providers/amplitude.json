@@ -1,21 +1,31 @@
 {
  "api_hosts": [
+  "amplitude.com",
+  "analytics.eu.amplitude.com",
   "developer-api.amplitude.com",
   "developer-api.eu.amplitude.com"
  ],
  "api_key": {
   "env_names": [
-   "AMPLITUDE_PAT"
+   "AMPLITUDE_API_KEY",
+   "AMPLITUDE_SECRET_KEY"
   ],
-  "extra_fields": [],
-  "issued_at": null,
-  "key_prefix": "amp_",
+  "extra_fields": [
+   {
+    "key": "AMPLITUDE_SECRET_KEY",
+    "label": "Secret key (used as the Basic auth password)",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://amplitude.com/docs/apis/authentication",
+  "key_prefix": null,
   "param_name": null,
-  "placement": "bearer",
+  "placement": "basic_user",
   "value_prefix": null
  },
  "auth_options": [
   "api_key",
+  "basic",
   "client_credentials"
  ],
  "category": "analytics",
@@ -24,14 +34,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API ingests and reads a company's product analytics project data (events, charts, taxonomy), keyed by the project's API key within an organization account.",
-  "free_tier": "Free plan: \"2M Events/month forever\" with no credit card required; Plus: \"First 2M Events/month free.\"",
-  "price_note": "Plus \"Starts at $0\" with first 2M events/month free, then pay-as-you-go at the plan's per-unit rate; Growth and Enterprise are custom event-based pricing.",
+  "data_scope_why": "The API ingests and reads a company's own product analytics project (events, charts, taxonomy), authenticated with the project's API key.",
+  "free_tier": "Free plan: \"2M Events/month forever.\" No credit card required. Plus: \"First 2M Events/month free.\"",
+  "price_note": "Plus \"Starts at $0\" with the first 2M events/month free, then usage fees at the plan's per-unit rate; Growth and Enterprise are custom event-based pricing.",
   "pricing_model": "per_unit",
   "pricing_url": "https://amplitude.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "amplitude.com"
   ],
@@ -42,8 +52,8 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "product analytics, taxonomy, feature flags, charts",
- "docs_url": "https://amplitude.com/docs/apis/developer",
+ "description": "product analytics events, charts, taxonomy, feature flags",
+ "docs_url": "https://amplitude.com/docs/apis/authentication",
  "history": [
   {
    "api_hosts": [
@@ -74,6 +84,27 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "developer-api.amplitude.com",
+    "developer-api.eu.amplitude.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AMPLITUDE_PAT"
+    ],
+    "extra_fields": [],
+    "issued_at": null,
+    "key_prefix": "amp_",
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "amplitude",
@@ -84,39 +115,37 @@
   "url": "https://mcp.amplitude.com/mcp"
  },
  "name": "Amplitude",
- "notes": "Developer API accepts a Bearer PAT (amp_...) or an OAuth device-flow token (token endpoint https://developer-api.amplitude.com/v1/auth/token, JSON body). The device flow has no client registration, so a PAT is used. EU region uses developer-api.eu.amplitude.com. The older Analytics API (amplitude.com, analytics.eu.amplitude.com) uses Basic auth with a project API key and secret key (two credentials), and is not covered by this record. MCP service accounts use client_credentials at https://mcp.amplitude.com/token (EU: mcp.eu.amplitude.com), scopes all:read / all:write, for the MCP server only.",
+ "notes": "Credentials differ by API. The Export and Dashboard REST APIs use Basic auth (project API key as username, secret key as password). HTTP V2 and Batch upload take the API key in the JSON body. The Developer API takes a Bearer PAT or a device-flow OAuth token (https://developer-api.amplitude.com/v1/auth/token, scopes like projects:read and analytics:read). Because the device flow is not an authorization-code flow, it is not recorded as oauth. A PAT is a possible alternative to the key pair. The MCP server supports OAuth and service-account client_credentials at https://mcp.amplitude.com/token (scope all:read). The EU region uses separate hosts. The Basic-auth pair is two credentials per call, so the api_key block is approximate.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "The Developer API OAuth is a device flow with no customer-registered app (no authorization-code flow documented). Users create a Personal Access Token instead; the pages don't say where in the UI.",
- "researched_at": "2026-12-20",
+ "registration_note": "No user-facing OAuth authorization-code app registration documented; Developer API OAuth is device flow only; project API key and secret key are created in Settings > Projects.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://amplitude.com/docs/apis/developer",
-   "https://docs.developers.amplitude.com/docs/en/developers/cli/authentication",
    "https://amplitude.com/docs/developers/cli/authentication",
    "https://amplitude.com/docs/apis%2Fdeveloper",
+   "https://amplitude.com/docs/apis/authentication",
    "https://apis.apievangelist.com/store/amplitude-analytics-api",
    "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/service-accounts",
    "https://amplitude.com/docs/developers%2Fcli%2Fauthentication"
   ],
   "pipeline": "research.py",
-  "tokens": 22957
+  "tokens": 21252
  },
  "slug": "amplitude",
  "sources": [
   "https://amplitude.com/docs/apis/developer",
   "https://amplitude.com/docs/developers/cli/authentication",
+  "https://amplitude.com/docs/apis/authentication",
   "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/service-accounts"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://developer-api.amplitude.com/v1/context"
- },
+ "test_endpoint": null,
  "tier": null,
  "unverified": [],
  "website": "amplitude.com"

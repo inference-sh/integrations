@@ -7,7 +7,7 @@
    "ACTIVETRAIL_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://www.activetrail.com/integrations/learning/guides/a-guide-to-accessing-activetrails-restful-api",
+  "issued_at": "https://www.activetrail.com/learn/articles/api-about-api-keys/",
   "key_prefix": null,
   "param_name": "Authorization",
   "placement": "header",
@@ -22,14 +22,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API manages a company's marketing account: its contacts, groups, campaigns and automations. The data belongs to the business, not to a single person.",
-  "free_tier": "A 30-day free demo account with no credit card needed. It is a trial, not a permanent free tier.",
-  "price_note": "The Basic plan costs 50 ILS per month on annual billing, before VAT, and lists full API integration. Plus is 60 ILS per month. Prices scale with the number of recipients. SMS and WhatsApp are bought as separate packages.",
+  "data_scope_why": "The API manages a company's own marketing account: contacts, groups, campaigns and automations of the customer's ActiveTrail workspace.",
+  "free_tier": "A 30-day free demo account with no credit card needed (\"You can open a demo account and use it for 30 days \u2013 free of charge\"). The Hebrew page says the trial covers Basic plan features.",
+  "price_note": "Basic plan, which lists full API integration, is 50 per month billed annually (Hebrew Israel page, currency not stated, excl. VAT); Plus is 60 per month. Price varies with recipient count.",
   "pricing_model": "subscription",
   "pricing_url": "https://www.activetrail.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "activetrail.com",
    "co.il"
@@ -42,7 +42,7 @@
  "covered_by": null,
  "decision": "api_key",
  "description": "contacts, groups, campaigns, automations",
- "docs_url": "https://www.activetrail.com/learn/articles/api-get-started",
+ "docs_url": "https://webapi.mymarketing.co.il/api/docs/Guides",
  "history": [
   {
    "api_hosts": [
@@ -63,38 +63,59 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "webapi.mymarketing.co.il"
+   ],
+   "api_key": {
+    "env_names": [
+     "ACTIVETRAIL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.activetrail.com/integrations/learning/guides/a-guide-to-accessing-activetrails-restful-api",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "activetrail",
  "leave_out_reason": null,
  "mcp": null,
  "name": "ActiveTrail",
- "notes": "Raw token is sent in the Authorization header with no Bearer prefix. The token is shown only once at creation. It can be limited to specific IPs and given an expiry date. A third-party MCP server exists (UsefulAPI) but it is not official.",
+ "notes": "Token sent raw in Authorization header (no Bearer prefix). Tokens can be restricted by IP and expiry date. Token is shown only once at creation. Pagination: Page and Limit (max 100).",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth; users create an access token in ActiveTrail under Settings > API Apps (New), optionally with IP restriction and expiry.",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth documented; API token created in account Settings > API apps by a Manager user.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://www.activetrail.com/learn/articles/api-get-started",
    "https://toolkit-sdk.dev/docs/tools/active-trail",
-   "https://mcpservers.org/servers/usefulapi-io-activetrail",
+   "https://webapi.mymarketing.co.il/api/docs/guides/GetView/about-api-keys",
    "https://www.activetrail.com/integrations/learning/guides/a-guide-to-accessing-activetrails-restful-api",
-   "https://workos.com/docs/pipes/providers",
+   "https://mindcloud.co/docs/universal/rest/activetrail/latest",
    "https://www.activetrail.com/integrations/restful-api-integration",
-   "http://www.activetrail.com/features/designing-email-campaigns/restful-api",
-   "https://responsible.disclosure@vercel.com/connect/active-trail"
+   "https://webapi.mymarketing.co.il/api/docs/Guides",
+   "https://mcpservers.org/servers/usefulapi-io-activetrail"
   ],
   "pipeline": "research.py",
-  "tokens": 23399
+  "tokens": 19651
  },
  "slug": "activetrail",
  "sources": [
   "https://www.activetrail.com/learn/articles/api-get-started",
-  "https://www.activetrail.com/integrations/learning/guides/a-guide-to-accessing-activetrails-restful-api",
+  "https://webapi.mymarketing.co.il/api/docs/guides/GetView/about-api-keys",
+  "https://webapi.mymarketing.co.il/api/docs/Guides",
   "https://www.activetrail.com/integrations/restful-api-integration"
  ],
  "sources_dropped": [],

@@ -16,20 +16,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "devtools",
+ "category": "ai",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Airtop provides cloud browser sessions that can visit any website; the API does not read a single person's or organization's account data, and the key owner's sessions return what the web shows (though sessions can optionally log into the user's own accounts).",
-  "free_tier": "Free plan at $0/mo with 1,000 credits + 10K bonus, 1 agent, 3 simultaneous sessions",
-  "price_note": "Starter $26/mo for 30,000 credits; Professional $80/mo for 100,000; Enterprise $342/mo for 500,000 credits",
+  "data_scope_why": "Airtop provides cloud browser sessions that act on whatever sites the caller directs them to; it holds no account data of its own, so any key gets the same service.",
+  "free_tier": "Free plan: $0/mo, 1,000 credits plus a 10,000 one-time credit bonus, 3 simultaneous sessions, 1 deployed agent",
+  "price_note": "Pricing page lists Starter $29/mo, Professional $189/mo, Enterprise $558/mo, plus Custom volume pricing. Older blog pages list $26, $80 and $342, so the figures conflict.",
   "pricing_model": "credits",
-  "pricing_url": "https://www.airtop.ai/blog/copyai-vs-airtop-content-creation"
+  "pricing_url": "https://www.airtop.ai/pricing"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "airtop.ai"
   ],
@@ -37,10 +37,10 @@
   "privacy_url": "https://www.airtop.ai/privacy",
   "terms_url": "https://www.airtop.ai/tos"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "cloud browser sessions, web automation, extraction",
+ "description": "cloud browser sessions and web automation",
  "docs_url": "https://docs.airtop.ai/api-reference/airtop-api/sessions/create",
  "history": [
   {
@@ -62,41 +62,60 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.airtop.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "AIRTOP_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://portal.airtop.ai/api-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "airtop",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Airtop",
- "notes": "Bearer auth documented on the sessions API page (https://api.airtop.ai/api/v1/sessions). The key-creation path comes from a third-party n8n page, so it is not vendor-confirmed. The vendor docs list no cheap read-only endpoint, so test_endpoint is null. Session responses return cdpUrl and cdpWsUrl, which also expect the Bearer header. The docs also reference an MCP server at docs.airtop.ai/_mcp/server, but that serves documentation, so mcp is left null.",
+ "notes": "Docs show Authorization: Bearer <token> on https://api.airtop.ai/api/v1/sessions. The docs mention an MCP server at docs.airtop.ai/_mcp/server, but it is for docs access, not the API, so mcp is left null. No documented key prefix or cheap read-only test endpoint was seen in the fetched pages.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; API keys are created in the Airtop Portal under API Keys (portal.airtop.ai/api-keys).",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth app; API keys are created in the Airtop portal under API Keys.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://www.airtop.ai/integrations",
    "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/credentials/airtop.md",
    "https://www.verslay.com/connection-guides/airtop",
-   "https://mindcloud.co/docs/universal/rest/airtop/0.0.8",
    "https://docs.airtop.ai/api-reference/airtop-api/sessions/create.md",
-   "https://www.activepieces.com/mcp/airtop",
+   "https://docs.workato.com/en/connectors/airtop",
    "https://docs.airtop.ai/api-reference/airtop-api/windows/click",
-   "https://www.airtop.ai/help/guides/authentication",
-   "https://airtable.com/developers/web/guides/oauth-integrations.md"
+   "https://apis.apievangelist.com/store/airtop-ai-query-api",
+   "https://airtable.com/developers/web/guides/oauth-integrations.md",
+   "https://docs.attio.com/rest-api/guides/authentication.md"
   ],
   "pipeline": "research.py",
-  "tokens": 20496
+  "tokens": 22197
  },
  "slug": "airtop",
  "sources": [
   "https://www.airtop.ai/integrations",
   "https://docs.airtop.ai/api-reference/airtop-api/sessions/create.md",
-  "https://docs.airtop.ai/api-reference/airtop-api/windows/click",
-  "https://www.airtop.ai/help/guides/authentication"
+  "https://docs.airtop.ai/api-reference/airtop-api/windows/click"
  ],
  "sources_dropped": [],
  "status": "ready",

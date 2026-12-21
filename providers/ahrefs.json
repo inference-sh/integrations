@@ -7,7 +7,7 @@
    "AHREFS_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://app.ahrefs.com/account/my-account (Account settings > API keys; workspace owners and admins only)",
+  "issued_at": "https://app.ahrefs.com/account/api-keys",
   "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
@@ -23,14 +23,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "mixed",
-  "data_scope_why": "Most endpoints (Site Explorer, Keywords Explorer, SERP Overview, Batch Analysis) return Ahrefs' public web index for any target, while Rank Tracker, Site Audit, Web Analytics, GSC and Social Media endpoints act on the customer's own workspace projects.",
-  "free_tier": "Any paid Ahrefs plan can run limited free test queries (target ahrefs.com, yep.com or firehose.com, or the keyword \"ahrefs\", \"yep\" or \"firehose\"; capped at 100 results). Rank Tracker, Management and Public endpoints use no API units. Not available on Ahrefs Free; Starter ($29/mo) includes free test queries only.",
-  "price_note": "API plans: Lite $129/mo (200,000 units/mo, 100 rows/request), Standard $249/mo (800,000 units), Advanced $449/mo (2M units), Enterprise custom (4M units). Minimum request cost is 50 units.",
-  "pricing_model": "credits",
+  "data_scope_why": "Most endpoints (Site Explorer, Keywords Explorer, SERP Overview, Batch Analysis) return public web SEO data for any domain, while Rank Tracker, Site Audit, Web Analytics, GSC and Social Media endpoints read the customer's own workspace projects.",
+  "free_tier": "Any paid plan can run limited free test queries (target ahrefs.com, yep.com or firehose.com, or keyword \"ahrefs\", \"yep\" or \"firehose\", capped at 100 results). Rank Tracker, Management and Public endpoints use no API units. Not available on the Free plan; Starter has free test queries only.",
+  "price_note": "API rides paid plans: Lite $129/mo (200,000 API units/mo, 100 rows/request), Standard $249/mo (800,000), Advanced $449/mo (2M), Enterprise custom (4M+). Minimum cost per request is 50 units.",
+  "pricing_model": "subscription",
   "pricing_url": "https://ahrefs.com/seo-api"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "ahrefs.com"
   ],
@@ -42,7 +42,7 @@
  "covered_by": null,
  "decision": "api_key",
  "description": "seo data, backlinks, keywords, rankings",
- "docs_url": "https://docs.ahrefs.com/en/api/docs/api-keys-creation-and-management",
+ "docs_url": "https://docs.ahrefs.com/api/docs/api-keys-creation-and-management",
  "history": [
   {
    "api_hosts": [
@@ -90,13 +90,62 @@
     "write_capabilities": []
    },
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.ahrefs.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AHREFS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.ahrefs.com/account/my-account (Account settings > API keys; workspace owners and admins only)",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://app.ahrefs.com/web/oauth/authorize",
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "body",
+    "default_scopes": [
+     "apiv3-integration-apps"
+    ],
+    "extra_authorize_params": {
+     "code_challenge_method": "s256"
+    },
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": true,
+    "refresh": "No refresh token issued; access token valid 1 year, then user must re-authorize.",
+    "required_scopes": [
+     "apiv3-integration-apps"
+    ],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://ahrefs.com/oauth/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "ahrefs",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Ahrefs",
- "notes": "API v3 keys are used as Bearer tokens; key creation is documented for workspace owners/admins. API host api.ahrefs.com/v3 comes from a third-party page, not vendor docs fetched here. OAuth (Ahrefs Connect) is for approved partner apps and spends the authorizing user's API units. A hosted MCP scope (apiv3-mcp) is mentioned only by a non-vendor page, so MCP is left null.",
+ "notes": "The API key path (Account settings > API Keys, created by workspace owners/admins, valid 1 year) comes from a third-party summary and the apis.io listing, not from the fetched vendor pages. The api.ahrefs.com/v3 base URL is also from those sources. OAuth (Ahrefs Connect) is partner-gated with an approval process and no refresh tokens. Web apps send client_secret; desktop apps omit it. A hosted MCP server with scope apiv3-mcp is mentioned in third-party material only, so mcp is left null. API v2 was discontinued 2025-11-01.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://app.ahrefs.com/web/oauth/authorize",
@@ -115,7 +164,7 @@
   "name_template": null,
   "per_tenant": null,
   "pkce": true,
-  "refresh": "No refresh token issued; access token valid 1 year, then user must re-authorize.",
+  "refresh": "No refresh token issued. Access token valid 1 year, then the user must re-authorize.",
   "required_scopes": [
    "apiv3-integration-apps"
   ],
@@ -128,28 +177,29 @@
   "write_capabilities": []
  },
  "problems": [],
- "rate_limits": "API unit based; minimum 50 units per request, cost scales with rows and fields returned",
+ "rate_limits": "Based on API units, with a minimum of 50 units per request. Free test queries are available.",
  "registration": "review",
- "registration_note": "Ahrefs Connect OAuth apps are created in Account settings > Ahrefs Connect; approval process required for partner apps.",
- "researched_at": "2026-12-20",
+ "registration_note": "Ahrefs Connect apps are created in Account settings (Ahrefs Connect section); an application and an approval process are required, so OAuth is partner-gated. Direct API v3 uses a bearer API key instead.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.ahrefs.com/uk/ahrefs-connect/docs/oauth-guide",
    "https://docs.ahrefs.com/en/ahrefs-connect/docs/oauth-guide",
-   "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md",
    "https://www.stitchflow.com/user-management/ahrefs/api",
-   "https://docs.ahrefs.com/en/api/docs/api-keys-creation-and-management",
+   "https://docs.ahrefs.com/pl/ahrefs-connect/docs/oauth-guide",
+   "https://apis.io/security/ahrefs/ahrefs-authentication",
+   "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide",
    "https://docs.ahrefs.com/ko/ahrefs-connect/docs/oauth-guide",
    "https://apis.io/scopes/ahrefs/ahrefs-scopes"
   ],
   "pipeline": "research.py",
-  "tokens": 21277
+  "tokens": 26164
  },
  "slug": "ahrefs",
  "sources": [
-  "https://docs.ahrefs.com/en/ahrefs-connect/docs/oauth-guide",
-  "https://docs.ahrefs.com/en/api/docs/api-keys-creation-and-management"
+  "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide",
+  "https://docs.ahrefs.com/en/ahrefs-connect/docs/oauth-guide"
  ],
  "sources_dropped": [],
  "status": "ready",

@@ -4,7 +4,7 @@
  ],
  "api_key": {
   "env_names": [
-   "AIMLAPI_KEY"
+   "AIMLAPI_API_KEY"
   ],
   "extra_fields": [],
   "issued_at": "https://aimlapi.com/app/keys",
@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "LLM, image, video and audio model inference via an API key; no personal or org account data is read, anyone's key gets the same model answers.",
-  "free_tier": "Free tier by default on registration: 10 requests per hour, limited models (Gemma 3 4B, Gemma 3 12B, Gemma 3n 4B). Verified Free plan after payment method verification: 10 requests/hour to free models, 50,000 credits per day.",
-  "price_note": "Pay-as-you-go prepaid credits (2,000,000 credits = $1), top-ups from $20, no subscription; e.g. Claude Opus 5.5 $4 input / $20 output per 1M tokens.",
+  "data_scope_why": "Model inference API (chat, image, video, audio); any key gets the same model outputs and no account's own data is read.",
+  "free_tier": "Free tier on registration: 10 requests per hour, limited models (Gemma 3 4B, Gemma 3 12B, Gemma 3n 4B). Verified Free plan after payment method verification: 10 requests/hour to free models, 50,000 credits per day.",
+  "price_note": "Pay-as-you-go prepaid credits (2,000,000 credits = $1), top-ups from $20; per-model token rates, e.g. Claude Sonnet 5.5 at $2 input / $10 output per 1M tokens.",
   "pricing_model": "credits",
   "pricing_url": "https://help.aimlapi.com/article/33-what-are-the-api-limitations"
  },
  "company": {
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "domains": [
    "aimlapi.com"
   ],
@@ -41,7 +41,7 @@
  "covered_by": null,
  "decision": "api_key",
  "description": "chat, image, video, audio model inference",
- "docs_url": "https://docs.aimlapi.com/quickstart/mcp",
+ "docs_url": "https://docs.aimlapi.com/quickstart/setting-up",
  "history": [
   {
    "api_hosts": [
@@ -62,6 +62,26 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.aimlapi.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "AIMLAPI_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://aimlapi.com/app/keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
   }
  ],
  "key": "ai-ml",
@@ -72,38 +92,35 @@
   "url": "https://mcp.aimlapi.com/mcp"
  },
  "name": "AI/ML API",
- "notes": "The REST API takes a bearer key and is OpenAI-compatible; the base URL is https://api.aimlapi.com or https://api.aimlapi.com/v1. The MCP server at mcp.aimlapi.com supports OAuth 2.1 with PKCE and dynamic client registration, and also accepts a bearer key. Authorization and token endpoints are not stated on the pages, so they are left out. No documented key prefix. No balance endpoint URL was given, so test_endpoint is null.",
+ "notes": "OpenAI-compatible API with base URL https://api.aimlapi.com or https://api.aimlapi.com/v1. Page fetches were mostly third-party (deepwiki, mindcloud) and only aimlapi.com is vendor-owned, so docs_url is inferred from the docs.aimlapi.com link on the homepage. The MCP server also accepts an Authorization Bearer key instead of OAuth. Paid plans remove free tier limits at aimlapi.com/app/billing.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Free tier: 10 requests per day on regular models, 1 concurrent request, 50,000 tokens per day. Paid plans lift these limits.",
+ "rate_limits": "Free tier: 10 requests/day on regular models, 1 concurrent request, 50,000 tokens/day.",
  "registration": "none",
- "registration_note": "No OAuth app registration documented for the REST API; keys are created in the dashboard at aimlapi.com/app/keys. OAuth is only offered through the MCP server, using dynamic client registration.",
- "researched_at": "2026-12-20",
+ "registration_note": "No OAuth app needed; API keys are created at aimlapi.com/app/keys. The MCP server uses OAuth 2.1 with dynamic client registration, but the REST API takes a bearer key.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.aimadetools.com/blog/api-authentication-compared",
-   "https://mcpservers.org/vi/servers/docs-aimlapi-com-quickstart-mcp",
    "https://deepwiki.com/aimlapi/api-docs/2.1-authentication-and-configuration",
    "https://mindcloud.co/docs/universal/rest/ai-ml-api/latest/introduction/authentication",
    "https://aimlapi.com",
+   "https://docs.vectara.com/docs/security/authentication/choose-auth-method",
+   "https://learn.microsoft.com/en-us/azure/api-management/api-management-authenticate-authorize-ai-apis",
    "https://apis.io/scopes/scale-ai/scale-ai-scopes",
+   "https://mailarchive.ietf.org/arch/msg/oauth/jrTVX6WaPm7DGrNjZjmEyf7FcHI",
+   "https://datatracker.ietf.org/doc/draft-jia-oauth-scope-aggregation",
    "https://developer.celonis.com/celonis-apis/migrating-to-oauth",
-   "https://github.com/opensearch-project/ml-commons/issues/5171",
-   "https://developers.google.com/identity/protocols/oauth2/scopes",
-   "https://developer.patrins.com"
+   "https://github.com/opensearch-project/ml-commons/issues/5171"
   ],
   "pipeline": "research.py",
-  "tokens": 23093
+  "tokens": 22048
  },
  "slug": "aimlapi",
  "sources": [
   "https://aimlapi.com"
  ],
- "sources_dropped": [
-  "https://mcpservers.org/vi/servers/docs-aimlapi-com-quickstart-mcp",
-  "https://deepwiki.com/aimlapi/api-docs/2.1-authentication-and-configuration"
- ],
+ "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
  "tier": null,

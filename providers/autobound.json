@@ -9,27 +9,28 @@
   "extra_fields": [],
   "issued_at": "https://signalapi.autobound.ai/keys",
   "key_prefix": null,
-  "param_name": null,
-  "placement": "bearer",
+  "param_name": "X-API-KEY",
+  "placement": "header",
   "value_prefix": null
  },
  "auth_options": [
-  "api_key"
+  "api_key",
+  "oauth_user"
  ],
  "category": "sales",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "medium",
+  "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "The Signal API returns B2B signals (news, SEC filings, hiring, funding, buyer intent) on companies and contacts from Autobound's own dataset; any key gets the same answers and no customer account's data is read.",
-  "free_tier": "1,000 free credits at signup; zero-result requests are free, and metadata endpoints (signal types, single signal, credit balance) are free",
-  "price_note": "Credit packs are one-time purchases from $19 for 2,000 credits (Starter); search costs 2 credits per result and enrich 2 credits per signal returned; credits never expire.",
+  "data_scope_why": "The API returns Autobound's own database of company and contact signals (news, SEC filings, hiring, job changes, funding). It does not read the caller's own account, and any valid key gets the same data.",
+  "free_tier": "1,000 free credits at signup, no card needed. A call that returns no results is free.",
+  "price_note": "Search: 2 credits per company or contact returned. Enrich: 2 credits per signal returned. Credit packs from $19 for 1,900 credits (Starter), up to $4,999 for 1,249,750 credits. About $0.02 to $0.008 per result.",
   "pricing_model": "credits",
-  "pricing_url": "https://www.autobound.ai/pricing"
+  "pricing_url": "https://www.autobound.ai/signals/category/hiring"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "autobound.ai"
   ],
@@ -40,9 +41,30 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "company and contact buying signals",
- "docs_url": "https://autobound-api.readme.io/docs/autobounds-mcp",
- "drift": [],
+ "description": "company and contact signals, buyer intent",
+ "docs_url": "https://autobound-api.readme.io/docs/web-intent-integration",
+ "history": [
+  {
+   "api_hosts": [
+    "signals.autobound.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "AUTOBOUND_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://signalapi.autobound.ai/keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "autobound",
  "leave_out_reason": null,
  "mcp": {
@@ -51,38 +73,42 @@
   "url": "https://mcp.autobound.ai/mcp"
  },
  "name": "Autobound",
- "notes": "The MCP page says to send the key as a Bearer token on the MCP server, and the REST API is assumed to take the same placement. The REST host signals.autobound.ai comes from the homepage curl example. The REST API reference shows POST /v1/companies/enrich and lists a free credits endpoint, but the exact REST auth header is not stated on the fetched pages. The MCP server uses OAuth with dynamic client setup (the ChatGPT instructions say to leave client ID and secret empty). Usage is credit-based, with 1,000 free credits at signup.",
+ "notes": "Key can be sent as X-API-KEY or Authorization: Bearer. Calls spend workspace credits (new accounts get 1,000 free). The MCP server accepts OAuth sign-in, or the API key as a Bearer token. The old SSE address is valid until 2026-12-01. The Verslay page mentions app2.autobound.ai/settings/api-keys, but the vendor's own pages give signalapi.autobound.ai/keys.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "Per-minute rate limit; buyer intent calls have a daily query budget (429 with reset_at at 00:00 UTC)",
  "registration": "none",
- "registration_note": "API keys are created in the Autobound portal; the MCP server uses OAuth with an Autobound account, but no OAuth endpoints or app registration are documented on the fetched pages.",
- "researched_at": "2026-12-04",
+ "registration_note": "OAuth is only offered through the MCP server sign-in, with no documented way to register your own OAuth app. A key is created in the Signal API portal.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.autobound.ai/apis/company-enrichment-api",
-   "https://www.autobound.ai/integrations/mcp",
-   "https://truto.one/integrations/detail/autobound",
+   "https://www.autobound.ai/integrations/mcp/chatgpt",
    "https://www.autobound.ai",
-   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
-   "https://www.scalekit.com/connectors/autoboundmcp",
-   "https://stackoverflow.com/questions/77683051/how-to-set-up-an-oauth2-token-endpoint",
-   "https://www.autobound.ai/integrations/gmail"
+   "https://www.verslay.com/connection-guides/autobound",
+   "https://autobound-api.readme.io/docs/web-intent-integration",
+   "https://mcpservers.org/servers/www-autobound-ai-integrations-mcp",
+   "https://www.autobound.ai/integrations/mcp",
+   "https://elaichi.ai/connectors/autobound",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-scopes/get"
   ],
   "pipeline": "research.py",
-  "tokens": 21384
+  "tokens": 25074
  },
  "slug": "autobound",
  "sources": [
-  "https://www.autobound.ai/apis/company-enrichment-api",
-  "https://www.autobound.ai/integrations/mcp",
-  "https://www.autobound.ai"
+  "https://www.autobound.ai/integrations/mcp/chatgpt",
+  "https://www.autobound.ai",
+  "https://autobound-api.readme.io/docs/web-intent-integration",
+  "https://www.autobound.ai/integrations/mcp"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
- "tier": 2,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://signals.autobound.ai/v1/credits/costs"
+ },
+ "tier": null,
  "unverified": [],
  "website": "autobound.ai"
 }
