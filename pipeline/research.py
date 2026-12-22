@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Research connection records from vendor docs, on inference.sh (belt).
 
-For each item: Tavily search (aggregators excluded) for the vendor's auth docs,
-with page text; a model turns only that text into a record (BRIEF.md); then a
+For each item: the pages the record already cites, fetched again (Tavily
+extract), then Tavily search (aggregators excluded) for more of the vendor's
+auth docs, with page text; a model turns only that text into a record (BRIEF.md); then a
 mechanical check: every URL and host the record states must appear in the
 fetched text, or it is dropped and confidence lowered. No session tools, no
 memory: a fact with no page behind it does not survive.
@@ -55,9 +56,29 @@ def search(q, n=5, domains=None):
             for r in res if r.get("url")]
 
 
+def extract(urls):
+    """The pages at urls, fetched again: what a record already cites."""
+    urls = [u for u in urls if u.startswith("https://") and not any(a in u for a in AGGREGATORS)][:6]
+    if not urls:
+        return []
+    try:
+        out = belt("tavily/api", {"urls": urls, "format": "markdown"}, "extract")
+    except RuntimeError:  # search still runs; check() holds what it can't see
+        return []
+    res = (out.get("raw") or {}).get("results") or out.get("results") or []
+    return [(r["url"], (r.get("raw_content") or "")[:PAGE_CHARS]) for r in res if r.get("url")]
+
+
 def gather(item):
     name = re.sub(r"\s*\((legacy|mcp)\)\s*", "", item["name"], flags=re.I) or item["key"]
     pages, seen = [], set()
+    # What the record stands on comes first, so a search that happens to
+    # return other pages tonight cannot take its evidence away.
+    cur = item.get("current") or {}
+    for url, text in extract(list(dict.fromkeys((cur.get("sources") or []) + [cur.get("docs_url") or ""]))):
+        if url not in seen and text.strip():
+            seen.add(url)
+            pages.append((url, text))
     doms = item.get("domains") or []
     queries = [(f"{name} API authentication API key OAuth developer docs", doms or None),
                (f"{name} OAuth 2.0 authorize token endpoint scopes developer", doms or None)]
@@ -87,6 +108,10 @@ SYSTEM = BRIEF + """
 ## This run
 You have NO web access. The vendor pages fetched for you are below the item.
 Use only what those pages say. A field the pages don't state is null.
+ITEM.current, when given, is the record the directory holds now, built from
+an earlier read of the same vendor's pages (its sources are fetched again
+below). Start from it: change a field only where a page below says otherwise
+or adds to it, and keep a field a page below still supports.
 "sources" lists only PAGE urls you used, and only vendor-owned ones.
 Reply with ONE JSON object (the record), no prose, no code fence."""
 
@@ -95,6 +120,8 @@ def ask(model, item, name, body):
     meta = {'key': item['key'], 'name': name, 'family': item.get('family')}
     if item.get("previous"):
         meta["previous_attempt"] = item["previous"]
+    if item.get("current"):
+        meta["current"] = item["current"]
     user = f"ITEM: {json.dumps(meta)}\n\n{body}"
     out = belt(model, {"system_prompt": SYSTEM, "text": user, "stream": False, "temperature": 0,
                        "reasoning_effort": "low", "max_tokens": 6000})

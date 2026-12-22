@@ -8,7 +8,11 @@ Per record:
                   (invalid_request/invalid_client), a dead one 404/5xx/DNS error
   api_hosts       HTTPS to each exact host: answers at all (any status) or not
   mcp             POST initialize to the MCP URL: 401 with WWW-Authenticate or 200
-  sources         HEAD/GET each source URL: still 200? body hash for drift
+  sources         GET each source URL: still 200? A hash of the page's readable
+                  text (scripts, styles, tags, dates and long ids removed) for
+                  drift; a page counts as changed only when the new hash is
+                  seen two nights running, so per-request noise never queues
+                  research
 Writes <out.jsonl>: {key, checks:{...}, drift:[...]} — drift is what the research
 step re-reads tonight.
 
@@ -16,7 +20,9 @@ usage: detect.py <records.jsonl> <out.jsonl> [--prev prev.jsonl]
 """
 import concurrent.futures as cf
 import hashlib
+import html
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -35,6 +41,30 @@ def req(url, method="GET", data=None, headers=None, timeout=15):
         return e.code, dict(e.headers or {}), e.read(20_000) if e.fp else b""
     except Exception as e:
         return None, {}, str(e).encode()
+
+
+# Source hashes from text(): sources whose state lacks this version were hashed
+# another way, and their first new hash becomes the baseline without drift.
+HASH_VERSION = 2
+NOISE = [re.compile(p, re.I | re.S) for p in (
+    r"<(script|style|noscript|svg|template)\b.*?</\1\s*>",  # code and markup, not words
+    r"<!--.*?-->",
+    r"<[^>]+>",
+)]
+VOLATILE = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}(t[\d:.]+z?)?\b"           # ISO dates and times
+    r"|\b\d{1,2}:\d{2}(:\d{2})?\b"                   # clock times
+    r"|\b(?=[a-z0-9_-]*\d)[a-z0-9_-]{16,}\b",         # build ids, nonces, hashes
+    re.I)
+
+
+def text(body):
+    """The words a reader sees: what a page hash should change with."""
+    t = body.decode("utf-8", "replace")
+    for rx in NOISE:
+        t = rx.sub(" ", t)
+    t = VOLATILE.sub(" ", html.unescape(t))
+    return " ".join(t.split()).lower()
 
 
 def concrete(url):
@@ -82,11 +112,28 @@ def check(rec):
     src = {}
     for u in rec.get("sources") or []:
         st, _, body = req(u)
-        src[u] = {"status": st, "sha": hashlib.sha256(body).hexdigest()[:16] if st == 200 else None}
+        src[u] = {"status": st, "seen": hashlib.sha256(text(body).encode()).hexdigest()[:16] if st == 200 else None, "v": HASH_VERSION}
         if st in (404, 410):
             drift.append(f"source gone {u}")
     c["sources"] = src
     return {"key": rec["key"], "checks": c, "drift": drift}
+
+
+def changed(old, s):
+    """Compare a source with last night's state and settle s["sha"], the
+    confirmed hash. A new hash is confirmed, and reported as a change, when it
+    was also last night's: one odd fetch, or a page that flips per request,
+    never counts. Returns whether the confirmed hash moved tonight."""
+    s["sha"] = old.get("sha") if old.get("v") == HASH_VERSION else None
+    if not s.get("seen"):
+        return False
+    if not s["sha"]:  # first hash of this kind: the baseline
+        s["sha"] = s["seen"]
+        return False
+    if s["seen"] != s["sha"] and s["seen"] == old.get("seen"):
+        s["sha"] = s["seen"]
+        return True
+    return False
 
 
 def main():
@@ -101,7 +148,7 @@ def main():
         for res in ex.map(check, recs):
             old = prev.get(res["key"], {}).get("checks", {}).get("sources", {})
             for u, s in res["checks"].get("sources", {}).items():
-                if old.get(u, {}).get("sha") and s.get("sha") and old[u]["sha"] != s["sha"]:
+                if changed(old.get(u) or {}, s):
                     res["drift"].append(f"source changed {u}")
             out.write(json.dumps(res) + "\n")
     print(f"{len(recs)} checked")
