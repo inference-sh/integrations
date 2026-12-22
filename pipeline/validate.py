@@ -133,6 +133,9 @@ def main():
             d = json.loads(line)
             detect[d["key"]] = d
     report = args[args.index("--report") + 1] if "--report" in args else None
+    by_key = {}
+    for f in out.glob("*.json"):
+        by_key[json.load(open(f))["key"]] = f
     now = datetime.date.today().isoformat()
     rows, counts = [], {}
     for line in open(src):
@@ -168,8 +171,14 @@ def main():
         rec["status"] = "hold" if ps else ("ready" if rec.get("decision") in ("oauth", "client_credentials", "api_key") else "excluded")
         rec["problems"] = ps
         rec["researched_at"] = now
-        slug = rec.get("slug") or rec["key"]
-        path = out / f"{slug}.json"
+        # A record already in the directory keeps its file and slug, whatever
+        # slug tonight's reply gives: two files for one key fail the checks.
+        if rec["key"] in by_key:
+            path = by_key[rec["key"]]
+            slug = rec["slug"] = path.stem
+        else:
+            slug = rec.get("slug") or rec["key"]
+            path = out / f"{slug}.json"
         if path.exists():
             old = json.load(open(path))
             if kept(old, rec, ps):
