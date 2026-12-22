@@ -10,6 +10,9 @@ Rules (a failing record is written with status "hold" and the reasons):
   - detect results (if given) raise confidence to high when OAuth metadata
     matches, and hold a record whose token endpoint is dead
 A record keeps its history: researched_at, previous values on change.
+A ready record stays as it is when tonight's research stands on fewer vendor
+pages than it does: thinner evidence never downgrades or rewrites it. A dead
+token endpoint, a gone source or an unreachable host still does.
 
 usage: validate.py <researched.jsonl> <records_dir> [--detect detect.jsonl] [--report report.md]
 """
@@ -104,6 +107,22 @@ def problems(rec):
     return p
 
 
+HARD = ("token endpoint dead",)
+GONE = ("source gone", "host ", "token_endpoint ", "mcp ")
+
+
+def kept(old, rec, ps):
+    """Whether old, a ready record, stays as it is: tonight's research stands
+    on fewer vendor pages and nothing machine-checked says old is wrong."""
+    if old.get("status") != "ready" or any(p in HARD for p in ps):
+        return False
+    if any(d.startswith(GONE) for d in rec.get("drift") or []):
+        return False
+    thinner = len(rec.get("sources") or []) < len(old.get("sources") or [])
+    differs = rec["status"] != "ready" or any(rec.get(k) != old.get(k) for k in ("decision", "api_hosts", "api_key", "oauth"))
+    return thinner and differs
+
+
 def main():
     args = sys.argv[1:]
     src, out = args[0], Path(args[1])
@@ -153,6 +172,14 @@ def main():
         path = out / f"{slug}.json"
         if path.exists():
             old = json.load(open(path))
+            if kept(old, rec, ps):
+                n, m = len(rec.get("sources") or []), len(old.get("sources") or [])
+                rec = {**old, "researched_at": now, "kept": f"{now}: research found {n} vendor pages, this record stands on {m}"}
+                ps = []
+                json.dump(rec, open(path, "w"), indent=1, sort_keys=True)
+                counts["kept"] = counts.get("kept", 0) + 1
+                rows.append(f"| {slug} | kept ready {old.get('decision')} | new research had {n} vendor pages, the record {m} |")
+                continue
             if old.get("status") == "ready" and rec["status"] != "ready":
                 rec["status"] = "hold"
                 rec["problems"].append("was ready; new research disagrees")

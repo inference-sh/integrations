@@ -71,7 +71,7 @@ jobs:
       - name: Research
         run: python3 pipeline/research.py queue.json researched.jsonl --workers 8
       - name: Validate and write records
-        run: python3 pipeline/validate.py researched.jsonl providers --report report.md
+        run: python3 pipeline/validate.py researched.jsonl providers --detect detect.jsonl --report report.md
       - name: Commercial facts for new and changed records
         # Whose data and who pays (pipeline/COMMERCIAL.md), from the vendor's pricing pages.
         run: |
