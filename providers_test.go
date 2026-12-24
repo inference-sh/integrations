@@ -41,7 +41,7 @@ func TestRecords_namedAndUnique(t *testing.T) {
 }
 
 // A ready record can be shipped: a known decision, vendor sources, https
-// endpoints, and hosts (or a self-hosted URL field).
+// sign-in endpoints when it signs in by oauth, and hosts (or a self-hosted URL field).
 func TestReady_shippable(t *testing.T) {
 	ready, err := Ready()
 	if err != nil {
@@ -65,7 +65,10 @@ func TestReady_shippable(t *testing.T) {
 		if len(p.APIHosts) == 0 && !selfHosted {
 			t.Errorf("%s: no api hosts", id)
 		}
-		if p.OAuth != nil {
+		// The catalogue ships oauth endpoints only for oauth and
+		// client_credentials records; an api_key record's oauth block is
+		// research notes and may hold a self-hosted "{instance_url}/..." form.
+		if p.OAuth != nil && p.Decision != "api_key" {
 			for _, u := range []string{p.OAuth.AuthorizationEndpoint, p.OAuth.TokenEndpoint, p.OAuth.UserInfoURL} {
 				if u != "" && !strings.HasPrefix(u, "https://") {
 					t.Errorf("%s: endpoint %q is not https", id, u)
