@@ -8199,6 +8199,58 @@ zenrows:
     policy_uri: https://www.zenrows.com/legal/privacy
   display_name: ZenRows
   docs_url: https://docs.zenrows.com/authentication
+zernio:
+  auth:
+    kind: oauth2
+    flow: authorization_code
+    hosts:
+    - api.zernio.com
+    - zernio.com
+    authorization_endpoint: https://zernio.com/oauth/authorize
+    scopes:
+    - posts:read
+    - accounts:read
+    - analytics:read
+    - messaging:read
+    - email
+    required_scopes:
+    - email
+    pkce: true
+    token_endpoint: https://zernio.com/api/oauth/token
+    client_auth: body
+    revocation_endpoint: https://zernio.com/api/oauth/revoke
+    userinfo_url: https://zernio.com/api/oauth/userinfo
+    identifier: '{{user.email}}'
+    name: '{{user.name}}'
+    account_id: '{{user.sub}}'
+    capabilities:
+    - key: zernio.posts
+      scopes:
+      - posts:write
+      display_name: Posts
+      description: create, schedule, edit and delete posts
+    - key: zernio.accounts
+      scopes:
+      - accounts:write
+      display_name: Accounts
+      description: connect and disconnect social accounts
+    - key: zernio.messaging
+      scopes:
+      - messaging:write
+      display_name: Messaging
+      description: send messages, emails, replies and broadcasts
+    - key: zernio.ads
+      scopes:
+      - ads:write
+      display_name: Ads
+      description: create, edit and run ad campaigns; can spend ad budget
+  provider:
+    name: Zernio
+    website: zernio.com
+    tos_uri: https://zernio.com/tos
+    policy_uri: https://zernio.com/privacy-policy
+  display_name: Zernio
+  docs_url: https://docs.zernio.com/oauth
 zerobounce:
   secrets:
   - ZEROBOUNCE_API_KEY
