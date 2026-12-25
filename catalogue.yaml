@@ -3677,6 +3677,22 @@ getresponse:
     policy_uri: https://www.getresponse.com/legal/privacy
   display_name: GetResponse
   docs_url: https://apidocs.getresponse.com/v3/authentication
+getyoutubetranscript:
+  secrets:
+  - GETYOUTUBETRANSCRIPT_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - getyoutubetranscript.com
+    in: header
+    param_name: x-api-key
+  provider:
+    name: GetYouTubeTranscript
+    website: getyoutubetranscript.com
+    tos_uri: https://getyoutubetranscript.com/terms-and-conditions
+    policy_uri: https://getyoutubetranscript.com/privacy-policy
+  display_name: GetYouTubeTranscript
+  docs_url: https://getyoutubetranscript.com/docs
 giphy:
   secrets:
   - GIPHY_API_KEY
