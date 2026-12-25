@@ -107,6 +107,7 @@ def problems(rec):
     return p
 
 
+OWNED = ("commercial", "company")
 HARD = ("token endpoint dead",)
 GONE = ("source gone", "host ", "token_endpoint ", "mcp ")
 
@@ -179,8 +180,16 @@ def main():
         else:
             slug = rec.get("slug") or rec["key"]
             path = out / f"{slug}.json"
+        # commercial and company are commercial.py's and company.py's, each
+        # checked against fetched vendor pages: a research reply's own guess
+        # at them is dropped, and the record keeps what those steps wrote.
+        for k in OWNED:
+            rec.pop(k, None)
         if path.exists():
             old = json.load(open(path))
+            for k in OWNED:
+                if k in old:
+                    rec[k] = old[k]
             if kept(old, rec, ps):
                 n, m = len(rec.get("sources") or []), len(old.get("sources") or [])
                 rec = {**old, "researched_at": now, "kept": f"{now}: research found {n} vendor pages, this record stands on {m}"}

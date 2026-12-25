@@ -93,14 +93,26 @@ def merge(src, recs):
         c = json.loads(line)
         if "error" not in c:
             got[c["key"]] = c
+    cleared = 0
     for p in Path(recs).glob("*.json"):
         r = json.load(open(p))
         c = got.get(r["key"])
         if c:
             r["commercial"] = {k: v for k, v in c.items() if k not in ("key", "pages")}
-            json.dump(r, open(p, "w"), indent=1, sort_keys=True)
             n += 1
-    print(f"merged {n}")
+        elif not unsourced(r.get("commercial")):
+            continue
+        # A price stands on the vendor's pricing page (check); one without
+        # it, whatever wrote it, is dropped (recheck.py's rule).
+        if unsourced(r.get("commercial")):
+            r["commercial"]["price_note"] = r["commercial"]["free_tier"] = None
+            cleared += 1
+        json.dump(r, open(p, "w"), indent=1, sort_keys=True)
+    print(f"merged {n}" + (f"; dropped {cleared} price notes without a pricing page" if cleared else ""))
+
+
+def unsourced(c):
+    return bool(c) and bool(c.get("price_note")) and not c.get("pricing_url")
 
 
 def main():
