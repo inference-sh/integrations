@@ -17,20 +17,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "marketing",
+ "category": "ai",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
-  "data_scope": "public",
-  "data_scope_why": "Bannerbear renders images, video and PDFs from templates and data the caller sends; it reads no one's personal or company account data, so any key gets the same service.",
-  "free_tier": "One-time trial of 30 API credits, no card (not a renewing free plan)",
-  "price_note": "Automate $49/mo for 1,000 API credits; Scale $149-$296/mo for 10,000-40,000 credits; Enterprise from $299/mo for 50,000 credits. Requests stop when credits run out.",
+  "data_scope": "organization",
+  "data_scope_why": "The API renders images, video and PDFs from the account's own templates, scoped to a Project/workspace, so the data is the customer's account workspace rather than a person's or public data.",
+  "free_tier": "Free trial with 30 API Credits, no credit card required. The trial includes one workspace, three image templates, three animation templates, three workflows and three instant URLs, and the APIs, tools and integrations work as on a paid plan.",
+  "price_note": "Automate plan from $49/mo with 1,000 API credits (per third-party comparison pages on bannerbear.com); one image render is one credit, and heavier work costs more.",
   "pricing_model": "credits",
-  "pricing_url": "https://www.bannerbear.com/blog/bannerbear-vs-apitemplate"
+  "pricing_url": "https://www.bannerbear.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "bannerbear.com"
   ],
@@ -41,9 +41,31 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "generate images and videos from templates",
+ "description": "generate images, videos from templates",
  "docs_url": "https://developers.bannerbear.com/v5",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    "api.bannerbear.com",
+    "sync.api.bannerbear.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "BANNERBEAR_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.bannerbear.com/v5/api_keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "bannerbear",
  "leave_out_reason": null,
  "mcp": {
@@ -52,35 +74,33 @@
   "url": "https://mcp.bannerbear.com/"
  },
  "name": "Bannerbear",
- "notes": "V5 keys (app.bannerbear.com/v5/api_keys) are not compatible with V2 endpoints and vice versa; V5 keys can be scoped by resource and action. Older V2 project API keys are found in project Settings / API Key; V2 Full Access Master keys require a project_id parameter. Sync image generation uses sync.api.bannerbear.com with a 10 second timeout.",
+ "notes": "Two API generations: V5 keys (app.bannerbear.com/v5/api_keys, scopable, /v5/ endpoints) and V2 keys (project API key in Project Settings, or Master API Key at app.bannerbear.com/account/api_keys, /v2/ endpoints). V5 and V2 keys are not interchangeable. V2 Full Access master keys require a project_id parameter. Sync host sync.api.bannerbear.com has a 10s timeout. Hosted MCP uses OAuth, but no authorization or token endpoints were documented.",
  "oauth": null,
  "problems": [],
- "rate_limits": "60 POST requests per 10 second window",
+ "rate_limits": "60 POST requests per 10 second window (V5 reference); V2 reference states 30 requests per 10 seconds",
  "registration": "none",
- "registration_note": "no public OAuth app registration; OAuth only for the hosted MCP server, API uses keys created in dashboard",
- "researched_at": "2026-12-04",
+ "registration_note": "No public OAuth app registration documented; OAuth is only offered through the hosted MCP server. API keys are created in the Bannerbear dashboard.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://toolkit-sdk.dev/docs/tools/bannerbear",
    "https://developers.bannerbear.com/v5",
-   "https://www.bannerbear.com/blog/video-how-to-use-the-bannerbear-api-to-automate-image-generation-beginner-s-guide",
-   "https://www.bannerbear.com/help/articles/363-what-are-the-bannerbear-api-keys",
-   "https://www.youtube.com/watch?v=tNI5KN3thkg",
+   "https://developers.bannerbear.com",
+   "https://toolkit-sdk.dev/docs/tools/bannerbear",
+   "https://mindcloud.co/docs/universal/rest/bannerbear/latest/introduction/authentication",
+   "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/credentials/bannerbear.md",
    "https://www.bannerbear.com/help/articles/164-find-my-airtable-api-key",
-   "https://www.bannerbear.com/blog/video-how-to-set-up-the-bannerbear-mcp-in-chatgpt-without-code",
-   "https://www.bannerbear.com/v5/developers/libraries-sdks",
-   "https://www.scalekit.com/connectors/bannerbear"
+   "https://www.bannerbear.com/v5/help/articles/518-find-my-airtable-personal-access-token",
+   "https://www.agenticfabriq.com/integrations/bannerbear",
+   "https://www.bannerbear.com/v5/developers/libraries-sdks"
   ],
   "pipeline": "research.py",
-  "tokens": 17503
+  "tokens": 22991
  },
  "slug": "bannerbear",
  "sources": [
   "https://developers.bannerbear.com/v5",
-  "https://www.bannerbear.com/help/articles/363-what-are-the-bannerbear-api-keys",
-  "https://www.bannerbear.com/v5/developers/libraries-sdks",
-  "https://www.bannerbear.com/blog/video-how-to-set-up-the-bannerbear-mcp-in-chatgpt-without-code"
+  "https://developers.bannerbear.com"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -88,7 +108,7 @@
   "method": "GET",
   "url": "https://api.bannerbear.com/v5/account"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "bannerbear.com"
 }

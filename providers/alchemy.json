@@ -1,7 +1,5 @@
 {
- "api_hosts": [
-  "eth-mainnet.g.alchemy.com"
- ],
+ "api_hosts": [],
  "api_key": {
   "env_names": [
    "ALCHEMY_API_KEY"
@@ -20,66 +18,88 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "medium",
+  "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Blockchain RPC, token, NFT and price data is public on-chain data; any API key gets the same answers, with no personal or org account data being read.",
-  "free_tier": "Free 30M CU per month (15 requests per second, 5 apps & 5 webhooks, all mainnets & testnets)",
-  "price_note": "Pay as You Go: $0.50 per 1M CUs for the first 300M CUs per month, then $0.45 (pricing page); the older docs and support pages cite $0.45 and $0.40, and the page's own 'As low as $0.45/1M CUs' matches the newer tiers.",
+  "data_scope_why": "Blockchain node RPC, NFT and token data is public onchain data; any API key gets the same answers, with no personal or org account data read.",
+  "free_tier": "Free 30M CU per month, 15 requests per second, 5 apps & 5 webhooks, full developer platform, all mainnets & testnets",
+  "price_note": "Pay As You Go: $0.50/1M CU for the first 300M CU, then $0.45/1M CU (pricing page); the docs plans page and PAYG FAQ list a flat $0.525/M CU.",
   "pricing_model": "credits",
   "pricing_url": "https://www.alchemy.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-20",
   "domains": [
    "alchemy.com"
   ],
   "found_by": "home page + search",
   "privacy_url": null,
-  "terms_url": "https://www.alchemy.com/terms-conditions/arc-credit-program-terms-and-conditions"
+  "terms_url": "https://inference.alchemy.com/sign-in"
  },
- "confidence": "medium",
+ "confidence": "low",
  "covered_by": null,
  "decision": "api_key",
- "description": "blockchain rpc, nft, token balances",
- "docs_url": "https://www.alchemy.com/docs/create-an-api-key",
- "drift": [],
+ "description": "blockchain node rpc, nft, token data",
+ "docs_url": "https://www.alchemy.com/docs/how-to-create-access-keys",
+ "history": [
+  {
+   "api_hosts": [
+    "eth-mainnet.g.alchemy.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ALCHEMY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://dashboard.alchemy.com/",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "alchemy",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Alchemy",
- "notes": "The key goes in the URL path (https://eth-mainnet.g.alchemy.com/v2/{apiKey}); a Bearer Authorization header is also accepted per a dltHub page, which is not a vendor page. Each chain has its own host (e.g. eth-mainnet.g.alchemy.com), so the full host list is unconfirmed and only the Ethereum mainnet host is listed. Other APIs (Notify webhooks, app management) use separate tokens or access keys, not confirmed from vendor pages. alchemy.run is an unrelated product.",
+ "notes": "The key can go in the URL path or in an Authorization Bearer header. Hosts are per network (eth-mainnet.g.alchemy.com/v2 is the only one named in the fetched pages), and the pages don't list the others, so api_hosts is empty. Access keys (created under Security) cover JSON-RPC, NFT and Gas Manager Admin APIs, and are shown only once. The pages cited no vendor test endpoint or rate limits.",
  "oauth": null,
- "problems": [],
+ "problems": [
+  "no api hosts",
+  "was ready; new research disagrees"
+ ],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; create an app in the Alchemy Dashboard (Apps tab) and copy its API key.",
- "researched_at": "2026-12-04",
+ "registration_note": "no OAuth documented; API keys are created per app in the Alchemy dashboard, access keys under Security (billing or team admin required)",
+ "researched_at": "2026-12-20",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://www.alchemy.com/docs/how-to-create-access-keys",
+   "https://toolkit-sdk.dev/docs/tools/alchemy",
    "https://dlthub.com/context/source/alchemy-ethereum",
-   "https://apis.io/providers/alchemy",
-   "https://www.alchemy.com/docs/create-an-api-key",
-   "https://dev.singularitynet.io/docs/products/DecentralizedAIPlatform/Daemon/alchemy-api",
-   "https://alchemy.run/getting-started",
+   "https://dlthub.com/context/pipeline/alchemy-ethereum-to-duckdb",
+   "https://github.com/BankrBot/skills/blob/main/alchemy/references/operational-auth-and-keys.md",
    "https://alchemytechgroup.com/blog/an-overview-of-modern-authentication-using-oauth-2-0-and-oidc",
+   "https://github.com/alchemy-run/alchemy-async/issues/662",
    "https://www.alchemy.com/docs/reference/token-api-quickstart",
-   "https://alchemy.run/better-auth/sign-in-providers/custom-oauth",
-   "https://documentation.sailpoint.com/entro/help/supported-secrets/specific-secrets/alchemy-api-key.html",
-   "https://www.agenticfabriq.com/integrations/alchemy"
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 23562
+  "tokens": 22623
  },
  "slug": "alchemy",
  "sources": [
-  "https://www.alchemy.com/docs/create-an-api-key",
-  "https://www.alchemy.com/docs/reference/token-api-quickstart"
+  "https://www.alchemy.com/docs/how-to-create-access-keys"
  ],
  "sources_dropped": [],
- "status": "ready",
+ "status": "hold",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "alchemy.com"
 }

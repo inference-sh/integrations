@@ -1,0 +1,95 @@
+{
+ "api_hosts": [
+  "ws.api.video",
+  "sandbox.api.video"
+ ],
+ "api_key": {
+  "env_names": [
+   "API_VIDEO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://dashboard.api.video (API Keys section)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic",
+  "key_exchange"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "An api.video API key reads and manages the account holder's own hosted videos, live streams and analytics, which belong to the customer's business account (terms say services are for professional and business use).",
+  "free_tier": "Video encoding is free; the pricing page says \"No commitments or credit card required\" and the blog says to try 80+ features for free. No specific free hosting or delivery quota is stated.",
+  "price_note": "Pay-as-you-go: hosting $0.00285 and delivery $0.0017 (per minute of video per the terms); encoding free. Custom domain add-on 60\u20ac/month.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://api.video/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "api.video"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://api.video/privacy-policy/",
+  "terms_url": "https://api.video/terms-and-conditions/"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "video hosting, encoding, live streaming",
+ "docs_url": "https://docs.api.video/reference/authentication-guide",
+ "key": "api",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "api.video",
+ "notes": "Basic auth with the API key as username and an empty password is documented (curl -u api_key:), so the key is sent directly on each call. The key can also be exchanged at /auth/api-key for a 1-hour bearer token, which is optional. Sandbox keys only work on sandbox.api.video and production keys on ws.api.video; using the wrong environment returns 401.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API keys created in the dashboard (sandbox and production keys).",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.api.video/reference/authentication-guide",
+   "https://docs.api.video/reference/api/Advanced-authentication",
+   "https://api.video/blog/video-trends/token-based-authentication",
+   "https://docs.api.video/reference/basic-authentication",
+   "https://api.video/blog/tutorials/upload-a-big-video-file-using-python",
+   "https://docs.api.video/reference/disposable-bearer-token-authentication",
+   "https://docs.api.video/openapi.yaml",
+   "https://apis.io/security/api-video/api-video-authentication",
+   "https://www.unifyapps.com/docs/unify-integrations/api-video",
+   "https://docs.api.video/sdks/api-clients/apivideo-php-client",
+   "https://marketplace-mcp.us-east-1.api.aws/mcp",
+   "https://api.apis.guru/v2/specs/api.video/1/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25190
+ },
+ "slug": "api-video",
+ "sources": [
+  "https://docs.api.video/reference/authentication-guide",
+  "https://docs.api.video/reference/basic-authentication",
+  "https://docs.api.video/reference/disposable-bearer-token-authentication",
+  "https://docs.api.video/reference/api/Advanced-authentication",
+  "https://docs.api.video/openapi.yaml"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://ws.api.video/videos"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "api.video"
+}

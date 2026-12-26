@@ -1,0 +1,92 @@
+{
+ "api_hosts": [
+  "main.realtime.ably.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "ABLY_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://ably.com/dashboard",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "communication",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "An Ably API key belongs to an account and app that the customer's organization owns; the channels, messages and presence it reaches are that app's data, not one person's personal account.",
+  "free_tier": "Free package: $0, no credit card, no time limit, full platform access, up to 500 MAUs a month, 6,000,000 messages a month",
+  "price_note": "Pro from $29/month for a 1,000 MAU bundle (billed annually); Business from $349/month; Enterprise custom",
+  "pricing_model": "subscription",
+  "pricing_url": "https://ably.com/docs/platform/pricing/free"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "ably.com",
+   "ably.net"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://ably.com/privacy-v2",
+  "terms_url": "https://ably.com/terms-v1"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "realtime channels, messages, presence, history",
+ "docs_url": "https://ably.com/docs/auth",
+ "key": "ably",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Ably",
+ "notes": "Full key has the form appId.keyId:secret. REST API accepts HTTP Basic with the key split at the first colon (username = appId.keyId, password = secret), or the whole key base64-encoded. Tokens (JWT or Ably Token) are recommended for client-side use. Pages show main.realtime.ably.net as the REST host; the SDKs also use fallback hosts, which the pages don't list. The /time test endpoint is shown in the docs; the pages don't say whether it needs auth.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "API keys are created in the Ably dashboard (API Keys section) or via the Control API; no OAuth app flow documented in the fetched pages.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://ably.com/docs/auth.md",
+   "https://ably.com/docs/auth",
+   "https://ably.com/docs/auth/basic",
+   "https://ably.com/docs/api/rest-sdk/authentication",
+   "https://ably.com/docs/api/rest-api",
+   "https://ably.com/docs/ai-transport/setup/authentication",
+   "https://ably.com/docs/platform/account/access-tokens",
+   "https://ably.com/blog/ably-token-request-api-endpoints-in-vite-and-react",
+   "https://ably.com/docs/pub-sub/api/javascript/rest/auth",
+   "https://ably.com/docs/sdk/js/v1.2/callbacks/classes/Types.AuthCallbacks.html",
+   "https://ably.com/docs/platform/account/control-api",
+   "https://api.apis.guru/v2/specs/ably.io/platform/1.1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24910
+ },
+ "slug": "ably",
+ "sources": [
+  "https://ably.com/docs/auth",
+  "https://ably.com/docs/auth/basic",
+  "https://ably.com/docs/api/rest-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://main.realtime.ably.net/time"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "ably.com"
+}

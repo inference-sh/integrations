@@ -1,13 +1,14 @@
 {
  "api_hosts": [
-  "rest.api.bible"
+  "rest.api.bible",
+  "api.scripture.api.bible"
  ],
  "api_key": {
   "env_names": [
-   "API_BIBLE_KEY"
+   "API_BIBLE_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://api.bible/sign-in (key shown in top right of the dashboard)",
+  "issued_at": "https://scripture.api.bible/admin/applications",
   "key_prefix": null,
   "param_name": "api-key",
   "placement": "header",
@@ -22,14 +23,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Returns Bible text, books, chapters, verses and search results; no user account data, and any key gets the same catalog (subject to plan-licensed translations).",
-  "free_tier": "Starter plan: $0/month, 5,000 API calls per month, all open access (CC and public domain) Bibles plus up to 3 copyrighted Bibles, non-commercial use only; no overage protection.",
-  "price_note": "Pro starts at $29/month with 150K calls/month; overage example $1 per 1,000 extra calls; commercial copyrighted Bibles may incur extra per-translation fees.",
+  "data_scope_why": "Serves Bible versions, books, passages and search; no user account data, any key gets the same content.",
+  "free_tier": "Starter plan: $0/month, 5,000 API calls per month, pick up to 3 copyrighted Bibles plus 350+ CC and public domain Bibles, strictly non-commercial use.",
+  "price_note": "Pro starts at $29+/month for 150K API calls/month; Enterprise is custom; commercial use of each copyright Bible costs an additional fee.",
   "pricing_model": "subscription",
-  "pricing_url": "https://care.api.bible/article/378-comparing-api-bible-plans"
+  "pricing_url": "https://docs.api.bible/quick-start/create-your-account"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "api.bible"
   ],
@@ -37,44 +38,87 @@
   "privacy_url": null,
   "terms_url": "https://api.bible/terms-and-conditions"
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "bible versions, books, chapters, verses, search",
- "docs_url": "https://docs.api.bible/getting-started/authentication",
- "drift": [],
+ "description": "bible versions, books, passages, search",
+ "docs_url": "https://docs.api.bible/quick-start/authentication",
+ "history": [
+  {
+   "api_hosts": [
+    "rest.api.bible"
+   ],
+   "api_key": {
+    "env_names": [
+     "API_BIBLE_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://api.bible/sign-in (key shown in top right of the dashboard)",
+    "key_prefix": null,
+    "param_name": "api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "rest.api.bible",
+    "api.scripture.api.bible"
+   ],
+   "api_key": {
+    "env_names": [
+     "API_BIBLE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://api.bible/sign-in",
+    "key_prefix": null,
+    "param_name": "api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
+  }
+ ],
  "key": "api-bible",
  "leave_out_reason": null,
  "mcp": null,
  "name": "API.Bible",
- "notes": "Docs describe auth as a variation of HTTP Basic Auth but the key is sent in the plain 'api-key' header. APIVerve Bible API is a different, unrelated product and was not used.",
+ "notes": "Two base hosts appear in the docs: the newer quick-start uses rest.api.bible and the older getting-started page uses api.scripture.api.bible. The older page says use is for non-commercial purposes. Access depends on the app and plan, and approval may be needed.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth; API key is shown on the dashboard after signing in at api.bible.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; create an account and app on API.Bible, and the key appears in the dashboard after approval.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://toolkit-sdk.dev/docs/tools/api-bible",
-   "https://docs.api.bible/quick-start/authentication",
    "https://docs.api.bible/getting-started/authentication",
-   "https://apiverve.com/marketplace/bible",
-   "https://www.nuget.org/packages/APIVerve.API.Bible",
-   "https://auth0.com/blog/why-migrate-from-api-keys-to-oauth2-access-tokens",
-   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
-   "https://docs.identityserver.com/openidentityserver/endpoints/authorize",
-   "https://learn.microsoft.com/en-au/answers/questions/43462/scopes-being-removed-when-getting-a-token",
-   "https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-oauth2"
+   "https://docs.api.bible/quick-start/authentication",
+   "https://api.bible/api-key-guide",
+   "https://dlthub.com/context/pipeline/bible-api-to-duckdb",
+   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-scopes/get",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-token-authorization/post",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request"
   ],
   "pipeline": "research.py",
-  "tokens": 19721
+  "tokens": 20404
  },
  "slug": "api-bible",
  "sources": [
   "https://docs.api.bible/getting-started/authentication",
-  "https://docs.api.bible/quick-start/authentication"
+  "https://docs.api.bible/quick-start/authentication",
+  "https://api.bible/api-key-guide"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -82,7 +126,7 @@
   "method": "GET",
   "url": "https://rest.api.bible/v1/bibles"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "api.bible"
 }

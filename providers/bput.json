@@ -1,0 +1,53 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [],
+ "category": "other",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "not_a_vendor",
+ "description": "university exams, results, student services",
+ "docs_url": null,
+ "key": "ac",
+ "leave_out_reason": "bput.ac.in is the website of Biju Patnaik University of Technology, a university in Odisha. The pages fetched show only student login portals (exam, student services) and administrative notices. No developer API, API key or OAuth app registration is documented.",
+ "mcp": null,
+ "name": "BPUT (Biju Patnaik University of Technology)",
+ "notes": "The 'ac' batch key is the .ac.in domain suffix, not a software vendor. The GitHub TECHNICAL.md and Scribd pages are unrelated third-party student projects and notes, not university APIs, so they are not used as sources.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No developer registration documented; student portals use username/password login.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://exam.bput.ac.in",
+   "https://hackathon.bput.ac.in/api/files/notices/office%20order-For%20PrincipalsDirectors%20%26%20Hackathon%20Coordinators_1790079521651_e73482.pdf",
+   "https://studentservices.bput.ac.in",
+   "https://www.bput.ac.in/page.php?purl=quicklink",
+   "https://hackathon.bput.ac.in/api/files/notices/Annexure_1_Venue_Partner_EoI_Guidelines_1789631050155_295847.pdf",
+   "https://www.bput.ac.in/organisation-structure.html",
+   "https://www.bput.ac.in/contact-bput.html",
+   "https://www.bput.ac.in/colleges-under-bput.html",
+   "https://github.com/Debi-Prasad-Panda/BPUT/blob/main/TECHNICAL.md",
+   "https://www.scribd.com/document/1103025692/BPUT-PCAC4002-Module-2-Microservices-API-Gateway-Serverless-CI-CD-pdf",
+   "https://www.bput.ac.in/old-site/circular-notices.php",
+   "http://78re52.com0.z0.glb.qiniucdn.com/docs/v6/api/reference/up/bput.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 28652
+ },
+ "slug": "bput",
+ "sources": [
+  "https://www.bput.ac.in/organisation-structure.html",
+  "https://studentservices.bput.ac.in",
+  "https://exam.bput.ac.in"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "bput.ac.in"
+}

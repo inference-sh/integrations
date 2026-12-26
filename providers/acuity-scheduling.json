@@ -10,7 +10,7 @@
   "extra_fields": [
    {
     "key": "ACUITY_USER_ID",
-    "label": "Numeric User ID (basic auth username)",
+    "label": "User ID (basic auth username)",
     "sensitive": false
    }
   ],
@@ -21,46 +21,27 @@
   "value_prefix": null
  },
  "auth_options": [
-  "basic",
-  "oauth_user"
+  "oauth_user",
+  "basic"
  ],
  "category": "productivity",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "CSS customization and API access are available on the Premium or Powerhouse plan.",
-  "api_access_url": "https://help.acuityscheduling.com/hc/en-us/articles/16676949253389-Using-custom-CSS-webhooks-and-APIs",
   "billed_party": "connected_account",
-  "billed_party_quote": "Webhooks are available on any plan level. CSS customization and API access are available on the Premium or Powerhouse plan.",
-  "billed_party_url": "https://help.acuityscheduling.com/hc/en-us/articles/16676949253389-Using-custom-CSS-webhooks-and-APIs",
-  "changed": [],
-  "confidence": "high",
+  "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "No free plan. A 7-day free trial with no credit card required; \"Acuity doesn't offer free appointment scheduling at this time\".",
-  "price_note": "Starter from $16/month billed annually; API access ('Custom API & CSS for Developers') only on the Premium plan (up to 36 calendars).",
+  "data_scope_why": "The API reads and acts on a business's own Acuity account: its appointments, clients, calendars and availability.",
+  "free_tier": "7-day free trial of any plan, no credit card required (no free API tier)",
+  "price_note": "Plans: Starter $16/mo, Standard $27/mo, Premium $55/mo (billed annually; $20, $34 and $69 billed monthly). Custom API and CSS are listed under the Premium plan.",
   "pricing_model": "subscription",
-  "pricing_url": "https://acuityscheduling.com/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://app.acuityscheduling.com/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and acts on a business's Acuity account: its appointments, clients, calendars and availability.",
-   "free_tier": "No free plan. Only a 7-day free trial, no credit card required.",
-   "price_note": "Starter starts at $16/month with an annual subscription; the pricing page lists 'Custom API & CSS for Developers' under the Premium plan only.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://acuityscheduling.com/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "acuityscheduling.com"
   ],
-  "found_by": "home page",
+  "found_by": "home page + search",
   "privacy_url": null,
   "terms_url": null
  },
@@ -68,46 +49,152 @@
  "covered_by": null,
  "decision": "api_key",
  "description": "appointments, clients, calendars, availability",
- "docs_url": "https://developers.acuityscheduling.com/reference/quick-start",
- "drift": [],
+ "docs_url": "https://developers.acuityscheduling.com/docs/oauth2",
+ "history": [
+  {
+   "api_hosts": [
+    "acuityscheduling.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ACUITY_USER_ID",
+     "ACUITY_API_KEY"
+    ],
+    "extra_fields": [
+     {
+      "key": "ACUITY_USER_ID",
+      "label": "Numeric User ID (basic auth username)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://secure.acuityscheduling.com/app.php?action=settings&key=api",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_password",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "acuityscheduling.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ACUITY_API_KEY",
+     "ACUITY_USER_ID"
+    ],
+    "extra_fields": [
+     {
+      "key": "ACUITY_USER_ID",
+      "label": "User ID",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://secure.acuityscheduling.com/app.php?action=settings&key=api",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_password",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://acuityscheduling.com/oauth2/authorize",
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "body",
+    "default_scopes": [
+     "api-v1"
+    ],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": false,
+    "refresh": "The token response documented shows only access_token and token_type; no refresh token is documented.",
+    "required_scopes": [
+     "api-v1"
+    ],
+    "revocation_endpoint": "https://acuityscheduling.com/oauth2/disconnect",
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://acuityscheduling.com/oauth2/token",
+    "token_request": "form",
+    "userinfo_url": "https://acuityscheduling.com/api/v1/me",
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-20"
+  }
+ ],
  "key": "acuity-scheduling",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Acuity Scheduling",
- "notes": "Basic auth uses two credentials: numeric User ID as username and API Key as password. The OAuth2 authorize and token endpoints are not stated on the fetched pages, so the oauth block is left null. The api-v1 scope is the only one supported and grants full access. A different docs page (developers.acuityscheduling.com/docs/oauth2) is referenced but was not fetched.",
- "oauth": null,
+ "notes": "The only OAuth scope is api-v1, which grants full API access, so it is listed as the default scope and no separate write scopes exist. Basic auth uses the numeric User ID as username and the API key as password. Docs do not document the response fields of /me, so identifier, account_id and name_template are null. Client authentication is sent in the request body (client_id and client_secret form fields). The OAuth docs recommend it only for apps serving many Acuity accounts.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://acuityscheduling.com/oauth2/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "api-v1"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Token response documents only access_token and token_type; no refresh token or expiry is documented.",
+  "required_scopes": [
+   "api-v1"
+  ],
+  "revocation_endpoint": "https://acuityscheduling.com/oauth2/disconnect",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://acuityscheduling.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": "https://acuityscheduling.com/api/v1/me",
+  "write_capabilities": []
+ },
+ "oauth_pending_identity": true,
  "problems": [],
  "rate_limits": null,
  "registration": "self_serve",
- "registration_note": "OAuth2 app registered via a form at acuityscheduling.com/oauth2/register (client id and secret shown once); the API key and numeric user ID are under Integrations in the Acuity account.",
- "researched_at": "2026-12-04",
+ "registration_note": "Register an OAuth2 client at acuityscheduling.com/oauth2/register; client id and secret are shown once after registration.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://dlthub.com/context/source/acuity-scheduling",
    "https://docs.nexla.com/user-guides/connectors/acuity_scheduling_api",
-   "http://cloud-elements.github.io/docs/elements/acuity/events.html?elementId=6156",
-   "https://apis.io/providers/acuity-scheduling",
-   "https://developers.acuityscheduling.com/reference/quick-start",
-   "https://developers.frontegg.com/agen-for-work/connectors/marketplace/acuity-scheduling",
-   "https://bollardai.com/resources/acuity",
-   "https://supergood.ai/api-report-card/acuity-scheduling",
-   "https://apis.io/scopes/acuity/acuity-scopes"
+   "https://docs.cloud-elements.com/home/acuityscheduling-api-provider-setup",
+   "https://dlthub.com/context/source/acuity-scheduling",
+   "https://developers.acuityscheduling.com/docs/oauth2.md",
+   "https://developers.acuityscheduling.com/reference",
+   "https://developers.acuityscheduling.com/docs/oauth2?kw=tutsplus",
+   "https://help.openconnectors.ext.hana.ondemand.com/home/acuityscheduling-authenticate",
+   "https://apis.io/apis/acuity-scheduling/rest-api-v1"
   ],
   "pipeline": "research.py",
-  "tokens": 21397
+  "tokens": 23696
  },
  "slug": "acuity-scheduling",
  "sources": [
-  "https://developers.acuityscheduling.com/reference/quick-start"
+  "https://developers.acuityscheduling.com/reference"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://acuityscheduling.com/api/v1/appointments"
+  "url": "https://acuityscheduling.com/api/v1/me"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "acuityscheduling.com"
 }

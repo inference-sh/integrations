@@ -1,7 +1,5 @@
 {
- "api_hosts": [
-  "homeassistant.local"
- ],
+ "api_hosts": [],
  "api_key": {
   "env_names": [
    "HOME_ASSISTANT_TOKEN",
@@ -18,6 +16,8 @@
   "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
+  "self_hosted": true,
+  "url_field": "HOME_ASSISTANT_URL",
   "value_prefix": null
  },
  "auth_options": [
@@ -27,42 +27,19 @@
  "category": "other",
  "commercial": {
   "api_access": "free",
-  "api_access_quote": "Home Assistant is free and open source. There is no subscription to use it, and no features are locked behind a paywall.",
-  "api_access_url": "https://www.home-assistant.io/faq/is-it-free",
   "billed_party": "none",
-  "billed_party_quote": "You never need any of these to use Home Assistant. The full software is free, forever.",
-  "billed_party_url": "https://www.home-assistant.io/faq/is-it-free",
-  "changed": [
-   "data_scope: organization -> personal because Home Assistant is a self-hosted instance for one household. The API reads and controls that owner's own home, not a company workspace. Signing in with a long-lived token is signing in as that user.",
-   "price_note: removed the specific $6.50/month and $65/year figures because the cited pages do not state them (the forum thread mentions roughly $5/month and $60/year in old discussion). Replaced with what the FAQ page says."
-  ],
-  "confidence": "high",
+  "confidence": "medium",
   "data_scope": "personal",
-  "free_tier": "The full software is free, forever: no subscription, no features locked behind a paywall, any number of devices and automations.",
-  "price_note": "Software is free. Optional paid extras: hardware and Home Assistant Cloud (optional subscription for remote access and voice assistant integrations). The FAQ page gives no price for Cloud.",
+  "data_scope_why": "The Home Assistant API reads and controls the states, actions and events of one user's own self-hosted smart home instance, authenticated with that owner's access token.",
+  "free_tier": "Home Assistant is free and open source. There is no subscription to use it, and no features are locked behind a paywall.",
+  "price_note": "Software is free; the optional Home Assistant Link remote-access subscription is $6.50/\u20ac7.50 a month or $65/\u20ac75 a year.",
   "pricing_model": "free",
-  "pricing_url": "https://www.home-assistant.io/faq/is-it-free",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.home-assistant.io/faq/is-it-free"
  },
- "commercial_history": [
-  {
-   "api_access": "free",
-   "billed_party": "none",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and controls one household's own Home Assistant instance (devices, states, events), which is the owner's self-hosted install rather than a public dataset or a single person's account on a vendor cloud.",
-   "free_tier": "Home Assistant is free and open source. There is no subscription to use it, and no features are locked behind a paywall.",
-   "price_note": "Software is free; optional Home Assistant Link (formerly Cloud) remote access costs $6.50/month or $65/year, but is not needed to use the API.",
-   "pricing_model": "free",
-   "pricing_url": "https://www.home-assistant.io/faq/is-it-free"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-26",
   "domains": [
-   "home-assistant.io",
-   "homeassistant.local"
+   "home-assistant.io"
   ],
   "found_by": "home page",
   "privacy_url": "https://www.home-assistant.io/privacy/",
@@ -76,14 +53,71 @@
  "drift": [
   "host homeassistant.local unreachable"
  ],
+ "history": [
+  {
+   "api_hosts": [
+    "homeassistant.local"
+   ],
+   "api_key": {
+    "env_names": [
+     "HOME_ASSISTANT_TOKEN",
+     "HOME_ASSISTANT_URL"
+    ],
+    "extra_fields": [
+     {
+      "key": "HOME_ASSISTANT_URL",
+      "label": "Instance URL",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "Home Assistant user profile > Security > Long-lived access tokens (valid 10 years)",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": null,
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "body",
+    "default_scopes": [],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": {
+     "label": "Home Assistant URL",
+     "placeholder": "https://homeassistant.local:8123",
+     "var": "instance_url",
+     "where": "app_key"
+    },
+    "pkce": true,
+    "refresh": "Access token lasts 1800s. Refresh token expires after 90 days of non-use. Not documented as rotating.",
+    "required_scopes": [],
+    "revocation_endpoint": null,
+    "scope_param_omitted": true,
+    "scope_separator": " ",
+    "token_endpoint": null,
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "home-assistant",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Home Assistant",
- "notes": "Self-hosted: the host is per-instance (default port 8123, or 80 with Supervisor), so api_hosts holds only the default homeassistant.local and must be replaced with the user's instance host. OAuth endpoints are /auth/authorize, /auth/token and /auth/revoke on the instance and have no fixed URL. The client_id is the app's website URL. A long-lived token is the simplest route.",
+ "notes": "Self-hosted; the customer's instance URL (default port 8123, e.g. homeassistant.local) is the API host. REST API under /api/. OAuth client_id is a URL of the app's website; endpoints are under the instance. Long-lived token is the simplest path. No scopes; access follows the user's permissions.",
  "oauth": {
   "account_id": null,
-  "authorization_endpoint": null,
+  "authorization_endpoint": "{instance_url}/auth/authorize",
   "callback_params": [
    "code",
    "state"
@@ -102,10 +136,10 @@
   "pkce": true,
   "refresh": "Access token lasts 1800s. Refresh token expires after 90 days of non-use. Not documented as rotating.",
   "required_scopes": [],
-  "revocation_endpoint": null,
+  "revocation_endpoint": "{instance_url}/auth/revoke",
   "scope_param_omitted": true,
   "scope_separator": " ",
-  "token_endpoint": null,
+  "token_endpoint": "{instance_url}/auth/token",
   "token_request": "form",
   "userinfo_url": null,
   "write_capabilities": []
@@ -113,34 +147,36 @@
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No central app registration; client ID is the app's own website URL (IndieAuth). Every instance is self-hosted, so the endpoints live on each user's instance.",
- "researched_at": "2026-12-04",
+ "registration_note": "No app registration: client_id is the app's own website URL (IndieAuth); each instance is the user's own, so no central approval.",
+ "researched_at": "2026-12-26",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://contributors.home-assistant.io/core/internals/auth-api",
-   "https://www.home-assistant.io/integrations/application_credentials",
-   "https://www.home-assistant.io/integrations/google_assistant_sdk",
    "https://contributors.home-assistant.io/core/internals/rest-api",
-   "https://homeassistantapi.readthedocs.io/en/latest/quickstart.html",
+   "https://developers.home-assistant.io/docs/auth_api",
+   "https://developers.home-assistant.io/docs/api_lib_auth",
+   "https://www.smarthomejunkie.net/how-to-use-google-sheets-in-home-assistant",
+   "https://apis.io/providers/home-assistant",
+   "https://github.com/home-assistant/core/blob/dev/homeassistant/components/mcp/config_flow.py",
+   "https://developer.legrand.com/forums/topic/x8000-homeassistant-api",
+   "https://developers.home-assistant.io/docs/core/platform/application_credentials",
    "https://contributors.home-assistant.io/core/integrations/oauth2",
-   "https://github.com/XiaoMi/ha_xiaomi_home/wiki/OAuth-2.0-login-when-Home-Assistant-URL-is-not-homeassistant.local:8123"
+   "https://www.codewords.ai/blog/home-assistant-long-lived-access-token"
   ],
   "pipeline": "research.py",
-  "tokens": 20122
+  "tokens": 21683
  },
  "slug": "home-assistant",
  "sources": [
   "https://contributors.home-assistant.io/core/internals/auth-api",
-  "https://contributors.home-assistant.io/core/internals/rest-api"
+  "https://contributors.home-assistant.io/core/internals/rest-api",
+  "https://developers.home-assistant.io/docs/auth_api"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "http://homeassistant.local:8123/api/"
- },
- "tier": 2,
+ "test_endpoint": null,
+ "tier": null,
  "unverified": [],
  "website": "home-assistant.io"
 }

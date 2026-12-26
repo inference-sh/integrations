@@ -4,17 +4,16 @@
  ],
  "api_key": {
   "env_names": [
-   "ACTIVECAMPAIGN_API_KEY",
-   "ACTIVECAMPAIGN_ACCOUNT_NAME"
+   "ACTIVECAMPAIGN_API_KEY"
   ],
   "extra_fields": [
    {
-    "key": "ACTIVECAMPAIGN_ACCOUNT_NAME",
-    "label": "Account name (host prefix, e.g. 123456demo)",
+    "key": "ACTIVECAMPAIGN_API_URL",
+    "label": "Account API URL (e.g. https://youraccount.api-us1.com)",
     "sensitive": false
    }
   ],
-  "issued_at": "Settings > Developer in the ActiveCampaign account",
+  "issued_at": "Settings > Developer tab in the ActiveCampaign account",
   "key_prefix": null,
   "param_name": "Api-Token",
   "placement": "header",
@@ -25,18 +24,18 @@
  ],
  "category": "marketing",
  "commercial": {
-  "api_access": "unknown",
+  "api_access": "plan_gated",
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API key reads and writes an ActiveCampaign account's own contacts, deals, campaigns and automations, which are the business's CRM and marketing data.",
-  "free_tier": null,
-  "price_note": "Plans are priced by contact count; the compare page says the Starter plan starts at $15/month for 1,000 contacts, and there is no free plan, only a free two-week trial.",
+  "data_scope_why": "The API reads and writes an account's contacts, lists, deals, automations and campaigns, which belong to the customer's business account.",
+  "free_tier": "No free tier. The homepage says the free option is the 14-day trial and that ActiveCampaign is not a free-forever tool.",
+  "price_note": "At 1,000 contacts billed yearly, plans start at $15 (Starter), $49 (Plus), $79 (Pro) and $145 (Enterprise) a month. The pages do not list a separate API charge.",
   "pricing_model": "subscription",
   "pricing_url": "https://www.activecampaign.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-21",
   "domains": [
    "activecampaign.com",
    "api-us1.com"
@@ -48,40 +47,95 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "contacts, deals, campaigns, automations",
+ "description": "contacts, lists, deals, automations, campaigns",
  "docs_url": "https://developers.activecampaign.com/reference/authentication",
- "drift": [],
+ "history": [
+  {
+   "api_hosts": [
+    ".api-us1.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ACTIVECAMPAIGN_API_KEY",
+     "ACTIVECAMPAIGN_ACCOUNT_NAME"
+    ],
+    "extra_fields": [
+     {
+      "key": "ACTIVECAMPAIGN_ACCOUNT_NAME",
+      "label": "Account name (host prefix, e.g. 123456demo)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "Settings > Developer in the ActiveCampaign account",
+    "key_prefix": null,
+    "param_name": "Api-Token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    ".api-us1.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ACTIVECAMPAIGN_API_KEY"
+    ],
+    "extra_fields": [
+     {
+      "key": "ACTIVECAMPAIGN_ACCOUNT",
+      "label": "Account name (base URL subdomain)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "Settings > Developer tab in the ActiveCampaign account",
+    "key_prefix": null,
+    "param_name": "Api-Token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-20"
+  }
+ ],
  "key": "active-campaign",
  "leave_out_reason": null,
  "mcp": null,
  "name": "ActiveCampaign",
- "notes": "Base URL is per account. The vendor example uses {account}.api-us1.com, but other regional hosts may exist and the fetched pages don't list them. Each user has their own key, which inherits that user's permissions. The same key works for REST v3 and the eCommerce GraphQL API. The Partners API uses a different credential (api-key header).",
+ "notes": "Base URL is account-specific and shown in Settings > Developer; the api-us1.com domain may not apply to all accounts, especially outside the US, so the host should be templated from the user's API URL. One key per user, inherits that user's permissions, no scopes or expiry. The vendor's authentication page shows only the api-us1.com example host; other regional hosts are not confirmed on the pages provided.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth for the public API. Each user generates a key under Settings > Developer. App Studio OAuth config is for building marketplace apps that connect to other services, not for calling ActiveCampaign.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app for the public API; each user has a personal API key under Settings > Developer.",
+ "researched_at": "2026-12-21",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://pipeline.zoominfo.com/sales/activecampaign-api",
    "https://apis.io/security/activecampaign/activecampaign-authentication",
+   "https://pipeline.zoominfo.com/sales/activecampaign-api",
    "https://developers.activecampaign.com/reference/authentication",
-   "https://www.vessel.dev/blog/step-by-step-guide-for-building-an-activecampaign-integration",
-   "https://www.youtube.com/watch?v=Ou2giC8rmqc",
+   "https://endgrate.com/blog/using-the-active-campaign-api-to-create-or-update-contacts-(with-python-examples)",
    "https://toolkit-sdk.dev/docs/tools/activecampaign",
-   "https://www.scalekit.com/blog/activecampaign-mcp-vs-api",
+   "https://developers.activecampaign.com/docs/configuration-walkthrough-1",
    "https://developers.activecampaign.com/docs/auth",
-   "https://<your-account>.api-us1.com/api/3/graphql"
+   "https://community.activecampaign.com/ask-a-question-5/unable-to-trigger-generic-workflow-in-cx-app-3184",
+   "https://github.com/anthropics/claude-ai-mcp/issues/489",
+   "https://cyclr.com/integrate/activecampaign"
   ],
   "pipeline": "research.py",
-  "tokens": 16042
+  "tokens": 20010
  },
  "slug": "activecampaign",
  "sources": [
   "https://developers.activecampaign.com/reference/authentication",
-  "https://developers.activecampaign.com/docs/auth"
+  "https://developers.activecampaign.com/docs/configuration-walkthrough-1"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -89,7 +143,7 @@
   "method": "GET",
   "url": "https://{account}.api-us1.com/api/3/users/me"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "activecampaign.com"
 }

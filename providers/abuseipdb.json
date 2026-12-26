@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "The API returns crowd-sourced IP reputation and blacklist data that is the same for any key; reports submitted are contributions to a shared database, not access to a private account's data.",
-  "free_tier": "Individual plan: \"FREE Forever! No Credit Card Required\" with 1,000 IP Checks & Reports / Day, 100 Block Checks / Day, Basic Blacklist up to 10,000 IPs. Terms note that Free plans may not be used for commercial purposes.",
-  "price_note": "Basic $25/mo billed monthly ($228/year) for 10,000 checks & reports/day; Premium $99/mo ($1,068/year) for 50,000/day; Enterprise custom pricing. All paid plans include a 30-day free trial.",
+  "data_scope_why": "IP reputation checks, reports and blacklists draw on AbuseIPDB's shared crowd-sourced database; any account's key gets the same answers for a given IP.",
+  "free_tier": "Individual plan: Free, forever, no credit card required. 1,000 IP Checks & Reports / Day, 100 Block Checks / Day, Basic Blacklist up to 10,000 IPs.",
+  "price_note": "Basic $25/mo ($228/year), Premium $99/mo ($1,068/year), Enterprise custom pricing; all paid plans include a 30-day free trial.",
   "pricing_model": "subscription",
   "pricing_url": "https://www.abuseipdb.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-20",
   "domains": [
    "abuseipdb.com"
   ],
@@ -37,52 +37,72 @@
   "privacy_url": "https://www.abuseipdb.com/privacy",
   "terms_url": "https://www.abuseipdb.com/legal"
  },
- "confidence": "high",
+ "confidence": "low",
  "covered_by": null,
  "decision": "api_key",
- "description": "ip reputation checks, abuse reports, blacklists",
- "docs_url": "https://docs.abuseipdb.com",
- "drift": [],
+ "description": "ip reputation, abuse reports, blacklists",
+ "docs_url": "https://docs.abuseipdb.com/",
+ "history": [
+  {
+   "api_hosts": [
+    "api.abuseipdb.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ABUSEIPDB_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.abuseipdb.com/account/api",
+    "key_prefix": null,
+    "param_name": "Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "abuseipdb",
  "leave_out_reason": null,
  "mcp": null,
  "name": "AbuseIPDB",
- "notes": "Key is sent in the 'Key' header (APIv2 OpenAPI spec). One third-party page claims a Bearer token, which conflicts with the spec and is ignored. APIv1 (www.abuseipdb.com/check/...) is deprecated. The v2 base URL is https://api.abuseipdb.com/api/v2.",
+ "notes": "Key is sent in the Key header per third-party docs (dlthub, Swimlane, openconnector); only non-vendor pages were provided, so sources is empty. The vendor docs at docs.abuseipdb.com were not fetched. A key query parameter is also accepted. Endpoint availability and quotas depend on plan.",
  "oauth": null,
- "problems": [],
- "rate_limits": "Free accounts 1,000 checks and reports per day (per the archived APIv1 page); APIv2 limits vary by plan.",
+ "problems": [
+  "no vendor sources",
+  "was ready; new research disagrees"
+ ],
+ "rate_limits": "daily quotas depend on plan",
  "registration": "none",
- "registration_note": "No OAuth; create an API key in the AbuseIPDB account page (API tab, Create Key).",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; users create an API v2 key in account API settings on abuseipdb.com.",
+ "researched_at": "2026-12-20",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://public-api.org/api/47/abuseipdb",
-   "https://explained.tines.com/en/articles/7949731-abuseipdb-authentication-guide",
    "https://toolkit-sdk.dev/docs/tools/abuseipdb",
-   "https://apis.apievangelist.com/store/abuseipdb-management-api",
-   "https://learn.microsoft.com/en-us/copilot/security/plugin-abuseipdb",
-   "https://publicapi.dev/abuse-ipdb-api",
-   "https://github.com/api-evangelist/abuseipdb",
-   "https://www.abuseipdb.com/api.html"
+   "https://public-api.org/api/47/abuseipdb",
+   "https://dlthub.com/context/source/abuseipdb",
+   "https://mcpservers.org/servers/usefulapi-io-abuseipdb",
+   "https://docs.swimlane.com/authentication-guides/abuseipdb",
+   "https://openconnector.dev/docs/tools/abuselpdb",
+   "https://docs.descope.com/connectors/connector-configuration-guides/fraud/abuseipdb",
+   "https://kb.torq.io/en/articles/9138321-abuseipdb",
+   "https://docs.dropzone.ai/integrations/data/abuseipdb"
   ],
   "pipeline": "research.py",
-  "tokens": 15736
+  "tokens": 21691
  },
  "slug": "abuseipdb",
- "sources": [
-  "https://www.abuseipdb.com/api.html"
- ],
- "sources_dropped": [
-  "https://apis.apievangelist.com/store/abuseipdb-management-api",
-  "https://publicapi.dev/abuse-ipdb-api"
- ],
- "status": "ready",
+ "sources": [],
+ "sources_dropped": [],
+ "status": "hold",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://api.abuseipdb.com/api/v2/check?ipAddress=127.0.0.1"
+  "url": "https://api.abuseipdb.com/api/v2/check?ipAddress=8.8.8.8"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "abuseipdb.com"
 }
