@@ -1,0 +1,94 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "ANCHORE_API_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "ANCHORE_API_USERNAME",
+    "label": "Username (use _api_key)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "Anchore Enterprise UI: top right user menu > API Keys > Create New API Key",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "self_hosted": true,
+  "url_field": "ANCHORE_URL",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "security",
+ "commercial": {
+  "api_access": "plan_gated",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "Anchore Enterprise is a customer-hosted deployment; the API reads the organization's own images, SBOMs and vulnerability results, with API keys inheriting permissions of an account user.",
+  "free_tier": "15 day free trial of Anchore Enterprise 5.0, launched in your own AWS account (a trial, not a free tier)",
+  "price_note": "No list prices published; subscription by tier, with SBOMs-per-month limits and SBOM Pack add-ons; pricing by sales quote.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://anchore.com/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "anchore.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://anchore.com/legal/"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "container image scans, sboms, vulnerabilities",
+ "docs_url": "https://docs.anchore.com/current/docs/configuration/user_authentication/api_keys",
+ "key": "anchore",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Anchore Enterprise",
+ "notes": "Self-hosted Anchore Enterprise (default port 8228, paths /v2/...). API key sent via HTTP Basic with username _api_key and key as password. Keys default max 365 days validity, inherit user's RBAC roles; cannot manage users or keys via API keys. x-anchore-account header enables cross-account access. Also supports basic user/password and OAuth2 bearer tokens (password grant, SAML bearer) but no third-party OAuth app flow. No cloud host documented in the pages.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration; API keys are created by a user in the Enterprise UI (API Keys dialog) of the customer's own deployment.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.anchore.com/5.9/docs/api",
+   "https://docs.anchore.com/current/docs/api",
+   "https://docs.anchore.com/5.5/docs/api/v2",
+   "https://docs.anchore.com/5.8/docs/api/v2",
+   "https://docs.anchore.com/current/docs/configuration/user_authentication/api_keys",
+   "https://docs.anchore.com/current/docs/configuration/user_authentication/token_configuration",
+   "https://docs.anchore.com/current/docs/configuration/user_authentication/user_credential_storage",
+   "https://anchore.com/blog/anchore-enterprise-5-1-token-based-authentication",
+   "https://docs.anchore.com/5.0/docs/using/api_usage/v2",
+   "https://api.apis.guru/v2/specs/anchore.io/0.1.20/openapi.json",
+   "https://api.apis.guru/v2/specs/anchore.io/0.1.20/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20213
+ },
+ "slug": "anchore",
+ "sources": [
+  "https://docs.anchore.com/current/docs/api",
+  "https://docs.anchore.com/current/docs/configuration/user_authentication/api_keys",
+  "https://docs.anchore.com/current/docs/configuration/user_authentication/token_configuration",
+  "https://anchore.com/blog/anchore-enterprise-5-1-token-based-authentication"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "anchore.com"
+}

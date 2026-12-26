@@ -1,0 +1,51 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "ai",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "image moderation, faces, object detection",
+ "docs_url": null,
+ "key": "aiception",
+ "leave_out_reason": "The API uses HTTP Basic with a username and password, which are two credentials per call. No vendor page gives an API host, a key-issuing URL or developer docs. The only API descriptions are third-party catalogues (Boomi, Jentic, APIs.guru). The vendor's own site is a consultancy page. The spec was last updated in 2019, so the API may be inactive.",
+ "mcp": null,
+ "name": "AIception Interactive",
+ "notes": "Vendor's own pages describe consulting only. The API is reported elsewhere as async image tasks (adult_content, artistic_image, detect_object, face, face_age) with Basic auth, but the host is not confirmed on a vendor page.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No developer signup page found on vendor pages",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://aiception.com/home-3",
+   "https://aiception.com",
+   "https://aiception.com/ai-for-import-customs-compliance-aiception",
+   "https://help.boomi.com/docs/Atomsphere/AIGateway/MCPGateway/routing/BoomiConnect/MCPConnectors/aiception",
+   "https://jentic.com/apis/aiception.com/aiception-api",
+   "https://docs.inceptionlabs.ai/get-started/authentication",
+   "https://library.wiremock.org/catalog/api/o/openai.com/openai-com",
+   "https://apis.guru/apis/aiception.com",
+   "https://api.apis.guru/v2/specs/aiception.com/1.0.0/swagger.json",
+   "https://api.apis.guru/v2/specs/aiception.com/1.0.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18384
+ },
+ "slug": "aiception",
+ "sources": [
+  "https://aiception.com"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "aiception.com"
+}

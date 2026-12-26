@@ -1,0 +1,46 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [],
+ "category": "other",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": null,
+ "docs_url": null,
+ "key": "alertersystem",
+ "leave_out_reason": "The only pages available are an API directory playground listing and unrelated products (Axway alerter, Alerta). None of them state Alerter System's auth scheme, API hosts or key issuance, and the playground note says the real API offers other authorizations without naming them. Docs are not confirmed.",
+ "mcp": null,
+ "name": "Alerter System API",
+ "notes": "Spec is on apis.guru (v1.6.0, last updated 2023-03-04). The Axway and Alerta (alerta.io) pages are different products and were not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Not documented in the fetched pages.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.guru/apis/alertersystem.com",
+   "https://docs-be.axway.com/bundle/B2Bi_26_UP2023-10_DeveloperGuide_MBC_allOS_en/raw/resource/enus/B2Bi_IntegrationEngine_MBC_DeveloperGuide.pdf",
+   "https://apinotes.io/changelogs/alertersystem-com",
+   "https://docs.alerta.io/_sources/authentication.rst.txt",
+   "https://dlthub.com/context/pipeline/alerta-to-duckdb",
+   "https://api.apis.guru/v2/specs/alertersystem.com/1.6.0/openapi.json",
+   "https://api.apis.guru/v2/specs/alertersystem.com/1.6.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17139
+ },
+ "slug": "alertersystem",
+ "sources": [],
+ "sources_dropped": [
+  "https://apis.guru/apis/alertersystem.com"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "alertersystem.com"
+}

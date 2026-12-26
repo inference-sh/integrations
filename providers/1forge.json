@@ -1,0 +1,92 @@
+{
+ "api_hosts": [
+  "api.1forge.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ONEFORGE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://1forge.com/dashboard",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Forex and crypto quotes and conversions; any API key gets the same market data, with no account-specific data.",
+  "free_tier": "The 1Forge site pages don't state a free tier. A third-party directory (buildstudio.com.ng) lists a free plan of 1,000 requests/day limited to 8 currency pairs, and the 1Forge license agreement mentions 'free customers'. WebSocket streaming is not available on the free tier.",
+  "price_note": "Starter $25 USD/mo with a 14-day trial; Premium $99/mo; Business $499/mo; Business Plus $999/mo.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://1forge.com/register"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "1forge.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://ja.1forge.com/privacy-policy",
+  "terms_url": "https://1forge.com/terms-of-use"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "forex and crypto quotes, currency conversion",
+ "docs_url": "https://1forge.com/forex-data-api/api-documentation",
+ "key": "1forge",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "1Forge Finance APIs",
+ "notes": "The api.1forge.com host, the api_key query parameter and the endpoints /quotes, /convert, /symbols, /market_status and /quota are not on the fetched 1forge.com pages. They come from third-party listings (Jentic, openpublicapis), so confidence is medium. The fetched vendor pages confirm only the registration, login and pricing links, the libraries and the license terms. Websocket stream: wss://sockets.1forge.com/socket (not confirmed by a vendor page). The old 1forge.com/forex-quotes host is retired.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "monthly request quota per plan; WebSocket streaming only on paid plans",
+ "registration": "none",
+ "registration_note": "No OAuth; API key issued after registering at 1forge.com/sign-up.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://1forge.com/libraries",
+   "https://1forge.com/documents/license-agreement.pdf",
+   "https://1forge.com/currency-list",
+   "https://1forge.com",
+   "https://1forge.com/api",
+   "https://1forge.com/login",
+   "https://1forge.com/register",
+   "https://public-api.org/api/251/1forge",
+   "https://jentic.com/apis/1forge.com/1forge",
+   "https://openpublicapis.com/api/1forge",
+   "https://providers.apis.io/providers/1forge",
+   "https://apis.io/providers/1forge"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23772
+ },
+ "slug": "1forge",
+ "sources": [
+  "https://1forge.com/libraries",
+  "https://1forge.com/documents/license-agreement.pdf",
+  "https://1forge.com/currency-list",
+  "https://1forge.com/login",
+  "https://1forge.com/register"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.1forge.com/quota"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "1forge.com"
+}
