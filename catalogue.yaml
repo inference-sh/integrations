@@ -4,6 +4,34 @@
 #
 # inference.sh seeds a platform provider from an entry when its slug has
 # none, and never writes a row from here after that.
+ably:
+  secrets:
+  - ABLY_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - main.realtime.ably.net
+  provider:
+    name: Ably
+    website: ably.com
+    tos_uri: https://ably.com/terms-v1
+    policy_uri: https://ably.com/privacy-v2
+  display_name: Ably
+  docs_url: https://ably.com/docs/auth
+abstractapi:
+  secrets:
+  - ABSTRACTAPI_IP_GEOLOCATION_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - ipgeolocation.abstractapi.com
+  provider:
+    name: Abstract IP Geolocation API
+    website: abstractapi.com
+    tos_uri: https://www.abstractapi.com/legal/legal
+    policy_uri: https://www.abstractapi.com/guides/ip-geolocation/understanding-privacy-risks-in-ip-geolocation
+  display_name: Abstract IP Geolocation API
+  docs_url: https://docs.abstractapi.com/ip-geolocation
 abyssale:
   secrets:
   - ABYSSALE_API_KEY
@@ -72,6 +100,27 @@ acuity-scheduling:
     website: acuityscheduling.com
   display_name: Acuity Scheduling
   docs_url: https://developers.acuityscheduling.com/docs/oauth2
+adafruit-io:
+  secrets:
+  - ADAFRUIT_IO_KEY
+  - ADAFRUIT_IO_USERNAME
+  auth:
+    kind: api_key
+    fields:
+    - key: ADAFRUIT_IO_USERNAME
+      label: Adafruit IO username
+      plain: true
+    hosts:
+    - io.adafruit.com
+    in: header
+    param_name: X-AIO-Key
+  provider:
+    name: Adafruit IO
+    website: io.adafruit.com
+    tos_uri: https://www.adafruit.com/terms_of_service
+    policy_uri: https://www.adafruit.com/privacy
+  display_name: Adafruit IO
+  docs_url: https://io.adafruit.com/api/docs/http.html
 addresszen:
   secrets:
   - ADDRESSZEN_API_KEY
@@ -334,6 +383,20 @@ all-images-ai:
     policy_uri: https://all-images.ai/privacy-policy/
   display_name: All Images AI
   docs_url: https://developer.all-images.ai/all-images.ai-api/authentication
+alpic:
+  secrets:
+  - ALPIC_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.alpic.ai
+  provider:
+    name: Alpic
+    website: alpic.ai
+    tos_uri: https://alpic.ai/legal/terms
+    policy_uri: https://alpic.ai/legal/privacy
+  display_name: Alpic
+  docs_url: https://docs.alpic.ai/api-reference
 altoviz:
   secrets:
   - ALTOVIZ_API_KEY
@@ -414,6 +477,38 @@ anchor-browser:
     policy_uri: https://anchorbrowser.io/privacy-policy
   display_name: Anchor Browser
   docs_url: https://docs.anchorbrowser.io/quickstart/use-via-api
+anchore:
+  secrets:
+  - ANCHORE_API_KEY
+  - ANCHORE_URL
+  - ANCHORE_API_USERNAME
+  auth:
+    kind: api_key
+    fields:
+    - key: ANCHORE_URL
+      label: anchore url
+      plain: true
+    - key: ANCHORE_API_USERNAME
+      label: Username (use _api_key)
+      plain: true
+  provider:
+    name: Anchore Enterprise
+    website: anchore.com
+    tos_uri: https://anchore.com/legal/
+  display_name: Anchore Enterprise
+  docs_url: https://docs.anchore.com/current/docs/configuration/user_authentication/api_keys
+apacta:
+  secrets:
+  - APACTA_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - app.apacta.com
+  provider:
+    name: Apacta
+    website: apacta.com
+  display_name: Apacta
+  docs_url: https://apidoc.apacta.com
 api-bible:
   secrets:
   - API_BIBLE_API_KEY
@@ -446,6 +541,21 @@ api-ninjas:
     policy_uri: https://api-ninjas.com/privacy
   display_name: API Ninjas
   docs_url: https://api-ninjas.com/blog/what-is-an-api-key
+api-video:
+  secrets:
+  - API_VIDEO_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - ws.api.video
+    - sandbox.api.video
+  provider:
+    name: api.video
+    website: api.video
+    tos_uri: https://api.video/terms-and-conditions/
+    policy_uri: https://api.video/privacy-policy/
+  display_name: api.video
+  docs_url: https://docs.api.video/reference/authentication-guide
 api2pdf:
   secrets:
   - API2PDF_API_KEY
@@ -1462,7 +1572,7 @@ chargebee:
   provider:
     name: Chargebee
     website: chargebee.com
-    tos_uri: https://www.chargebee.com/company/terms/
+    tos_uri: https://www.chargebee.com/company/terms/supplemental-terms/
     policy_uri: https://www.chargebee.com/privacy/
   display_name: Chargebee
   docs_url: https://apidocs.chargebee.com/docs/api/auth?prod_cat_ver=2
@@ -1753,7 +1863,7 @@ cloudinary:
     website: cloudinary.com
     policy_uri: https://cloudinary.com/privacy
   display_name: Cloudinary
-  docs_url: https://cloudinary.com/documentation/using_oauth_to_access_cloudinary_apis
+  docs_url: https://cloudinary.com/documentation/image_upload_api_reference
 cloudlayer:
   secrets:
   - CLOUDLAYER_API_KEY
@@ -1843,8 +1953,9 @@ coingecko:
   provider:
     name: CoinGecko
     website: coingecko.com
+    tos_uri: https://www.coingecko.com/no/api_terms
   display_name: CoinGecko
-  docs_url: https://docs.coingecko.com/docs/setting-up-your-api-key
+  docs_url: https://docs.coingecko.com/reference/authentication
 coinmarketcal:
   secrets:
   - COINMARKETCAL_API_KEY
@@ -3913,8 +4024,6 @@ home-assistant:
     - key: HOME_ASSISTANT_URL
       label: Instance URL
       plain: true
-    hosts:
-    - homeassistant.local
   provider:
     name: Home Assistant
     website: home-assistant.io
@@ -4280,8 +4389,6 @@ kickbox:
   provider:
     name: Kickbox
     website: kickbox.com
-    tos_uri: https://docs.kickbox.com/docs/terms-of-service
-    policy_uri: https://docs.kickbox.com/docs/privacy-policy
   display_name: Kickbox
   docs_url: https://docs.kickbox.com/docs/using-the-api
 kit:
@@ -4345,7 +4452,7 @@ kustomer:
     tos_uri: https://www.kustomer.com/legal/website-terms-of-use/
     policy_uri: https://www.kustomer.com/privacy/
   display_name: Kustomer
-  docs_url: https://developer.kustomer.com/kustomer-api-docs/reference/authentication
+  docs_url: https://developer.kustomer.com/docs/get-started/authentication
 lagrowthmachine:
   secrets:
   - LAGROWTHMACHINE_API_KEY
@@ -4761,13 +4868,14 @@ mailshake:
   docs_url: https://api-docs.mailshake.com/v2/index.html
 mailtrap:
   secrets:
-  - MAILTRAP_API_KEY
+  - MAILTRAP_API_TOKEN
   auth:
     kind: api_key
     hosts:
     - mailtrap.io
     - send.api.mailtrap.io
     - bulk.api.mailtrap.io
+    - sandbox.api.mailtrap.io
   provider:
     name: Mailtrap
     website: mailtrap.io
@@ -5067,8 +5175,8 @@ modash:
   provider:
     name: Modash
     website: modash.io
-    tos_uri: https://www.modash.io:443/legal/terms-of-service
-    policy_uri: https://www.modash.io:443/legal/privacy-policy
+    tos_uri: https://www.modash.io/legal/terms-of-service
+    policy_uri: https://www.modash.io/legal/privacy-policy
   display_name: Modash
   docs_url: https://docs.modash.io
 mongodb-atlas:

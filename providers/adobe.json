@@ -1,0 +1,112 @@
+{
+ "api_hosts": [
+  "express-api.adobe.io"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "key_or_app_owner",
+  "confidence": "low",
+  "data_scope": "organization",
+  "data_scope_why": "The Express API (V1, Server-to-Server auth) works on tagged templates and documents owned by or shared with the organization's credentials. Usage limits apply to the Organization or account as a whole.",
+  "free_tier": null,
+  "price_note": "Credits are metered by work performed (modified pages, output images, output pages, documents); for example, getting tagged document details is 0.25 credits. The pages do not state a currency price, and metering may begin before billing is enabled.",
+  "pricing_model": "credits",
+  "pricing_url": "https://developer.adobe.com/firefly-services/docs/express-api/getting-started/metering"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "adobe.com",
+   "adobe.io"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.adobe.com/privacy/privacy-notice.html",
+  "terms_url": "https://www.adobe.com/legal/licenses-terms.html"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "tagged express templates, variant generation",
+ "docs_url": "https://developer.adobe.com/firefly-services/docs/express-api/guides/how-to/e2e-generate-edit-variant-oauth-web-app",
+ "key": "adobe",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Adobe Express",
+ "notes": "Every API call also needs an X-API-KEY header equal to the credential client_id, in addition to the Bearer token. Express API OAuth Web App flow is Beta-only; V1 endpoints do not yet support it (OAuth Server-to-Server is used there). Userinfo endpoint is not stated on the pages, so identifier is null. Adobe Express Translate Connectors are a separate integration type where the vendor implements the service.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://ims-na1.adobelogin.com/ims/authorize/v2",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "openid",
+   "AdobeID",
+   "ee.express_api"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "refresh_token returned only if offline_access scope is available on the credential; otherwise not documented",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://ims-na1.adobelogin.com/ims/token/v3",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
+ "problems": [
+  "no identity (identifier)"
+ ],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an OAuth Web App credential in Adobe Developer Console with the Express API (Beta) added; register redirect URI and scopes. Console access needs an Adobe account.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.adobe.com/express/translate-connectors/docs/guides/endpoint-setup",
+   "https://developer.adobe.com/firefly-services/docs/express-api/guides",
+   "https://developer.adobe.com/data-collection-apis/docs/getting-started/authentication",
+   "https://developer.adobe.com/firefly-services/docs/express-api/guides/how-to/e2e-generate-edit-variant-oauth-web-app",
+   "https://developer.adobe.com/developer-console/docs/guides/authentication",
+   "https://developer.adobe.com/express/translate-connectors/docs/guides/endpoint-setup?aio_external=",
+   "https://community.adobe.com/t5/adobe-express-discussions/connecting-adobe-id-authorized-app-to-adobe-express/td-p/14738782",
+   "https://blog.developer.adobe.com/building-applications-with-adobe-using-oauth-2-0-endpoints-and-scopes-68a0e2e8be82?responsesOpen=true",
+   "https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/oauth2",
+   "https://docs.mixpost.app/v6/services/media/adobe-express",
+   "https://developer.adobe.com/firefly-services/docs/express-api/getting-started/create-credentials",
+   "https://docs.mixpost.app/services/media/adobe-express"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20628
+ },
+ "slug": "adobe",
+ "sources": [
+  "https://developer.adobe.com/firefly-services/docs/express-api/guides",
+  "https://developer.adobe.com/firefly-services/docs/express-api/guides/how-to/e2e-generate-edit-variant-oauth-web-app",
+  "https://developer.adobe.com/developer-console/docs/guides/authentication",
+  "https://developer.adobe.com/data-collection-apis/docs/getting-started/authentication",
+  "https://developer.adobe.com/express/translate-connectors/docs/guides/endpoint-setup"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://express-api.adobe.io/beta/tagged-documents?start=0&limit=25"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "adobe.com"
+}

@@ -1,0 +1,56 @@
+{
+ "api_hosts": [
+  "secure.agco-ats.com"
+ ],
+ "api_key": null,
+ "auth_options": [],
+ "category": "other",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "agco diagnostic tool, feature unlock services",
+ "docs_url": "https://documentation.vdw.agco-ats.com/Manuals/dt",
+ "key": "agco-ats",
+ "leave_out_reason": "AGCO Technical Support API is an internal service for AGCO dealers and EDT tool users, with logins issued via the EDT Support Portal by contacting EDT_Support@agcocorp.com. No self-serve key or OAuth app registration is documented. The UIM service also requires AGCO's VPN. Feature Unlock uses a GetOAuthToken call with no documented client credentials.",
+ "mcp": null,
+ "name": "AGCO API",
+ "notes": "Swagger UI at secure.agco-ats.com/swagger exists, but the pages do not document the auth scheme. The AgCommand telematics developer portal (api.agcocorp.com) is reported as no longer publishing. The UIM service base URL is internal and VPN-only.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Access only via EDT Support Portal credentials issued by AGCO; no self-serve app registration documented.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://documentation.vdw.agco-ats.com/Manuals/dt",
+   "https://edt.agco-ats.com",
+   "https://documentation.vdw.agco-ats.com/Manuals/mcf",
+   "https://secure.agco-ats.com/swagger",
+   "https://www.agco-ats.com",
+   "https://apis.io/providers/agco",
+   "https://github.com/api-evangelist/agco",
+   "https://github.com/api-evangelist/agco/blob/main/apis.yml",
+   "https://apis.apievangelist.com/store/agco-clients-api",
+   "https://apis.apievangelist.com/store/agco-users-api",
+   "https://api.apis.guru/v2/specs/agco-ats.com/v1/openapi.json",
+   "https://api.apis.guru/v2/specs/agco-ats.com/v1/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22857
+ },
+ "slug": "agco-ats",
+ "sources": [
+  "https://documentation.vdw.agco-ats.com/Manuals/dt",
+  "https://documentation.vdw.agco-ats.com/Manuals/mcf",
+  "https://secure.agco-ats.com/swagger",
+  "https://www.agco-ats.com"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "agco-ats.com"
+}

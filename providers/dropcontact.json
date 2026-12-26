@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "The API enriches B2B contact records submitted by the caller from Dropcontact's own algorithms. It does not read a connected account's data, so any key gets the same answers for the same input.",
+  "data_scope_why": "The API enriches B2B contacts and verifies emails from submitted names, companies and LinkedIn URLs using the vendor's algorithms. It does not read any signed-in account's own data, so any key gets the same answers for the same input.",
   "free_tier": "The free plan includes 50 free credits that do not renew.",
-  "price_note": "Comparison pages say plans start at 24\u20ac/month for 500 credits; the subscription page says quotas run from 500 to 150,000 emails per month, with a credit charged only when an email is found or verified (Pay On Success).",
+  "price_note": "A comparison page says plans start at 24\u20ac/month for 500 credits, but the subscription page gives no price. Credit quotas run from 500 to 150,000 emails per month. API & MCP access is included from the Starter plan.",
   "pricing_model": "credits",
   "pricing_url": "https://www.dropcontact.com/help/how-subscription-works"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-26",
   "domains": [
    "dropcontact.com"
   ],
@@ -37,59 +37,82 @@
   "privacy_url": "https://www.dropcontact.com/help/data-privacy-and-security-overview",
   "terms_url": "https://www.dropcontact.com/terms"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "b2b email finding and contact enrichment",
+ "description": "b2b contact email enrichment, verification",
  "docs_url": "https://developer.dropcontact.com/en/authentication",
  "drift": [
   "mcp https://mcp.dropcontact.com -> 404"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.dropcontact.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "DROPCONTACT_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.dropcontact.com/api",
+    "key_prefix": null,
+    "param_name": "X-Access-Token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
  ],
  "key": "dropcontact",
  "leave_out_reason": null,
  "mcp": {
   "auth": "oauth",
   "official": true,
-  "url": "https://mcp.dropcontact.com"
+  "url": "https://mcp.dropcontact.com/mcp"
  },
  "name": "Dropcontact",
- "notes": "Enrichment is asynchronous: POST /v1/enrich/all returns request_id, then GET /v1/enrich/all/{request_id}. MCP URL is from a third-party comparison page (mcp.dropcontact.com), exact path unconfirmed. The credits endpoint comes from the vendor's error docs as relayed by context7.",
+ "notes": "Enrichment is asynchronous: POST /v1/enrich/all returns request_id, then GET /v1/enrich/all/{request_id}. A GET /v1/account/credits endpoint exists (named in the errors page) but its full path and method were not confirmed, so no test endpoint is given. The MCP server accepts the same key as Authorization: Bearer, while REST uses X-Access-Token. Errors can arrive as HTTP 200 with success=false. Some accounts need support to enable API access (403).",
  "oauth": null,
  "problems": [],
- "rate_limits": "60 requests per second; up to 250 contacts per batch",
+ "rate_limits": "60 requests/second; 250 contacts per batch; 15 kB per record; 429 when exceeded",
  "registration": "none",
- "registration_note": "No OAuth app for the REST API; API key is created in the Dropcontact app at app.dropcontact.com/api. MCP server uses a separate OAuth/bearer flow (not detailed in fetched pages).",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app registration for the REST API; users create an API token in the Dropcontact app (up to 5 active tokens per user). OAuth exists only for the hosted MCP server.",
+ "researched_at": "2026-12-26",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developer.dropcontact.com/en/authentication",
-   "https://context7.com/websites/developer_dropcontact",
    "https://developer.dropcontact.com/en/quickstart",
-   "https://emelia.io/software/dropcontact",
-   "https://apis.apievangelist.com/store/dropcontact-account-api",
-   "https://leadocean.io/blog/prospeo-vs-dropcontact",
-   "https://operator.io/integrations/dropcontact",
    "https://www.dropcontact.com/help/how-to-use-the-api-key",
-   "https://developer.dropcontact.com/en/reference"
+   "https://developer.dropcontact.com/en/reference",
+   "https://mcpservers.org/servers/dropcontact/dropcontact-mcp-server",
+   "https://developer.dropcontact.com/llms.mdx/en/mcp.md",
+   "https://frontal.so/gtm-apis/enrichment-apis/dropcontact-api-review",
+   "https://developer.dropcontact.com/en/errors",
+   "https://emelia.io/software/dropcontact",
+   "https://truto.one/docs/integration-guides/dropcontact",
+   "https://developer.dropcontact.com/en",
+   "https://workos.com/docs/pipes/providers"
   ],
   "pipeline": "research.py",
-  "tokens": 19044
+  "tokens": 23737
  },
  "slug": "dropcontact",
  "sources": [
   "https://developer.dropcontact.com/en/authentication",
   "https://developer.dropcontact.com/en/quickstart",
   "https://www.dropcontact.com/help/how-to-use-the-api-key",
-  "https://developer.dropcontact.com/en/reference"
+  "https://developer.dropcontact.com/en/reference",
+  "https://developer.dropcontact.com/en/errors"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://api.dropcontact.com/v1/account/credits"
- },
- "tier": 2,
+ "test_endpoint": null,
+ "tier": null,
  "unverified": [],
  "website": "dropcontact.com"
 }

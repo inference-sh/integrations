@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "io.adafruit.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ADAFRUIT_IO_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "ADAFRUIT_IO_USERNAME",
+    "label": "Adafruit IO username",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://io.adafruit.com (golden key icon on any IO page, 'View Adafruit IO Key')",
+  "key_prefix": null,
+  "param_name": "X-AIO-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "personal",
+  "data_scope_why": "The AIO key is tied to one user's account and grants access to that user's own feeds, dashboards and data.",
+  "free_tier": "Free account: 10 feeds, 5 dashboards, 5 groups, 2 WipperSnapper devices, 30 data points per minute, 30 days of data storage.",
+  "price_note": "IO+ is $99 for a one-year pass on the Adafruit store. The 2017 announcement said $10 per month. Data Rate Boost (10 points per minute) is $2 per month, and Data Storage Boost (30 days) is $5 per month.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://io.adafruit.com/blog/notebook/2019/04/17/io-plus-plan-upgrades"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "adafruit.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.adafruit.com/privacy",
+  "terms_url": "https://www.adafruit.com/terms_of_service"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "iot feeds, dashboards, sensor data",
+ "docs_url": "https://io.adafruit.com/api/docs/http.html",
+ "key": "adafruit",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Adafruit IO",
+ "notes": "Key can also be sent as x-aio-key query param (discouraged). Username is part of API paths (/api/v2/{username}/feeds). Regenerating the key invalidates the old one immediately. MQTT on io.adafruit.com uses username plus key as password. v1 API is deprecated; use /api/v2/.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "data writes 30/min free, 60/min IO+; 300 HTTP requests/min per IP and key",
+ "registration": "none",
+ "registration_note": "No OAuth; the account's AIO key is copied from the key icon on any io.adafruit.com page.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://io.adafruit.com/api/docs/http.html",
+   "https://io.adafruit.com/api/docs/cookbook.html",
+   "https://learn.adafruit.com/adafruit-io/rest-api?view=all",
+   "https://io.adafruit.com/api/docs/mqtt.html",
+   "https://learn.adafruit.com/adafruit-io/mqtt-api",
+   "https://io.adafruit.com/api/docs#!/Feeds/allFeeds",
+   "https://learn.adafruit.com/adafruit-io/rest-api",
+   "https://learn.adafruit.com/pyportal-google-calendar-event-display?view=all",
+   "https://learn.adafruit.com/adafruit-io?view=all",
+   "https://cdn-learn.adafruit.com/downloads/pdf/welcome-to-adafruit-io.pdf",
+   "https://moddable.com/blog/rest-apis",
+   "https://dlthub.com/context/source/adafruit-io",
+   "https://apis.guru/apis/adafruit.com",
+   "https://github.com/adafruit/Adafruit_IO_Documentation/blob/main/source/v2.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21498
+ },
+ "slug": "adafruit-io",
+ "sources": [
+  "https://io.adafruit.com/api/docs/http.html",
+  "https://io.adafruit.com/api/docs/cookbook.html",
+  "https://io.adafruit.com/api/docs/mqtt.html",
+  "https://learn.adafruit.com/adafruit-io/mqtt-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "io.adafruit.com"
+}

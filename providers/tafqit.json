@@ -1,0 +1,57 @@
+{
+ "api_hosts": [
+  "tafqit.p.rapidapi.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "numbers to arabic words",
+ "docs_url": "https://tafqit.com/api",
+ "key": "herokuapp",
+ "leave_out_reason": "The only live API is sold through RapidAPI. It needs the RapidAPI key plus a fixed X-RapidAPI-Host header, so it is a marketplace credential and not a vendor-issued key. The vendor's direct API (noqta.tn) is still in early access.",
+ "mcp": null,
+ "name": "Tafqit",
+ "notes": "The batch key 'herokuapp' comes from the old host tafqit.herokuapp.com, listed in apis.guru. The current API is POST https://tafqit.p.rapidapi.com/convert with headers X-RapidAPI-Key and X-RapidAPI-Host. An OpenAPI description is at tafqit.com/openapi.json. Noqta announces a separate direct API with its own keys, still early access.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "BASIC 100 ops/month, PRO 5,000, ULTRA 30,000 (RapidAPI plans)",
+ "registration": "self_serve",
+ "registration_note": "Subscribe on the RapidAPI listing (rapidapi.com/postscripter/api/tafqit) to get a key; the free BASIC plan allows 100 operations a month.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://tafqit.com/api",
+   "https://shuffle.security/apps/tafqit",
+   "https://tafqit.com",
+   "https://noqta.tn/en/tafqit-api",
+   "https://apis.guru/apis/tafqit.herokuapp.com",
+   "https://automotion-mcp-production-6f08e98a6e4b.herokuapp.com/mcp",
+   "https://api.apis.guru/v2/specs/cnab-online.herokuapp.com/1.0.0/swagger.json",
+   "https://api.apis.guru/v2/specs/exude-api.herokuapp.com/1.0.0/openapi.json",
+   "https://api.apis.guru/v2/specs/mtaa-api.herokuapp.com/1.0/openapi.json",
+   "https://api.apis.guru/v2/specs/skynewz-api-fortnite.herokuapp.com/3.1.5/swagger.json",
+   "https://api.apis.guru/v2/specs/tafqit.herokuapp.com/v1/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17352
+ },
+ "slug": "tafqit",
+ "sources": [
+  "https://tafqit.com/api",
+  "https://tafqit.com"
+ ],
+ "sources_dropped": [
+  "https://noqta.tn/en/tafqit-api"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "tafqit.com"
+}

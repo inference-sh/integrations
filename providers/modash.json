@@ -20,58 +20,78 @@
  "commercial": {
   "api_access": "paid_only",
   "billed_party": "key_or_app_owner",
-  "confidence": "medium",
+  "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "The API returns creator profiles, audience reports and live social data across 380M+ Instagram, TikTok and YouTube accounts. Any customer's key gets the same answers, and no account's private data is read.",
+  "data_scope_why": "Returns influencer and creator profile, audience and post data from Modash's database of 380M+ public social profiles; any customer's key gets the same answers, not tied to a connected account.",
   "free_tier": null,
-  "price_note": "Discovery API starts at $16,200 per year and Raw API at $10,000 per year. Usage runs on monthly credits, e.g. 0.01 credits per influencer found in a search. The platform is priced separately, from $299/month.",
+  "price_note": "Discovery API from $16,200/year ($0.45 per credit, 3000 credits/month); Raw API from $10,000/year (40000 requests/month, billed per request). No monthly or pay-as-you-go plans.",
   "pricing_model": "credits",
-  "pricing_url": "https://www.modash.io/influencer-marketing-api"
+  "pricing_url": "https://www.modash.io/de/influencer-marketing-api/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-26",
   "domains": [
    "modash.io"
   ],
   "found_by": "home page",
-  "privacy_url": "https://www.modash.io:443/legal/privacy-policy",
-  "terms_url": "https://www.modash.io:443/legal/terms-of-service"
+  "privacy_url": "https://www.modash.io/legal/privacy-policy",
+  "terms_url": "https://www.modash.io/legal/terms-of-service"
  },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "influencer search, audience reports, creator data",
+ "description": "influencer search, creator profiles, audience analytics",
  "docs_url": "https://docs.modash.io",
  "drift": [
   "source gone https://help.modash.io/en/articles/14035644-authentication-and-rate-limits"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.modash.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "MODASH_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://marketer.modash.io/developer",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
  ],
  "key": "modash",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Modash",
- "notes": "Host api.modash.io comes from the documented example call https://api.modash.io/v1/discovery/search. The /account path is documented as GET /account and the /v1 prefix is assumed from the example, so it is not confirmed. Key can also be sent as access_token in the body or query. Discovery API and RAW API share the same auth and base URL. API access needs a paid API plan separate from the normal platform plans.",
+ "notes": "Token also accepted as access_token body or query parameter. Two products on the same base URL: Discovery (priced per credit) and RAW (priced per request). Test endpoint /account is named on the help page, but the exact /v1 prefix is inferred from the discovery example URL. The auth guide also mentions /user/info, so confidence is medium.",
  "oauth": null,
  "problems": [],
- "rate_limits": "~2 req/s on search and reports, ~10 req/s on listing endpoints; per account; 429 on limit",
+ "rate_limits": "Tier-based ~2 req/s on search and reports; ~10 req/s on some listing endpoints; dictionaries unlimited; limits per account; 429 on exceed",
  "registration": "none",
- "registration_note": "no OAuth; API plan required, key copied from the Developer Portal",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API access requires a paid API plan, token copied from the developer portal.",
+ "researched_at": "2026-12-26",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://help.modash.io/en/articles/14035513-api-overview-and-getting-started",
-   "https://help.modash.io/en/articles/14035644-authentication-and-rate-limits",
-   "https://help.modash.io/en/articles/10870210-modash-api-best-practices-for-developers",
    "https://docs.modash.io",
-   "https://www.modash.io/influencer-marketing-api/discovery",
+   "https://help.modash.io/en/articles/14035644-authentication-and-rate-limits",
    "https://docs.modash.io/index.html.md",
-   "http://modash.io/influencer-marketing-api/discovery",
-   "https://improvado.io/docs/modash",
+   "https://influencers.club/compare/modash-api-vs-influencers-club-api",
+   "https://afluencer.com/blog/best-influencer-marketing-apis",
    "https://jentic.com/apis/modash.io/modash",
-   "https://portable.io/connectors/modash-io/postgresql"
+   "https://truto.one/docs/integration-guides/modash"
   ],
   "pipeline": "research.py",
-  "tokens": 19188
+  "tokens": 21819
  },
  "slug": "modash",
  "sources": [
@@ -85,7 +105,7 @@
   "method": "GET",
   "url": "https://api.modash.io/v1/account"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "modash.io"
 }

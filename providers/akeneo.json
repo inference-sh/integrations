@@ -1,0 +1,128 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "key_exchange"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "billed_party": "connected_account",
+  "confidence": "low",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a company's own PIM instance (product catalog, attributes, categories, assets), not an individual's account or public data.",
+  "free_tier": "Akeneo PIM Community Edition is described as a free open-source PIM; no free API tier for the hosted product is stated.",
+  "price_note": "Pricing is not published on the pages given; the API is rate-limited per PIM instance (100 req/s) and rides on the customer's PIM edition.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.akeneo.com/blog/best-pim"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "akeneo.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.akeneo.com/privacy-policy/",
+  "terms_url": "https://www.akeneo.com/terms-of-service/"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "product catalog, attributes, categories, assets",
+ "docs_url": "https://api.akeneo.com/apps/authentication-and-authorization.html",
+ "key": "akeneo",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Akeneo PIM",
+ "notes": "Token exchange is non-standard: no client_secret; sends code_identifier and code_challenge = sha256(code_identifier + client_secret). The activation URL receives pim_url query param. Legacy Connector flow (connection client id/secret + API username/password password grant, 1h token with refresh) is key_exchange. Scope names beyond read_products/write_products/read_assets are not confirmed on fetched pages. Self-hosted PIMs exist; PX Insights API is at px-insights.app.akeneo.cloud.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://{pim_host}/connect/apps/v1/authorize",
+  "callback_params": [
+   "code",
+   "state"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_products",
+   "read_catalog_structure",
+   "read_assets"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": {
+   "label": "PIM host",
+   "placeholder": "my-pim.cloud.akeneo.com",
+   "var": "pim_host",
+   "where": "app_key"
+  },
+  "pkce": false,
+  "refresh": "Access token has no expiration; no refresh token. Can be revoked by a PIM user.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://{pim_host}/connect/apps/v1/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update products",
+    "key": "akeneo.products",
+    "name": "Write products",
+    "scopes": [
+     "write_products"
+    ]
+   },
+   {
+    "description": "edit families, attributes, categories",
+    "key": "akeneo.catalog_structure",
+    "name": "Write catalog structure",
+    "scopes": [
+     "write_catalog_structure"
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "no identity (identifier)",
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Custom App created in the customer's PIM App Store page (Create an App with activate and callback URLs); App Portal record for published apps.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.akeneo.com/px-insights/getting-started.html",
+   "https://api.akeneo.com/apps/authentication-and-authorization.html",
+   "https://api.akeneo.com/documentation/authentication.html",
+   "https://api-prd.akeneo.com/documentation/authentication.html",
+   "https://api.akeneo.com/advanced-extensions/sdk-credentials.html",
+   "https://api-dev.akeneo.com/apps/authentication-and-authorization.html",
+   "https://api.akeneo.com/tutorials/how-to-get-your-app-token.html",
+   "https://github.com/akeneo/pim-api-docs/blob/master/content/apps/authentication-and-authorization.md",
+   "https://docs.nexla.com/user-guides/connectors/akeneo_api",
+   "https://apis.apievangelist.com/store/akeneo-overview-api",
+   "https://api.apis.guru/v2/specs/akeneo.com/1.0.0/swagger.json",
+   "https://api.apis.guru/v2/specs/akeneo.com/1.0.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23681
+ },
+ "slug": "akeneo",
+ "sources": [
+  "https://api.akeneo.com/apps/authentication-and-authorization.html",
+  "https://api.akeneo.com/documentation/authentication.html",
+  "https://api.akeneo.com/px-insights/getting-started.html"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "akeneo.com"
+}

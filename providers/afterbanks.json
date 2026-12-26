@@ -1,0 +1,55 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "finance",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "bank accounts, balances, transactions aggregation",
+ "docs_url": "https://www.afterbanks.com/api/documentation/es",
+ "key": "afterbanks",
+ "leave_out_reason": "Vendor pages do not document the auth scheme, key placement or API hosts; the docs page returned only marketing content. Access is sales-led (contact for pricing), and a third-party listing mentions a service key, but it is not vendor-documented here.",
+ "mcp": null,
+ "name": "Afterbanks API",
+ "notes": "Open banking aggregator (Morpheus Aiolos S.L.); services include account aggregation, PSD2 payment initiation, account holder verification, Norm 43/19 files. Endpoints /forms, /me, /serviceV3 appear only in a third-party spec listing and are unconfirmed. Marketing site content shows arcopay.io assets, possibly a related brand.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Plans are sold via contact with sales; no self-serve credential creation documented on fetched pages.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.afterbanks.com/legal.txt",
+   "https://www.afterbanks.com",
+   "https://www.afterbanks.com/es/api",
+   "https://www.afterbanks.com/api/documentation/es",
+   "https://www.afterbanks.com/es",
+   "https://jentic.com/apis/afterbanks.com/afterbanks",
+   "https://apinotes.io/changelogs",
+   "https://afterbanks.atlassian.net/servicedesk/customer/portal/1",
+   "https://github.com/APIs-guru/openapi-directory/blob/main/APIs/afterbanks.com/3.0.0/swagger.yaml",
+   "https://shuffler.io/apps/Afterbanks_API/integrations/Check_Point_SMP",
+   "https://api.apis.guru/v2/specs/afterbanks.com/3.0.0/swagger.json",
+   "https://api.apis.guru/v2/specs/afterbanks.com/3.0.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20878
+ },
+ "slug": "afterbanks",
+ "sources": [
+  "https://www.afterbanks.com",
+  "https://www.afterbanks.com/api/documentation/es",
+  "https://www.afterbanks.com/legal.txt"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "afterbanks.com"
+}

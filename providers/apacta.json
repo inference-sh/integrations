@@ -1,0 +1,90 @@
+{
+ "api_hosts": [
+  "app.apacta.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "APACTA_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "Apacta control panel, user settings (API key on the user)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key belongs to a user in a company's Apacta subscription and reads the company's projects, time entries, contacts, invoices and clocking records.",
+  "free_tier": "14-day free trial, no commitment and no payment details needed (a trial of the product, not a free API tier)",
+  "price_note": "Pricing is per active user; the page states no Apacta price, only that comparable systems cost 250-350 kr. per user per month, ex. VAT. Two packages: Basis and V\u00e6kst.",
+  "pricing_model": "seat",
+  "pricing_url": "https://apacta.com/priser"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "apacta.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": null
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "projects, time registration, contacts, offers",
+ "docs_url": "https://apidoc.apacta.com",
+ "key": "apacta",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Apacta",
+ "notes": "Base URL https://app.apacta.com/api/v1 (per apimap.dev excerpt of the vendor spec; the apilayer page only states /api/v1/). Key is sent as ?api_key=. Docs list Partner API, Internal API and a GraphQL API (internal). Responses are JSON or XML.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key is found on the user profile in Apacta.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apacta.com/apacta-api",
+   "https://apidoc.apacta.com",
+   "https://apacta.com/confirm-sign-up",
+   "https://apacta.com",
+   "https://app-frontend.apacta.com",
+   "https://apacta.com/faq",
+   "https://control-panel.apacta.com/expenses",
+   "https://help.apacta.com/da/collections/3628315-guides-til-apacta",
+   "https://marketplace.apilayer.com/apacta-api",
+   "https://apimap.dev",
+   "https://workos.com/docs/pipes/providers",
+   "https://vercel.com/connect/apacta"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22603
+ },
+ "slug": "apacta",
+ "sources": [
+  "https://apacta.com/apacta-api",
+  "https://apidoc.apacta.com"
+ ],
+ "sources_dropped": [
+  "https://marketplace.apilayer.com/apacta-api"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [
+  "api_key.param_name=api_key"
+ ],
+ "website": "apacta.com"
+}

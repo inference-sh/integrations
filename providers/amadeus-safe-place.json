@@ -1,0 +1,57 @@
+{
+ "api_hosts": [
+  "test.api.amadeus.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "client_credentials"
+ ],
+ "category": "data",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "location safety ratings for cities",
+ "docs_url": "https://developers.amadeus.com/self-service/apis-docs/guides/developer-guides/API-Keys/authorization",
+ "key": "amadeus",
+ "leave_out_reason": "The Safe Place API (built with GeoSure) has been decommissioned, per the note on the vendor's own announcement page. Amadeus Self-Service auth is a client-credentials token exchange, and the vendor's blog says to contact GeoSure instead.",
+ "mcp": null,
+ "name": "Safe Place",
+ "notes": "Item name is Safe Place, a product of Amadeus for Developers and now decommissioned. Other Amadeus Self-Service APIs use client_credentials at https://test.api.amadeus.com/v1/security/oauth2/token (form body: grant_type, client_id, client_secret), with tokens that expire in about 1799s. A newer Amadeus Travel Builder gateway uses an X-API-Key header, but that is a separate product.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an app in My Self-Service Workspace on developers.amadeus.com to get an API Key and Secret; the Safe Place API itself is decommissioned.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.amadeus.com/blog/announcing-safe-place-api-geosure",
+   "https://developers.amadeus.com/self-service/apis-docs/guides/developer-guides/API-Keys/authorization",
+   "https://admin.developers.amadeus.com/blog/django-and-rest-api-a-how-to-guide",
+   "https://amadeus.com/en/engineering-blog/articles/amadeus-travel-builder-plugin-claude-code",
+   "https://amadeus.com/en/policies/travel-builder/terms",
+   "https://developers.amadeus.com/blog/neighborhood-safety-map-python",
+   "https://admin.developers.amadeus.com/blog/making-rest-api-calls-with-ruby-on-rails",
+   "https://admin.developers.amadeus.com/blog/building-a-c-rest-api-client",
+   "https://apis.guru/apis/amadeus.com/amadeus-safe-place",
+   "https://www.npmjs.com/package/@aiyan/safeplaces-auth",
+   "https://docs.safe.security/safe-4/docs/accessing-safe-apis",
+   "https://docs.safe.security/docs/api-credentials",
+   "https://developers.google.com/maps/documentation/places/web-service/get-api-key"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19370
+ },
+ "slug": "amadeus-safe-place",
+ "sources": [
+  "https://developers.amadeus.com/blog/announcing-safe-place-api-geosure",
+  "https://developers.amadeus.com/self-service/apis-docs/guides/developer-guides/API-Keys/authorization"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "amadeus.com"
+}

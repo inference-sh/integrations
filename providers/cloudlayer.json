@@ -8,7 +8,7 @@
   ],
   "extra_fields": [],
   "issued_at": "https://beta-app.cloudlayer.io",
-  "key_prefix": null,
+  "key_prefix": "cl-",
   "param_name": "X-API-Key",
   "placement": "header",
   "value_prefix": null
@@ -18,18 +18,18 @@
  ],
  "category": "devtools",
  "commercial": {
-  "api_access": "paid_only",
+  "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "The API renders PDFs and images from HTML, URLs or templates the caller supplies; it reads no third-party account's data and any key gets the same service.",
-  "free_tier": "Every plan includes a free 30-day trial with full access, no credit card required. There is no ongoing free tier.",
-  "price_note": "Starter $49/mo for 5,000 documents; Growth $199/mo; Business $249/mo (up to 100,000 documents); per-document overage billed beyond the plan.",
-  "pricing_model": "per_unit",
+  "data_scope_why": "Converts HTML/URLs/templates supplied by the caller into PDFs and images; it reads no third-party account's data, and any key gets the same rendering service.",
+  "free_tier": "Every plan includes a free 30-day trial, no credit card required, with full access to the visual editor, API, templates, and all features.",
+  "price_note": "Plans start at $49/month for 5,000 documents (per the comparison pages); overage is billed at a per-document rate. The pricing page itself does not list the amounts.",
+  "pricing_model": "subscription",
   "pricing_url": "https://cloudlayer.io/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-26",
   "domains": [
    "cloudlayer.io"
   ],
@@ -45,46 +45,70 @@
  "drift": [
   "source gone https://cloudlayer.io/llms-full.html"
  ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.cloudlayer.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "CLOUDLAYER_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://beta-app.cloudlayer.io",
+    "key_prefix": null,
+    "param_name": "X-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "cloudlayer",
  "leave_out_reason": null,
  "mcp": null,
  "name": "cloudlayer.io",
- "notes": "v1 returns raw binary, v2 returns JSON job metadata (async by default). The homepage mentions an MCP server, but no URL appears on the fetched pages, so mcp is null.",
+ "notes": "v1 returns raw binary and v2 returns json jobs, async by default. Home page mentions an MCP server but gives no url. Docs list the key dashboard as beta-app.cloudlayer.io, and the older docs site points to app.cloudlayer.io, where the key is under the API Management tab.",
  "oauth": null,
  "problems": [],
- "rate_limits": "60 requests per 60 seconds on all plans, plus a plan usage quota; 429 on excess",
+ "rate_limits": "60 requests per 60 seconds on all plans, plus a plan usage quota",
  "registration": "none",
- "registration_note": "no OAuth; API key created in the cloudlayer.io dashboard",
- "researched_at": "2026-12-04",
+ "registration_note": "no oauth; api keys created in the dashboard (up to 5 per account)",
+ "researched_at": "2026-12-26",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://cloudlayer.io/llms-full.html",
    "https://cloudlayer.io/docs/api-overview",
    "https://cloudlayer.io/docs/sdks",
-   "https://github.com/cloudlayerio/cloudlayerio-dotnet",
    "https://cloudlayer.io",
-   "https://www.scalekit.com/connectors/cloudlayer",
+   "https://docs.cloudlayer.io/api",
+   "https://cloudlayer.io/llms-full.html",
+   "https://cloudlayer.io/docs/authentication-examples",
+   "https://www.verslay.com/connection-guides/cloudlayer",
    "https://cloudlayer.io/docs",
-   "https://getknit.dev/ipaas-connectors/cloudlayer-io"
+   "https://layer.ai/docs/authentication"
   ],
   "pipeline": "research.py",
-  "tokens": 22426
+  "tokens": 21931
  },
  "slug": "cloudlayer",
  "sources": [
   "https://cloudlayer.io/docs/api-overview",
-  "https://cloudlayer.io/llms-full.html",
+  "https://docs.cloudlayer.io/api",
   "https://cloudlayer.io/docs/sdks",
+  "https://cloudlayer.io/llms-full.html",
   "https://cloudlayer.io"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://api.cloudlayer.io/v2/account"
+  "url": "https://api.cloudlayer.io/v2/getStatus"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "cloudlayer.io"
 }

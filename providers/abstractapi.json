@@ -1,0 +1,91 @@
+{
+ "api_hosts": [
+  "ipgeolocation.abstractapi.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ABSTRACTAPI_IP_GEOLOCATION_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.abstractapi.com/api/ip-geolocation-api",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "IP lookups return the same geolocation data for any API key and read no account's data.",
+  "free_tier": "Free plan: $0/month, 1,000 requests, 1 request/second, no credit card, full API response",
+  "price_note": "Starter $17/month billed annually ($19 monthly); Standard $37/month; Professional and Enterprise tiers above that. The pages disagree on Starter volume (5,000 vs 200,000 requests/month).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.abstractapi.com/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-26",
+  "domains": [
+   "abstractapi.com"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.abstractapi.com/guides/ip-geolocation/understanding-privacy-risks-in-ip-geolocation",
+  "terms_url": "https://www.abstractapi.com/legal/legal"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ip address location and connection lookup",
+ "docs_url": "https://docs.abstractapi.com/ip-geolocation",
+ "key": "abstractapi",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Abstract IP Geolocation API",
+ "notes": "Each Abstract API (e.g. Email Validation) uses a separate key and its own host; this record covers only IP geolocation. The key goes in the api_key query parameter; the ip_address parameter is optional (defaults to caller IP).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth; API key shown in the dashboard after free signup. Each Abstract API has its own separate key.",
+ "researched_at": "2026-12-26",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.abstractapi.com/ip-geolocation",
+   "https://docs.abstractapi.com/api/ip-geolocation",
+   "https://www.abstractapi.com/guides/ip-geolocation/how-to-use-ip-geolocation-in-react",
+   "https://www.abstractapi.com/guides/validate-ip-address-python",
+   "https://www.abstractapi.com/guides/ip-geolocation/ip-geolocation-map",
+   "https://www.abstractapi.com/guides/ip-geolocation/geolocation-api-examples-and-usage",
+   "https://www.abstractapi.com/guides/ip-geolocation/django-geolocation",
+   "https://www.abstractapi.com/guides/ip-geolocation/best-ip-geolocation-apis",
+   "https://www.abstractapi.com/guides/ip-geolocation/how-to-geolocate-an-ip-address-in-python",
+   "https://www.ipwho.org/docs/gettingstarted/quick-start",
+   "https://dlthub.com/context/source/ip-geolocation",
+   "https://ipxapi.com/blog/ip-geolocation-ip-api-first-request-with-curl-and-json",
+   "https://iprout.com/faq",
+   "https://ipgeolocation.io/documentation.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22029
+ },
+ "slug": "abstractapi",
+ "sources": [
+  "https://docs.abstractapi.com/ip-geolocation",
+  "https://docs.abstractapi.com/api/ip-geolocation"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://ipgeolocation.abstractapi.com/v1/"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "abstractapi.com"
+}
