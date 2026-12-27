@@ -1,0 +1,90 @@
+{
+ "api_hosts": [
+  "connect.apptigent.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "APPTIGENT_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://portal.apptigent.com",
+  "key_prefix": null,
+  "param_name": "X-IBM-Client-Id",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Utility functions (text, JSON, math, date, currency conversion, translation) that act only on the input the caller sends; no account's data is read, so any key gets the same answers.",
+  "free_tier": "Community Edition (LITE) is completely free: 30 essential PowerTools utilities and 50 API calls daily, with a subscription key on registration.",
+  "price_note": "Developer Edition from $19.00/month with 1 month free trial; plans are tiered by monthly API calls (1,000, 2,500, 5,000, 10,000, 25,000 per month and up).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.apptigent.com/shop"
+ },
+ "company": {
+  "checked_at": "2026-12-27",
+  "domains": [
+   "apptigent.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.apptigent.com/resources/privacy-policy/",
+  "terms_url": "https://www.apptigent.com/resources/terms-and-conditions/"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "text, json, math, date utilities",
+ "docs_url": "https://www.apptigent.com/tutorials/query-json-object-jsonpath-expression",
+ "key": "apptigent",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "PowerTools Developer",
+ "notes": "API key is called Client ID and is sent in the X-IBM-Client-Id header. Endpoints are POST with JSON body, e.g. https://connect.apptigent.com/api/utilities/QueryJSON. Trials are limited to 30 days. A separate CloudTools product for Salesforce uses a Subscription ID and License Key, not covered here.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Fixed number of API calls per month by plan; trial plans have a lifetime cap.",
+ "registration": "self_serve",
+ "registration_note": "Register in the Customer Portal (portal.apptigent.com), get an API key, subscribe to the free Developer Sandbox plan.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.apptigent.com/resources/faqs",
+   "https://www.apptigent.com/tutorials/query-json-object-jsonpath-expression",
+   "https://www.apptigent.com/tutorials/url-decode",
+   "https://www.apptigent.com/authorization",
+   "https://www.apptigent.com/platform-integrations/powertools-for-developers",
+   "https://www.apptigent.com/tutorials/create-a-connected-app-in-salesforce",
+   "https://www.apptigent.com/syndication/connecting-to-remote-apis-with-salesforce-external-services",
+   "https://www.apptigent.com/resources-kb/cloudtools/getting-started/creating-a-microsoft-entra-id-app-for-cloudtools",
+   "https://www.apptigent.com/product/powertools-developer-edition",
+   "https://www.apptigent.com/product/ebook-the-ultimate-guid-to-power-platform-custom-connectors",
+   "https://api.powertoolsplatform.com/Media/PowerTools%20Platform%20API%20Developer%20Guide.pdf",
+   "https://powertoolsafe.com/developers/api_doc",
+   "https://docs.aws.amazon.com/powertools/python/latest/core/event_handler/openapi",
+   "https://docs.aws.amazon.com/powertools/python/develop/utilities/oauth2"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21007
+ },
+ "slug": "apptigent",
+ "sources": [
+  "https://www.apptigent.com/tutorials/query-json-object-jsonpath-expression",
+  "https://www.apptigent.com/tutorials/url-decode",
+  "https://www.apptigent.com/platform-integrations/powertools-for-developers",
+  "https://www.apptigent.com/resources/faqs"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "apptigent.com"
+}

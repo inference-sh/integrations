@@ -1,0 +1,86 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "APIMATIC_AUTH_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://docs.apimatic.io/account-management/obtaining-auth-keys (Settings > Account Settings > API Authentication)",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API Transformer converts API spec files the caller submits; it reads no personal or organizational account data, and any key gets the same conversion behaviour.",
+  "free_tier": "\"Select your integrations, choose your languages, and enjoy APIMatic free for 14 days.\" After a plan lapses, \"You'll automatically move to our free plan, which still offers certain features.\"",
+  "price_note": "Basic is $300 / Month / Language, billed annually; Business and Enterprise are Contact for Price.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://app.apimatic.io/pricing-plans"
+ },
+ "company": {
+  "checked_at": "2026-12-27",
+  "domains": [
+   "apimatic.io"
+  ],
+  "found_by": "search",
+  "privacy_url": "https://www.apimatic.io/privacy",
+  "terms_url": "https://www.apimatic.io/terms"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "convert api specs, generate sdks",
+ "docs_url": "https://docs.apimatic.io/account-management/obtaining-auth-keys",
+ "key": "apimatic",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "APIMatic API Transformer",
+ "notes": "Docs say the Auth Key is passed in the Authorization header for the code generation and transformation APIs. The pages don't state the API host, the header value scheme (e.g. 'X-Auth-Key' prefix), or a key prefix, so those fields are null or empty. The CLI also offers browser login with APIMatic credentials.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app registration documented; the API uses an account auth key created in account settings.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.apimatic.io/apimatic-cli/getting-started",
+   "https://www.apimatic.io/whats-new-in-v4",
+   "https://docs.apimatic.io/account-management/obtaining-auth-keys",
+   "https://www.apimatic.io/blog/apimatic-v4-product-highlights-october-2026",
+   "https://docs.apimatic.io/changelog/announcing-support-for-multiple-authentication-in-transformer",
+   "https://docs.apimatic.io/define-apis/oauth2-authorization",
+   "https://docs.apimatic.io/specification-extensions/swagger-codegen-extensions",
+   "https://www.apimatic.io/blog/2022/09/auto-merging-apis-and-microservices-specifications-to-ease-api-integration",
+   "https://support.apimatic.io/hc/en-us/articles/205111198-Authentication-Options",
+   "https://www.apimatic.io/blog/2017/07/apimatic-the-first-ever-sdk-generator-to-support-oauth-2-0",
+   "https://apimatictransformerapi.docs.apiary.io",
+   "https://jentic.com/apis/apimatic"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22063
+ },
+ "slug": "apimatic",
+ "sources": [
+  "https://docs.apimatic.io/apimatic-cli/getting-started",
+  "https://docs.apimatic.io/account-management/obtaining-auth-keys"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "apimatic.io"
+}

@@ -16,8 +16,7 @@
   "value_prefix": null
  },
  "auth_options": [
-  "api_key",
-  "basic"
+  "api_key"
  ],
  "category": "data",
  "commercial": {
@@ -25,14 +24,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Scrape.do fetches publicly accessible web pages through proxies; any key gets the same results and no account's private data is involved.",
-  "free_tier": "The free plan includes 1,000 successful API calls per month with full access to residential and mobile proxies, geo-targeting, CAPTCHA handling, JavaScript rendering, and more, no credit card required.",
-  "price_note": "Hobby $29/month, Pro $99/month, Business $249/month, Advanced $699/month; credits are consumed per successful request (1 credit for a basic request, up to 25 for residential with JS rendering).",
+  "data_scope_why": "Scrape.do fetches publicly accessible web pages for whoever holds an API token; it reads no account's private data.",
+  "free_tier": "The free plan includes 1,000 successful API calls per month with full access to residential and mobile proxies, geo-targeting, CAPTCHA handling, JavaScript rendering, and more\u2014no credit card required.",
+  "price_note": "Hobby is $29/month for 250,000 successful API credits ($0.11 per 1K). Pro is $99, Business $249, Advanced $699. Credits are used only by successful requests, and JS rendering or residential proxies cost more credits per call.",
   "pricing_model": "credits",
   "pricing_url": "https://scrape.do/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-27",
   "domains": [
    "scrape.do"
   ],
@@ -40,52 +39,82 @@
   "privacy_url": "https://scrape.do/privacy-policy/",
   "terms_url": "https://scrape.do/terms-of-use/"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "web scraping with proxies and rendering",
+ "description": "web scraping with proxies, rendering",
  "docs_url": "https://scrape.do/documentation",
  "drift": [
   "host pm.scrape.do unreachable",
   "host proxy.scrape.do unreachable"
  ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.scrape.do",
+    "pm.scrape.do",
+    "proxy.scrape.do"
+   ],
+   "api_key": {
+    "env_names": [
+     "SCRAPEDO_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://dashboard.scrape.do/",
+    "key_prefix": null,
+    "param_name": "token",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "scrapedo",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Scrape.do",
- "notes": "Token is passed as the token query param on api.scrape.do with the target URL in the url param. Proxy mode (pm.scrape.do:8080) uses the token as the proxy username, and proxy.scrape.do:8080 is deprecated and will be switched off on 2027-04-30. The Async API and plugin endpoints (e.g. /plugin/amazon/...) are on the same API host. The test endpoint is left null because no documented lightweight account endpoint appeared in the pages.",
+ "notes": "Token sent as the token query parameter in API mode; in proxy mode the token is the proxy username (pm.scrape.do:8080). proxy.scrape.do:8080 is deprecated and will be switched off April 30, 2027. Credits consumed only on successful requests. Free account includes 1000 credits.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Concurrency limit per plan; 429 when exceeded. Credits per request vary by type.",
+ "rate_limits": "concurrency limit per plan; /info endpoint max 10 requests per minute",
  "registration": "none",
- "registration_note": "No OAuth; token is auto-generated at signup and shown in the dashboard.",
- "researched_at": "2026-12-04",
+ "registration_note": "token is generated automatically at signup in the dashboard; no OAuth app",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://scrape.do/documentation",
-   "https://scrapeops.io/proxy-providers/scrapedo/python-scrapedo-proxy-api-guide",
-   "https://docs.aicontentlabs.com/articles/scrape-do-api-key",
-   "https://scrape.do/blog/trustpilot-scraping",
    "https://scrape.do/documentation/amazon-scraper-api",
-   "https://scrape.do/blog/kick-scraping",
    "https://scrape.do/documentation/libraries",
-   "https://github.com/scrape-do",
-   "https://scrape.do"
+   "https://scrapeops.io/proxy-providers/scrapedo/python-scrapedo-proxy-api-guide",
+   "https://github.com/scrape-do/scrapeman",
+   "https://q.scrape.do",
+   "https://scrape.do/documentation/api-response/usage-stats",
+   "https://scrape.do/products/web-scraping-api",
+   "https://scrape.do/documentation/integrations/zapier",
+   "https://scrape.do/about"
   ],
   "pipeline": "research.py",
-  "tokens": 21693
+  "tokens": 23742
  },
  "slug": "scrapedo",
  "sources": [
   "https://scrape.do/documentation",
   "https://scrape.do/documentation/amazon-scraper-api",
-  "https://scrape.do/documentation/libraries"
+  "https://scrape.do/documentation/libraries",
+  "https://scrape.do/documentation/api-response/usage-stats",
+  "https://scrape.do/products/web-scraping-api"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
- "tier": 2,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.scrape.do/info"
+ },
+ "tier": null,
  "unverified": [],
  "website": "scrape.do"
 }

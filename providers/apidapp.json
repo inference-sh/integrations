@@ -1,0 +1,85 @@
+{
+ "api_hosts": [
+  "api.apidapp.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "APIDAPP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.apidapp.com/access.html",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "unknown",
+  "confidence": "low",
+  "data_scope": "public",
+  "data_scope_why": "Blockchain reads and NFT minting use public chain data; any API key gets the same answers, and no personal or org account's data is involved.",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null
+ },
+ "company": {
+  "checked_at": "2026-12-27",
+  "domains": [
+   "apidapp.com"
+  ],
+  "found_by": null,
+  "privacy_url": null,
+  "terms_url": null
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "blockchain reads, nft minting, smart contracts",
+ "docs_url": "https://www.apidapp.com",
+ "key": "apidapp",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "ApiDapp",
+ "notes": "The vendor homepage example sends 'Authorization: Bearer <token>' to https://api.apidapp.com/1/token/erc721. A third-party Jentic page claims an X-Api-Key header and an ethereum.apidapp.com/1 base URL; this is unconfirmed on vendor pages. The access page says it is a limited beta. The apilayer marketplace also lists the API.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "review",
+ "registration_note": "Access keys are requested via a form on apidapp.com/access.html (limited beta); no OAuth.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.apidapp.com",
+   "https://www.apidapp.com/access.html",
+   "https://jentic.com/apis/apidapp.com/apidapp-apidapp",
+   "https://marketplace.apilayer.com/apidapp-api",
+   "https://apidapter.zendesk.com/hc/en-us",
+   "https://tavily.com/knowledge/company/80ozJk2HCFaf",
+   "https://www.linkedin.com/company/apidapp",
+   "https://api.apis.guru/v2/specs/apidapp.com/2019-02-14T164701Z/openapi.json",
+   "https://api.apis.guru/v2/specs/apidapp.com/2019-02-14T164701Z/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 15785
+ },
+ "slug": "apidapp",
+ "sources": [
+  "https://www.apidapp.com",
+  "https://www.apidapp.com/access.html"
+ ],
+ "sources_dropped": [
+  "https://marketplace.apilayer.com/apidapp-api"
+ ],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "apidapp.com"
+}

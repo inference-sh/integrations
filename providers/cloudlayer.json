@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Converts HTML/URLs/templates supplied by the caller into PDFs and images; it reads no third-party account's data, and any key gets the same rendering service.",
-  "free_tier": "Every plan includes a free 30-day trial, no credit card required, with full access to the visual editor, API, templates, and all features.",
-  "price_note": "Plans start at $49/month for 5,000 documents (per the comparison pages); overage is billed at a per-document rate. The pricing page itself does not list the amounts.",
+  "data_scope_why": "Generates PDFs and images from HTML/URLs/templates the caller supplies; it reads no one's third-party account data, and the API key only identifies the cloudlayer account that is billed.",
+  "free_tier": "Every plan includes a free 30-day trial. No credit card required. Full access to the visual editor, API, templates, and all features for 30 days.",
+  "price_note": "Plans start at $49/month for 5,000 documents (per the vendor's comparison pages); overage is billed at a per-document rate; a usage-based credit plan also exists.",
   "pricing_model": "subscription",
   "pricing_url": "https://cloudlayer.io/pricing"
  },
  "company": {
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-27",
   "domains": [
    "cloudlayer.io"
   ],
@@ -43,6 +43,7 @@
  "description": "generate pdfs and images from html",
  "docs_url": "https://cloudlayer.io/docs/api-overview",
  "drift": [
+  "source gone https://docs.cloudlayer.io/api",
   "source gone https://cloudlayer.io/llms-full.html"
  ],
  "history": [
@@ -65,19 +66,39 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.cloudlayer.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "CLOUDLAYER_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://beta-app.cloudlayer.io",
+    "key_prefix": "cl-",
+    "param_name": "X-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-26"
   }
  ],
  "key": "cloudlayer",
  "leave_out_reason": null,
  "mcp": null,
  "name": "cloudlayer.io",
- "notes": "v1 returns raw binary and v2 returns json jobs, async by default. Home page mentions an MCP server but gives no url. Docs list the key dashboard as beta-app.cloudlayer.io, and the older docs site points to app.cloudlayer.io, where the key is under the API Management tab.",
+ "notes": "v1 returns raw binary synchronously; v2 returns JSON job metadata and is async by default. The homepage mentions an MCP server but no URL was given. The getStatus endpoint does not consume credits.",
  "oauth": null,
  "problems": [],
- "rate_limits": "60 requests per 60 seconds on all plans, plus a plan usage quota",
+ "rate_limits": "60 requests per 60 seconds on all plans; plus plan usage quota",
  "registration": "none",
- "registration_note": "no oauth; api keys created in the dashboard (up to 5 per account)",
- "researched_at": "2026-12-26",
+ "registration_note": "API keys are created in the dashboard under API Management; up to 5 keys per account.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -89,10 +110,10 @@
    "https://cloudlayer.io/docs/authentication-examples",
    "https://www.verslay.com/connection-guides/cloudlayer",
    "https://cloudlayer.io/docs",
-   "https://layer.ai/docs/authentication"
+   "https://www.skillsdirectory.com/skills/membranedev-cloudlayer"
   ],
   "pipeline": "research.py",
-  "tokens": 21931
+  "tokens": 21922
  },
  "slug": "cloudlayer",
  "sources": [

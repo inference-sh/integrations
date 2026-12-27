@@ -1,0 +1,94 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "API2CART_API_KEY",
+   "API2CART_STORE_KEY"
+  ],
+  "extra_fields": [
+   {
+    "key": "API2CART_STORE_KEY",
+    "label": "Store Key",
+    "sensitive": true
+   }
+  ],
+  "issued_at": "https://app.api2cart.com/#register",
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "API2Cart reads and writes the connected merchants' store data (orders, products, customers) across ecommerce platforms, which belongs to the store/business.",
+  "free_tier": "No free tier; only a free trial (\"Start free trial\"; one comparison page cites a 1-month trial, another 14 days).",
+  "price_note": "Plans from $300/month (Startup: 20,000 API requests, 10 stores) up to $1,000/month (Expansion: 1,000,000 requests, unlimited stores); annual billing saves 16%.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://api2cart.com/price"
+ },
+ "company": {
+  "checked_at": "2026-12-27",
+  "domains": [
+   "api2cart.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://api2cart.com/privacy-policy/",
+  "terms_url": "https://api2cart.com/terms-service/"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "unified ecommerce store orders, products, customers",
+ "docs_url": "https://api2cart.com/api-technology/store-authentication-methods-api2cart",
+ "key": "api2cart",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "API2Cart",
+ "notes": "Pages confirm an API Key plus a Store Key from the dashboard, but not the API host, the key placement or the param names. The api_hosts, param_name and test_endpoint are therefore left empty or best-guess. Upstream store auth (OAuth, tokens, bridge) is handled by API2Cart via account.cart.add.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Register at app.api2cart.com; API Key and Store Key are copied from the dashboard.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api2cart.com/en/api-technology/swagger-effective-rest-api-documentation-tool",
+   "https://api2cart.com/news/api-with-authentication",
+   "https://api2cart.com/news/authentication-in-api",
+   "https://api2cart.com/api-technology/store-authentication-methods-api2cart",
+   "https://api2cart.com/news/authentication-in-rest-api",
+   "https://api2cart.com/connect-shopify-api2cart",
+   "https://api2cart.com/supported-platforms/accurate-online-integration",
+   "https://api2cart.com/docs/recommendations-for-developers",
+   "https://api2cart.com/how-to-connect-etsy-apiv3-to-api2cart",
+   "https://api2cart.com/how-to-connect-squarespace-to-api2cart",
+   "https://api2cart.com/api-technology/swagger-effective-rest-api-documentation-tool",
+   "https://api2cart.com/news/webasyst-api"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23125
+ },
+ "slug": "api2cart",
+ "sources": [
+  "https://api2cart.com/api-technology/swagger-effective-rest-api-documentation-tool",
+  "https://api2cart.com/news/authentication-in-rest-api",
+  "https://api2cart.com/api-technology/store-authentication-methods-api2cart"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "api2cart.com"
+}

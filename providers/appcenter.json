@@ -1,0 +1,90 @@
+{
+ "api_hosts": [
+  "api.appcenter.ms"
+ ],
+ "api_key": {
+  "env_names": [
+   "APPCENTER_API_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://appcenter.ms (Account Settings > User API Tokens, or app Settings > App API Tokens)",
+  "key_prefix": null,
+  "param_name": "X-API-Token",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "unknown",
+  "confidence": "low",
+  "data_scope": "organization",
+  "data_scope_why": "The API acts on the user's own apps, crash and analytics data, and organizations. Owners can be a user or an org, and user tokens work across all orgs and apps the user belongs to.",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null
+ },
+ "company": {
+  "checked_at": "2026-12-27",
+  "domains": [
+   "appcenter.ms",
+   "microsoft.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://azure.microsoft.com/en-us/support/legal/"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "app analytics, crash diagnostics, distribution",
+ "docs_url": "https://learn.microsoft.com/en-us/appcenter/api-docs",
+ "key": "appcenter",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "App Center",
+ "notes": "Most of App Center was retired March 31, 2025; only Analytics and Diagnostics continue (support until March 31, 2027 per the home page, June 30, 2026 per older pages). Tokens can be full access or read-only, user-level or app-level, max 5000 per account. POST/PUT/PATCH need a body (use {}). Base path is /v0.1/.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app documented; users create User or App API tokens in appcenter.ms settings.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://openapi.appcenter.ms",
+   "https://appcenter.ms",
+   "https://appcenter.ms/login",
+   "https://install.appcenter.ms",
+   "https://status.appcenter.ms/api",
+   "http://appcenter.ms",
+   "https://install.appcenter.ms/orgs/warehousing-dynamics-365/apps/dynanics-365-for-finance-and-operations-warehousing-windows/distribution_groups/preview%20program",
+   "https://appcenter.ms/signup",
+   "https://github.com/MicrosoftDocs/appcenter-docs/blob/live/docs/api-docs/index.md",
+   "https://learn.microsoft.com/en-us/appcenter/api-docs",
+   "https://developer-docs.amazon.com/amazon-business/docs/app-center-authorization-workflow",
+   "https://github.com/trufflesecurity/trufflehog/issues/4669",
+   "https://github.com/SAP-docs/preview.developer.concur.com/blob/main/src/api-reference/authentication/company-auth.markdown"
+  ],
+  "pipeline": "research.py",
+  "tokens": 24543
+ },
+ "slug": "appcenter",
+ "sources": [
+  "https://openapi.appcenter.ms",
+  "https://appcenter.ms",
+  "https://learn.microsoft.com/en-us/appcenter/api-docs",
+  "https://github.com/MicrosoftDocs/appcenter-docs/blob/live/docs/api-docs/index.md"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "appcenter.ms"
+}

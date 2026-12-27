@@ -20,36 +20,17 @@
  "category": "productivity",
  "commercial": {
   "api_access": "free_tier",
-  "api_access_quote": "Add the API plan to any account, including Free, and your first 25 API documents each month are free. Without the API plan, every plan still includes API access up to a monthly limit: 3 documents on Free",
-  "api_access_url": "https://www.signwell.com/pricing",
   "billed_party": "key_or_app_owner",
-  "billed_party_quote": "With a credit card on file, the first 25 API documents each month are free. After that, pricing starts at $0.85 per API document and decreases with monthly volume",
-  "billed_party_url": "https://www.signwell.com/api-pricing",
-  "changed": [],
   "confidence": "high",
   "data_scope": "organization",
-  "free_tier": "Free developer account: up to 3 documents per month with unlimited API test usage. With the API plan (credit card on file), the first 25 API documents each month are free.",
-  "price_note": "After the free 25 API documents per month, $0.85 per API document, decreasing with volume to $0.20 per document and lower.",
+  "data_scope_why": "The API creates, sends and tracks signature documents and templates in the API key owner's SignWell account, which is typically a company's workspace; signers need no account.",
+  "free_tier": "Free Developer account: up to 3 documents per month with unlimited API test usage. On the API plan, the first 25 API documents each month are free with a credit card on file.",
+  "price_note": "After the 25 free documents, pricing starts at $0.85 per API document and falls with volume to $0.20 per document and lower; no monthly minimum.",
   "pricing_model": "per_unit",
-  "pricing_url": "https://www.signwell.com/api-pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.signwell.com/api-pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "free_tier",
-   "billed_party": "key_or_app_owner",
-   "confidence": "high",
-   "data_scope": "organization",
-   "data_scope_why": "The API key belongs to a SignWell account/workspace and acts on that account's documents, templates and webhooks, which are business contracts rather than one person's private data.",
-   "free_tier": "The first 25 API documents each month are free with a credit card on file; the Free plan includes 3 documents a month, and unlimited API test usage.",
-   "price_note": "After the free 25, $0.85 per API document, decreasing with volume to $0.20 per document and lower.",
-   "pricing_model": "per_unit",
-   "pricing_url": "https://www.signwell.com/api-pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-27",
   "domains": [
    "signwell.com"
   ],
@@ -57,7 +38,7 @@
   "privacy_url": "https://www.signwell.com:443/privacy/",
   "terms_url": "https://www.signwell.com:443/terms/"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
  "description": "esignature documents, templates, webhooks",
@@ -65,42 +46,74 @@
  "drift": [
   "host api.signwell.com unreachable"
  ],
+ "history": [
+  {
+   "api_hosts": [
+    "www.signwell.com",
+    "api.signwell.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "SIGNWELL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.signwell.com/app/settings/api",
+    "key_prefix": null,
+    "param_name": "X-Api-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "signwell",
  "leave_out_reason": null,
- "mcp": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": null
+ },
  "name": "SignWell",
- "notes": "Docs examples use both https://www.signwell.com/api/v1/ and https://api.signwell.com/v1/ bases; both listed. Official MCP server is local stdio (@signwell/mcp) using the API key, no hosted URL. Webhooks are HMAC-verified. Test mode available.",
+ "notes": "Base URL is https://www.signwell.com/api/v1. The webhook example in the vendor guide uses api.signwell.com/v1/hooks, so both hosts are listed. Official MCP server lives in the Bidsketch/signwell-mcp GitHub repo (no hosted URL on the pages). Webhook payloads are HMAC-signed. test_mode flag creates documents without sending emails.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "100 requests per 60 seconds per token; 20 per minute in test mode; 30 per minute for creating documents/templates",
  "registration": "none",
- "registration_note": "no OAuth app; API key created in account settings (API access requires paid plan per third-party note, free account gives key and test mode per vendor page)",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app; users create an API token under Settings -> API in their SignWell account.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://www.signwell.com/resources/how-to-integrate-esignature-api",
-   "https://mindcloud.co/docs/universal/rest/signwell/latest/introduction/authentication",
-   "https://www.signwell.com/resources/integrate-esignatures-api",
-   "https://chaindoc.io/blog/esignature-api-guide",
    "https://www.signwell.com/signwell-for-developers",
-   "https://www.scalekit.com/blog/signwell-mcp-vs-api",
-   "https://github.com/api-evangelist/signwell",
+   "https://developers.signwell.com/reference/getting-started-with-your-api-1",
+   "https://developers.signwell.com",
+   "https://chaindoc.io/blog/esignature-api-guide",
+   "https://context7.com/websites/developers_signwell_reference",
+   "https://mindcloud.co/docs/universal/rest/signwell/latest/introduction/authentication",
    "https://signb.ee/blog/best-digital-signature-api-developers-2026",
-   "https://developers.signwell.com/reference/createapiapplication"
+   "https://developers.signwell.com/reference/createapiapplication",
+   "https://signb.ee/blog/best-e-signature-apis-developers-2026"
   ],
   "pipeline": "research.py",
-  "tokens": 20007
+  "tokens": 23472
  },
  "slug": "signwell",
  "sources": [
-  "https://www.signwell.com/resources/how-to-integrate-esignature-api",
-  "https://www.signwell.com/signwell-for-developers"
+  "https://developers.signwell.com/reference/getting-started-with-your-api-1",
+  "https://developers.signwell.com",
+  "https://www.signwell.com/resources/how-to-integrate-esignature-api"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
- "tier": 2,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://www.signwell.com/api/v1/me"
+ },
+ "tier": null,
  "unverified": [],
  "website": "signwell.com"
 }

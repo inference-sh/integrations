@@ -1,0 +1,56 @@
+{
+ "api_hosts": [
+  "unify.apideck.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "commerce",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "unified pos orders, payments, items, locations",
+ "docs_url": "https://developers.apideck.com/md/apis/pos/reference.md",
+ "key": "apideck",
+ "leave_out_reason": "Apideck is an aggregator and its unified POS API needs an Apideck account key plus app id plus consumer id (multiple credentials per call), and the pages given do not state the header names. The underlying POS vendors (e.g. Square) are the real connection targets, and Square is already covered by the existing square slug.",
+ "mcp": null,
+ "name": "Apideck POS API",
+ "notes": "The item is the unified POS API of Apideck, an integration aggregator, and not a single vendor. The base URL is https://unify.apideck.com. The SDK example passes apiKey, appId and consumerId, so there are three values per call. The connector page for Square says Apideck's Vault handles OAuth with the downstream vendor.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Sign up for an Apideck account; the pages show an apiKey, appId and consumerId being used, but do not say where they are created.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.apideck.com/connectors/square",
+   "https://www.apideck.com/blog/api-auth-authentication-methods-and-examples.md",
+   "https://www.apideck.com/blog/top-20-ecommerce-apis-to-integrate-with-2026",
+   "https://developers.apideck.com/md/apis/pos/reference.md",
+   "https://www.apideck.com/blog/horus-software-api-integration-guide",
+   "https://www.apideck.com/blog/how-to-integrate-with-the-rompslomp-api",
+   "https://www.apideck.com/blog/how-to-integrate-with-the-acumatica-api",
+   "https://www.apideck.com/blog/visma-eaccounting-api-integration",
+   "https://www.apideck.com/blog/how-to-get-your-netsuite-api-key",
+   "https://www.apideck.com/blog/how-to-integrate-with-the-dinero-api",
+   "https://docs.mews.com/pos-api/guidelines/authentication.md",
+   "https://docs.tryposhub.com/api-guides/authentication",
+   "https://documenter.getpostman.com/view/4290559/S1ENyeZE",
+   "https://api2cart.com/news/pos-api",
+   "https://developer.pxp.io/guides/pos-plus/api/integration"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22325
+ },
+ "slug": "apideck",
+ "sources": [],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "apideck.com"
+}

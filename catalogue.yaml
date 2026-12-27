@@ -331,8 +331,6 @@ airtop:
   provider:
     name: Airtop
     website: airtop.ai
-    tos_uri: https://www.airtop.ai/tos
-    policy_uri: https://www.airtop.ai/privacy
   display_name: Airtop
   docs_url: https://docs.airtop.ai/api-reference/airtop-api/sessions/create
 aivoov:
@@ -427,6 +425,22 @@ alttext-ai:
     policy_uri: https://alttext.ai/privacy
   display_name: AltText.ai
   docs_url: https://alttext.ai/docs/webui/account
+amadeus-safe-place:
+  auth:
+    kind: oauth2
+    flow: client_credentials
+    hosts:
+    - test.api.amadeus.com
+    omit_scope_param: true
+    token_endpoint: https://test.api.amadeus.com/v1/security/oauth2/token
+    client_auth: body
+  provider:
+    name: Amadeus Self-Service APIs
+    website: amadeus.com
+    tos_uri: https://amadeus.com/en/policies/terms-of-use
+    policy_uri: https://amadeus.com/en/policies/travel-builder/privacy
+  display_name: Amadeus Self-Service APIs
+  docs_url: https://developers.amadeus.com/get-started/get-started-with-self-service-apis-335
 amara:
   secrets:
   - AMARA_API_KEY
@@ -599,6 +613,21 @@ apiverve:
     website: apiverve.com
   display_name: APIVerve
   docs_url: https://docs.apiverve.com/authentication
+appcenter:
+  secrets:
+  - APPCENTER_API_TOKEN
+  auth:
+    kind: api_key
+    hosts:
+    - api.appcenter.ms
+    in: header
+    param_name: X-API-Token
+  provider:
+    name: App Center
+    website: appcenter.ms
+    tos_uri: https://azure.microsoft.com/en-us/support/legal/
+  display_name: App Center
+  docs_url: https://learn.microsoft.com/en-us/appcenter/api-docs
 appointo:
   secrets:
   - APPOINTO_API_TOKEN
@@ -614,6 +643,22 @@ appointo:
     policy_uri: https://app.appointo.me/appointo_thinkific_privacy_policy
   display_name: Appointo
   docs_url: https://api-docs.appointo.me/quick-start
+apptigent:
+  secrets:
+  - APPTIGENT_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - connect.apptigent.com
+    in: header
+    param_name: X-IBM-Client-Id
+  provider:
+    name: PowerTools Developer
+    website: apptigent.com
+    tos_uri: https://www.apptigent.com/resources/terms-and-conditions/
+    policy_uri: https://www.apptigent.com/resources/privacy-policy/
+  display_name: PowerTools Developer
+  docs_url: https://www.apptigent.com/tutorials/query-json-object-jsonpath-expression
 appveyor:
   secrets:
   - APPVEYOR_API_TOKEN
@@ -628,6 +673,27 @@ appveyor:
     policy_uri: https://appveyor.com/privacy-policy/
   display_name: AppVeyor
   docs_url: https://www.appveyor.com/docs/api
+appwrite:
+  secrets:
+  - APPWRITE_API_KEY
+  - APPWRITE_PROJECT_ID
+  auth:
+    kind: api_key
+    fields:
+    - key: APPWRITE_PROJECT_ID
+      label: Project ID (sent as X-Appwrite-Project header)
+      plain: true
+    hosts:
+    - cloud.appwrite.io
+    in: header
+    param_name: X-Appwrite-Key
+  provider:
+    name: Appwrite
+    website: appwrite.io
+    tos_uri: https://appwrite.io/terms
+    policy_uri: https://appwrite.io/privacy
+  display_name: Appwrite
+  docs_url: https://appwrite.io/docs/apis/rest
 arcmira:
   secrets:
   - ARCMIRA_API_KEY
@@ -1953,7 +2019,8 @@ coingecko:
   provider:
     name: CoinGecko
     website: coingecko.com
-    tos_uri: https://www.coingecko.com/no/api_terms
+    tos_uri: https://www.coingecko.com/en/api_terms
+    policy_uri: https://www.coingecko.com/bg/privacy
   display_name: CoinGecko
   docs_url: https://docs.coingecko.com/reference/authentication
 coinmarketcal:
@@ -7388,6 +7455,20 @@ svix:
     policy_uri: https://www.svix.com/legal/privacy/
   display_name: Svix
   docs_url: https://docs.svix.com/api-keys
+tafqit:
+  secrets:
+  - TAFQIT_RAPIDAPI_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - tafqit.p.rapidapi.com
+    in: header
+    param_name: X-RapidAPI-Key
+  provider:
+    name: Tafqit
+    website: tafqit.com
+  display_name: Tafqit
+  docs_url: https://tafqit.com/api
 tailscale:
   secrets:
   - TAILSCALE_API_KEY

@@ -21,18 +21,18 @@
  ],
  "category": "devtools",
  "commercial": {
-  "api_access": "free_tier",
+  "api_access": "paid_only",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "An api.video API key reads and manages the account holder's own hosted videos, live streams and analytics, which belong to the customer's business account (terms say services are for professional and business use).",
-  "free_tier": "Video encoding is free; the pricing page says \"No commitments or credit card required\" and the blog says to try 80+ features for free. No specific free hosting or delivery quota is stated.",
-  "price_note": "Pay-as-you-go: hosting $0.00285 and delivery $0.0017 (per minute of video per the terms); encoding free. Custom domain add-on 60\u20ac/month.",
+  "data_scope_why": "The API manages the account holder's own video library, live streams, and analytics in a project tied to a business subscriber, and the terms say services are for professional and business use only.",
+  "free_tier": "Video encoding is free for unlimited minutes. The pricing page says 'No commitments or credit card required', but it lists no free hosting or delivery allowance.",
+  "price_note": "Pay-as-you-go: hosting from $0.00285 and delivery from $0.0017 per minute of video (per-minute units from the product page and terms); encoding free; custom domain add-on 60\u20ac/month.",
   "pricing_model": "per_unit",
   "pricing_url": "https://api.video/pricing"
  },
  "company": {
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-27",
   "domains": [
    "api.video"
   ],
@@ -45,6 +45,7 @@
  "decision": "api_key",
  "description": "video hosting, encoding, live streaming",
  "docs_url": "https://docs.api.video/reference/authentication-guide",
+ "kept": "2026-12-27: research found 4 vendor pages, this record stands on 5",
  "key": "api",
  "leave_out_reason": null,
  "mcp": null,
@@ -55,7 +56,7 @@
  "rate_limits": null,
  "registration": "none",
  "registration_note": "No OAuth; API keys created in the dashboard (sandbox and production keys).",
- "researched_at": "2026-12-26",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
