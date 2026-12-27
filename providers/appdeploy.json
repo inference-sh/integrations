@@ -1,0 +1,101 @@
+{
+ "api_hosts": [
+  "api-v2.appdeploy.ai"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "deploy web apps, manage versions, logs",
+ "docs_url": "https://appdeploy.ai/mcp-docs",
+ "key": "appdeploy",
+ "leave_out_reason": "The only API is an MCP server whose OAuth uses dynamic client registration, with no self-serve app registration and no documented REST API. The OpenAPI mentions an API key for clients that cannot complete OAuth, but the pages don't say where to create one.",
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api-v2.appdeploy.ai/mcp"
+ },
+ "name": "AppDeploy",
+ "notes": "MCP-only product. OAuth Authorization Code with PKCE and DCR; device grant (RFC 8628) also supported at the same token endpoint. Current grants always give the full scope set. No userinfo endpoint is documented.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api-v2.appdeploy.ai/mcp/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "deploy:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "refresh_token returned by token endpoint; expiry not documented",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api-v2.appdeploy.ai/mcp/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create or update deployments, apply versions, change app configuration",
+    "key": "appdeploy.deploy",
+    "name": "Deploy apps",
+    "scopes": [
+     "deploy:write"
+    ]
+   },
+   {
+    "description": "delete an app",
+    "key": "appdeploy.delete",
+    "name": "Delete apps",
+    "scopes": [
+     "deploy:delete"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Clients register dynamically (DCR) against the MCP authorization server; no manual app creation documented.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://appdeploy.ai/mcp-docs",
+   "https://appdeploy.ai/mcp-docs.html",
+   "https://appdeploy.ai/developers.md",
+   "https://appdeploy.ai/developers",
+   "https://appdeploy.ai/antigravity-installation-instructions",
+   "https://appdeploy.ai/openapi.json",
+   "https://appdeploy.ai/security",
+   "https://jentic.com/apis/appdeploy.ai/appdeploy",
+   "https://apis.apievangelist.com/store/appdeploy-ai-mcp-api",
+   "https://apis.io/security/appdeploy-ai/appdeploy-ai-authentication",
+   "https://api.appdeploy.ai/mcp",
+   "https://api-v2.appdeploy.ai/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23151
+ },
+ "slug": "appdeploy",
+ "sources": [
+  "https://appdeploy.ai/mcp-docs",
+  "https://appdeploy.ai/developers",
+  "https://appdeploy.ai/openapi.json",
+  "https://appdeploy.ai/antigravity-installation-instructions"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "appdeploy.ai"
+}

@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Renders images from templates and data the caller sends; the API key's own account holds the templates, and no third-party personal or organizational data is read.",
-  "free_tier": "14-day free trial with up to 100 images, no credit card required. The vendor says image generation is not free forever and has no permanent free tier.",
-  "price_note": "Lite from 29 EUR/month (excl. VAT) for 250 images, 49 EUR for 1,000; Pro from 79 EUR for 2,000 up to 699 EUR for 200,000. Each image uses one image credit; AI images use separately sold AI credits.",
-  "pricing_model": "subscription",
-  "pricing_url": "https://dynapictures.com/image-generation-api"
+  "data_scope_why": "The API renders images from templates the key owner designed and fills with their own values; it does not read or act on any person's or company's third-party account data, so any key gets the same rendering service.",
+  "free_tier": "\"every new account starts with a 14-day free trial with up to 100 images, no credit card required\"; \"Image generation is not free forever\"",
+  "price_note": "Lite 29 EUR/month for 250 images, 49 EUR for 1,000; Pro from 79 EUR for 2,000 up to 699 EUR for 200,000; excl. VAT; each image uses one image credit; AI images use separate AI credits.",
+  "pricing_model": "credits",
+  "pricing_url": "https://dynapictures.com/p/pricing"
  },
  "company": {
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-27",
   "domains": [
    "dynapictures.com"
   ],
@@ -65,6 +65,26 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.dynapictures.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "DYNAPICTURES_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://dynapictures.com/docs (account page or API console of an image template after sign-in)",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-26"
   }
  ],
  "key": "dynapictures",
@@ -75,41 +95,38 @@
   "url": "https://mcp.dynapictures.com/mcp"
  },
  "name": "DynaPictures",
- "notes": "Authorization: Bearer API_KEY. Image links (GET /links) need no key. OpenAPI at https://dynapictures.com/openapi.json. 14-day free trial, then paid plans from 29 EUR/month. Data hosted in Germany.",
+ "notes": "Key sent as Authorization: Bearer. MCP server (Streamable HTTP) takes the key as a Bearer token per tool call; listing tools needs no key. OpenAPI spec at dynapictures.com/openapi.json. Image links (GET /links) need no key. Plans from 29 EUR/month; 14-day trial with up to 100 images. Data hosted in Germany.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth; API key from account page or a template's API console after sign-in",
- "researched_at": "2026-12-26",
+ "registration_note": "No OAuth app; API key is taken from the account page or a template's API console after sign-in.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://dynapictures.com/docs",
    "https://dynapictures.com/image-generation-api",
    "https://publicapi.dev/dyna-pictures-api",
-   "https://apihunt.io/apis/dynapictures",
    "https://greatapis.com/api/dynapictures",
-   "https://mindcloud.co/docs/universal/rest/dynapictures/latest",
-   "https://jentic.com/apis/dynapictures.com/dynapictures",
-   "https://html2img.com/compare/dynapictures",
+   "https://mindcloud.co/docs/universal/rest/dynapictures/0.0.5",
    "https://www.youtube.com/watch?v=kr29ulS6Wic",
-   "https://dynapictures.com/pdf-generator-api"
+   "https://www.scalekit.com/connectors/dynapictures",
+   "https://dynapictures.com",
+   "https://princeigwe.medium.com/a-guide-to-oauth2-0-authorization-with-django-rest-framework-521c36c8cb18"
   ],
   "pipeline": "research.py",
-  "tokens": 22514
+  "tokens": 22299
  },
  "slug": "dynapictures",
  "sources": [
   "https://dynapictures.com/docs",
-  "https://dynapictures.com/image-generation-api"
+  "https://dynapictures.com/image-generation-api",
+  "https://dynapictures.com"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://api.dynapictures.com/templates"
- },
+ "test_endpoint": null,
  "tier": null,
  "unverified": [],
  "website": "dynapictures.com"

@@ -22,22 +22,23 @@
  },
  "auth_options": [
   "api_key",
+  "basic",
   "oauth_user"
  ],
  "category": "payments",
  "commercial": {
   "api_access": "free",
   "billed_party": "none",
-  "confidence": "high",
+  "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and writes a merchant's Chargebee site data (subscriptions, invoices, customers), which belongs to the company, not an individual.",
-  "free_tier": "\"There are no additional charges to use Chargebee's APIs.\" Rate limits apply per plan (150/min Starter, 1000/min Performance, 3500/min Enterprise default); test sites get 150 calls/min.",
-  "price_note": "No API charge. Chargebee's own plans are priced on monthly invoicing volume (pay-as-you-go or commit), but the pages give no entry price.",
+  "data_scope_why": "The API reads and writes a company's billing site (subscriptions, invoices, customers), authenticated with a site API key.",
+  "free_tier": "\"There are no additional charges to use Chargebee's APIs.\" Rate limits apply: 150/min on test sites and Starter, 1000/min on Performance, 3500/min on Enterprise (default).",
+  "price_note": "No API charge. Chargebee plans are priced on monthly revenue processed, with a fixed fee up to a revenue threshold and an overage percentage above it.",
   "pricing_model": "free",
   "pricing_url": "https://www.chargebee.com/docs/billing/2.0/kb/platform/what-are-the-chargebee-api-limits"
  },
  "company": {
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-27",
   "domains": [
    "chargebee.com"
   ],
@@ -45,7 +46,7 @@
   "privacy_url": "https://www.chargebee.com/privacy/",
   "terms_url": "https://www.chargebee.com/company/terms/supplemental-terms/"
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
  "description": "subscriptions, invoices, customers, billing",
@@ -119,6 +120,71 @@
     ]
    },
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    ".chargebee.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "CHARGEBEE_API_KEY",
+     "CHARGEBEE_SITE"
+    ],
+    "extra_fields": [
+     {
+      "key": "CHARGEBEE_SITE",
+      "label": "Site name (subdomain)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "Chargebee admin console: Settings > Configure Chargebee > API Keys and Events",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": "{{callback.site}}",
+    "authorization_endpoint": "https://app.chargebee.com/oauth/authorize",
+    "callback_params": [
+     "site"
+    ],
+    "client_auth": "basic",
+    "default_scopes": [
+     "read_only_access"
+    ],
+    "extra_authorize_params": {},
+    "identifier": "{{callback.site}}",
+    "name_template": "{{callback.site}}",
+    "per_tenant": {
+     "label": "Chargebee site name",
+     "placeholder": "acme-test",
+     "var": "site",
+     "where": "callback"
+    },
+    "pkce": false,
+    "refresh": "Access token expires in 3600s; refresh token rotates on every use, so store the new one.",
+    "required_scopes": [],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://app.chargebee.com/oauth/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": [
+     {
+      "description": "create and modify billing data",
+      "key": "chargebee.write",
+      "name": "Write access",
+      "scopes": [
+       "write_access"
+      ]
+     }
+    ]
+   },
+   "researched_at": "2026-12-26"
   }
  ],
  "key": "chargebee",
@@ -129,7 +195,7 @@
   "url": "https://{site}.mcp.chargebee.com/{server-slug}"
  },
  "name": "Chargebee",
- "notes": "API keys differ for test and live sites. Basic auth with the key as username and empty password. API calls go to https://{site}.chargebee.com/api/v2/. EU and AU data centers have their own MCP hosts (mcp.eu / mcp.au); the API hosts for those regions are not stated on the pages read. OAuth-app access tokens are sent as Bearer.",
+ "notes": "API key is the Basic auth username with empty password; test and live sites have different keys. API base is https://{site}.chargebee.com/api/v2. MCP servers exist per data center (US, EU .mcp.eu, AU .mcp.au) and also accept API key bearer. OAuth is partner-oriented but self-serve private apps are possible; API key chosen as the normal developer path.",
  "oauth": {
   "account_id": "{{callback.site}}",
   "authorization_endpoint": "https://app.chargebee.com/oauth/authorize",
@@ -172,8 +238,8 @@
  "problems": [],
  "rate_limits": null,
  "registration": "self_serve",
- "registration_note": "Admin/Owner creates an OAuth app in Settings > Configure Chargebee > API Keys and Events > OAuth Apps; no approval needed for private apps.",
- "researched_at": "2026-12-26",
+ "registration_note": "Admin/Owner creates an OAuth app in Settings > Configure Chargebee > API Keys and Events > OAuth Apps; client id and secret issued on save, no review for private apps.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -183,13 +249,14 @@
    "https://www.chargebee.com/docs/billing/2.0/ai-in-chargebee/custom-mcp-server",
    "https://apidocs.chargebee.com/docs/api/auth.md",
    "https://apidocs.chargebee.com/docs/api/auth",
-   "https://www.mintive.com/docs/chargebee-mcp-setup",
-   "https://saastr.ai/apireport/chargebee",
+   "https://docs.nexla.com/user-guides/connectors/chargebee_api/overview",
    "https://spidocs.chargebee.com/api-reference/tax-spi/docs/authorization",
-   "https://endgrate.com/blog/using-the-chargebee-api-to-create-or-update-invoices-(with-php-examples)"
+   "https://docs.partnero.com/integrations/chargebee",
+   "https://www.checkout.com/docs/payments/accept-payments/connect-to-integrated-partners/chargebee",
+   "https://openconnector.dev/docs/tools/chargebee"
   ],
   "pipeline": "research.py",
-  "tokens": 22003
+  "tokens": 21312
  },
  "slug": "chargebee",
  "sources": [

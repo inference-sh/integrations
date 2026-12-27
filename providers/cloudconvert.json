@@ -24,16 +24,16 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "high",
-  "data_scope": "public",
-  "data_scope_why": "Converts files the caller submits; no account's pre-existing data is read, and any valid key gets the same conversion service.",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API processes files submitted by the key owner's account (jobs, tasks, exports). It reads no one's personal account data and no shared public dataset. The docs also describe team billing and OAuth clients acting on behalf of users.",
   "free_tier": "Start free with 10 conversions per day. No credit card required.",
-  "price_note": "Starting at $0.008 per file; credits are about one per minute of conversion time, with a base cost per conversion type (e.g. General 1, Office to PDF 2, PDF to Office 4).",
+  "price_note": "Credit-based: usually one credit per minute of conversion time, with a base cost of 1-4 credits per conversion type. Packages are one-time purchases whose credits never expire; subscriptions start at 1,000 credits/month. The API page says \"Starting at $0.008 per file\".",
   "pricing_model": "credits",
   "pricing_url": "https://cloudconvert.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-27",
   "domains": [
    "cloudconvert.com"
   ],
@@ -44,7 +44,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "file conversion jobs and tasks",
+ "description": "file conversion jobs, tasks, exports",
  "detected": [
   "oauth metadata matches"
  ],
@@ -126,13 +126,87 @@
     ]
    },
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.cloudconvert.com",
+    "eu-central.api.cloudconvert.com",
+    "us-east.api.cloudconvert.com",
+    "sandbox.api.cloudconvert.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "CLOUDCONVERT_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://cloudconvert.com/dashboard/api/v2/keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://cloudconvert.com/oauth/authorize",
+    "callback_params": [],
+    "client_auth": "body",
+    "default_scopes": [
+     "user.read",
+     "task.read",
+     "webhook.read"
+    ],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": false,
+    "refresh": null,
+    "required_scopes": [
+     "user.read"
+    ],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://cloudconvert.com/oauth/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": [
+     {
+      "description": "create, update and delete tasks and jobs",
+      "key": "cloudconvert.tasks",
+      "name": "Tasks and jobs",
+      "scopes": [
+       "task.write"
+      ]
+     },
+     {
+      "description": "update webhook settings",
+      "key": "cloudconvert.webhooks",
+      "name": "Webhooks",
+      "scopes": [
+       "webhook.write"
+      ]
+     },
+     {
+      "description": "update account data",
+      "key": "cloudconvert.user",
+      "name": "User",
+      "scopes": [
+       "user.write"
+      ]
+     }
+    ]
+   },
+   "researched_at": "2026-12-26"
   }
  ],
  "key": "cloudconvert",
  "leave_out_reason": null,
  "mcp": null,
  "name": "CloudConvert",
- "notes": "API keys do not expire and can be scoped. Sandbox host uses separate whitelisted files. Region endpoints available. Userinfo endpoint not stated in the pages, so identifier is null.",
+ "notes": "API keys do not expire and can be scoped. A sandbox API (sandbox.api.cloudconvert.com) allows whitelisted files only. Regional hosts are eu-central and us-east. The docs do not give a userinfo endpoint, token details or a refresh policy for OAuth.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://cloudconvert.com/oauth/authorize",
@@ -186,10 +260,10 @@
   ]
  },
  "problems": [],
- "rate_limits": "task and job creation are rate limited dynamically; 429 with Retry-After",
+ "rate_limits": "dynamic limits on creating tasks and jobs; 429 with Retry-After",
  "registration": "self_serve",
- "registration_note": "create OAuth 2.0 client at cloudconvert.com/dashboard/api/v2/clients; no approval mentioned",
- "researched_at": "2026-12-26",
+ "registration_note": "OAuth 2.0 clients are created in the CloudConvert dashboard at cloudconvert.com/dashboard/api/v2/clients; no approval is documented.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -198,12 +272,12 @@
    "https://mindcloud.co/docs/universal/rest/cloudconvert/0.0.15/introduction/authentication",
    "https://docs.dronahq.com/reference/connectors/cloud-convert",
    "https://dlthub.com/context/pipeline/cloudconvert-to-duckdb",
-   "https://jentic.com/apis/cloudconvertcom/cloudconvertcom",
+   "https://publicapis.dev/resource/cloudconvert/muvrzxzi",
    "https://github.com/osavchenko/oauth2-cloudconvert",
-   "https://publicapis.dev/resource/cloudconvert/muvrzxzi"
+   "http://www.cloudconvert.com/docs"
   ],
   "pipeline": "research.py",
-  "tokens": 22253
+  "tokens": 23966
  },
  "slug": "cloudconvert",
  "sources": [

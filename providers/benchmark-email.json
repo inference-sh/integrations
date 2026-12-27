@@ -7,7 +7,7 @@
    "BENCHMARK_EMAIL_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://developers.benchmarkemail.io/authentication",
+  "issued_at": "https://benchmarkemail.helpscoutdocs.com/article/430-getting-started-with-benchmark-email-api",
   "key_prefix": "bme_",
   "param_name": "X-API-Key",
   "placement": "header",
@@ -22,14 +22,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API manages a Benchmark Email account's contacts, lists, campaigns and reports, which belong to the business that owns the account.",
-  "free_tier": "Free plan: $0/mo, up to 500 contacts, up to 1,000 email sends per month, 2 API keys.",
-  "price_note": "Pro is $12/mo ($10/mo billed annually) for the 500-contact plan, and the price rises with contact count. Extra users are $15/mo each. API monthly quota is contact limit x10 on Free and x100 on paid.",
+  "data_scope_why": "The API reads and acts on the account's own contacts, lists, campaigns and reports, which belong to the sender's Benchmark workspace rather than public data.",
+  "free_tier": "Free plan: $0/mo, includes 500 contacts, up to 1,000 email sends per month, and 2 API keys. Free accounts get a monthly API quota of contact limit x 10.",
+  "price_note": "Pro starts at $12/month for 500 contacts ($10/month billed annually), price scales with contact count up to 100,000; extra users $15/month. Paid API quota is contact limit x 100 per month.",
   "pricing_model": "subscription",
   "pricing_url": "https://www.benchmarkemail.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-21",
+  "checked_at": "2026-12-27",
   "domains": [
    "benchmarkemail.com",
    "benchmarkemail.io"
@@ -41,8 +41,11 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "email contacts, lists, campaigns, reports",
+ "description": "contacts, lists, campaigns, reports",
  "docs_url": "https://developers.benchmarkemail.io/authentication",
+ "drift": [
+  "source gone https://benchmarkemail.helpscoutdocs.com/article/430-getting-started-with-benchmark-email-api"
+ ],
  "history": [
   {
    "api_hosts": [
@@ -64,40 +67,60 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    ".benchmarkemail.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "BENCHMARK_EMAIL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://developers.benchmarkemail.io/authentication",
+    "key_prefix": "bme_",
+    "param_name": "X-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-21"
   }
  ],
  "key": "benchmark-email",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Benchmark Email",
- "notes": "Keys are 50 chars: bme_ + 2-letter region code + 43 chars. Base URL is regional, per Cyclr's api-{region}-{cluster}.benchmarkemail.io pattern, which I did not confirm on a vendor page. Requests need a User-Agent header or the edge returns an HTML 403. Write access implies read for each scope. A legacy REST API v3.0 at clientapi.benchmarkemail.com uses an AuthToken header, and an older XMLAPI also exists.",
+ "notes": "The new API (developers.benchmarkemail.io) uses X-API-Key, a required User-Agent header, and scopes (contacts, campaigns, reports and domains). Key format is bme_{region}_..., with regions us, jp and eu. The docs show the base URL only as a placeholder, so the exact host is unconfirmed and regional hosts are likely. The legacy v3 REST API at clientapi.benchmarkemail.com uses an AuthToken header, and the XML-RPC API is older still. Free plans can create 2 keys, Pro plans 10.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "Legacy v3 API: 500 calls per 2 minutes, 60,000 per day. Not stated for the new API.",
  "registration": "none",
- "registration_note": "No OAuth app; Owner account creates scoped API keys in Settings > API Keys.",
- "researched_at": "2026-12-21",
+ "registration_note": "No OAuth app; API keys are created in the account under Integrations > API Keys, with scopes and expiry.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://benchmarkemail.helpscoutdocs.com/article/430-getting-started-with-benchmark-email-api",
+   "https://developers.benchmarkemail.io/authentication",
    "https://developers.osano.com/integrations/data-discovery-integrations/benchmarkemail",
    "https://toolkit-sdk.dev/docs/tools/benchmark-email",
-   "https://developers.benchmarkemail.io/authentication",
-   "https://apis.io/providers/benchmark-email",
-   "https://benchmarkemail.helpscoutdocs.com/article/430-getting-started-with-benchmark-email-api",
+   "https://pathfix.com/integrations/benchmark-email",
    "https://apis.io/scopes/benchmark-email/benchmark-email-scopes",
-   "https://cyclr.com/integrate/benchmark-email",
+   "https://developer.benchmarkemail.com",
    "https://academy.insiderone.com/v1/docs/transactional-email-oauth-2-0-authentication",
-   "https://www.benchmarkemail.com/download/Benchmark-API-Getting-Started-Guide.pdf",
    "https://apidocs.benchmarkemail.com"
   ],
   "pipeline": "research.py",
-  "tokens": 20721
+  "tokens": 21009
  },
  "slug": "benchmark-email",
  "sources": [
   "https://developers.benchmarkemail.io/authentication",
-  "https://benchmarkemail.helpscoutdocs.com/article/430-getting-started-with-benchmark-email-api"
+  "https://benchmarkemail.helpscoutdocs.com/article/430-getting-started-with-benchmark-email-api",
+  "https://developer.benchmarkemail.com"
  ],
  "sources_dropped": [],
  "status": "ready",

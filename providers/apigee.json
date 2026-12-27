@@ -1,0 +1,62 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "cloud",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "api proxies, products, developer apps",
+ "docs_url": "https://docs.apigee.com/api-platform/security/oauth/obtaining-developer-keys",
+ "key": "apigee",
+ "leave_out_reason": "Apigee is an API management platform, not a single API. The pages describe how its customers protect their own proxies with consumer keys, OAuth tokens and per-org hosts. The management API call shown uses email and password basic auth, and no single vendor credential or fixed API host is documented. Apigee is also part of Google Cloud, which we already cover as google-cloud.",
+ "mcp": null,
+ "name": "Apigee Edge",
+ "notes": "The management API at api.enterprise.apigee.com uses basic auth with email and password (shown in docs with -u email:password). API proxy hosts are customer-specific, like {org}-test.apigee.net. The pages are Apigee Edge docs; Apigee X lives on cloud.google.com and is not covered here. Google Cloud may already cover Apigee X.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Consumer key and secret are created per developer app in each customer's Apigee org (Publish > Apps in the Edge UI). OAuth endpoints are defined by each org's own proxies.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://docs.apigee.com/api-platform/security/oauth/obtaining-developer-keys",
+   "https://docs.apigee.com/api-platform/security/oauth/oauth",
+   "https://docs.apigee.com/api-platform/security/oauth/oauth-introduction",
+   "https://docs.apigee.com/api-platform/security/api-keys",
+   "https://docs.apigee.com/api-platform/tutorials/generate-and-test-api-key",
+   "https://docs.apigee.com/api-platform/security/oauth/working-scopes",
+   "https://docs.apigee.com/api-services/content/working-scopes",
+   "https://docs.apigee.com/api-platform/security/oauth/oauth-v2-policy-authorization-code-grant-type?hl=id",
+   "https://docs.apigee.com/api-platform/security/oauth/access-tokens",
+   "https://docs.apigee.com/api-platform/security/oauth/understanding-default-oauth-20-configuration",
+   "https://docs.apigee.com/api-platform/system-administration/management-api-overview",
+   "https://dlthub.com/context/source/apigee",
+   "https://apidocs.apigee.com/docs/organizations/1/routes/organizations/%7Borg_name%7D/get",
+   "https://apidocs.apigee.com/docs/developers/1/routes/organizations/%7Borg_name%7D/developers/%7Bdeveloper_email%7D/attributes/%7Battribute_name%7D/post"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21879
+ },
+ "slug": "apigee",
+ "sources": [
+  "https://docs.apigee.com/api-platform/security/oauth/obtaining-developer-keys",
+  "https://docs.apigee.com/api-platform/security/oauth/oauth",
+  "https://docs.apigee.com/api-platform/security/oauth/oauth-introduction",
+  "https://docs.apigee.com/api-platform/security/api-keys",
+  "https://docs.apigee.com/api-platform/tutorials/generate-and-test-api-key",
+  "https://docs.apigee.com/api-platform/security/oauth/working-scopes"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "apigee.com"
+}

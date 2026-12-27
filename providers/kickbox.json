@@ -22,16 +22,16 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "medium",
+  "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "The API verifies whatever email address is submitted and reads no account's data; any key gets the same answer for the same address.",
-  "free_tier": "Test the accuracy with 100 free email validations (100 free verification credits at signup, no credit card required).",
-  "price_note": "Prepaid credit packs; the page lists tiers starting at Free, then $5 (the Kickbox comparison table gives $5 for 500 credits), up to $2,999 near 1M. Unknown results are not charged.",
+  "data_scope_why": "Verifies any email address submitted and returns deliverability results; it reads no account's data, so any key gets the same answers.",
+  "free_tier": "100 free email validations to test accuracy (Free first tier on the pricing page); sandbox-mode keys return mock results without deducting credits",
+  "price_note": "Prepaid pay-as-you-go credits: tiers from $5 (500 credits) and $10, $25, $40 up to $2,999 for the largest tier; unknown results are not charged; auto-recharge recommended for API use.",
   "pricing_model": "credits",
   "pricing_url": "https://kickbox.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-27",
   "domains": [
    "kickbox.com",
    "kickbox.io"
@@ -40,10 +40,10 @@
   "privacy_url": null,
   "terms_url": null
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "email address verification, batch list checks",
+ "description": "email address verification, batch list cleaning",
  "docs_url": "https://docs.kickbox.com/docs/using-the-api",
  "drift": [
   "host api.eu.kickbox.com unreachable"
@@ -70,19 +70,41 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-04"
+  },
+  {
+   "api_hosts": [
+    "api.kickbox.com",
+    "api.kickbox.io",
+    "api.eu.kickbox.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "KICKBOX_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.kickbox.com/settings/keys",
+    "key_prefix": "live_",
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-26"
   }
  ],
  "key": "kickbox",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Kickbox",
- "notes": "Bearer header or apikey query param accepted. Production keys start live_, sandbox keys start test_ (mock results, no credits used). EU-only accounts (app.eu.kickbox.com) must use api.eu.kickbox.com. issued_at URL was carried over from the existing record; the docs only say API > Manage Keys in the app. Verification endpoints disallow CORS.",
+ "notes": "Key can alternatively be sent as the apikey query parameter. Production keys start with live_, sandbox keys with test_ (mock results, no credits used). EU-only accounts (app.eu.kickbox.com) must use api.eu.kickbox.com. Keys carry per-endpoint permissions. Verification endpoints do not allow CORS.",
  "oauth": null,
  "problems": [],
  "rate_limits": "25 parallel requests per IP; 8,000 requests per clock minute",
  "registration": "none",
- "registration_note": "No OAuth; API keys created in the Kickbox app under API > Manage Keys.",
- "researched_at": "2026-12-26",
+ "registration_note": "No OAuth; API keys are created in the Kickbox app under API > Manage Keys.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -90,18 +112,19 @@
    "http://docs.kickbox.io/docs/using-the-api",
    "https://docs.kickbox.com/docs/using-the-api.md",
    "https://mindcloud.co/docs/universal/rest/kickbox/0.0.6/introduction/authentication",
+   "https://github.com/inverse-inc/packetfence/blob/devel/docs/installation/authentication_mechanisms_OAuth2_Authentication.asciidoc",
+   "https://context7.com/websites/deepwiki_kickengineering_kickdevdocs",
    "https://apis.apievangelist.com/store/kickbox-verification-api",
-   "https://repostit.io/kick-api-guide",
-   "https://apis.io/scopes/kick/kick-scopes",
-   "https://docs.kick.com/getting-started/generating-tokens-oauth2-flow",
-   "https://context7.com/websites/deepwiki_kickengineering_kickdevdocs"
+   "https://vercel.com/connect/kickbox",
+   "https://kick-sdk.pages.dev/overview/api-oauth"
   ],
   "pipeline": "research.py",
-  "tokens": 20879
+  "tokens": 23054
  },
  "slug": "kickbox",
  "sources": [
-  "https://docs.kickbox.com/docs/using-the-api"
+  "https://docs.kickbox.com/docs/using-the-api",
+  "http://docs.kickbox.io/docs/using-the-api"
  ],
  "sources_dropped": [],
  "status": "ready",

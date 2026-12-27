@@ -1,0 +1,96 @@
+{
+ "api_hosts": [
+  "cloud.appwrite.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "APPWRITE_API_KEY",
+   "APPWRITE_PROJECT_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "APPWRITE_PROJECT_ID",
+    "label": "Project ID (sent as X-Appwrite-Project header)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://appwrite.io/docs/partners/project/api-keys",
+  "key_prefix": null,
+  "param_name": "X-Appwrite-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "devtools",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API key reads and acts on a project's own backend data (users, databases, storage, functions) inside the owner's Appwrite organization.",
+  "free_tier": "Free plan: $0, unlimited API requests, 2 projects, 75K monthly active users, 500K database reads, 250K database writes, 2GB storage, 5GB bandwidth, 750K executions.",
+  "price_note": "Start from $10/month, Pro from $25/month; overage $0.060 per 100k reads and $0.10 per 100k writes, $15 per 100GB bandwidth, $3 per 1,000 extra users.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://appwrite.io/pricing.md"
+ },
+ "company": {
+  "checked_at": "2026-12-27",
+  "domains": [
+   "appwrite.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://appwrite.io/privacy",
+  "terms_url": "https://appwrite.io/terms"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "backend project data, users, storage, functions",
+ "docs_url": "https://appwrite.io/docs/apis/rest",
+ "key": "appwrite",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Appwrite",
+ "notes": "Every request also needs an X-Appwrite-Project header. The docs show the Cloud endpoint as https://<REGION>.cloud.appwrite.io/v1, so regional hosts may apply; the cloud.appwrite.io entry is a placeholder and the region part is not confirmed. Appwrite is also self-hostable, but the pages read do not state this, so no self_hosted flag is set. Appwrite's OAuth2 server feature lets a project issue tokens to third-party apps, which is not a general vendor API sign-in. Oauth block left null because the endpoints are not shown.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Appwrite can act as an OAuth2 server per project, but the authorize and token endpoints are not stated on the pages read. Clients are registered via the apps SDK service or Console. API keys are created in the project Console.",
+ "researched_at": "2026-12-27",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://appwrite.io/docs/products/auth/oauth-server/clients",
+   "https://appwrite.io/docs/apis/rest",
+   "https://appwrite.io/docs/products/auth/oauth2",
+   "https://appwrite.io/blog/post/x-oauth2-appwrite",
+   "https://appwrite.io/blog/post/oauth-server-vs-oauth-client-what-is-the-difference",
+   "https://appwrite.io/docs/products/auth/oauth-server/scopes",
+   "https://appwrite.io/blog/post/announcing-apps-for-appwrite-partners",
+   "https://appwrite.io/docs/products/auth/oauth-server/tokens",
+   "https://appwrite.io/docs/partners/oauth-connect/setup",
+   "https://appwrite.io/docs/rest",
+   "https://dev.to/hackmamba/how-startups-can-build-a-better-authentication-experience-for-users-504j",
+   "https://apis.apievangelist.com/store/appwrite-apps-api",
+   "https://appwrite.io/blog/post/guide-to-user-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20973
+ },
+ "slug": "appwrite",
+ "sources": [
+  "https://appwrite.io/docs/apis/rest",
+  "https://appwrite.io/docs/products/auth/oauth-server/clients",
+  "https://appwrite.io/docs/products/auth/oauth2"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "appwrite.io"
+}

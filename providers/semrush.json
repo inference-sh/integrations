@@ -14,48 +14,22 @@
   "value_prefix": "Apikey "
  },
  "auth_options": [
-  "api_key",
-  "oauth_user"
+  "api_key"
  ],
  "category": "marketing",
  "commercial": {
-  "api_access": "unknown",
-  "api_access_quote": "Do I need a paid subscription to use the Semrush API? Yes. All Semrush API options require an eligible subscription. The required subscription depends on the API you want to use.",
-  "api_access_url": "https://developer.semrush.com/api/get-started/api-access",
-  "billed_party": "key_or_app_owner",
-  "billed_party_quote": "Additionally, to make API calls, you need API units that are purchased separately.",
-  "billed_party_url": "https://developer.semrush.com/api/introduction/semrush-api-overview",
-  "changed": [
-   "api_access: paid_only -> plan_gated because the main SEO API needs an eligible paid subscription (SEO Business), and API units are bought on top of it. The pages do not describe a standalone pay-per-call API, and the Map Rank Tracker API is free for all users. Note that the SEO and Trends APIs also charge for units, so paid_only is a defensible alternative reading.",
-   "billed_party: connected_account -> key_or_app_owner because API calls consume purchased API units (Standard API) or a paid Trends plan, and the key owner pays for those. If we run on a platform key, we pay.",
-   "price_note: corrected from the claimed $139/mo SEO plan and the 'Advanced plan custom pricing' entry price to the dedicated API pricing page figures."
-  ],
-  "confidence": "low",
+  "api_access": "plan_gated",
+  "billed_party": "connected_account",
+  "confidence": "medium",
   "data_scope": "public",
-  "free_tier": "No free API tier. The Free Semrush plan (10 reports per day) does not include API access. The Map Rank Tracker API is available to all Semrush users with no API units needed.",
-  "price_note": "SEO API is $499.92/mo billed annually (list $599), including the SEO Business plan and 1M API units/mo. Traffic & Market API is $2,000/mo billed annually with 1M units/mo.",
+  "data_scope_why": "Returns Semrush's own SEO, keyword, backlink and traffic datasets for any domain; the key owner's account does not change the answers.",
+  "free_tier": null,
+  "price_note": "Standard API needs a Business-level SEO plan, with API units bought separately. The Semrush One Advanced plan (which lists API data integration) is $455.67/mo billed annually.",
   "pricing_model": "credits",
-  "pricing_url": "https://www.semrush.com/pricing/semrush-api",
-  "rechecked": "2026-12-05",
-  "voided": [
-   "api_access=plan_gated (quote not on the pages)"
-  ]
+  "pricing_url": "https://developer.semrush.com/api/v3/get-started/api-access"
  },
- "commercial_history": [
-  {
-   "api_access": "paid_only",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "public",
-   "data_scope_why": "The SEO, keyword, backlink and traffic APIs return Semrush's own market data about any domain or keyword, not one account's private data. Only the Projects and Local APIs touch the customer's own projects and listings.",
-   "free_tier": "The free plan has no API access. The pages describe it as 1 demo project, 10 reports per day and limited AI Visibility features. The API overview says API access is available on paid Semrush plans.",
-   "price_note": "API access starts at the Advanced plan (custom pricing). SEO API needs an SEO Business subscription plus separately purchased API units. Trends API default is 10,000 requests per month. The SEO plan starts at $139/mo.",
-   "pricing_model": "credits",
-   "pricing_url": "https://developer.semrush.com/api/v4/introduction/semrush-api-overview"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-27",
   "domains": [
    "semrush.com"
   ],
@@ -66,10 +40,32 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "seo keywords, backlinks, domain analytics",
+ "description": "seo keywords, backlinks, domain traffic data",
  "docs_url": "https://developer.semrush.com/api/v4/get-started/authorization",
  "drift": [
   "source gone https://developer.semrush.com/api/v4/basic-docs"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.semrush.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "SEMRUSH_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.semrush.com/accounts/api-keys/active",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": "Apikey "
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
  ],
  "key": "semrush",
  "leave_out_reason": null,
@@ -79,13 +75,13 @@
   "url": null
  },
  "name": "Semrush",
- "notes": "v4 uses 'Authorization: Apikey KEY' header; v3 uses ?key= query param on the same api.semrush.com host (host for v3 not shown on fetched pages). SEO/Projects API need SEO Business plan plus purchased API units. OAuth (oauth.semrush.com) only for deprecated Projects/Listing Management APIs with credentials from support. MCP URL not stated in fetched pages.",
+ "notes": "v4 keys use Authorization: Apikey header (query param key= also allowed on GET). v3 APIs take key query param. Keys have Read-only or Read and write permissions and an optional TTL. Billable requests consume API units; the SEO API needs a qualifying plan. The OAuth flows (device grant at oauth.semrush.com/dag/device/code) apply only to deprecated Projects and Listing Management APIs. MCP endpoint URL is not on the fetched pages, so it is left null.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
- "registration": "partner",
- "registration_note": "OAuth client id/secret are issued by Semrush Tech Support only, for deprecated Projects and Listing Management APIs; v4 API keys are self-created in profile.",
- "researched_at": "2026-12-04",
+ "registration": "none",
+ "registration_note": "v4 API keys are created in the Semrush profile under API keys; OAuth is only for deprecated APIs and the Semrush Auth flow needs client credentials from support.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -94,15 +90,16 @@
    "https://developer.semrush.com/api/v3/get-started/authorization",
    "https://developer.semrush.com/api/v4/get-started/api-access",
    "https://developer.semrush.com/api/v4/get-started/quick-start",
-   "https://developer.semrush.com/api/v4/basic-docs",
    "https://developer.semrush.com/api/get-started/authorization",
-   "https://developer.semrush.com/api/get-started/authorization#device-authorization-grant-flow",
-   "https://developer.semrush.com/api/v4/get-started/authorization?ref=datacompare.fiftyseven.is",
-   "https://apis.io/providers/semrush",
-   "https://developer.semrush.com/api/v3/projects/overview"
+   "https://developer.semrush.com/api/basics/semrush-mcp",
+   "https://developer.semrush.com/api/v4/basic-docs",
+   "https://springbrand.ai/mcp/semrush",
+   "https://docs.umbraco.com/umbraco-dxp/integrations/semrush.md",
+   "https://apis.io/scopes/semrush/semrush-scopes",
+   "https://developer.semrush.com/api/get-started/authorization#device-authorization-grant-flow"
   ],
   "pipeline": "research.py",
-  "tokens": 25841
+  "tokens": 30392
  },
  "slug": "semrush",
  "sources": [
@@ -111,12 +108,12 @@
   "https://developer.semrush.com/api/v3/get-started/authorization",
   "https://developer.semrush.com/api/v4/get-started/api-access",
   "https://developer.semrush.com/api/v4/get-started/quick-start",
-  "https://developer.semrush.com/api/v4/basic-docs"
+  "https://developer.semrush.com/api/get-started/authorization"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "semrush.com"
 }

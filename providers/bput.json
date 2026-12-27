@@ -6,43 +6,53 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "not_a_vendor",
- "description": "university exams, results, student services",
+ "description": "university student services, exams, certificates",
  "docs_url": null,
+ "history": [
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2026-12-26"
+  }
+ ],
  "key": "ac",
- "leave_out_reason": "bput.ac.in is the website of Biju Patnaik University of Technology, a university in Odisha. The pages fetched show only student login portals (exam, student services) and administrative notices. No developer API, API key or OAuth app registration is documented.",
+ "leave_out_reason": "bput.ac.in is a university in Odisha. Its pages show web portals for exams and student services with login forms, and no developer API, OAuth or API key documentation. The dltHub page and the GitHub repo found are not vendor-owned API docs.",
  "mcp": null,
  "name": "BPUT (Biju Patnaik University of Technology)",
- "notes": "The 'ac' batch key is the .ac.in domain suffix, not a software vendor. The GitHub TECHNICAL.md and Scribd pages are unrelated third-party student projects and notes, not university APIs, so they are not used as sources.",
+ "notes": "A university, not an API vendor. The batch key 'ac' looks like the .ac.in domain suffix.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No developer registration documented; student portals use username/password login.",
- "researched_at": "2026-12-26",
+ "registration_note": "No public developer registration found; student portals use username/password logins.",
+ "researched_at": "2026-12-27",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://exam.bput.ac.in",
-   "https://hackathon.bput.ac.in/api/files/notices/office%20order-For%20PrincipalsDirectors%20%26%20Hackathon%20Coordinators_1790079521651_e73482.pdf",
    "https://studentservices.bput.ac.in",
+   "https://hackathon.bput.ac.in/api/files/notices/office%20order-For%20PrincipalsDirectors%20%26%20Hackathon%20Coordinators_1790079521651_e73482.pdf",
    "https://www.bput.ac.in/page.php?purl=quicklink",
-   "https://hackathon.bput.ac.in/api/files/notices/Annexure_1_Venue_Partner_EoI_Guidelines_1789631050155_295847.pdf",
-   "https://www.bput.ac.in/organisation-structure.html",
    "https://www.bput.ac.in/contact-bput.html",
    "https://www.bput.ac.in/colleges-under-bput.html",
+   "https://www.bput.ac.in/old-site/contact-bput.html",
    "https://github.com/Debi-Prasad-Panda/BPUT/blob/main/TECHNICAL.md",
-   "https://www.scribd.com/document/1103025692/BPUT-PCAC4002-Module-2-Microservices-API-Gateway-Serverless-CI-CD-pdf",
-   "https://www.bput.ac.in/old-site/circular-notices.php",
-   "http://78re52.com0.z0.glb.qiniucdn.com/docs/v6/api/reference/up/bput.html"
+   "https://dlthub.com/context/source/bput",
+   "https://forms.bput.ac.in",
+   "https://api.apis.guru/v2/specs/core.ac.uk/2.0/swagger.json",
+   "https://api.apis.guru/v2/specs/ebi.ac.uk/1.0/swagger.json"
   ],
   "pipeline": "research.py",
-  "tokens": 28652
+  "tokens": 18149
  },
  "slug": "bput",
  "sources": [
-  "https://www.bput.ac.in/organisation-structure.html",
+  "https://exam.bput.ac.in",
   "https://studentservices.bput.ac.in",
-  "https://exam.bput.ac.in"
+  "https://www.bput.ac.in/contact-bput.html"
  ],
  "sources_dropped": [],
  "status": "excluded",
