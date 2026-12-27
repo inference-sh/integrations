@@ -32,6 +32,22 @@ abstractapi:
     policy_uri: https://www.abstractapi.com/guides/ip-geolocation/understanding-privacy-risks-in-ip-geolocation
   display_name: Abstract IP Geolocation API
   docs_url: https://docs.abstractapi.com/ip-geolocation
+abuseipdb:
+  secrets:
+  - ABUSEIPDB_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.abuseipdb.com
+    in: header
+    param_name: Key
+  provider:
+    name: AbuseIPDB
+    website: abuseipdb.com
+    tos_uri: https://www.abuseipdb.com/legal
+    policy_uri: https://www.abuseipdb.com/privacy
+  display_name: AbuseIPDB
+  docs_url: https://docs.abuseipdb.com
 abyssale:
   secrets:
   - ABYSSALE_API_KEY
@@ -181,6 +197,26 @@ adobe-sign:
     policy_uri: https://www.adobe.com/privacy/policies-business/esign.html
   display_name: Adobe Acrobat Sign
   docs_url: https://helpx.adobe.com/sign/web/developers/rest-apis/api.html
+adyntel:
+  secrets:
+  - ADYNTEL_API_KEY
+  - ADYNTEL_EMAIL
+  auth:
+    kind: api_key
+    fields:
+    - key: ADYNTEL_EMAIL
+      label: Account email
+      plain: true
+    hosts:
+    - api.adyntel.com
+    in_body: true
+  provider:
+    name: Adyntel
+    website: adyntel.com
+    tos_uri: https://www.adyntel.com/terms/
+    policy_uri: https://www.adyntel.com/privacy/
+  display_name: Adyntel
+  docs_url: https://docs.adyntel.com/authorization
 affinda:
   secrets:
   - AFFINDA_API_KEY
@@ -258,6 +294,20 @@ agenty:
     policy_uri: https://agenty.com/privacy
   display_name: Agenty
   docs_url: https://www.agenty.com/docs/api
+agiled:
+  secrets:
+  - AGILED_API_TOKEN
+  auth:
+    kind: api_key
+    hosts:
+    - api.agiled.ai
+  provider:
+    name: Agiled
+    website: agiled.app
+    tos_uri: https://agiled.app/legal/terms-of-service
+    policy_uri: https://agiled.app/legal/privacy-policy
+  display_name: Agiled
+  docs_url: https://docs.agiled.app/docs/developers/authentication
 agorapulse:
   secrets:
   - AGORAPULSE_API_KEY
@@ -349,6 +399,19 @@ aivoov:
     policy_uri: https://aivoov.com/privacy-policy
   display_name: AiVOOV
   docs_url: https://github.com/AiVOOV/aivoov-api
+alchemy:
+  secrets:
+  - ALCHEMY_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - eth-mainnet.g.alchemy.com
+  provider:
+    name: Alchemy
+    website: alchemy.com
+    tos_uri: https://www.alchemy.com/terms-conditions/arc-credit-program-terms-and-conditions
+  display_name: Alchemy
+  docs_url: https://www.alchemy.com/docs/create-an-api-key
 algodocs:
   secrets:
   - ALGODOCS_API_KEY
@@ -365,6 +428,28 @@ algodocs:
     policy_uri: https://algodocs.com/privacy-policy/
   display_name: AlgoDocs
   docs_url: https://api.algodocs.com
+algolia:
+  secrets:
+  - ALGOLIA_API_KEY
+  - ALGOLIA_APP_ID
+  auth:
+    kind: api_key
+    fields:
+    - key: ALGOLIA_APP_ID
+      label: Application ID
+      plain: true
+    hosts:
+    - .algolia.net
+    - data.us.algolia.com
+    in: header
+    param_name: x-algolia-api-key
+  provider:
+    name: Algolia
+    website: algolia.com
+    tos_uri: https://www.algolia.com/policies/terms
+    policy_uri: https://www.algolia.com/policies/privacy
+  display_name: Algolia
+  docs_url: https://www.algolia.com/doc/rest-api/search
 all-images-ai:
   secrets:
   - ALL_IMAGES_API_KEY
@@ -457,6 +542,22 @@ amara:
     policy_uri: https://blog.amara.org/2022/08/30/privacy-policy-update/
   display_name: Amara
   docs_url: https://apidocs.amara.org
+ambee:
+  secrets:
+  - AMBEE_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.ambeedata.com
+    in: header
+    param_name: x-api-key
+  provider:
+    name: Ambee
+    website: getambee.com
+    tos_uri: https://www.getambee.com/terms-and-conditions
+    policy_uri: https://www.getambee.com/privacy-policy
+  display_name: Ambee
+  docs_url: https://docs.ambeedata.com/apis/overview
 amplitude:
   secrets:
   - AMPLITUDE_API_KEY
@@ -584,6 +685,20 @@ api2pdf:
     policy_uri: https://www.api2pdf.com/privacy-policy
   display_name: Api2Pdf
   docs_url: https://www.api2pdf.com/how-to-use-api2pdfs-swaggerhub-to-get-the-most-out-of-our-support-team
+apiflash:
+  secrets:
+  - APIFLASH_ACCESS_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.apiflash.com
+  provider:
+    name: ApiFlash
+    website: apiflash.com
+    tos_uri: https://apiflash.com/terms_of_service
+    policy_uri: https://apiflash.com/privacy_policy
+  display_name: ApiFlash
+  docs_url: https://apiflash.com/documentation
 apilio:
   secrets:
   - APILIO_API_USERNAME
@@ -599,6 +714,18 @@ apilio:
     policy_uri: https://www.apilio.com/privacy
   display_name: Apilio
   docs_url: https://documenter.getpostman.com/view/13480928/TzCHAVD2
+apipie:
+  secrets:
+  - APIPIE_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - apipie.ai
+  provider:
+    name: APIpie AI
+    website: apipie.ai
+  display_name: APIpie AI
+  docs_url: https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/apipie
 apiverve:
   secrets:
   - APIVERVE_API_KEY
@@ -738,6 +865,20 @@ ashby:
     policy_uri: https://www.ashbyhq.com/resources/privacy
   display_name: Ashby
   docs_url: https://developers.ashbyhq.com/reference/authentication
+asin-data:
+  secrets:
+  - ASIN_DATA_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.asindataapi.com
+  provider:
+    name: ASIN Data API
+    website: trajectdata.com
+    tos_uri: https://trajectdata.com/traject-data-terms-of-service/
+    policy_uri: https://trajectdata.com/privacy-policy/
+  display_name: ASIN Data API
+  docs_url: https://docs.trajectdata.com/asindataapi/product-data-api/overview
 assemblyai:
   secrets:
   - ASSEMBLYAI_API_KEY
@@ -755,6 +896,29 @@ assemblyai:
     policy_uri: https://www.assemblyai.com/legal/privacy-policy
   display_name: AssemblyAI
   docs_url: https://www.assemblyai.com/docs/api-reference/overview
+auth0:
+  auth:
+    kind: oauth2
+    flow: client_credentials
+    hosts:
+    - .auth0.com
+    omit_scope_param: true
+    token_endpoint: https://{{domain}}/oauth/token
+    client_auth: body
+    token_params:
+      client_credentials:
+        audience: https://{{domain}}/api/v2/
+    app_keys:
+    - name: domain
+      label: Tenant domain
+      placeholder: acme.us.auth0.com
+    vars_hook: app_fields
+  provider:
+    name: Auth0
+    website: auth0.com
+    tos_uri: https://auth0.com/legal
+    policy_uri: https://auth0.com/your-privacy-choices
+  display_name: Auth0
 autobound:
   secrets:
   - AUTOBOUND_API_KEY
@@ -858,6 +1022,22 @@ beaconcha:
     website: beaconcha.in
   display_name: beaconcha.in
   docs_url: https://docs.beaconcha.in/api
+beamer:
+  secrets:
+  - BEAMER_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.getbeamer.com
+    in: header
+    param_name: Beamer-Api-Key
+  provider:
+    name: Beamer
+    website: getbeamer.com
+    tos_uri: https://www.getbeamer.com/terms-of-service
+    policy_uri: https://www.getbeamer.com/privacy-policy
+  display_name: Beamer
+  docs_url: https://www.getbeamer.com/help/how-to-install-beamer-using-our-api
 beehiiv:
   secrets:
   - BEEHIIV_API_KEY
@@ -916,6 +1096,22 @@ better-proposals:
     policy_uri: https://betterproposals.io/about/privacy
   display_name: Better Proposals
   docs_url: https://betterproposals.io/resources/api
+better-stack:
+  secrets:
+  - BETTERSTACK_API_TOKEN
+  auth:
+    kind: api_key
+    hosts:
+    - uptime.betterstack.com
+    - incidents.betterstack.com
+    - betterstack.com
+  provider:
+    name: Better Stack
+    website: betterstack.com
+    tos_uri: https://betterstack.com/terms
+    policy_uri: https://betterstack.com/privacy
+  display_name: Better Stack
+  docs_url: https://betterstack.com/docs/getting-started/integrations/api
 bettercontact:
   secrets:
   - BETTERCONTACT_API_KEY
