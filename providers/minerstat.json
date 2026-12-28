@@ -29,7 +29,7 @@
   "pricing_url": "https://minerstat.com/api-docs"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "minerstat.com"
   ],
@@ -42,32 +42,60 @@
  "decision": "api_key",
  "description": "mining coins, hardware, pools data",
  "docs_url": "https://api.minerstat.com/docs-coins/documentation",
- "drift": [],
+ "drift": [
+  "source changed https://api.minerstat.com/docs-coins/documentation",
+  "source changed https://minerstat.com/api-docs"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.minerstat.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "MINERSTAT_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://minerstat.com/developers",
+    "key_prefix": null,
+    "param_name": "X-Api-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "minerstat",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Minerstat",
- "notes": "Header name X-Api-Key comes from a third-party page (livecontext.ai), not a vendor page, so it is unconfirmed. Legacy v2 keys still work on /v2/* and /v3/*. Host api.minerstat.com is seen only on the docs page URL; the actual API paths were not shown. Some endpoints (the older coins API) are said to need no auth. The mcp.ai MCP server is third party, so mcp is null.",
+ "notes": "Pages show a legacy /v2/* API (still working) and a newer /v3/*; legacy keys work on both. Header name not stated on the vendor pages fetched here; the current record's X-Api-Key is kept (the third-party OpenAPI listing for the v2 pools API shows X-API-Key header or a key query param, header names are case-insensitive). Detailed endpoint docs live in the developer portal, not fetched.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Free 100 req/month, Developer 5,000, Enterprise 100,000; Free responses capped at 20 results",
+ "rate_limits": "Free 100 req/month (20 results per response), Developer 5,000, Enterprise 100,000",
  "registration": "self_serve",
- "registration_note": "Free API key from the minerstat developer portal (minerstat.com/developers) with an email sign-up; no OAuth app for third parties documented on vendor pages.",
- "researched_at": "2026-12-04",
+ "registration_note": "Create a free API key in the developer portal at minerstat.com/developers; no card needed.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://mcp.ai/minerstat",
-   "https://claw-link.dev/hermes/minerstat",
    "https://api.minerstat.com/docs-coins/documentation",
    "https://minerstat.com/api-docs",
-   "https://livecontext.ai/integrations/minerstat",
-   "https://docs.fastn.ai/connectors/catalog/finance-payments",
-   "https://apis.io/providers/minerstat",
-   "https://medium.com/minerstat/minerstat-api-coins-monitoring-management-7a7bad7fecb2"
+   "https://nango.mintlify.app/docs/api-integrations/minerstat/connect",
+   "https://apis.apievangelist.com/store/minerstat-pools-api",
+   "https://cortexone.rival.io/marketplace/tool/rival/minerstat-connector",
+   "https://mindcloud.co/docs/universal/rest/minerstat/0.0.4",
+   "https://www.scalekit.com/connectors/minerstat",
+   "https://medium.com/minerstat/minerstat-api-coins-monitoring-management-7a7bad7fecb2",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-scopes/get",
+   "https://github.com/advisories/GHSA-V3P6-34MC-HJ7V",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request"
   ],
   "pipeline": "research.py",
-  "tokens": 13188
+  "tokens": 22506
  },
  "slug": "minerstat",
  "sources": [
@@ -77,7 +105,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "minerstat.com"
 }

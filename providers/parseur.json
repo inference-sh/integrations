@@ -11,12 +11,13 @@
   "key_prefix": null,
   "param_name": "Authorization",
   "placement": "header",
-  "value_prefix": "Token "
+  "value_prefix": null
  },
  "auth_options": [
-  "api_key"
+  "api_key",
+  "oauth_user"
  ],
- "category": "data",
+ "category": "productivity",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "connected_account",
@@ -29,7 +30,7 @@
   "pricing_url": "https://parseur.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "parseur.com"
   ],
@@ -41,46 +42,100 @@
  "covered_by": null,
  "decision": "api_key",
  "description": "mailboxes, documents, templates, webhooks",
- "docs_url": "https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api",
- "drift": [],
+ "docs_url": "https://developer.parseur.com/authentication.md",
+ "drift": [
+  "source changed https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.parseur.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "PARSEUR_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.parseur.com/account/api-keys",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": "Token "
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "parseur",
  "leave_out_reason": null,
- "mcp": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://api.parseur.com/mcp"
+ },
  "name": "Parseur",
- "notes": "Vendor help pages are marked archived; latest docs at developer.parseur.com and the OpenAPI spec at api.parseur.com/openapi.json. The 'Token ' prefix was once required but is now optional, per a third-party page. API keys can have an optional expiry.",
- "oauth": null,
+ "notes": "The 'Token ' prefix is optional now; the raw key works. OAuth is public-client only with a single scope 'all' (no read-only). Dynamic client registration means no client secret, so the oauth block is secondary to the API key. Keys can have an optional expiry; restricted per-mailbox keys need Pro plans or higher.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.parseur.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "all"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token 1 hour; refresh token 30 days, rotated at each refresh.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.parseur.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
  "problems": [],
- "rate_limits": "sending documents limited to 5 requests per second per IP",
- "registration": "none",
- "registration_note": "no OAuth documented; users create API keys in the Parseur account settings",
- "researched_at": "2026-12-04",
+ "rate_limits": "Document sending limited to 5 requests per second per IP (older docs).",
+ "registration": "self_serve",
+ "registration_note": "OAuth apps register via dynamic client registration (POST https://api.parseur.com/oauth/register); public clients with PKCE, no client secret.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.io/security/parseur/parseur-authentication",
    "https://help.parseur.com/en/articles/3566112-send-documents-to-parseur-using-the-api",
    "https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api",
-   "https://apis.apievangelist.com/store/parseur-async-api",
+   "https://developer.parseur.com/authentication.md",
+   "https://help.parseur.com/en/articles/18973812-access-the-parseur-api-with-oauth-2-0",
    "https://dlthub.com/context/source/parseur",
+   "https://developer.parseur.com/api-keys",
    "https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow",
-   "https://github.com/simov/grant/blob/master/README.md",
-   "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-token-exchange-06"
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request",
+   "https://developer.okta.com/docs/guides/implement-oauth-for-okta/request-access-token"
   ],
   "pipeline": "research.py",
-  "tokens": 21868
+  "tokens": 22913
  },
  "slug": "parseur",
  "sources": [
-  "https://help.parseur.com/en/articles/3566112-send-documents-to-parseur-using-the-api",
+  "https://developer.parseur.com/authentication.md",
+  "https://developer.parseur.com/api-keys",
+  "https://help.parseur.com/en/articles/18973812-access-the-parseur-api-with-oauth-2-0",
   "https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://api.parseur.com/parser"
+  "url": "https://api.parseur.com/"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "parseur.com"
 }

@@ -29,7 +29,7 @@
   "pricing_url": "https://rapidapi.com/postscripter/api/tafqit/pricing"
  },
  "company": {
-  "checked_at": "2026-12-27",
+  "checked_at": "2026-12-28",
   "domains": [
    "tafqit.com",
    "rapidapi.com"
@@ -41,8 +41,9 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "arabic number to words conversion",
+ "description": "numbers to arabic words",
  "docs_url": "https://tafqit.com/api",
+ "drift": [],
  "history": [
   {
    "api_hosts": [
@@ -53,27 +54,47 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-26"
+  },
+  {
+   "api_hosts": [
+    "tafqit.p.rapidapi.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "TAFQIT_RAPIDAPI_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://rapidapi.com/postscripter/api/tafqit",
+    "key_prefix": null,
+    "param_name": "X-RapidAPI-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-27"
   }
  ],
  "key": "herokuapp",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Tafqit",
- "notes": "Requests also need X-RapidAPI-Host: tafqit.p.rapidapi.com (a second fixed header, not a secret). The key is a RapidAPI key, not issued by Tafqit. OpenAPI at tafqit.com/openapi.json. The batch key 'herokuapp' and the apis.guru tafqit.herokuapp.com spec are legacy hints; the herokuapp host was not confirmed by vendor pages. Endpoints: POST /convert, POST /convert_multiple. The Noqta page describes a separate, unreleased direct API (early access) that may be unrelated to this vendor.",
+ "notes": "Each call also needs an X-RapidAPI-Host: tafqit.p.rapidapi.com header (a fixed value, not a secret). The request is POST /convert with a JSON body, and /convert_multiple takes up to 20 numbers. OpenAPI is at tafqit.com/openapi.json. The key is a RapidAPI key, not issued by Tafqit directly. noqta.tn describes a separate direct API still in early access, so it is not used here. The batch key 'herokuapp' is a generic hosting domain; the apis.guru hint tafqit.herokuapp.com matches this service.",
  "oauth": null,
  "problems": [],
- "rate_limits": "BASIC 100 ops/month free; PRO 5,000; ULTRA 30,000; overage billed per operation; /convert_multiple max 20 numbers",
+ "rate_limits": "BASIC 100 ops/month free; PRO 5,000; ULTRA 30,000; overage billed per operation",
  "registration": "none",
- "registration_note": "No OAuth. Key is issued by RapidAPI after subscribing to the Tafqit listing; a direct API from Noqta is announced as early access only.",
- "researched_at": "2026-12-27",
+ "registration_note": "No OAuth. The key is issued by subscribing to the Tafqit service on RapidAPI (free BASIC plan available).",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://tafqit.com/api",
    "https://tafqit.com",
    "https://noqta.tn/en/tafqit-api",
-   "https://github.com/MohsenAlyafei/tafqit",
-   "https://tavily.com/knowledge/company/ArYSSyqjScYy",
+   "https://zylalabs.com/api-marketplace/tag/arabic+tafqeet",
+   "https://dev.to/abdeldjalilchougui/tafqit-write-money-amounts-in-words-in-arabic-and-french-from-rust-or-python-2263",
    "https://automotion-mcp-production-6f08e98a6e4b.herokuapp.com/mcp",
    "https://api.apis.guru/v2/specs/cnab-online.herokuapp.com/1.0.0/swagger.json",
    "https://api.apis.guru/v2/specs/exude-api.herokuapp.com/1.0.0/openapi.json",
@@ -82,16 +103,14 @@
    "https://api.apis.guru/v2/specs/tafqit.herokuapp.com/v1/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 21541
+  "tokens": 20979
  },
  "slug": "tafqit",
  "sources": [
   "https://tafqit.com/api",
   "https://tafqit.com"
  ],
- "sources_dropped": [
-  "https://noqta.tn/en/tafqit-api"
- ],
+ "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
  "tier": null,

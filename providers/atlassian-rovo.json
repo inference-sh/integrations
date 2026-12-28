@@ -1,0 +1,93 @@
+{
+ "api_hosts": [
+  "mcp.atlassian.com",
+  "a2a.atlassian.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ATLASSIAN_API_TOKEN",
+   "ATLASSIAN_EMAIL"
+  ],
+  "extra_fields": [
+   {
+    "key": "ATLASSIAN_EMAIL",
+    "label": "Account email",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://id.atlassian.com/manage-profile/security/api-tokens",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_password",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key",
+  "basic"
+ ],
+ "category": "productivity",
+ "company": {
+  "checked_at": "2026-12-28",
+  "domains": [
+   "atlassian.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": null
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "jira, confluence, bitbucket via rovo mcp",
+ "docs_url": "https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token",
+ "key": "atlassian",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": "https://mcp.atlassian.com/v2/mcp"
+ },
+ "name": "Atlassian Rovo",
+ "notes": "Personal API token sent as Basic base64(email:token); service account API key sent as Bearer. Service accounts can also use OAuth client_credentials at https://auth.atlassian.com/oauth/token (v2 endpoint only). A2A (https://a2a.atlassian.com/v1/rovo) is OAuth-only with PKCE S256 and DCR; scopes read:me, offline_access, full_access:chat:rovo; org admin must enable. v1 endpoint /v1/mcp still referenced on older pages; v1/sse ends 30 June 2026. Atlassian is already a provider slug (covered separately); this record covers the Rovo MCP/A2A gateway.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "MCP OAuth 2.1 client setup not detailed in pages; A2A requires Dynamic Client Registration only (no manual app). API tokens need org admin to enable API token auth.",
+ "researched_at": "2026-12-28",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-oauth-2-1",
+   "https://developer.atlassian.com/cloud/rovo-a2a/authentication",
+   "https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token",
+   "https://support.atlassian.com/atlassian-ai-gateway/docs/authenticate-with-a-service-account",
+   "https://support.atlassian.com/atlassian-rovo-mcp-server/docs/configuring-authentication-via-api-token",
+   "https://developer.atlassian.com/cloud/rovo-a2a/agent-card-schema",
+   "https://community.developer.atlassian.com/t/unable-to-use-mcp-tools/100508",
+   "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps",
+   "https://community.atlassian.com/forums/discussion/3225289/rovo-mcp-tools-returning-we-are-having-trouble-completing-this-action-after-successful-oauth",
+   "https://dmtools.lab.epam.com/docs/references/configuration/integrations/rovo",
+   "https://support.atlassian.com/rovo/docs/install-and-run-rovo-dev-in-the-ide",
+   "https://docs.leena.ai/docs/atlassian-rovo-mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25380
+ },
+ "slug": "atlassian-rovo",
+ "sources": [
+  "https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-oauth-2-1",
+  "https://developer.atlassian.com/cloud/rovo-a2a/authentication",
+  "https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token",
+  "https://support.atlassian.com/atlassian-ai-gateway/docs/authenticate-with-a-service-account",
+  "https://developer.atlassian.com/cloud/rovo-a2a/agent-card-schema"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "atlassian.com"
+}

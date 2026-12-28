@@ -1,0 +1,60 @@
+{
+ "api_hosts": [
+  "api.aucklandmuseum.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "none"
+ ],
+ "category": "data",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "museum collections, search, media, sparql",
+ "docs_url": "https://api.aucklandmuseum.com",
+ "key": "aucklandmuseum",
+ "leave_out_reason": "No authentication: the v2 API is open (Linked Open Data) and the docs say API keys are no longer needed, so there is no credential to bind.",
+ "mcp": null,
+ "name": "Auckland Museum API",
+ "notes": "Elasticsearch-style /search, /id, /id/media and /sparql endpoints. Old API keys are obsolete. Terms limit use to non-commercial metadata with attribution.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "/search, /id, /id/media: 10 req/s, 1000/day; /sparql: 5 req/s, 100/day",
+ "registration": "none",
+ "registration_note": "No registration or key; usage governed by API terms (non-commercial metadata, 1,000 calls/day).",
+ "researched_at": "2026-12-28",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.aucklandmuseum.com",
+   "https://api.aucklandmuseum.com/apidoc",
+   "https://www.aucklandmuseum.com/legal/api-terms-and-conditions",
+   "https://www.aucklandmuseum.com/discover/collections/our-data",
+   "https://www.aucklandmuseum.com/discover/collections/Our-Data",
+   "http://api.aucklandmuseum.com",
+   "https://api.aucklandmuseum.com/id/humanhistory/object/12146/acquisition/1",
+   "https://livecontext.ai/integrations/auckland-museum-api",
+   "https://shuffler.io/apps/Auckland_Museum_API/integrations/Compute_Admin_Client",
+   "https://api.apis.guru/v2/specs/aucklandmuseum.com/2.0.0/swagger.json",
+   "https://api.apis.guru/v2/specs/aucklandmuseum.com/2.0.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19638
+ },
+ "slug": "auckland-museum",
+ "sources": [
+  "https://api.aucklandmuseum.com",
+  "https://api.aucklandmuseum.com/apidoc",
+  "https://www.aucklandmuseum.com/legal/api-terms-and-conditions",
+  "https://www.aucklandmuseum.com/discover/collections/our-data"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.aucklandmuseum.com/search/collectionsonline/_search?q=ice%20axe"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "aucklandmuseum.com"
+}

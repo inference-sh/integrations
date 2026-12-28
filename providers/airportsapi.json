@@ -3,30 +3,44 @@
   "airport-web.appspot.com"
  ],
  "api_key": null,
- "auth_options": [],
+ "auth_options": [
+  "none"
+ ],
  "category": "data",
- "confidence": "low",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "leave_out",
- "description": "airport name and website by icao code",
+ "description": "airport names and websites by icao code",
  "docs_url": "https://airport-web.appspot.com/api/docs",
+ "history": [
+  {
+   "api_hosts": [
+    "airport-web.appspot.com"
+   ],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-27"
+  }
+ ],
  "key": "appspot",
- "leave_out_reason": "Tiny Google Cloud Endpoints demo API with one endpoint (airport lookup by ICAO code, mostly Germany). The vendor page describes no authentication or registration. A third-party skill listing mentions OAuth2, but that is not from a vendor page. It is not a real connectable vendor. The name 'appspot' is a hosting domain, not a vendor. Other pages in the batch cover different products (SITA, APIVerve, API Ninjas, airportsapi.com).",
+ "leave_out_reason": "A small unauthenticated App Engine endpoint with a single airport lookup. The vendor docs page describes no sign-in or API key, so there is no credential to store. The docs page is a Swagger UI with no stated auth scheme. The official pages describe only one GET endpoint.",
  "mcp": null,
  "name": "airportsapi",
- "notes": "Base path /_ah/api per third-party listing (unconfirmed by vendor page). Endpoint: GET /airportsapi/v1/airports/{icao_code}. Not to be confused with airportsapi.com, which is a separate free, keyless service.",
+ "notes": "The only vendor-owned page confirms the endpoint GET /airportsapi/v1/airports/{icao_code}, mostly German airports. Third-party listings say no auth is required, and one auto-generated skill lists OAuth2; neither was used as a source. The unrelated airportsapi.com and the SITA and API Ninjas airport APIs are different products.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No registration or auth documented on the vendor page.",
- "researched_at": "2026-12-27",
+ "registration_note": "No registration or credential is documented on the vendor docs page.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://airport-web.appspot.com/api/docs",
+   "https://public-api.org/api/1259/airportsapi",
    "https://www.skillsdirectory.com/skills/lap-platform-api-aa096640",
-   "https://apiverve.com/marketplace/airports",
    "https://www.developer.aero/api-catalog/airport-api-overview",
    "https://api-ninjas.com/api/airports",
    "https://airportsapi.com",
@@ -36,7 +50,7 @@
    "https://api.apis.guru/v2/specs/airport-web.appspot.com/v1/swagger.json"
   ],
   "pipeline": "research.py",
-  "tokens": 19110
+  "tokens": 17402
  },
  "slug": "airportsapi",
  "sources": [

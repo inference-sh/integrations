@@ -1,0 +1,58 @@
+{
+ "api_hosts": [
+  "api.autodealerdata.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange"
+ ],
+ "category": "data",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "us vehicle listings, sales, dealer data",
+ "docs_url": "https://api.autodealerdata.com/examples/rawRequests",
+ "key": "autodealerdata",
+ "leave_out_reason": "Two credentials (API key + API key ID) are exchanged at /getToken for a 24-hour JWT passed as a query parameter on every call; this is key_exchange only. The RapidAPI route uses a separate RapidAPI key.",
+ "mcp": null,
+ "name": "CIS Automotive API",
+ "notes": "Flow: GET https://api.autodealerdata.com/getToken?apiKey=..&apiID=.. returns a token that expires after about 24h. The token goes in the jwt query parameter. Also sold via RapidAPI (cis-automotive.p.rapidapi.com) and the APILayer marketplace. Subuser keys exist for front-end use (makeSubUserKey). Some endpoints are plan-gated (premium/pro).",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Sign up at autodealerdata.com/signup; API key and key ID are on the account page.",
+ "researched_at": "2026-12-28",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.autodealerdata.com",
+   "https://api.autodealerdata.com/examples/rawRequests",
+   "https://api.autodealerdata.com/examples/Front-End-Dashboard-Demo",
+   "https://api.autodealerdata.com/examples/stolenCar",
+   "https://autodealerdata.com/tos",
+   "https://api.autodealerdata.com/examples/Searching-Dealership-Inventories-for-the-Best-Priced-Cars",
+   "https://www.skillsdirectory.com/skills/lap-platform-api-3af9b8d0",
+   "https://marketplace.apilayer.com/cis_automotive-api",
+   "https://github.com/ag2-mcp-servers/cis-automotive-api/blob/main/mcp_server/main.py",
+   "https://autodealerdata-com.docs.specway.com",
+   "https://api.apis.guru/v2/specs/autodealerdata.com/1.0/openapi.json",
+   "https://api.apis.guru/v2/specs/autodealerdata.com/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20847
+ },
+ "slug": "autodealerdata",
+ "sources": [
+  "https://api.autodealerdata.com",
+  "https://api.autodealerdata.com/examples/rawRequests",
+  "https://api.autodealerdata.com/examples/Front-End-Dashboard-Demo",
+  "https://autodealerdata.com/tos"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "autodealerdata.com"
+}

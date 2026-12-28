@@ -30,7 +30,7 @@
   "pricing_url": "https://massive.com/business"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "massive.com",
    "polygon.io"
@@ -45,6 +45,7 @@
  "description": "stock, options, forex, crypto market data",
  "docs_url": "https://polygon.io/docs/rest/quickstart",
  "drift": [],
+ "kept": "2026-12-28: research found 4 vendor pages, this record stands on 5",
  "key": "polygon",
  "leave_out_reason": null,
  "mcp": {
@@ -59,7 +60,7 @@
  "rate_limits": "free tier 5 req/min; higher on paid plans",
  "registration": "none",
  "registration_note": "API key is found in the dashboard after signup; free tier exists. OAuth is only documented for the remote MCP server, not for the REST API.",
- "researched_at": "2026-12-04",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [

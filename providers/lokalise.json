@@ -17,7 +17,7 @@
   "api_key",
   "oauth_user"
  ],
- "category": "productivity",
+ "category": "devtools",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "connected_account",
@@ -30,7 +30,7 @@
   "pricing_url": "https://lokalise.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "lokalise.com"
   ],
@@ -41,9 +41,33 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "translation keys, projects, files, tasks",
+ "description": "translation keys, files, projects, tasks",
  "docs_url": "https://docs.lokalise.com/en/articles/1929556-api-and-ota-tokens",
- "drift": [],
+ "drift": [
+  "source changed https://docs.lokalise.com/en/articles/1929556-api-and-ota-tokens"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.lokalise.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "LOKALISE_API_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://docs.lokalise.com/en/articles/1929556-api-and-ota-tokens (Profile settings > API tokens)",
+    "key_prefix": null,
+    "param_name": "X-Api-Token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "lokalise",
  "leave_out_reason": null,
  "mcp": {
@@ -52,39 +76,63 @@
   "url": "https://mcp.lokalise.com/mcp/project-management"
  },
  "name": "Lokalise",
- "notes": "API tokens are read/write or read-only, never expire, and act with the permissions of the creating user. OAuth 2 exists but the authorize and token endpoints are not on the fetched pages, so the oauth block is null. The software-development MCP toolkit is at https://mcp.lokalise.com/mcp/software-development. The MCP server accepts the token in an 'apikey' header, while the REST API uses X-Api-Token. Key and project endpoints are under https://api.lokalise.com/api2/. OTA tokens are separate and project-scoped.",
- "oauth": null,
+ "notes": "API tokens do not expire, can be read-only or read/write, and inherit the creating user's permissions. The docs say an admin role in a project is needed. The OAuth token endpoint docs show grant_type authorization_token in one place; this is unconfirmed. The MCP server also accepts the token in an 'apikey' header.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.lokalise.com/oauth2/auth",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_projects"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": false,
+  "refresh": "Access tokens expire in about 60 minutes; refresh via grant_type=refresh_token at the token URL.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.lokalise.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and modify projects",
+    "key": "lokalise.projects",
+    "name": "Projects",
+    "scopes": [
+     "write_projects"
+    ]
+   }
+  ]
+ },
  "problems": [],
  "rate_limits": null,
  "registration": "review",
- "registration_note": "OAuth 2 apps are registered by Lokalise tech support on request; API tokens are self-serve in Profile settings > API tokens",
- "researched_at": "2026-12-04",
+ "registration_note": "OAuth apps are registered by contacting Lokalise support with app title, logo and scopes; no self-serve creation.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://lokalise.com/api2docs/curl",
-   "https://app.lokalise.com/api2docs/curl",
-   "https://lokalise.com/product/api-translation",
-   "https://developers.lokalise.com/reference",
    "https://developers.lokalise.com/reference/lokalise-rest-api",
-   "https://lokalise.com/blog/lokalise-api",
-   "https://developers.lokalise.com/reference/retrieve-a-key-1",
    "https://developers.lokalise.com/reference/retrieve-a-project-1",
-   "https://docs.lokalise.com/en/articles/13547066-setting-up-and-using-the-lokalise-mcp-server",
    "https://docs.lokalise.com/en/articles/1929556-api-and-ota-tokens",
+   "https://docs.lokalise.com/en/articles/13547066-setting-up-and-using-the-lokalise-mcp-server",
    "https://developers.lokalise.com/docs/lokalise-api-hello-world-app-with-node",
-   "https://developers.lokalise.com",
+   "https://developers.lokalise.com/reference/api-authentication",
+   "https://developers.lokalise.com/docs/lokalise-api-hello-world-app-with-python",
+   "https://developers.lokalise.com/docs/oauth-2-flow",
+   "https://www.skillsdirectory.com/skills/aibot88-lokalise-install-auth",
    "https://developers.lokalise.com/docs/lokalise-api-hello-world-app-with-php",
-   "https://developers.lokalise.com/llms.txt",
-   "https://docs.lokalise.com/en/articles/1684090-github",
-   "https://developers.lokalise.com/reference/vantage-api-authentication",
-   "https://docs.nexla.com/user-guides/connectors/lokalise_api",
-   "https://apis.io/apis/lokalise/api-v2",
-   "https://portable.io/connectors/lokalise/snowflake",
-   "https://developers.lokalise.com/docs/lokalise-api-hello-world-examples"
+   "https://python-lokalise-api.readthedocs.io/en/latest/additional_info/oauth2_flow.html",
+   "https://lokalise.github.io/elixir-lokalise-api/additional_info/oauth2",
+   "https://lokalise.com/blog/lokalise-oauth-2-acting-on-users-behalf"
   ],
   "pipeline": "research.py",
-  "tokens": 23796
+  "tokens": 23386
  },
  "slug": "lokalise",
  "sources": [
@@ -92,12 +140,13 @@
   "https://developers.lokalise.com/reference/retrieve-a-project-1",
   "https://docs.lokalise.com/en/articles/1929556-api-and-ota-tokens",
   "https://docs.lokalise.com/en/articles/13547066-setting-up-and-using-the-lokalise-mcp-server",
-  "https://developers.lokalise.com/docs/lokalise-api-hello-world-app-with-node"
+  "https://developers.lokalise.com/reference/api-authentication",
+  "https://developers.lokalise.com/docs/oauth-2-flow"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "lokalise.com"
 }

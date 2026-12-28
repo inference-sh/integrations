@@ -21,6 +21,7 @@
   "value_prefix": null
  },
  "auth_options": [
+  "api_key",
   "basic"
  ],
  "category": "devtools",
@@ -36,7 +37,7 @@
   "pricing_url": "https://htmlcsstoimage.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "htmlcsstoimage.com",
    "hcti.io"
@@ -48,9 +49,40 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "render images and pdfs from html",
+ "description": "render html or urls into images",
  "docs_url": "https://docs.htmlcsstoimage.com/getting-started/using-the-api/api-keys",
- "drift": [],
+ "drift": [
+  "source changed https://docs.htmlcsstoimage.com/getting-started/using-the-api/api-keys"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "hcti.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "HCTI_API_ID",
+     "HCTI_API_KEY"
+    ],
+    "extra_fields": [
+     {
+      "key": "HCTI_API_ID",
+      "label": "API ID (Basic Auth username)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://htmlcsstoimage.com/dashboard/api-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_password",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "html-css-to-image",
  "leave_out_reason": null,
  "mcp": {
@@ -59,40 +91,41 @@
   "url": null
  },
  "name": "HTML/CSS to Image",
- "notes": "HTTP Basic auth: API ID is the username and API key is the password. This is a fixed long-lived credential pair, so it is treated as api_key with an extra id field. Both the image API and the Management API use it, with per-key permissions. The MCP docs page exists but its URL was not in the fetched pages, so mcp.url is null. The Management API host was not stated and is not listed.",
+ "notes": "HTTP Basic: API ID as username, API key as password. Keys carry permission sets (e.g. images:create). MCP URL not stated in the fetched pages. The free plan includes 50 images per month.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app registration for the REST API; API ID and API key are created in the dashboard. OAuth is only used for MCP connections.",
- "researched_at": "2026-12-04",
+ "registration_note": "API ID and key are created in the dashboard; no OAuth app registration for the REST API (OAuth is used only for MCP connections).",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.htmlcsstoimage.com/getting-started/using-the-api/api-keys",
-   "https://html2img.com",
    "https://htmlcsstoimage.com",
-   "https://relevanceai.com/integrations/html-css-to-image",
+   "https://docs.htmlcsstoimage.com/getting-started/using-the-api",
+   "https://mindcloud.co/docs/universal/rest/html-css-to-image-app/latest/introduction/authentication",
+   "https://www.unifyapps.com/docs/unify-integrations/html-css-to-image",
    "https://apis.io/providers/htmlcsstoimage",
-   "https://tools.ietf.org/html/rfc6749",
-   "https://community.intersystems.com/post/intersystems-iris-open-authorization-framework-oauth-2-0-implementation-part-3",
-   "https://docs.x.com/fundamentals/authentication/oauth-2-0/user-access-token",
-   "https://www.freecodecamp.org/news/oauth-2-0-guide-for-backend-developers",
-   "https://auth0.com/docs/authenticate/protocols/oauth",
-   "https://mcp.hcti.io"
+   "https://princeigwe.medium.com/a-guide-to-oauth2-0-authorization-with-django-rest-framework-521c36c8cb18",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request",
+   "https://developer-docs.gomotive.com/discuss/6827a5ed47082b0018c085b8",
+   "https://developer.ironcladapp.com/docs/oauth-20-authorization-code-grant",
+   "http://swagger.io/docs/specification/v3_0/authentication/oauth2"
   ],
   "pipeline": "research.py",
-  "tokens": 20122
+  "tokens": 22494
  },
  "slug": "htmlcsstoimage",
  "sources": [
   "https://docs.htmlcsstoimage.com/getting-started/using-the-api/api-keys",
+  "https://docs.htmlcsstoimage.com/getting-started/using-the-api",
   "https://htmlcsstoimage.com"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "htmlcsstoimage.com"
 }

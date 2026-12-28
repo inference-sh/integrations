@@ -32,7 +32,7 @@
   "pricing_url": "https://api.video/pricing"
  },
  "company": {
-  "checked_at": "2026-12-27",
+  "checked_at": "2026-12-28",
   "domains": [
    "api.video"
   ],
@@ -45,7 +45,7 @@
  "decision": "api_key",
  "description": "video hosting, encoding, live streaming",
  "docs_url": "https://docs.api.video/reference/authentication-guide",
- "kept": "2026-12-27: research found 4 vendor pages, this record stands on 5",
+ "kept": "2026-12-28: research found 4 vendor pages, this record stands on 5",
  "key": "api",
  "leave_out_reason": null,
  "mcp": null,
@@ -56,7 +56,7 @@
  "rate_limits": null,
  "registration": "none",
  "registration_note": "No OAuth; API keys created in the dashboard (sandbox and production keys).",
- "researched_at": "2026-12-27",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [

@@ -29,7 +29,7 @@
   "pricing_url": "https://trajectdata.com/ecommerce/countdown-api/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "trajectdata.com",
    "countdownapi.com"
@@ -41,38 +41,69 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "real-time ebay products, search, reviews",
+ "description": "ebay products, search, reviews, autocomplete",
  "docs_url": "https://docs.trajectdata.com/countdownapi",
- "drift": [],
+ "drift": [
+  "source changed https://docs.trajectdata.com/countdownapi",
+  "source changed https://docs.trajectdata.com/countdownapi/account-api",
+  "source changed https://docs.trajectdata.com/countdownapi/ebay-product-data-api/overview",
+  "source changed https://docs.trajectdata.com/countdownapi/ebay-product-data-api/parameters/common",
+  "source changed https://docs.trajectdata.com/countdownapi/collections-api/overview"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.countdownapi.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "COUNTDOWN_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.countdownapi.com/signup",
+    "key_prefix": null,
+    "param_name": "api_key",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "countdown",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Countdown API",
- "notes": "Traject Data's eBay scraping API (Countdown API). Key is sent as the api_key query parameter on every call. The account endpoint is free and does not use credits. The countdownmail.com API is an unrelated product.",
+ "notes": "API key is sent as the api_key query parameter on every call. /account is free and does not use credits. Requests consume plan credits (1 per request). Collections API for bulk scheduled requests is free; running them costs credits.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth; API key obtained by signing up at app.countdownapi.com/signup",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; sign up at app.countdownapi.com to get an API key (free trial available).",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://trajectdata.com/how-to-scrape-ebay",
+   "https://docs.trajectdata.com/countdownapi",
    "https://docs.trajectdata.com/countdownapi/account-api",
    "https://docs.trajectdata.com/countdownapi/ebay-product-data-api/overview",
-   "https://docs.trajectdata.com/countdownapi",
-   "https://docs.trajectdata.com/countdownapi/response-codes",
    "https://docs.trajectdata.com/countdownapi/ebay-product-data-api/parameters/common",
    "https://docs.trajectdata.com/countdownapi/collections-api/overview",
    "https://countdownmail.com/api-documentation",
+   "https://nango.mintlify.app/docs/api-integrations/countdown-api/connect",
    "https://countdownshare.com/countdown-timer-api/docs",
-   "https://mindcloud.co/docs/universal/rest/mcu-countdown/latest",
-   "https://countdownshare.com/countdown-timer-api",
-   "https://docs.flymy.ai/mcp/apps/countdown_api"
+   "https://github.com/oomol-lab/open-connector/blob/d469353d0446f0879f7b680a64108d314814877f/src/providers/countdown_api/executors.ts",
+   "https://www.agenticfabriq.com/integrations/countdownapi",
+   "https://marketplace.leadconnectorhq.com/docs/leadconnector/countdown-timer/countdown-timer-api-v-4",
+   "https://www.storyblok.com/docs/concepts/oauth-scoped-grants",
+   "https://marketplace.gohighlevel.com/docs/v3/ghl/countdown-timer/create-countdown-timer",
+   "https://dx.apiture.com/docs/api/guides/secure-access"
   ],
   "pipeline": "research.py",
-  "tokens": 20694
+  "tokens": 25136
  },
  "slug": "countdown",
  "sources": [
@@ -89,7 +120,7 @@
   "method": "GET",
   "url": "https://api.countdownapi.com/account"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "trajectdata.com"
 }

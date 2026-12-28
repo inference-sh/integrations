@@ -1,15 +1,13 @@
 {
  "api_hosts": [
-  "cloudapi.mailercloud.com",
-  "email-api.mailercloud.com",
-  "verify.mailercloud.com"
+  "cloudapi.mailercloud.com"
  ],
  "api_key": {
   "env_names": [
    "MAILERCLOUD_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://app.mailercloud.com/login",
+  "issued_at": "https://app.mailercloud.com/account/api-integrations",
   "key_prefix": null,
   "param_name": "Authorization",
   "placement": "header",
@@ -31,7 +29,7 @@
   "pricing_url": "https://www.mailercloud.com/pricing/api"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "mailercloud.com"
   ],
@@ -39,49 +37,86 @@
   "privacy_url": "https://www.mailercloud.com/privacy-policy/",
   "terms_url": "https://www.mailercloud.com/terms-and-conditions/"
  },
- "confidence": "medium",
+ "confidence": "low",
  "covered_by": null,
  "decision": "api_key",
- "description": "contacts, lists, campaigns, transactional email",
+ "description": "email campaigns, contacts, lists, transactional email",
  "docs_url": "https://apidoc.mailercloud.com/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://apidoc.mailercloud.com",
+  "source changed https://apidoc.mailercloud.com/authentication"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "cloudapi.mailercloud.com",
+    "email-api.mailercloud.com",
+    "verify.mailercloud.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "MAILERCLOUD_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.mailercloud.com/login",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "mailercloud",
  "leave_out_reason": null,
- "mcp": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.mailercloud.com/mcp"
+ },
  "name": "Mailercloud",
- "notes": "Authorization header carries the raw API key (no Bearer prefix shown in the curl example). Three API products with separate hosts. A Mailercloud MCP server reportedly supports OAuth with API-key fallback, but the OAuth endpoints are not documented in the fetched pages. The exact API-key creation path was not stated, so issued_at points to the login page.",
+ "notes": "The key is sent as plain text in the Authorization header, with no Bearer prefix. There are three API products: Marketing (cloudapi, /v1 plus a /v2 Create Campaign), Email (transactional) and Email Verifier. The hosts email-api and verify come from the earlier record, and the pages above do not state them. The official MCP server accepts OAuth 2.1 or an API key. The OAuth endpoints for the MCP are not documented in the pages, so no oauth block is filled.",
  "oauth": null,
  "problems": [],
- "rate_limits": "rate-limited; specific numbers not stated on fetched pages",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "API key generated in the Mailercloud account; no OAuth app registration documented for the public API.",
- "researched_at": "2026-12-04",
+ "registration_note": "API keys are created in the Mailercloud account under Settings > API (up to 10 keys). No OAuth app registration is documented for the REST API.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://apidoc.mailercloud.com",
-   "https://apidoc.mailercloud.com/authentication",
-   "https://docs.webengage.com/docs/mailercloud",
-   "https://www.skillsdirectory.com/skills/membranedev-mailercloud",
-   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
    "https://help.mailercloud.com/en/articles/240-how-to-connect-mailercloud-to-microsoft-copilot-studio",
-   "https://emailexpert.com/products-services/mailercloud-2",
-   "https://nitrosend.com/compare/vs-mailercloud",
-   "https://apis.io/providers/mailercloud-com"
+   "https://apidoc.mailercloud.com/authentication",
+   "https://apidoc.mailercloud.com/guides/quickstart",
+   "https://nango.mintlify.app/docs/api-integrations/mailercloud/connect",
+   "https://apidoc.mailercloud.com/guides/mcp-server",
+   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
+   "https://apidoc.mailercloud.com/api-reference/campaigns/testmail-group-list",
+   "https://mcp.ai/mailercloud",
+   "https://mcpservers.org/servers/help-mailercloud-com-en-articles-172-connect-mailercloud-to-ai-assistants-claude-chatgpt-cursor-and-more"
   ],
   "pipeline": "research.py",
-  "tokens": 14223
+  "tokens": 18062
  },
  "slug": "mailercloud",
  "sources": [
   "https://apidoc.mailercloud.com",
   "https://apidoc.mailercloud.com/authentication",
+  "https://apidoc.mailercloud.com/guides/quickstart",
+  "https://apidoc.mailercloud.com/guides/mcp-server",
   "https://help.mailercloud.com/en/articles/240-how-to-connect-mailercloud-to-microsoft-copilot-studio"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
- "unverified": [],
+ "tier": null,
+ "unverified": [
+  "host=email-api.mailercloud.com",
+  "host=verify.mailercloud.com"
+ ],
  "website": "mailercloud.com"
 }

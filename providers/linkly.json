@@ -14,14 +14,15 @@
     "sensitive": false
    }
   ],
-  "issued_at": "https://app.linklyhq.com (Settings \u2192 API Keys / API Access)",
+  "issued_at": "https://app.linklyhq.com (Workspace settings > API)",
   "key_prefix": null,
-  "param_name": "api_key",
-  "placement": "query",
+  "param_name": null,
+  "placement": "bearer",
   "value_prefix": null
  },
  "auth_options": [
   "api_key",
+  "basic",
   "oauth_user"
  ],
  "category": "marketing",
@@ -37,7 +38,7 @@
   "pricing_url": "https://linklyhq.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "linklyhq.com"
   ],
@@ -48,9 +49,60 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "short links, click analytics, conversions",
+ "description": "short links, click analytics, custom domains",
  "docs_url": "https://linklyhq.com/support/api",
- "drift": [],
+ "drift": [
+  "source changed https://linklyhq.com/support/api"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.linklyhq.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "LINKLY_API_KEY",
+     "LINKLY_WORKSPACE_ID"
+    ],
+    "extra_fields": [
+     {
+      "key": "LINKLY_WORKSPACE_ID",
+      "label": "Workspace ID",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://app.linklyhq.com (Settings \u2192 API Keys / API Access)",
+    "key_prefix": null,
+    "param_name": "api_key",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://app.linklyhq.com/oauth/authorize",
+    "callback_params": [],
+    "client_auth": "body",
+    "default_scopes": [],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": false,
+    "refresh": "A refresh URL exists at the token endpoint; rotation and expiry are not documented.",
+    "required_scopes": [],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://app.linklyhq.com/oauth/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "linkly",
  "leave_out_reason": null,
  "mcp": {
@@ -59,7 +111,7 @@
   "url": "https://mcp.linklyhq.com"
  },
  "name": "Linkly",
- "notes": "The API key is sent as the api_key query parameter and the workspace_id goes in the request body or path. The OAuth endpoints come from a Microsoft custom-connector page. Scopes, userinfo and the app registration process are not documented, so oauth stays a lead only. The MCP URL comes from a hint and was not fetched. The mindcloud.co and apis.io pages are third-party and were not used as sources.",
+ "notes": "The API reference recommends a Bearer header and also accepts Basic auth and an api_key query parameter. Key access matches the user's workspace role. The OAuth URLs and MCP URL come from the earlier record and the Microsoft connector page; the vendor pages fetched here do not document them. Rate limits differ between vendor pages.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://app.linklyhq.com/oauth/authorize",
@@ -71,7 +123,7 @@
   "name_template": null,
   "per_tenant": null,
   "pkce": false,
-  "refresh": "A refresh URL exists at the token endpoint; rotation and expiry are not documented.",
+  "refresh": "Refresh URL is the same as the token endpoint; rotation and expiry are not documented.",
   "required_scopes": [],
   "revocation_endpoint": null,
   "scope_param_omitted": false,
@@ -82,37 +134,45 @@
   "write_capabilities": []
  },
  "problems": [],
- "rate_limits": "Link endpoints 20 req/s per workspace (200/s on request); Analytics API 200 queries/hour per the support page (the marketing page states different figures).",
- "registration": "review",
- "registration_note": "The Microsoft connector page says the client ID and secret are issued by Linkly, so an OAuth app is not self-serve. No registration page is documented.",
- "researched_at": "2026-12-04",
+ "rate_limits": "Link calls about 20/s per the API docs page (the marketing page says 100/s); analytics about 200/hour per the docs page (the marketing page says 50/hour); 429 on excess",
+ "registration": "none",
+ "registration_note": "API key from workspace settings needs no app. OAuth endpoints appear only in Microsoft's connector docs; client id/secret are issued by Linkly, so the registration route is not public.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://mindcloud.co/docs/universal/rest/linkly/0.0.5/introduction/authentication",
    "https://linklyhq.com/url-shortener-api",
-   "https://apis.io/providers/linklyhq-com",
-   "https://mindcloud.co/docs/universal/rest/linkly/0.0.5",
    "https://linklyhq.com/support/api",
    "https://learn.microsoft.com/en-us/connectors/linkly",
    "https://linklyhq.com/release-notes",
-   "https://mindcloud.co/apps/hubspot/integrations/linkly",
-   "https://mcp.linklyhq.com"
+   "https://apis.io/apis/linklyhq-com/linklyhq-com-clicks-api",
+   "https://linklyhq.com/url-shortener-api-reference",
+   "https://www.npmjs.com/package/@linkly-link-shortener/cli",
+   "https://mindcloud.co/docs/universal/rest/linkly/latest/introduction/authentication",
+   "https://nango.mintlify.app/docs/api-integrations/linkly/connect",
+   "https://learn.microsoft.com/ko-kr/connectors/linkly",
+   "https://learn.microsoft.com/ja-jp/connectors/linkly",
+   "https://www.oauth.com/oauth2-servers/creating-documentation",
+   "https://medium.com/@iamprovidence/oauth-2-0-and-openid-in-simple-terms-7196089a1b29"
   ],
   "pipeline": "research.py",
-  "tokens": 19311
+  "tokens": 21596
  },
  "slug": "linkly",
  "sources": [
   "https://linklyhq.com/url-shortener-api",
   "https://linklyhq.com/support/api",
+  "https://linklyhq.com/url-shortener-api-reference",
   "https://learn.microsoft.com/en-us/connectors/linkly",
   "https://linklyhq.com/release-notes"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
- "tier": 2,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.linklyhq.com/api/v1/workspaces"
+ },
+ "tier": null,
  "unverified": [],
  "website": "linklyhq.com"
 }

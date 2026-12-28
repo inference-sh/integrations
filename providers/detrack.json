@@ -29,7 +29,7 @@
   "pricing_url": "https://www.detrack.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "detrack.com"
   ],
@@ -37,41 +37,77 @@
   "privacy_url": "https://www.detrack.com/privacy-policy/",
   "terms_url": "https://www.detrack.com/terms-of-use/"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "delivery jobs, depots, routes, proof of delivery",
- "docs_url": "https://help.detrack.com/en/articles/6553302-how-to-generate-your-api-key",
- "drift": [],
+ "description": "delivery jobs, routes, depots, proof of delivery",
+ "docs_url": "https://detrack.mintlify.app/authentication",
+ "drift": [
+  "source changed https://www.detrack.com/integrations"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "app.detrack.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "DETRACK_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://help.detrack.com/en/articles/6553302-how-to-generate-your-api-key",
+    "key_prefix": null,
+    "param_name": "X-API-KEY",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "detrack",
  "leave_out_reason": null,
- "mcp": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.detrack.com/mcp"
+ },
  "name": "Detrack",
- "notes": "The V2 base URL https://app.detrack.com/api/v2 comes from the third-party GitHub reference, not a vendor page; the V1 vendor page uses the same app.detrack.com host. V1 API is slated for deprecation. A Detrack MCP server with OAuth 2.0 exists (Advanced plan) but its URL is not given, so mcp is null. Sub-user API keys are recommended for customers.",
+ "notes": "V2 API base https://app.detrack.com/api/v2 (e.g. POST /dn/jobs). V1 API is deprecated. The API key grants full account access; sub-user keys are recommended for customers. MCP is read-only by default and included on the Advanced plan.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app registration for the REST API; the user generates an API key under Integrations > API Key. An OAuth 2.0 flow exists only for the Detrack MCP server and its endpoints are not documented in the fetched pages.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app registration for the REST API; the key is generated in the dashboard under Integrations > API Key. The MCP server uses OAuth with dynamic discovery.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://github.com/mindcloud-inc/universal-api-reference/blob/main/apis/d/detrack/native-api/README.md",
    "https://detrack.mintlify.app",
    "https://help.detrack.com/en/articles/6553302-how-to-generate-your-api-key",
-   "https://www.cdata.com/kb/tech/detrack-excel-setup.rst",
    "https://help.detrack.com/en/articles/6117660-introduction",
+   "https://www.detrack.com/integrations",
    "https://help.detrack.com/en/articles/15652104-how-to-connect-to-the-detrack-mcp-on-microsoft-copilot",
-   "https://www.detrack.com/privacy-policy",
-   "https://www.detrack.com/integrations"
+   "https://detrack.mintlify.app/authentication",
+   "https://detrack.mintlify.app/quickstart",
+   "https://www.verslay.com/connection-guides/detrack",
+   "https://nango.mintlify.app/docs/api-integrations/detrack/connect",
+   "https://docs.fastn.ai/connectors/catalog/ecommerce/detrack",
+   "https://docs.mx.com/intelligence-platform/data-access/data-recipient-reference/oauth",
+   "https://apis.io/apis/cloudkitchens/cloudkitchens-reports-webhooks-api",
+   "https://docs.authorizer.dev/core/endpoints",
+   "https://casdoor.github.io/pl/docs/how-to-connect/oauth"
   ],
   "pipeline": "research.py",
-  "tokens": 15743
+  "tokens": 23091
  },
  "slug": "detrack",
  "sources": [
   "https://detrack.mintlify.app",
+  "https://detrack.mintlify.app/authentication",
+  "https://detrack.mintlify.app/quickstart",
   "https://help.detrack.com/en/articles/6553302-how-to-generate-your-api-key",
   "https://help.detrack.com/en/articles/6117660-introduction",
   "https://help.detrack.com/en/articles/15652104-how-to-connect-to-the-detrack-mcp-on-microsoft-copilot",
@@ -79,11 +115,8 @@
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://app.detrack.com/api/v2/dn/jobs"
- },
- "tier": 2,
+ "test_endpoint": null,
+ "tier": null,
  "unverified": [],
  "website": "detrack.com"
 }

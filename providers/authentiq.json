@@ -1,0 +1,55 @@
+{
+ "api_hosts": [
+  "connect.authentiq.io"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user"
+ ],
+ "category": "security",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "passwordless sign-in, oidc identity claims",
+ "docs_url": "https://developers.authentiq.com/",
+ "key": "authentiq",
+ "leave_out_reason": "The site now markets an identity and threat scoring SDK. The Authentiq Connect OIDC provider (connect.authentiq.io) is only documented in an old 2023 spec, so it looks discontinued or repurposed, and the current product's API and auth are undocumented here. Its dashboard-registered clients could not be confirmed as still working.",
+ "mcp": null,
+ "name": "Authentiq Connect",
+ "notes": "The old spec lists /authorize, /token, /userinfo and /client, with client_secret_basic and client_secret_post at /token. authentiq.io now presents an identity and threat scoring SDK, so the Connect service may be retired. The century.tech page in the fetched set is an unrelated vendor and was ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "The spec says client IDs come from dashboard.authentiq.com. Dynamic registration via POST /client also exists. Current availability is unconfirmed.",
+ "researched_at": "2026-12-28",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://authentiq.io",
+   "https://jentic.com/apis/authentiq.io/authentiq",
+   "https://gist.github.com/kinlane/23df6a0f26b0e455d4eae265f47d8d77",
+   "https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/authentiq.io/1.0/openapi.yaml",
+   "https://apis.guru/apis/authentiq.io",
+   "https://docs.connect.century.tech/authentication",
+   "https://api.apis.guru/v2/specs/authentiq.io/1.0/openapi.json",
+   "https://api.apis.guru/v2/specs/authentiq.io/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 16720
+ },
+ "slug": "authentiq",
+ "sources": [
+  "https://authentiq.io"
+ ],
+ "sources_dropped": [
+  "https://gist.github.com/kinlane/23df6a0f26b0e455d4eae265f47d8d77",
+  "https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/authentiq.io/1.0/openapi.yaml",
+  "https://apis.guru/apis/authentiq.io"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "authentiq.io"
+}

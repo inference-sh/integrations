@@ -29,7 +29,7 @@
   "pricing_url": "https://docs.coresignal.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "coresignal.com"
   ],
@@ -40,9 +40,33 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "company, employee, job posting data",
+ "description": "b2b company, employee, job data",
  "docs_url": "https://docs.coresignal.com/api-introduction/authorization",
- "drift": [],
+ "drift": [
+  "source changed https://docs.coresignal.com/self-service/account-management/authentication-and-api-keys"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.coresignal.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "CORESIGNAL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://dashboard.coresignal.com/ (API keys section on the home page)",
+    "key_prefix": null,
+    "param_name": "apikey",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "coresignal",
  "leave_out_reason": null,
  "mcp": {
@@ -51,40 +75,42 @@
   "url": "https://mcp.coresignal.com/mcp/v2"
  },
  "name": "Coresignal",
- "notes": "API key is 32 alphanumeric characters, sent in an 'apikey' header; multiple keys can be generated, regenerated and deleted. Base URL is https://api.coresignal.com/cdapi/v2. The MCP v2 endpoint uses OAuth 2.1 via the Coresignal dashboard, and the older MCP endpoint takes the same API key. Credits are charged per request.",
+ "notes": "The REST API takes a 32-character key in the apikey header, with no scopes and no documented expiry. MCP v2 uses OAuth 2.1 against the Coresignal dashboard and resolves the team API key server-side. The legacy MCP endpoint at /mcp takes the key as a header. Credits are consumed per call.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "Enforced per key; docs cite e.g. 1000 requests/day as an example, not a stated limit",
  "registration": "none",
- "registration_note": "REST API uses a plain API key from the dashboard; the OAuth 2.1 flow only protects the MCP v2 server and resolves the team's key server-side, so it is not a general API OAuth app.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app registration for the REST API; keys are created in the Coresignal dashboard. OAuth applies only to the MCP v2 server.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.io/security/coresignal/coresignal-authentication",
    "https://docs.coresignal.com/api-introduction/authorization",
-   "https://dlthub.com/context/source/coresignal",
    "https://docs.coresignal.com/self-service/account-management/authentication-and-api-keys",
-   "https://truto.one/integrations/detail/coresignal",
-   "https://apis.io/scopes/coresignal/coresignal-scopes",
-   "https://github.com/coresignal-com/coresignal-mcp",
    "https://docs.coresignal.com/integrations/coresignal-mcp",
-   "https://www.linkedin.com/pulse/introducing-new-mcp-oauth-support-coresignal-sjydf"
+   "https://github.com/coresignal-com/coresignal-mcp",
+   "https://docs.coresignal.com/api-introduction/authorization.md",
+   "https://apis.io/security/coresignal/coresignal-authentication",
+   "https://docs.coresignal.com/self-service/account-management/authentication-and-api-keys.md",
+   "https://coresignal.com/blog/new-mcp-with-oauth",
+   "https://apis.io/scopes/coresignal/coresignal-scopes",
+   "https://cybernews.com/crm-and-sales-tools/coresignal-review"
   ],
   "pipeline": "research.py",
-  "tokens": 16915
+  "tokens": 21426
  },
  "slug": "coresignal",
  "sources": [
   "https://docs.coresignal.com/api-introduction/authorization",
   "https://docs.coresignal.com/self-service/account-management/authentication-and-api-keys",
   "https://docs.coresignal.com/integrations/coresignal-mcp",
-  "https://github.com/coresignal-com/coresignal-mcp"
+  "https://github.com/coresignal-com/coresignal-mcp",
+  "https://coresignal.com/blog/new-mcp-with-oauth"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "coresignal.com"
 }
