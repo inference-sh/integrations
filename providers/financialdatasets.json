@@ -29,7 +29,7 @@
   "pricing_url": "https://www.financialdatasets.ai/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "financialdatasets.ai"
   ],
@@ -40,9 +40,33 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "stock prices, financials, sec filings, insider trades",
+ "description": "stock prices, financial statements, sec filings",
  "docs_url": "https://docs.financialdatasets.ai/quickstart",
- "drift": [],
+ "drift": [
+  "source changed https://docs.financialdatasets.ai/quickstart"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.financialdatasets.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "FINANCIAL_DATASETS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://financialdatasets.ai",
+    "key_prefix": null,
+    "param_name": "X-API-KEY",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "financialdatasets",
  "leave_out_reason": null,
  "mcp": {
@@ -51,29 +75,31 @@
   "url": "https://mcp.financialdatasets.ai/"
  },
  "name": "Financial Datasets",
- "notes": "MCP auth type is not stated in the pages, so 'api_key' is an assumption. Docs also mention x402 pay-per-request in USDC with no key, and agent self-signup (docs.financialdatasets.ai/agents.md). The OpenAPI spec is at financialdatasets.ai/openapi.json.",
+ "notes": "Per-request pricing: Credits $20 per 1K requests one-time, Personal $200/mo, Professional $1,000/mo; Personal license excludes business use. Unfunded accounts get 402 on data calls (per a non-vendor page, not relied on for sources). The MCP auth method is carried over from the current record, not confirmed on the pages. OpenAPI spec at financialdatasets.ai/openapi.json. x402 pay-per-request option exists without a key.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Request-based plans: Credits 1K requests, Personal 100K/month, Professional 1M/month; premium endpoints count as multiple requests.",
+ "rate_limits": "plan request quotas: Personal monthly cap 1M requests, Professional 10M; overage billed per 1,000 requests; premium endpoints count as multiple requests",
  "registration": "none",
- "registration_note": "No OAuth; API key created from the dashboard at financialdatasets.ai after sign-up.",
- "researched_at": "2026-12-04",
+ "registration_note": "no OAuth; create an API key in the dashboard at financialdatasets.ai after signing up; account must be funded or data calls fail",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.financialdatasets.ai/quickstart",
    "https://docs.financialdatasets.ai/introduction",
-   "https://docs.agno.com/tools/toolkits/others/financial-datasets",
    "https://www.financialdatasets.ai/pricing",
-   "https://docs.commbank.com.au/learners/security-and-getting-access/authentication",
+   "https://eodhd.com/financial-apis/mcp-server-for-financial-data-by-eodhd",
+   "https://nango.mintlify.app/docs/api-integrations/financial-datasets/connect",
+   "https://apis.io/providers/financial-datasets",
+   "https://github.com/virattt/openbb-financialdatasets-backend/blob/main/README.md",
    "https://apis.io/scopes/bloomberg-data-sets/bloomberg-data-sets-scopes",
-   "https://getknit.dev/blog/wave-financial-api-integration-guide-in-depth",
-   "https://github.com/factset/oauth2-guidelines",
-   "https://medium.com/@shoaib.alam/what-is-oauth-2-0-and-how-it-works-90a3ee752de1",
-   "https://www.loginradius.com/blog/engineering/what-is-oauth2-0"
+   "https://apis.io/scopes/bloomberg-data/bloomberg-data-scopes",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://openid.net/specs/openid-financial-api-part-1-ID1.md",
+   "https://www.freecodecamp.org/news/api-authentication-authorization-mechanisms-trade-offs-and-failure-modes"
   ],
   "pipeline": "research.py",
-  "tokens": 20259
+  "tokens": 22730
  },
  "slug": "financialdatasets",
  "sources": [
@@ -85,9 +111,9 @@
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://api.financialdatasets.ai/company/facts?ticker=AAPL"
+  "url": "https://api.financialdatasets.ai/prices/snapshot?ticker=NVDA"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "financialdatasets.ai"
 }

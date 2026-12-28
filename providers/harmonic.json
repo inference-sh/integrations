@@ -31,7 +31,7 @@
   "pricing_url": "https://harmonic.ai/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "harmonic.ai"
   ],
@@ -42,9 +42,34 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "company, people, investor data enrichment and search",
- "docs_url": "https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide",
- "drift": [],
+ "description": "startup companies, people, investors data",
+ "docs_url": "https://console.harmonic.ai/docs/api-reference/introduction",
+ "drift": [
+  "source changed https://support.harmonic.ai/en?q=developer+api"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.harmonic.ai",
+    "mcp.api.harmonic.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "HARMONIC_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://console.harmonic.ai/docs/dashboard",
+    "key_prefix": null,
+    "param_name": "apikey",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "harmonic",
  "leave_out_reason": null,
  "mcp": {
@@ -53,43 +78,42 @@
   "url": "https://mcp.api.harmonic.ai/"
  },
  "name": "Harmonic",
- "notes": "API key header must be named exactly 'apikey' for both REST (api.harmonic.ai) and MCP. REST also supports GraphQL. The MCP server also accepts OAuth 2.0 with auto-discovery and Firebase JWT tokens, but no authorize/token endpoints are listed on the fetched pages. Deal data is a paid add-on.",
+ "notes": "The REST API takes the team key in an 'apikey' header (a query param also works). The MCP server accepts OAuth 2.0 via dynamic discovery or the same apikey header. OAuth authorize and token endpoints are not documented on the fetched pages, so the oauth block is null. Deal data is a paid add-on. The API is moving to V2 (GraphQL-based). GraphQL is at api.harmonic.ai/graphql per a third-party review only, so it is not recorded as a host.",
  "oauth": null,
  "problems": [],
- "rate_limits": "API credit quota per plan (402 when over quota); MCP OAuth users get 100 requests/day on the Included plan, unlimited on Unlimited plans",
+ "rate_limits": "10 requests/second on most endpoints; natural-language search 5/min; Scout task creation 10/min, 100/hour",
  "registration": "none",
- "registration_note": "OAuth is only documented for the MCP server via dynamic discovery (login at console.harmonic.ai); no customer app registration or endpoint URLs documented. API key comes from the API Usage Dashboard.",
- "researched_at": "2026-12-04",
+ "registration_note": "API key is team-scoped, issued via an API plan (sales); MCP OAuth uses dynamic discovery with no documented app registration.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide",
-   "https://support.harmonic.ai/en?q=developer+api",
-   "https://support.harmonic.ai/en?q=api+credits",
-   "https://support.harmonic.ai/en?q=API+MCP+integration",
-   "https://support.harmonic.ai/en?q=API+permissions+access",
-   "https://support.harmonic.ai/en?q=security",
    "https://support.harmonic.ai/en/articles/16400174-connect-harmonic-mcp-to-copilot-studio",
-   "https://support.harmonic.ai/en?q=connect+salesforce",
-   "https://portable.io/connectors/harmonic/bigquery",
+   "https://support.harmonic.ai/en?q=developer+api",
+   "https://support.harmonic.ai/en?q=API+MCP+integration",
+   "https://frontal.so/gtm-apis/signal-apis/harmonic-api-review",
+   "https://apis.io/providers/harmonic-lightwaves",
+   "https://console.harmonic.ai/docs/api-reference/introduction",
    "https://blackmatter.vc/lab/harmonic-api-mcp-hooks-that-actually-work-in-claude",
-   "https://mcpservers.org/servers/blue-yard/harmonic-mcp-server",
-   "https://docs.polytomic.com/docs/harmonic-connections"
+   "https://apis.io/scopes/harmonic-ai/harmonic-ai-scopes",
+   "https://portable.io/connectors/harmonic/snowflake",
+   "https://www.authgear.com/post/what-is-oauth-2-0-and-how-it-works",
+   "https://medium.com/@nishada/oauth-2-0-zero-to-hero-70ab2eb61b9d"
   ],
   "pipeline": "research.py",
-  "tokens": 21957
+  "tokens": 23906
  },
  "slug": "harmonic",
  "sources": [
   "https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide",
-  "https://support.harmonic.ai/en?q=developer+api",
-  "https://support.harmonic.ai/en?q=API+MCP+integration",
-  "https://support.harmonic.ai/en/articles/16400174-connect-harmonic-mcp-to-copilot-studio"
+  "https://support.harmonic.ai/en/articles/16400174-connect-harmonic-mcp-to-copilot-studio",
+  "https://console.harmonic.ai/docs/api-reference/introduction"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "harmonic.ai"
 }

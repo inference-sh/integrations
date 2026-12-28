@@ -510,22 +510,6 @@ alttext-ai:
     policy_uri: https://alttext.ai/privacy
   display_name: AltText.ai
   docs_url: https://alttext.ai/docs/webui/account
-amadeus-safe-place:
-  auth:
-    kind: oauth2
-    flow: client_credentials
-    hosts:
-    - test.api.amadeus.com
-    omit_scope_param: true
-    token_endpoint: https://test.api.amadeus.com/v1/security/oauth2/token
-    client_auth: body
-  provider:
-    name: Amadeus Self-Service APIs
-    website: amadeus.com
-    tos_uri: https://amadeus.com/en/policies/terms-of-use
-    policy_uri: https://amadeus.com/en/policies/travel-builder/privacy
-  display_name: Amadeus Self-Service APIs
-  docs_url: https://developers.amadeus.com/get-started/get-started-with-self-service-apis-335
 amara:
   secrets:
   - AMARA_API_KEY
@@ -835,6 +819,51 @@ arcmira:
     policy_uri: https://arcmira.com/privacy
   display_name: Arcmira
   docs_url: https://arcmira.com/developers
+asana:
+  auth:
+    kind: oauth2
+    flow: authorization_code
+    hosts:
+    - app.asana.com
+    authorization_endpoint: https://app.asana.com/-/oauth_authorize
+    scopes:
+    - projects:read
+    - tasks:read
+    - users:read
+    - workspaces:read
+    required_scopes:
+    - users:read
+    pkce: true
+    token_endpoint: https://app.asana.com/-/oauth_token
+    client_auth: body
+    revocation_endpoint: https://app.asana.com/-/oauth_revoke
+    userinfo_url: https://app.asana.com/api/1.0/users/me
+    identifier: '{{user.email}}'
+    name: '{{user.name}}'
+    account_id: '{{user.gid}}'
+    capabilities:
+    - key: asana.tasks
+      scopes:
+      - tasks:write
+      display_name: Manage tasks
+      description: create and update tasks
+    - key: asana.attachments
+      scopes:
+      - attachments:write
+      display_name: Manage attachments
+      description: upload attachments to tasks
+    - key: asana.tasks_delete
+      scopes:
+      - tasks:delete
+      display_name: Delete tasks
+      description: delete tasks
+  provider:
+    name: Asana
+    website: asana.com
+    tos_uri: https://asana.com/terms/terms-of-service
+    policy_uri: https://asana.com/terms/privacy-statement
+  display_name: Asana
+  docs_url: https://developers.asana.com/docs/oauth
 ascora:
   secrets:
   - ASCORA_API_KEY
@@ -896,6 +925,24 @@ assemblyai:
     policy_uri: https://www.assemblyai.com/legal/privacy-policy
   display_name: AssemblyAI
   docs_url: https://www.assemblyai.com/docs/api-reference/overview
+atlassian-rovo:
+  secrets:
+  - ATLASSIAN_API_TOKEN
+  - ATLASSIAN_EMAIL
+  auth:
+    kind: api_key
+    fields:
+    - key: ATLASSIAN_EMAIL
+      label: Account email
+      plain: true
+    hosts:
+    - mcp.atlassian.com
+    - a2a.atlassian.com
+  provider:
+    name: Atlassian Rovo
+    website: atlassian.com
+  display_name: Atlassian Rovo
+  docs_url: https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token
 auth0:
   auth:
     kind: oauth2
@@ -2501,7 +2548,8 @@ crustdata:
   provider:
     name: Crustdata
     website: crustdata.com
-    tos_uri: https://app.crustdata.com/terms/data-export
+    tos_uri: https://crustdata.com/terms
+    policy_uri: https://crustdata.com/privacy
   display_name: Crustdata
   docs_url: https://docs.crustdata.com/openapi-specs/2025-11-01/introduction
 cursor:
@@ -2524,17 +2572,19 @@ customerio:
   auth:
     kind: api_key
     hosts:
-    - api.customer.io
-    - api-eu.customer.io
     - track.customer.io
     - track-eu.customer.io
+    - api.customer.io
+    - api-eu.customer.io
+    - cdp.customer.io
+    - cdp-eu.customer.io
   provider:
     name: Customer.io
     website: customer.io
     tos_uri: https://customer.io/legal
     policy_uri: https://customer.io/legal/privacy-policy
   display_name: Customer.io
-  docs_url: https://docs.customer.io/accounts/settings/managing-credentials
+  docs_url: https://docs.customer.io/integrations/api/authentication
 customgpt:
   secrets:
   - CUSTOMGPT_API_KEY
@@ -2808,7 +2858,7 @@ detrack:
     tos_uri: https://www.detrack.com/terms-of-use/
     policy_uri: https://www.detrack.com/privacy-policy/
   display_name: Detrack
-  docs_url: https://help.detrack.com/en/articles/6553302-how-to-generate-your-api-key
+  docs_url: https://detrack.mintlify.app/authentication
 dialmycalls:
   secrets:
   - DIALMYCALLS_API_KEY
@@ -4128,7 +4178,7 @@ harmonic:
     tos_uri: https://harmonic.ai/legal/terms-of-service
     policy_uri: https://harmonic.ai/legal/privacy-policy
   display_name: Harmonic
-  docs_url: https://support.harmonic.ai/en/articles/12785899-harmonic-mcp-server-getting-started-guide
+  docs_url: https://console.harmonic.ai/docs/api-reference/introduction
 harvest:
   auth:
     kind: oauth2
@@ -5043,22 +5093,6 @@ mailboxvalidator:
     policy_uri: https://www.mailboxvalidator.com/privacy-policy
   display_name: MailboxValidator
   docs_url: https://www.mailboxvalidator.com/api-single-validation
-mailercloud:
-  secrets:
-  - MAILERCLOUD_API_KEY
-  auth:
-    kind: api_key
-    hosts:
-    - cloudapi.mailercloud.com
-    - email-api.mailercloud.com
-    - verify.mailercloud.com
-  provider:
-    name: Mailercloud
-    website: mailercloud.com
-    tos_uri: https://www.mailercloud.com/terms-and-conditions/
-    policy_uri: https://www.mailercloud.com/privacy-policy/
-  display_name: Mailercloud
-  docs_url: https://apidoc.mailercloud.com/authentication
 mailerlite:
   secrets:
   - MAILERLITE_API_TOKEN
@@ -5503,7 +5537,7 @@ moz:
     tos_uri: https://moz.com/terms-of-use
     policy_uri: https://moz.com/privacy-policy
   display_name: Moz
-  docs_url: https://moz.com/api/docs/guides/getting-started
+  docs_url: https://moz.com/api/docs/guides/authentication
 mxtoolbox:
   secrets:
   - MXTOOLBOX_API_KEY
@@ -6027,7 +6061,7 @@ parseur:
     tos_uri: https://parseur.com/terms
     policy_uri: https://parseur.com/privacy
   display_name: Parseur
-  docs_url: https://help.parseur.com/en/articles/3566128-use-parseur-document-parsing-api
+  docs_url: https://developer.parseur.com/authentication.md
 parsio:
   secrets:
   - PARSIO_API_KEY

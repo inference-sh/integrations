@@ -1,0 +1,134 @@
+{
+ "api_hosts": [
+  "app.asana.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "ASANA_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.asana.com/0/my-apps",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "company": {
+  "checked_at": "2026-12-28",
+  "domains": [
+   "asana.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://asana.com/terms/privacy-statement",
+  "terms_url": "https://asana.com/terms/terms-of-service"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "tasks, projects, workspaces, users",
+ "docs_url": "https://developers.asana.com/docs/oauth",
+ "key": "asana",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Asana",
+ "notes": "The page shows both a PAT (a long-lived bearer token from the developer console) and service account tokens (Enterprise tier). Browser-based token requests are not supported. PKCE appears in a forum example, so it is supported. The scope list is from the forum preview post and examples; granular scopes were in preview at that time. The userinfo field names (email, gid, name) are assumed from /users/me, which the pages use only as a curl example.",
+ "oauth": {
+  "account_id": "{{user.gid}}",
+  "authorization_endpoint": "https://app.asana.com/-/oauth_authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "projects:read",
+   "tasks:read",
+   "users:read",
+   "workspaces:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{user.email}}",
+  "name_template": "{{user.name}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token lasts one hour; a refresh token is issued and exchanged at the token endpoint with grant_type=refresh_token. Rotation not stated.",
+  "required_scopes": [
+   "users:read"
+  ],
+  "revocation_endpoint": "https://app.asana.com/-/oauth_revoke",
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://app.asana.com/-/oauth_token",
+  "token_request": "form",
+  "userinfo_url": "https://app.asana.com/api/1.0/users/me",
+  "write_capabilities": [
+   {
+    "description": "create and update tasks",
+    "key": "asana.tasks",
+    "name": "Manage tasks",
+    "scopes": [
+     "tasks:write"
+    ]
+   },
+   {
+    "description": "upload attachments to tasks",
+    "key": "asana.attachments",
+    "name": "Manage attachments",
+    "scopes": [
+     "attachments:write"
+    ]
+   },
+   {
+    "description": "delete tasks",
+    "key": "asana.tasks_delete",
+    "name": "Delete tasks",
+    "scopes": [
+     "tasks:delete"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": null,
+ "registration": "self_serve",
+ "registration_note": "Create an app in the developer console (app.asana.com/0/my-apps); distribution can be set to specific workspaces or any workspace.",
+ "researched_at": "2026-12-28",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developers.asana.com/docs/oauth.md",
+   "https://developers.asana.com/docs/personal-access-token",
+   "https://developers.asana.com/docs/oauth",
+   "https://developers.asana.com/docs/authentication",
+   "https://asana.com/es/inside-asana/introducing-asana-connect",
+   "https://developers.asana.com/docs/getting-started-with-asana-oauth",
+   "https://forum.asana.com/t/new-oauth-permission-scopes/1048556",
+   "https://developers.asana.com/docs/oauth-scopes",
+   "https://support.wrk.com/docs/reference/integrations/asana/asana-application-overview",
+   "https://help.asana.com/s/article/api?language=en_US",
+   "https://mcp.asana.com/v2/mcp",
+   "https://api.apis.guru/v2/specs/asana.com/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23893
+ },
+ "slug": "asana",
+ "sources": [
+  "https://developers.asana.com/docs/oauth",
+  "https://developers.asana.com/docs/personal-access-token",
+  "https://developers.asana.com/docs/authentication",
+  "https://developers.asana.com/docs/getting-started-with-asana-oauth",
+  "https://forum.asana.com/t/new-oauth-permission-scopes/1048556"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://app.asana.com/api/1.0/users/me"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "asana.com"
+}

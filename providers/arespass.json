@@ -1,0 +1,46 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [],
+ "category": "security",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "password entropy analysis",
+ "docs_url": null,
+ "key": "arespass",
+ "leave_out_reason": "Only a directory listing and a third-party generated MCP wrapper were available. No vendor docs, auth scheme, or host could be confirmed. The OpenAPI spec was not fetched.",
+ "mcp": null,
+ "name": "Arespass",
+ "notes": "The API listing says it analyzes a password and calculates its entropy (version 1.0, last updated 2023-03-06). The other pages fetched were unrelated: Atlas Ares library authentication and Singpass. The ag2-mcp-servers repo is a community-generated wrapper, not an official MCP server.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No vendor page stated how to register or authenticate.",
+ "researched_at": "2026-12-28",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://apis.guru/apis/arespass.net",
+   "https://github.com/ag2-mcp-servers/arespass",
+   "https://docs.atlas-sys.com/ares/authentication/authentication-overview",
+   "https://github.com/ag2-mcp-servers/arespass/blob/main/README.md",
+   "https://docs.developer.singpass.gov.sg/docs/upcoming-changes/fapi-2.0-authentication-api",
+   "https://api.apis.guru/v2/specs/arespass.net/1.0/openapi.json",
+   "https://api.apis.guru/v2/specs/arespass.net/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 13116
+ },
+ "slug": "arespass",
+ "sources": [],
+ "sources_dropped": [
+  "https://apis.guru/apis/arespass.net"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "arespass.net"
+}

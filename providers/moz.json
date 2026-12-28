@@ -7,7 +7,7 @@
    "MOZ_API_TOKEN"
   ],
   "extra_fields": [],
-  "issued_at": "https://moz.com/products/api/keys",
+  "issued_at": "https://moz.com/api/dashboard",
   "key_prefix": null,
   "param_name": "x-moz-token",
   "placement": "header",
@@ -29,7 +29,7 @@
   "pricing_url": "https://moz.com/products/api/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "moz.com"
   ],
@@ -40,9 +40,33 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "seo metrics, backlinks, keywords, rankings",
- "docs_url": "https://moz.com/api/docs/guides/getting-started",
- "drift": [],
+ "description": "seo metrics, links, keywords, rankings",
+ "docs_url": "https://moz.com/api/docs/guides/authentication",
+ "drift": [
+  "source changed https://moz.com/api/docs/guides/mcp-servers"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.moz.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "MOZ_API_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://moz.com/products/api/keys",
+    "key_prefix": null,
+    "param_name": "x-moz-token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "moz",
  "leave_out_reason": null,
  "mcp": {
@@ -51,27 +75,31 @@
   "url": "https://api.moz.com/mcp/v1/data"
  },
  "name": "Moz",
- "notes": "JSON-RPC 2.0 over POST to https://api.moz.com/jsonrpc; the method is chosen in the request body, so a test call would be POST with method quota.lookup (not a GET). A second MCP server, Moz Local, is at https://api.moz.com/mcp/v1/local. The MCP servers also accept the API token as a Bearer header. Legacy v1 used Access ID and Secret Key and is superseded.",
+ "notes": "JSON-RPC 2.0 over POST to https://api.moz.com/jsonrpc; request id must be 24+ chars. Up to 5 active tokens per account. A second MCP endpoint exists at https://api.moz.com/mcp/v1/local (Moz Local). MCP endpoints also accept the same token as a Bearer. The test endpoint is left null because the only documented call is a JSON-RPC POST (quota.lookup), which doesn't fit a plain GET. The old Mozscape Links API (lsapi.seomoz.com, Access ID + Secret Key basic auth) is the legacy iteration, superseded by the unified API.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Row-based monthly quota (free plan 50 rows/month); rate limiting is described in the docs but specifics were not in the fetched pages.",
- "registration": "self_serve",
- "registration_note": "No public OAuth app registration documented; OAuth is only used for sign-in to the MCP servers. API token is generated on the Moz API dashboard (free plan requires a credit card).",
- "researched_at": "2026-12-04",
+ "rate_limits": "row-based monthly quota by plan tier (free tier 50 rows/month); 100 KB max request body",
+ "registration": "none",
+ "registration_note": "JSON-RPC API has no OAuth; tokens generated in the Moz API dashboard (separate API subscription, credit card needed even for free tier). OAuth exists only on the beta MCP servers.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.io/providers/moz",
-   "https://moz.com/help/links-api/getting-started/overview",
    "https://moz.com/api/docs/guides/getting-started",
-   "https://moz.com/products/api/keys",
    "https://moz.com/help/links-api/getting-started/get-a-key",
-   "https://apis.io/scopes/moz/moz-scopes",
    "https://moz.com/api/docs/guides/mcp-servers",
-   "https://community.genesys.com/discussion/can-oauth-client-redirect-to-moz-extension"
+   "https://apis.io/security/moz/moz-authentication",
+   "https://dapa-checker.com/da-pa-checker-api",
+   "https://apis.io/providers/moz",
+   "https://www.moz.com/api/docs/guides/authentication",
+   "https://www.rapidevelopers.com/lovable-integration/moz",
+   "https://apis.io/scopes/moz/moz-scopes",
+   "https://cdn.moz.com/api/docs/guides/mcp-servers",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request"
   ],
   "pipeline": "research.py",
-  "tokens": 21655
+  "tokens": 24254
  },
  "slug": "moz",
  "sources": [
@@ -82,7 +110,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "moz.com"
 }

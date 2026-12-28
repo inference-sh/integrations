@@ -1,0 +1,51 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "none"
+ ],
+ "category": "data",
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "song similarity search by lyrics",
+ "docs_url": "https://asuarez.dev/searchly",
+ "key": "asuarez",
+ "leave_out_reason": "The public deployment of this hobby API is no longer running. The project page says to run your own deployment, and the API needed no authentication anyway.",
+ "mcp": null,
+ "name": "SearchLy API v1",
+ "notes": "The page says the API is no longer deployed publicly. The earlier public base URL was searchly.asuarez.dev/api/v1, but the page does not confirm it is still reachable. Other products named Searchly (searchly.pro, searchly.com, trysearchly.com) are unrelated vendors and were not used.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No registration. The API was open, and the public instance is now shut down.",
+ "researched_at": "2026-12-28",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://asuarez.dev/searchly",
+   "https://asuarez.dev/resume/pdf/resume.pdf",
+   "https://asuarez.dev/covid19-bot",
+   "https://searchly.pro/documentation",
+   "https://jentic.com/apis/asuarez.dev/searchly",
+   "https://www.search1api.com/docs/essentials/authentication",
+   "https://www.searchly.com/docs",
+   "https://docs.trysearchly.com/api/reference",
+   "https://api.apis.guru/v2/specs/asuarez.dev/searchly/1.0/openapi.json",
+   "https://api.apis.guru/v2/specs/asuarez.dev/searchly/1.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20483
+ },
+ "slug": "searchly-lyrics",
+ "sources": [
+  "https://asuarez.dev/searchly"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "asuarez.dev"
+}

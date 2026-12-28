@@ -2,14 +2,13 @@
  "api_hosts": [],
  "api_key": null,
  "auth_options": [
-  "signed_jwt",
-  "key_exchange"
+  "signed_jwt"
  ],
  "category": "cloud",
  "confidence": "medium",
  "covered_by": null,
  "decision": "leave_out",
- "description": "cloud infrastructure and services",
+ "description": "cloud infrastructure services and resources",
  "docs_url": "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/signin/client/create_oauth2_token.html",
  "history": [
   {
@@ -19,46 +18,54 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-26"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-27"
   }
  ],
  "key": "amazonaws",
- "leave_out_reason": "AWS API calls are signed with SigV4 using an access key id plus secret (two credentials, often plus a session token). The AWS Sign-In OAuth endpoint is for CLI clients only and returns temporary SigV4 credentials, not bearer tokens. Cognito OAuth is for apps' own user pools, not for AWS itself.",
+ "leave_out_reason": "AWS APIs are called with SigV4 signing using an access key id plus secret (two credentials, often a session token). The OAuth-like flows found are CLI sign-in (returns temporary SigV4 credentials, 15 min) and IAM Identity Center OIDC (per-client registration), neither a general public OAuth app flow. AWS is not a single API with one token.",
  "mcp": null,
  "name": "AWS",
- "notes": "The Sign-In CreateOAuth2Token (/v1/token) is for AWS CLI public clients and returns 15-minute SigV4 credentials. Pages fetched did not state the authorize host. Per-service hosts and regional endpoints are not covered by these pages. Treat each AWS service as a separate integration.",
+ "notes": "Per-service regional hosts. The signin /v1/token endpoint is for AWS CLI clients and returns scoped-down SigV4 credentials. The sso-oidc CreateToken needs a registered client and returns a bearer token for Identity Center. Cognito offers client-credentials for apps you build, not for the AWS API itself.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No customer-registrable OAuth app gives API access to AWS; IAM access keys or the Sign-In CLI flow are used.",
- "researched_at": "2026-12-27",
+ "registration_note": "No OAuth app registration; IAM credentials are created in the AWS account and requests are SigV4-signed.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/signin/client/create_oauth2_token.html",
    "https://boto3.amazonaws.com/v1/documentation/api/1.28.1/reference/services/appflow/client/update_connector_profile.html",
    "https://cognito-identity.us-east-1.amazonaws.com",
-   "https://sdk.amazonaws.com/java/api/2.31.18/software/amazon/awssdk/services/appflow/model/AuthenticationConfig.html",
    "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/appflow/client/describe_connector.html",
+   "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/sso-oidc/client/create_token.html",
    "https://awscli.amazonaws.com/v2/documentation/api/latest/reference/cognito-idp/create-user-pool-client.html",
    "https://sdk.amazonaws.com/java/api/2.41.1/software/amazon/awssdk/services/ssooidc/model/CreateTokenWithIamRequest.html",
    "https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/cognitoidentityprovider/model/CreateUserPoolClientRequest.html",
    "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/cognito-idp/client/update_user_pool_client.html",
-   "https://awscli.amazonaws.com/v2/documentation/api/2.0.34/reference/cognito-idp/create-user-pool-client.html",
-   "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/S3_Authentication2.html",
+   "https://awscli.amazonaws.com/v2/documentation/api/2.8.7/reference/cognito-idp/update-user-pool-client.html",
    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.html",
    "https://aws.amazon.com/documentation-overview/api-gateway",
    "https://docs.aws.amazon.com/partner-central/latest/developer-guide/setup-authentication.html",
-   "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html"
+   "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html",
+   "https://developer.hashicorp.com/vault/api-docs/auth/aws"
   ],
   "pipeline": "research.py",
-  "tokens": 24939
+  "tokens": 23837
  },
  "slug": "aws",
  "sources": [],
  "sources_dropped": [
   "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/signin/client/create_oauth2_token.html",
-  "https://awscli.amazonaws.com/v2/documentation/api/latest/reference/cognito-idp/create-user-pool-client.html"
+  "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/sso-oidc/client/create_token.html"
  ],
  "status": "excluded",
  "test_endpoint": null,

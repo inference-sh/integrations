@@ -30,7 +30,7 @@
   "pricing_url": "https://clearout.io/blog/clearout-vs-emaillistverify-comparison"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-28",
   "domains": [
    "clearout.io"
   ],
@@ -43,7 +43,31 @@
  "decision": "api_key",
  "description": "email verification, email finder, name validation",
  "docs_url": "https://docs.clearout.io/developers/api/overview",
- "drift": [],
+ "drift": [
+  "source changed https://docs.clearout.io/developers/api/overview"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.clearout.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "CLEAROUT_API_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.clearout.io/developer/api/list",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "clearout",
  "leave_out_reason": null,
  "mcp": {
@@ -52,13 +76,36 @@
   "url": "https://mcp.clearout.io/mcp"
  },
  "name": "Clearout",
- "notes": "Docs say the base URL may vary by account host region and should be checked in the app under Developer > Reference, so other regional hosts may exist. The docs' own curl example sends the token as a bare Authorization header with no Bearer prefix, while the text says to use it as the Bearer value; this contradiction is unresolved. OAuth 2.1 endpoints were not visible in the fetched pages, so the oauth block is null.",
- "oauth": null,
+ "notes": "Base URL https://api.clearout.io/v2 per llms-full.txt, but it may vary by account region (check Developer > Reference in the app). OAuth tokens are scope-limited, and some APIs are not available via OAuth. No userinfo endpoint was documented. Auth server metadata at clearout.io/.well-known/oauth-authorization-server.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://app.clearout.io/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "all_products",
+   "account"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Refresh token rotates on every refresh (old one invalidated); access token 7 days, refresh token 30 days.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://clearout.io/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
  "problems": [],
- "rate_limits": "100 requests per 60-second window (example in docs); plan-specific RPM limits; 429 with error code 1030",
+ "rate_limits": "100 requests/minute on base plans; higher on subscriptions; 429 with error code 1030",
  "registration": "self_serve",
- "registration_note": "OAuth 2.1 with PKCE exists for third-party apps (docs.clearout.io/developers/oauth-server), but the fetched page shows no endpoints or registration steps. API token is created in the dashboard under Developer > API.",
- "researched_at": "2026-12-04",
+ "registration_note": "Register an OAuth app in the Clearout Developer Console (public or confidential); dynamic client registration also available at clearout.io/oauth2/register.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -66,28 +113,27 @@
    "https://docs.clearout.io/developers/api/overview",
    "https://docs.clearout.io/developers/oauth-server",
    "https://docs.clearout.io/developers/api",
-   "https://apis.apievangelist.com/store/clearout-api",
-   "https://apis.io/providers/clearout",
-   "https://docs.clearout.io/integrations/salesforce",
-   "https://learn.microsoft.com/en-au/answers/questions/43462/scopes-being-removed-when-getting-a-token"
+   "https://docs.clearout.io/developers/oauth-2.1",
+   "https://clearout.io/llms-full.txt",
+   "https://docs.clearout.io/api-overview.html#:~:text=Copy-,Response%20Status%20Codes,-These%20are%20the",
+   "https://apis.io/apis/clearout/clearout-api"
   ],
   "pipeline": "research.py",
-  "tokens": 12907
+  "tokens": 23767
  },
  "slug": "clearout",
  "sources": [
   "https://docs.clearout.io/developers/mcp",
   "https://docs.clearout.io/developers/api/overview",
   "https://docs.clearout.io/developers/oauth-server",
-  "https://docs.clearout.io/developers/api"
+  "https://docs.clearout.io/developers/api",
+  "https://docs.clearout.io/developers/oauth-2.1",
+  "https://clearout.io/llms-full.txt"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://api.clearout.io/v2/email_verify/getcredits"
- },
- "tier": 2,
+ "test_endpoint": null,
+ "tier": null,
  "unverified": [],
  "website": "clearout.io"
 }

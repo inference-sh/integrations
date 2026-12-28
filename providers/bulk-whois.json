@@ -1,51 +1,56 @@
 {
- "api_hosts": [
-  "api.bulk-whois-api.com"
- ],
+ "api_hosts": [],
  "api_key": null,
- "auth_options": [
-  "signed_jwt"
- ],
- "category": "security",
- "confidence": "medium",
+ "auth_options": [],
+ "category": "data",
+ "confidence": "low",
  "covered_by": null,
  "decision": "leave_out",
- "description": "domain and ip whois lookups",
- "docs_url": "https://bulk-whois-api.com/documentation",
+ "description": "domain whois, availability, batch checks",
+ "docs_url": null,
+ "history": [
+  {
+   "api_hosts": [
+    "api.bulk-whois-api.com"
+   ],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-27"
+  }
+ ],
  "key": "apispot",
- "leave_out_reason": "Every call needs two credentials: an API key plus an API secret used to compute an HMAC SHA512 signature, sent in Key, Sign and Time headers. The secret is never sent as a bearer value, so a single pasted key cannot be bound to requests.",
+ "leave_out_reason": "The only pages fetched are a third-party directory listing and unrelated vendors' WHOIS APIs (whoisjson.com, bulk-whois-api.com, whoisfreaks.com, whoisjsonapi.com). The listing says auth is unknown and gives no endpoints. No apispot.io page was fetched, so the auth method and API host cannot be confirmed.",
  "mcp": null,
  "name": "Bulk WHOIS API",
- "notes": "The batch item name 'apispot' pointed to a RapidAPI-listed 'Bulk WHOIS API' with unknown auth, which the vendor pages do not confirm. The vendor docs found for 'Bulk WHOIS API' are bulk-whois-api.com, which signs requests with HMAC SHA512 (headers Key, Sign, Time) and has a primary endpoint over plain HTTP at http://api.bulk-whois-api.com/api/$ACTION. whoisxmlapi.com and whoisjsonapi.com also have bulk WHOIS products, but they are different vendors and are not used here.",
+ "notes": "The apispot.io item looks like a RapidAPI-hosted listing (the logo URL points to the rapidapi-prod-user bucket). The other WHOIS vendors on the fetched pages are different products and must not be attributed to this item.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Not stated numerically; the API returns a 'Slow down.' error when calls come too fast, and requests are counted per account.",
- "registration": "self_serve",
- "registration_note": "Register an account at bulk-whois-api.com, then open My Account > API Credentials to get a key and secret. No OAuth app exists.",
- "researched_at": "2026-12-27",
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No apispot.io documentation was available to confirm how to get credentials.",
+ "researched_at": "2026-12-28",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.whoisxmlapi.com/documentation/bulk.whois.api.user.guide.pdf",
    "https://www.xscanhub.com/apis/apispot-io-whois",
+   "https://whoisjson.com/whois-api",
    "https://bulk-whois-api.com/documentation",
+   "https://whoisfreaks.com/documentation/bulk-whois-api",
    "https://whoisjsonapi.com/bulk-whois-lookup",
-   "https://docs.cloud.google.com/chronicle/docs/soar/marketplace-integrations/bulkwhois",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 17859
+  "tokens": 19337
  },
  "slug": "bulk-whois",
- "sources": [
-  "https://bulk-whois-api.com/documentation",
-  "https://docs.cloud.google.com/chronicle/docs/soar/marketplace-integrations/bulkwhois"
- ],
+ "sources": [],
  "sources_dropped": [],
  "status": "excluded",
  "test_endpoint": null,
  "tier": null,
  "unverified": [],
- "website": "bulk-whois-api.com"
+ "website": "apispot.io"
 }
