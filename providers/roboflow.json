@@ -8,7 +8,7 @@
    "ROBOFLOW_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://app.roboflow.com (Workspace Settings > API Keys); see https://docs.roboflow.com/reference/authentication/authentication/find-your-roboflow-api-key",
+  "issued_at": "https://app.roboflow.com/settings/api",
   "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
@@ -21,38 +21,17 @@
  "category": "ai",
  "commercial": {
   "api_access": "free_tier",
-  "api_access_quote": "Core starts with the Free Tier, which costs nothing, needs no credit card, and includes 10 credits that refresh every month.",
-  "api_access_url": "https://docs.roboflow.com/platform/billing-and-plans",
   "billed_party": "connected_account",
-  "billed_party_quote": "Every Roboflow workspace API key has access to the Serverless Hosted API. This applies both to our free public plan, which includes a set number of credits each month, and to our paid plans.",
-  "billed_party_url": "https://discuss.roboflow.com/t/serverless-hosted-api-pricing/12359",
-  "changed": [
-   "billed_party: key_or_app_owner -> connected_account because Roboflow API keys are workspace keys, so the workspace owner's plan and credits pay for calls. Calls draw on that workspace's included, prepaid, then flex credits. Our cost is zero when the customer brings their own workspace key. The pages do not show a platform-key setup where the integrator pays, so this holds only for customer-supplied keys."
-  ],
-  "confidence": "medium",
+  "confidence": "high",
   "data_scope": "organization",
-  "free_tier": "Free Tier: $0, no credit card, 10 credits that refresh every month (enough to train ~30 models or run 80,000 inferences). Includes the Serverless API, Workflows, and Vision Events.",
-  "price_note": "Prepaid credits start at $4 each and on-demand credits are $6. Paid Core is $39/month. Serverless RF-DETR Nano costs 0.000125 credits per image (about 8,000 images per credit).",
+  "data_scope_why": "The API key belongs to a Roboflow workspace and acts on that workspace's projects, datasets, models and credit balance; hosted inference runs on the workspace's own or public models.",
+  "free_tier": "Free Tier costs $0, needs no credit card, and includes 10 credits a month, private projects, unlimited admin seats, and model weights download. 10 credits is roughly 80,000 inferences or about 30 training runs.",
+  "price_note": "Core credit packs start at $39 per month; prepaid credits start at $4 and on-demand credits are $6; Serverless inference is e.g. 0.000125 credits per image for RF-DETR Nano.",
   "pricing_model": "credits",
-  "pricing_url": "https://roboflow.com/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://roboflow.com/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "free_tier",
-   "billed_party": "key_or_app_owner",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API key reads and acts on a Roboflow workspace's projects, datasets, and models; hosted inference is also run against the workspace's own trained models.",
-   "free_tier": "The Free Tier is $0, needs no credit card, and includes 10 credits a month (enough to train ~30 models or run 80,000 inferences), plus private projects and unlimited admin seats.",
-   "price_note": "Core prepaid credits start at $4 each and on-demand credits are $6. The pricing page also lists a $39/month plan. Serverless inference on small models such as RF-DETR Nano is 0.000125 credits per image (about 8,000 images per credit).",
-   "pricing_model": "credits",
-   "pricing_url": "https://roboflow.com/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "roboflow.com"
   ],
@@ -63,14 +42,69 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "computer vision projects, datasets, model inference",
+ "description": "computer vision projects, datasets, hosted inference",
  "docs_url": "https://docs.roboflow.com/reference/authentication/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://docs.roboflow.com/reference/authentication/authentication/manage-api-keys"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.roboflow.com",
+    "serverless.roboflow.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ROBOFLOW_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.roboflow.com (Workspace Settings > API Keys); see https://docs.roboflow.com/reference/authentication/authentication/find-your-roboflow-api-key",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://app.roboflow.com/oauth/authorize",
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "body",
+    "default_scopes": [
+     "openid",
+     "profile",
+     "email",
+     "workspace:read"
+    ],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": true,
+    "refresh": "Access token 1h (24h for MCP clients); refresh token 30 days, a new refresh token may be returned near expiry, so always store the latest.",
+    "required_scopes": [
+     "openid"
+    ],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": null,
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "roboflow",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Roboflow",
- "notes": "API key is workspace-scoped; also accepted as api_key query or body param (legacy). OAuth tokens (rfoa_) work on api.roboflow.com only, bound to the workspace chosen at consent. Token endpoint supports client_secret_post (default) or client_secret_basic per app setting. Userinfo endpoint not stated in the fetched pages; an id_token JWT is returned when openid is granted. Dedicated deployments use roboflow.cloud.",
+ "notes": "Token endpoint URL not shown on fetched pages, so left null. API keys are workspace-scoped; the key can also be sent as api_key query or body parameter. OAuth tokens (rfoa_) work on api.roboflow.com. Publishable key (rf_) is inference-only. Token endpoint auth is client_secret_post by default or client_secret_basic per app. Dedicated Deployments use roboflow.cloud.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://app.roboflow.com/oauth/authorize",
@@ -83,7 +117,8 @@
    "openid",
    "profile",
    "email",
-   "workspace:read"
+   "workspace:read",
+   "project:read"
   ],
   "extra_authorize_params": {},
   "identifier": null,
@@ -105,8 +140,8 @@
  "problems": [],
  "rate_limits": null,
  "registration": "self_serve",
- "registration_note": "Workspace Settings > Developer in app.roboflow.com > Create OAuth App; client secret shown once (rfcs_ prefix); no approval mentioned.",
- "researched_at": "2026-12-04",
+ "registration_note": "Create an OAuth app in app.roboflow.com Workspace Settings > Developer; no approval stated, visibility Internal/Unlisted/Public.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -116,10 +151,14 @@
    "https://docs.roboflow.com/reference/authentication/authentication/sign-in-with-roboflow-getting-started",
    "https://docs.roboflow.com/reference/authentication/authentication",
    "https://github.com/roboflow/siwr_example_app",
-   "https://apis.io/scopes/roboflow/roboflow-scopes"
+   "https://docs.roboflow.com/developer/rest-api/authenticate-with-the-rest-api",
+   "https://docs.roboflow.com/developer/authentication/sign-in-with-roboflow-getting-started",
+   "https://docs.roboflow.com/reference/authentication/authentication/sign-in-with-roboflow-developer-reference",
+   "https://apis.io/scopes/roboflow/roboflow-scopes",
+   "https://docs.roboflow.com/agents/mcp-server"
   ],
   "pipeline": "research.py",
-  "tokens": 15358
+  "tokens": 22088
  },
  "slug": "roboflow",
  "sources": [
@@ -136,9 +175,7 @@
   "method": "GET",
   "url": "https://api.roboflow.com/"
  },
- "tier": 2,
- "unverified": [
-  "oauth.token_endpoint=https://app.roboflow.com/oauth/token"
- ],
+ "tier": null,
+ "unverified": [],
  "website": "roboflow.com"
 }

@@ -1,0 +1,46 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "basic"
+ ],
+ "category": "data",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "airport lookups by code, name, location",
+ "docs_url": null,
+ "key": "aviationdata",
+ "leave_out_reason": "Uses HTTP Basic with a username and password, and no vendor-owned page was available to confirm the API host, how credentials are issued, or whether the service is still operating. The only pages fetched were third-party (Jentic, APIs.guru, last updated 2018), so no vendor-sourced details can be recorded.",
+ "mcp": null,
+ "name": "AviationData.Systems Airports API",
+ "notes": "Endpoints seen via third-party listing: /v1/airport/iata/{airport_iata}, /v1/airport/nearest/{result_count}/{latitude}/{longitude}, /v1/airport/autocomplete/{airport_name}, /v1/country_list. The API host is not stated on any vendor page. The APIs.guru spec was last updated in 2018, so the service may be abandoned.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "Unknown; no vendor page available.",
+ "researched_at": "2026-12-29",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://jentic.com/apis/aviationdata.systems/aviationdata-systems-airports",
+   "https://kvynlim.github.io/industry-research/70-operations-domains/airside/operations/airport-data-systems-detailed",
+   "https://www.developer.aero/api-catalog/airport-api-overview",
+   "https://developers.oag.com",
+   "https://apis.guru/apis/aviationdata.systems",
+   "https://api.apis.guru/v2/specs/aviationdata.systems/v1/swagger.json",
+   "https://api.apis.guru/v2/specs/aviationdata.systems/v1/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 17432
+ },
+ "slug": "aviationdata",
+ "sources": [],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "aviationdata.systems"
+}

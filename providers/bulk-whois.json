@@ -6,7 +6,7 @@
  "confidence": "low",
  "covered_by": null,
  "decision": "leave_out",
- "description": "domain whois, availability, batch checks",
+ "description": "bulk whois and domain availability lookups",
  "docs_url": null,
  "history": [
   {
@@ -18,32 +18,40 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-27"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-28"
   }
  ],
  "key": "apispot",
- "leave_out_reason": "The only pages fetched are a third-party directory listing and unrelated vendors' WHOIS APIs (whoisjson.com, bulk-whois-api.com, whoisfreaks.com, whoisjsonapi.com). The listing says auth is unknown and gives no endpoints. No apispot.io page was fetched, so the auth method and API host cannot be confirmed.",
+ "leave_out_reason": "The only page about apispot.io is a third-party listing that says its auth method is unknown. It gives no endpoints, key placement or hosts, so none can be stated without guessing. The other pages (whoisxmlapi.com, whoisjson.com, whoisfreaks.com, bulk-whois-api.com) are different vendors that share a similar name.",
  "mcp": null,
  "name": "Bulk WHOIS API",
- "notes": "The apispot.io item looks like a RapidAPI-hosted listing (the logo URL points to the rapidapi-prod-user bucket). The other WHOIS vendors on the fetched pages are different products and must not be attributed to this item.",
+ "notes": "The apispot.io vendor docs were not fetched. The pages provided describe other WHOIS vendors, not this one. The listing's logo points to a RapidAPI-hosted asset, so it may be a marketplace-only API, but that is unconfirmed.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No apispot.io documentation was available to confirm how to get credentials.",
- "researched_at": "2026-12-28",
+ "registration_note": "No apispot.io vendor documentation was available to confirm how credentials are issued.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://www.whoisxmlapi.com/documentation/bulk.whois.api.user.guide.pdf",
    "https://www.xscanhub.com/apis/apispot-io-whois",
    "https://whoisjson.com/whois-api",
-   "https://bulk-whois-api.com/documentation",
    "https://whoisfreaks.com/documentation/bulk-whois-api",
-   "https://whoisjsonapi.com/bulk-whois-lookup",
+   "https://bulk-whois-api.com/documentation",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 19337
+  "tokens": 19305
  },
  "slug": "bulk-whois",
  "sources": [],

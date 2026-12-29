@@ -20,17 +20,17 @@
  "category": "data",
  "commercial": {
   "api_access": "free_tier",
-  "billed_party": "connected_account",
+  "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "organization",
-  "data_scope_why": "The API key belongs to a Pinecone organization/project; indexes, vectors, and billing are the org's own data, not a person's account or public data.",
-  "free_tier": "Starter plan is free: up to 2 GB storage, 2M write units, and 1M read units a month, with indexes in AWS us-east-1.",
-  "price_note": "Builder $20/month flat; Standard $50/month minimum then pay as you go; Enterprise $500/month minimum; storage from $0.33/GB/month, from $4 per million write units, from $16 per million read units.",
+  "data_scope_why": "The API key belongs to a Pinecone organization/project and reads and writes that org's own vector indexes, with no personal account data involved.",
+  "free_tier": "Starter plan is free: up to 2 GB storage, 2M write units, 1M read units a month, indexes in AWS us-east-1; also 5M embedding tokens per model per month.",
+  "price_note": "Builder is $20/month flat; Standard has a $50/month minimum, then pay as you go from $0.33/GB/month storage, $4 per million write units, $16 per million read units.",
   "pricing_model": "per_unit",
   "pricing_url": "https://www.pinecone.io/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "pinecone.io"
   ],
@@ -41,20 +41,44 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "vector indexes, upserts, similarity queries",
+ "description": "vector indexes, upserts, queries, embeddings",
  "docs_url": "https://docs.pinecone.io/reference/api/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://docs.pinecone.io/reference/api/assistant/authentication"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.pinecone.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "PINECONE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.pinecone.io/organizations/-/projects/-/keys",
+    "key_prefix": null,
+    "param_name": "Api-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "pinecone",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Pinecone",
- "notes": "Requests need an X-Pinecone-Api-Version header (e.g. 2026-07 per docs). Data-plane calls go to a per-index host returned by describe index; the .svc.pinecone.io pattern is inferred, not stated on the fetched pages, so verify it. Admin API uses a separate service-account client-credentials token from login.pinecone.io/oauth/token (audience https://api.pinecone.io/), sent as Bearer.",
+ "notes": "Keys are project-scoped. Data-plane calls go to per-index hosts returned by the control plane (not listed in the pages, so not in api_hosts). Requests also need the X-Pinecone-Api-Version header. The Admin API uses a separate service-account client-credentials flow: token endpoint https://login.pinecone.io/oauth/token, audience https://api.pinecone.io/, JSON body, 24h token. An API key does not authenticate Admin.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
- "registration": "none",
- "registration_note": "No user OAuth app flow; API keys are created per project in the Pinecone console. Service accounts use client credentials for the Admin API only.",
- "researched_at": "2026-12-04",
+ "registration": "self_serve",
+ "registration_note": "API keys are created per project in the Pinecone console; service accounts (client credentials) are only for the Admin API.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -62,24 +86,25 @@
    "https://docs.pinecone.io/reference/api/assistant/authentication",
    "https://docs.pinecone.io/reference/api/2025-04/admin/create_api_key",
    "https://docs.pinecone.io/admin/projects/manage-api-keys",
-   "https://docs.pinecone.io/reference/api/2024-07/data-plane/query",
-   "https://docs.pinecone.io/reference/api/2025-04/admin/get_token",
    "https://docs.pinecone.io/reference/api/2025-10/admin/get_token",
+   "https://sdk.pinecone.io/python-dev/getting-started/authentication.html",
+   "https://sdk.pinecone.io/python/getting-started/authentication.html",
+   "https://docs.pinecone.io/docs/authentication",
+   "https://docs.pinecone.io/reference/api/2025-10/admin-assistant/get_token",
+   "https://sdk.pinecone.io/python/reference/admin.html",
    "https://developer.box.com/ai/vector-databases/pinecone",
-   "https://printingpress.dev/library/ai/pinecone",
-   "https://saastr.ai/apireport/pinecone",
-   "https://api.apis.guru/v2/specs/pinecone.io/20230401.1/openapi.json"
+   "https://www.pinecone.io/blog/designing-agent-friendly-apis"
   ],
   "pipeline": "research.py",
-  "tokens": 24286
+  "tokens": 24346
  },
  "slug": "pinecone",
  "sources": [
   "https://docs.pinecone.io/reference/api/authentication",
   "https://docs.pinecone.io/reference/api/assistant/authentication",
-  "https://docs.pinecone.io/reference/api/2025-04/admin/create_api_key",
   "https://docs.pinecone.io/admin/projects/manage-api-keys",
-  "https://docs.pinecone.io/reference/api/2025-10/admin/get_token"
+  "https://docs.pinecone.io/reference/api/2025-10/admin/get_token",
+  "https://sdk.pinecone.io/python/getting-started/authentication.html"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -87,9 +112,7 @@
   "method": "GET",
   "url": "https://api.pinecone.io/indexes"
  },
- "tier": 2,
- "unverified": [
-  "host=.svc.pinecone.io"
- ],
+ "tier": null,
+ "unverified": [],
  "website": "pinecone.io"
 }

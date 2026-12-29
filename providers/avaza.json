@@ -1,0 +1,156 @@
+{
+ "api_hosts": [
+  "api.avaza.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "AVAZA_ACCESS_TOKEN"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://support.avaza.com/avaza-api",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "oauth_user",
+  "api_key"
+ ],
+ "category": "productivity",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "connected_account",
+  "confidence": "low",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes an Avaza account's projects, tasks, timesheets, invoices and customers, filtered by the signed-in user's security roles. That data belongs to the organization's workspace.",
+  "free_tier": null,
+  "price_note": "Plans are Free ($0), Startup from $9.96/mo billed yearly ($11.95 monthly), Basic from $19.96, Business from $39.96. The pages give no API-specific price or plan gating, apart from the MCP server being on paid plans.",
+  "pricing_model": "unknown",
+  "pricing_url": "https://www.avaza.com/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-29",
+  "domains": [
+   "avaza.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.avaza.com/privacy-policy",
+  "terms_url": "https://www.avaza.com/terms-conditions-use"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "oauth",
+ "description": "projects, tasks, timesheets, invoices",
+ "docs_url": "https://support.avaza.com/avaza-api-oauth2",
+ "key": "avaza",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Avaza",
+ "notes": "Personal access tokens (non-expiring, admin-created, scoped) are also supported. Scopes may be comma or space separated. Avaza also offers an MCP server (URL not given on fetched pages). Token endpoint accepts client_id/client_secret in the form body; client_secret is sent only for Server-To-Server apps.",
+ "oauth": {
+  "account_id": "{{callback.accountid}}",
+  "authorization_endpoint": "https://any.avaza.com/oauth2/authorize",
+  "callback_params": [
+   "accountid"
+  ],
+  "client_auth": "body",
+  "default_scopes": [
+   "read_account",
+   "read_contacts",
+   "read_projects",
+   "read_timesheets",
+   "read_expenses",
+   "read_financials",
+   "read_users"
+  ],
+  "extra_authorize_params": {},
+  "identifier": "{{callback.accountid}}",
+  "name_template": "Avaza account {{callback.accountid}}",
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token lasts 24 hours; refresh token lasts 180 days and rotates on each refresh (old one stops working).",
+  "required_scopes": [
+   "read_account"
+  ],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": "https://any.avaza.com/oauth2/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and update projects and tasks",
+    "key": "avaza.projects",
+    "name": "Projects and tasks",
+    "scopes": [
+     "write_projects"
+    ]
+   },
+   {
+    "description": "create and update timesheets and timers",
+    "key": "avaza.timesheets",
+    "name": "Timesheets",
+    "scopes": [
+     "write_timesheets"
+    ]
+   },
+   {
+    "description": "create invoices, estimates, bills and payments",
+    "key": "avaza.financials",
+    "name": "Financials",
+    "scopes": [
+     "write_financials"
+    ]
+   },
+   {
+    "description": "create and update companies and contacts",
+    "key": "avaza.contacts",
+    "name": "Contacts",
+    "scopes": [
+     "write_contacts"
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rate_limits": "250 requests/min and 5,000/day per app per account; 10,000/min per app across accounts; 429 with Retry-After",
+ "registration": "per_customer",
+ "registration_note": "Admin creates an OAuth app in Settings > Developer Apps & API Access; an app only connects to the creator's own account until Avaza support makes it public.",
+ "researched_at": "2026-12-29",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api.avaza.com/swagger/docs/v1",
+   "https://api.avaza.com",
+   "https://www.avaza.com/avaza-api-oauth2-authentication",
+   "https://support.avaza.com/avaza-api-oauth2",
+   "https://support.avaza.com/avaza-api",
+   "https://avaza-com.docs.specway.com/api",
+   "https://github.com/ContainerSolutions/avazacli",
+   "https://marketplace.apilayer.com/avaza_documentation-api",
+   "https://api.apis.guru/v2/specs/avaza.com/v1/swagger.json",
+   "https://api.apis.guru/v2/specs/avaza.com/v1/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23996
+ },
+ "slug": "avaza",
+ "sources": [
+  "https://api.avaza.com",
+  "https://api.avaza.com/swagger/docs/v1",
+  "https://www.avaza.com/avaza-api-oauth2-authentication",
+  "https://support.avaza.com/avaza-api-oauth2",
+  "https://support.avaza.com/avaza-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.avaza.com/api/Account"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "avaza.com"
+}

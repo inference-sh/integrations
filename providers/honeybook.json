@@ -5,50 +5,29 @@
  ],
  "api_key": null,
  "auth_options": [
-  "oauth_user"
+  "oauth_user",
+  "signed_jwt"
  ],
  "category": "crm",
  "commercial": {
-  "api_access": "unknown",
-  "api_access_quote": "",
-  "api_access_url": "",
-  "billed_party": "unknown",
-  "billed_party_quote": "",
-  "billed_party_url": "",
-  "changed": [
-   "billed_party: connected_account -> unknown because no page says anything about API access or who pays for API calls; the pages only cover product subscription plans, so no quote decides it",
-   "api_access: unknown -> unknown (unchanged) because the pages never mention an API"
-  ],
-  "confidence": "medium",
+  "api_access": "plan_gated",
+  "billed_party": "connected_account",
+  "confidence": "low",
   "data_scope": "organization",
-  "free_tier": "You can try virtually every feature on HoneyBook free for 30 days, no credit card required. (trial only, not a free API tier)",
-  "price_note": "Product plans: Starter $29/mo billed yearly ($36 monthly), Essentials $49/mo ($59 monthly), Premium $109/mo ($129 monthly); the pricing page says plans start as low as $18/mo. Card fees start at 2.7% + 10\u00a2. None of these pages mention API access or API pricing.",
+  "data_scope_why": "HoneyBook holds a business's clients, projects, pipeline and workspace (company) data; the account owner's company data is what the API reads and acts on.",
+  "free_tier": "No free plan; all plans start with a free trial (the pricing page says 30 days, no credit card; a blog post says seven days). The pages say nothing about a free API tier.",
+  "price_note": "Starter $36/month billed monthly or $29/month billed yearly; Essentials $59 / $49; Premium $129 / $109. Card fees start at 2.7% + 10\u00a2. The pages do not mention API pricing.",
   "pricing_model": "subscription",
-  "pricing_url": "https://www.honeybook.com/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.honeybook.com/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "unknown",
-   "billed_party": "connected_account",
-   "confidence": "low",
-   "data_scope": "organization",
-   "data_scope_why": "HoneyBook holds a business's clients, projects, pipeline and payments, and the plans are for companies and teams (multiple companies, team members).",
-   "free_tier": "Free 30-day trial of virtually every feature, no credit card required (the pricing page says 30 days; a blog post says seven days). Nothing says the API is free.",
-   "price_note": "Plans start as low as $18/mo per the pricing page. The homepage lists Starter at $29/mo billed yearly ($36 billed monthly), Essentials at $49/mo and Premium at $109/mo. Card fees start at 2.7% + 10\u00a2.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://www.honeybook.com/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "honeybook.com"
   ],
-  "found_by": "search",
-  "privacy_url": null,
-  "terms_url": null
+  "found_by": "home page",
+  "privacy_url": "https://www.honeybook.com/legal/privacy",
+  "terms_url": "https://www.honeybook.com/legal/terms-of-service"
  },
  "confidence": "high",
  "covered_by": null,
@@ -58,7 +37,44 @@
   "oauth metadata matches"
  ],
  "docs_url": "https://www.honeybook.com/llms-full.txt",
- "drift": [],
+ "drift": [
+  "source changed https://developers.honeybook.com"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.honeybook.com",
+    "mcp.api.honeybook.com"
+   ],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "oauth",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://oauth.honeybook.com/oauth2/auth",
+    "callback_params": [],
+    "client_auth": "body",
+    "default_scopes": [
+     "contacts.read"
+    ],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": true,
+    "refresh": "Token endpoint also handles refresh; rotation and expiry not stated. Full scope list is scopes_supported in the authorization-server metadata.",
+    "required_scopes": [],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://oauth.honeybook.com/oauth2/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "honeybook",
  "leave_out_reason": null,
  "mcp": {
@@ -67,67 +83,88 @@
   "url": "https://mcp.api.honeybook.com/mcp"
  },
  "name": "HoneyBook",
- "notes": "No API key. REST v3 base https://api.honeybook.com/api/v3 covers contacts (write only), pipeline, workspaces, projects. Invoices and account work only via MCP. No userinfo endpoint documented, so no identifier. Client registration for third parties unclear; community thread says there is no public API, though the llms-full file documents one. Scope list is in authorization-server metadata at https://mcp.api.honeybook.com/.well-known/oauth-authorization-server (not fetched), so the contacts.read default is the only named scope, and it has no documented REST read endpoint.",
+ "notes": "Client authentication uses private_key_jwt (client_assertion signed RS256, JWKS URL published by the app), not a client secret, so the client_auth value 'body' is only approximate. Access is by approval only. REST covers contacts (write only), pipeline, workspaces and projects; invoices and account work are available over MCP. Full scope list is scopes_supported in the authorization-server metadata.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://oauth.honeybook.com/oauth2/auth",
   "callback_params": [],
   "client_auth": "body",
   "default_scopes": [
-   "contacts.read"
+   "contacts.read",
+   "projects.read",
+   "workspaces.read"
   ],
   "extra_authorize_params": {},
   "identifier": null,
   "name_template": null,
   "per_tenant": null,
   "pkce": true,
-  "refresh": "Token endpoint also handles refresh; rotation and expiry not stated. Full scope list is scopes_supported in the authorization-server metadata.",
-  "required_scopes": [],
-  "revocation_endpoint": null,
+  "refresh": "Refresh token issued when offline_access scope is requested; same token endpoint with refresh_token grant. Rotation and expiry not stated.",
+  "required_scopes": [
+   "openid"
+  ],
+  "revocation_endpoint": "https://oauth.honeybook.com/oauth2/revoke",
   "scope_param_omitted": false,
   "scope_separator": " ",
   "token_endpoint": "https://oauth.honeybook.com/oauth2/token",
   "token_request": "form",
   "userinfo_url": null,
-  "write_capabilities": []
+  "write_capabilities": [
+   {
+    "description": "create, update and delete contacts",
+    "key": "honeybook.contacts",
+    "name": "Contacts write",
+    "scopes": [
+     "contacts.write"
+    ]
+   },
+   {
+    "description": "create and update projects",
+    "key": "honeybook.projects",
+    "name": "Projects write",
+    "scopes": [
+     "projects.write"
+    ]
+   },
+   {
+    "description": "update, archive, book and delete workspaces",
+    "key": "honeybook.workspaces",
+    "name": "Workspaces write",
+    "scopes": [
+     "workspaces.write"
+    ]
+   }
+  ]
  },
  "problems": [
   "no identity (identifier)"
  ],
  "rate_limits": null,
- "registration": "review",
- "registration_note": "Docs do not say how a client app is registered; the vendor page only states OAuth 2.0 authorization code with PKCE and a consent screen approved by the account owner. Registration process not documented in the fetched pages.",
- "researched_at": "2026-12-04",
+ "registration": "partner",
+ "registration_note": "No self-serve registration. Submit an access request with JWKS URL, HTTPS redirect URIs, scopes and engineering/security contacts; HoneyBook registers the client after approval. Client auth is private_key_jwt (RS256), no client secret.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://community.honeybook.com/honeybook-product-talk-7/does-honeybook-have-an-api-for-integrations-918",
-   "https://community.honeybook.com/honeybook-product-talk-7/api-918",
-   "https://community.honeybook.com/honeybook-product-talk-7/does-honeybook-have-an-api-for-integrations-918?postid=20138",
-   "https://developers.honeybook.com",
    "https://help.honeybook.com/en/articles/16380921-about-the-honeybook-connector",
+   "https://developers.honeybook.com",
    "https://www.honeybook.com/llms-full.txt",
-   "https://help.honeybook.com/en/articles/2209205-automate-tasks-with-zapier",
-   "https://help.honeybook.com/integrations/calendly-and-zapier-integrations/integrating-with-zapier",
-   "https://www.honeybook.com/product/integrations/google-docs",
-   "https://www.honeybook.com/product/integrations/gmail",
-   "https://help.honeybook.com/en/articles/16381018-set-up-the-honeybook-connector",
-   "https://community.honeybook.com/honeybook-product-talk-7/honeybook-automations-2-0-feature-requests-4946",
-   "https://community.honeybook.com/honeybook-product-talk-7/honeybook-automations-2-0-feature-requests-4946?postid=20020",
    "https://thestackarchitects.com/honeybook-api-programmatic-client-onboarding-workflows",
-   "https://supergood.ai/docs/honeybook-api",
-   "https://apis.io/providers/honeybook",
-   "https://apis.apievangelist.com/store/honeybook-payments-api",
-   "https://github.com/api-evangelist/honeybook"
+   "https://apis.io/security/honeybook/honeybook-authentication",
+   "https://github.com/api-evangelist/honeybook",
+   "https://apis.apievangelist.com/store/honeybook-pipeline-api",
+   "https://apis.io/scopes/honeybook/honeybook-scopes",
+   "https://apis.apievangelist.com/store/honeybook-inquiries-api",
+   "https://www.honeybook.com/auth.md"
   ],
   "pipeline": "research.py",
-  "tokens": 21577
+  "tokens": 21465
  },
  "slug": "honeybook",
  "sources": [
   "https://www.honeybook.com/llms-full.txt",
   "https://help.honeybook.com/en/articles/16380921-about-the-honeybook-connector",
-  "https://developers.honeybook.com"
+  "https://www.honeybook.com/auth.md"
  ],
  "sources_dropped": [],
  "status": "hold",
@@ -135,7 +172,7 @@
   "method": "GET",
   "url": "https://api.honeybook.com/api/v3/pipeline/counts"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "honeybook.com"
 }

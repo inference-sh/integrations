@@ -981,6 +981,57 @@ autobound:
     policy_uri: https://www.autobound.ai/privacy-policy
   display_name: Autobound
   docs_url: https://autobound-api.readme.io/docs/web-intent-integration
+avaza:
+  auth:
+    kind: oauth2
+    flow: authorization_code
+    hosts:
+    - api.avaza.com
+    authorization_endpoint: https://any.avaza.com/oauth2/authorize
+    scopes:
+    - read_account
+    - read_contacts
+    - read_projects
+    - read_timesheets
+    - read_expenses
+    - read_financials
+    - read_users
+    required_scopes:
+    - read_account
+    pkce: true
+    token_endpoint: https://any.avaza.com/oauth2/token
+    client_auth: body
+    identifier: '{{callback.accountid}}'
+    name: Avaza account {{callback.accountid}}
+    account_id: '{{callback.accountid}}'
+    capabilities:
+    - key: avaza.projects
+      scopes:
+      - write_projects
+      display_name: Projects and tasks
+      description: create and update projects and tasks
+    - key: avaza.timesheets
+      scopes:
+      - write_timesheets
+      display_name: Timesheets
+      description: create and update timesheets and timers
+    - key: avaza.financials
+      scopes:
+      - write_financials
+      display_name: Financials
+      description: create invoices, estimates, bills and payments
+    - key: avaza.contacts
+      scopes:
+      - write_contacts
+      display_name: Contacts
+      description: create and update companies and contacts
+  provider:
+    name: Avaza
+    website: avaza.com
+    tos_uri: https://www.avaza.com/terms-conditions-use
+    policy_uri: https://www.avaza.com/privacy-policy
+  display_name: Avaza
+  docs_url: https://support.avaza.com/avaza-api-oauth2
 ayrshare:
   secrets:
   - AYRSHARE_API_KEY
@@ -1095,7 +1146,7 @@ beehiiv:
   provider:
     name: beehiiv
     website: beehiiv.com
-    tos_uri: https://www.beehiiv.com/community-terms
+    tos_uri: https://next-cycle.beehiiv.com/terms-of-service
     policy_uri: https://www.beehiiv.com/privacy
   display_name: beehiiv
   docs_url: https://developers.beehiiv.com/oauth2
@@ -1780,8 +1831,8 @@ cardly:
   provider:
     name: Cardly
     website: cardly.net
-    tos_uri: https://www.cardly.net:443/terms-conditions
-    policy_uri: https://www.cardly.net:443/privacy-policy
+    tos_uri: https://www.cardly.net/terms-conditions
+    policy_uri: https://www.cardly.net/privacy-policy
   display_name: Cardly
   docs_url: https://api.card.ly/v2/docs
 castingwords:
@@ -3062,7 +3113,6 @@ docupost:
     kind: api_key
     hosts:
     - api.docupost.com
-    - app.docupost.com
   provider:
     name: DocuPost
     website: docupost.com
@@ -5770,6 +5820,7 @@ ntfy:
   provider:
     name: ntfy
     website: ntfy.sh
+    tos_uri: https://docs.ntfy.sh/terms/
     policy_uri: https://docs.ntfy.sh/privacy/
   display_name: ntfy
   docs_url: https://docs.ntfy.sh/publish
@@ -5848,8 +5899,13 @@ okta:
 ollama:
   secrets:
   - OLLAMA_API_KEY
+  - OLLAMA_HOST
   auth:
     kind: api_key
+    fields:
+    - key: OLLAMA_HOST
+      label: ollama host
+      plain: true
     hosts:
     - ollama.com
   provider:

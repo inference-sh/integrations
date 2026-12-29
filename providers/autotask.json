@@ -1,0 +1,56 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "support",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "tickets, companies, contacts, projects",
+ "docs_url": "https://www.autotask.net/help/developerhelp/Content/APIs/REST/General_Topics/REST_Security_Auth.htm",
+ "key": "autotask",
+ "leave_out_reason": "Each call needs three credentials: API user name, secret and integration tracking code, sent as separate headers (UserName, Secret, ApiIntegrationCode). The API host is also zone-specific and the pages do not give it, so it does not fit a single pasted key.",
+ "mcp": null,
+ "name": "Datto Autotask PSA",
+ "notes": "Credentials are sent as headers: Username, Secret, APIIntegrationcode, plus an optional ImpersonationResourceId. The REST API does not support SSO. The Datto RMM API is a separate product that uses OAuth 2.0 with API keys. A third-party guide mentions webservices.autotask.net/ATServicesRest as the endpoint, but that is not on a vendor page here, so no host is recorded. Autotask APIs are free as part of the license.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "per_customer",
+ "registration_note": "Customer admin creates an API User (API-only) resource in Autotask and a tracking identifier on its Security tab; no OAuth app.",
+ "researched_at": "2026-12-29",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://ww1.autotask.net/help/developerhelp/content/apis/rest/General_Topics/REST_Security_Auth.htm",
+   "https://www.autotask.net/help/developerhelp/Content/APIs/REST/General_Topics/REST_Security_Auth.htm",
+   "https://help.aem.autotask.net/en/Content/2SETUP/APIv2.htm",
+   "https://www.autotask.net/help/developerhelp/Content/APIs/REST/General_Topics/Intro_REST_API.htm",
+   "https://ww3.autotask.net/help/DeveloperHelp/Content/APIs/General/APIs.htm",
+   "https://www.autotask.net/help/Developerhelp/Content/APIs/General/APIs.htm",
+   "https://docs.threataware.com/connection-guides/datto-autotask-psa",
+   "https://psa.datto.com/help/DeveloperHelp/Content/APIs/REST/General_Topics/REST_Using_Postman.htm",
+   "https://docs.d3security.com/integration-docs/integration-docs/datto-autotask-psa",
+   "https://docs.d3security.com/integration-docs/morpheus-integrations/datto-autotask-psa",
+   "https://api.apis.guru/v2/specs/autotask.net/v1/swagger.json",
+   "https://api.apis.guru/v2/specs/autotask.net/v1/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 20690
+ },
+ "slug": "autotask",
+ "sources": [
+  "https://www.autotask.net/help/developerhelp/Content/APIs/REST/General_Topics/REST_Security_Auth.htm",
+  "https://ww1.autotask.net/help/developerhelp/content/apis/rest/General_Topics/REST_Security_Auth.htm",
+  "https://www.autotask.net/help/developerhelp/Content/APIs/REST/General_Topics/Intro_REST_API.htm",
+  "https://www.autotask.net/help/Developerhelp/Content/APIs/General/APIs.htm"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "autotask.net"
+}

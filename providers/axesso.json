@@ -1,0 +1,88 @@
+{
+ "api_hosts": [
+  "api.axesso.de"
+ ],
+ "api_key": {
+  "env_names": [
+   "AXESSO_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://axesso.developer.azure-api.net/",
+  "key_prefix": null,
+  "param_name": "axesso-api-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Scrapes publicly available ecommerce product data, reviews and search results; any subscriber's key gets the same answers and no user account data is involved.",
+  "free_tier": "Free plan: 100 requests / mo, 10 API calls / min, standard support, no credit card (50 requests / mo on the Zalando and Asos pages)",
+  "price_note": "Tiered monthly plans from Free (100 requests/mo) up to 10,000,000 requests/mo; the paid tiers show '0 \u20ac' placeholders, so no real entry price is stated. Credit card payment, cancel anytime.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://axesso.de/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-29",
+  "domains": [
+   "axesso.de"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://axesso.de/privacy-policy/",
+  "terms_url": "https://axesso.de/terms-of-service/"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "scraped ecommerce product data, reviews, search",
+ "docs_url": "https://axesso.de",
+ "key": "axesso",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Axesso API",
+ "notes": "The host api.axesso.de and the header name axesso-api-key appear only on a third-party comparison page (everydata.io), not on an Axesso page, so confidence is low. Axesso's own pages show the portal at axesso.developer.azure-api.net, signup at portal.axesso.de, and RapidAPI listings. Auth docs were not fetched. Each product (Amazon, Walmart, Zalando, Otto, Instagram and others) is subscribed to separately.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "plan-based, e.g. free 50-100 requests/mo at 5-10 calls/min; paid up to 300,000 req/mo at 250 calls/min",
+ "registration": "self_serve",
+ "registration_note": "sign up at the Axesso developer portal (axesso.developer.azure-api.net), subscribe to a product, and create a key; free plan available",
+ "researched_at": "2026-12-29",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://axesso.de",
+   "https://portal.axesso.de/v1/apim/signup?returnUrl=%2F",
+   "https://axesso.de/asos-api",
+   "https://axesso.de/otto-api",
+   "https://axesso.de/instagram-api",
+   "https://axesso.de/zalando-api",
+   "https://axesso.de/walmart-api",
+   "https://everydata.io/axesso-alternative",
+   "http://developer.axosoft.com/authentication",
+   "https://axesso.developer.azure-api.net",
+   "https://axesso.developer.azure-api.net/apis",
+   "https://api.apis.guru/v2/specs/axesso.de/1.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23257
+ },
+ "slug": "axesso",
+ "sources": [
+  "https://axesso.de",
+  "https://axesso.de/zalando-api",
+  "https://axesso.de/walmart-api",
+  "https://axesso.de/instagram-api"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "axesso.de"
+}

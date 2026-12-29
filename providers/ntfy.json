@@ -15,9 +15,11 @@
    }
   ],
   "issued_at": "ntfy account settings (access tokens) or self-hosted server",
-  "key_prefix": "tk_",
+  "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
+  "self_hosted": true,
+  "url_field": "NTFY_SERVER_URL",
   "value_prefix": null
  },
  "auth_options": [
@@ -31,52 +33,85 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "personal",
-  "data_scope_why": "Publishing and polling act on topics tied to the user's own notifications and account; topics are the user's own channels, not an org workspace or public dataset.",
-  "free_tier": "\"You may use the Service without creating an account or subscribing to a paid plan. Free usage is subject to rate limits and other restrictions.\"",
-  "price_note": "Supporter $5/month (annual billing; $6 monthly), Pro $10/month ($12 monthly), Business $20/month ($25 monthly); paid plans raise rate limits and allow topic reservations.",
+  "data_scope_why": "Topics are the user's own notification channels; you publish and subscribe to your own topics, and reserved topics and access control are tied to a personal account. No shared org workspace data is involved.",
+  "free_tier": "\"Try ntfy for free without sign-up\"; free usage is subject to rate limits (on ntfy.sh the daily message limit is 250, and 5 emails per day for free users)",
+  "price_note": "Supporter $5/month (annual billing; $6 monthly), Pro $10/month ($12 monthly), Business $20/month ($25 monthly)",
   "pricing_model": "subscription",
   "pricing_url": "https://ntfy.sh"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "ntfy.sh"
   ],
   "found_by": "home page + search",
   "privacy_url": "https://docs.ntfy.sh/privacy/",
-  "terms_url": null
+  "terms_url": "https://docs.ntfy.sh/terms/"
  },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "publish and poll push notifications",
+ "description": "push notifications to topics",
  "docs_url": "https://docs.ntfy.sh/publish",
- "drift": [],
+ "drift": [
+  "source changed https://ntfy.sh/docs/config"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "ntfy.sh"
+   ],
+   "api_key": {
+    "env_names": [
+     "NTFY_ACCESS_TOKEN",
+     "NTFY_SERVER_URL"
+    ],
+    "extra_fields": [
+     {
+      "key": "NTFY_SERVER_URL",
+      "label": "Server URL",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "ntfy account settings (access tokens) or self-hosted server",
+    "key_prefix": "tk_",
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "ntfy",
  "leave_out_reason": null,
  "mcp": null,
  "name": "ntfy",
- "notes": "Self-hosted servers use their own host, so api_hosts should include the user's server host. Basic auth (username/password) also supported. Public topics work without a credential. Replay responses are capped at 10 MB per topic.",
+ "notes": "Public topics on ntfy.sh need no credential; the topic name acts as a password. Basic auth (username:password) is also supported. The tk_ token prefix comes from a third-party page, not ntfy's own docs, so key_prefix is left null. Self-hosted servers use their own base URL.",
  "oauth": null,
  "problems": [],
- "rate_limits": "ntfy.sh limits requests per visitor and per account; daily bandwidth budget applies",
+ "rate_limits": "ntfy.sh limits requests per visitor and per account; daily bandwidth budget applies (HTTP 429)",
  "registration": "none",
- "registration_note": "no OAuth; access tokens created in ntfy account settings or on self-hosted server; public topics need no credential",
- "researched_at": "2026-12-04",
+ "registration_note": "no OAuth; access tokens are created in ntfy account settings or on a self-hosted server",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://gethomepage.dev/widgets/services/ntfy",
-   "https://github.com/NekoLuka/ntfy-api-docs",
-   "https://developer.shopware.com/nexus/nodes/actions/ntfy.html",
-   "https://docs.ntfy.sh/subscribe/api",
    "https://docs.ntfy.sh/publish",
-   "https://beszel.dev/guide/notifications/ntfy",
+   "https://docs.ntfy.sh/subscribe/api",
    "https://ntfy.sh/docs/config",
-   "https://github.com/binwiederhier/ntfy/blob/main/docs/config.md"
+   "https://mindcloud.co/docs/universal/rest/ntfy/latest",
+   "https://developer.shopware.com/nexus/nodes/actions/ntfy.html",
+   "https://codeberg.org/nekoluka/ntfy-api-docs",
+   "https://github.com/leukosaima/ntailfy",
+   "https://beszel.dev/guide/notifications/ntfy",
+   "https://blog.dreamfactory.com/how-to-design-oauth-scopes-for-api-access",
+   "https://felipeelias.github.io/2026/02/25/claude-code-notifications.html"
   ],
   "pipeline": "research.py",
-  "tokens": 20873
+  "tokens": 23494
  },
  "slug": "ntfy",
  "sources": [
@@ -87,7 +122,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "ntfy.sh"
 }

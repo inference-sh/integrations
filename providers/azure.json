@@ -1,0 +1,58 @@
+{
+ "api_hosts": [
+  "management.azure.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "oauth_user",
+  "client_credentials",
+  "api_key"
+ ],
+ "category": "cloud",
+ "confidence": "medium",
+ "covered_by": "microsoft",
+ "decision": "covered_by",
+ "description": "azure resources, ai projects, agents",
+ "docs_url": "https://ai.azure.com/api-reference",
+ "key": "azure",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Microsoft Azure",
+ "notes": "The batch item 'az' is the Azure CLI/platform. The pages describe Entra ID bearer tokens (Foundry scope https://ai.azure.com/.default, ARM via az login) and an api-key header for Foundry. The Entra sign-in belongs to our microsoft slug. Foundry endpoints are per-resource (YOUR_ENDPOINT), and the SRE Agent data plane is per-agent.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Foundry returns 429 with Retry-After when resource or subscription limits are exceeded",
+ "registration": "self_serve",
+ "registration_note": "Azure APIs use Microsoft Entra ID (Microsoft identity platform) tokens; app registrations are made in Entra, which our microsoft provider covers.",
+ "researched_at": "2026-12-29",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://openstudybuilder.northeurope.cloudapp.azure.com/doc/guides/architecture/authentication_authorisation_architecture.html",
+   "https://ai.azure.com/api-reference",
+   "https://blog.aks.azure.com/2025/08/06/aks-mcp-server",
+   "https://sre.azure.com/docs/reference/api-reference",
+   "https://ai.gateway.azure.com/docs/releases",
+   "https://psgallerycanary.azure.com/packages/Az.Resources/4.0.1-preview/Content/exports%5Clatest-2019-04-30%5CGet-AzADServicePrincipal.ps1",
+   "https://sre.azure.com/docs/tutorials/incident-platforms/setup-servicenow-indexing",
+   "https://docs.azure.cn/en-us/api-management/developer-portal-basic-authentication",
+   "https://developer.hashicorp.com/vault/docs/auth/azure",
+   "https://docs.azure.cn/en-us/api-management/api-management-howto-oauth2",
+   "https://www.p15r.net/posts/2020-05-14-aad-az-devops-api-authentication",
+   "https://learn.microsoft.com/en-us/azure/api-management/developer-portal-basic-authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21251
+ },
+ "slug": "azure",
+ "sources": [
+  "https://ai.azure.com/api-reference",
+  "https://sre.azure.com/docs/reference/api-reference"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "azure.microsoft.com"
+}
