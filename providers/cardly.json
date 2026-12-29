@@ -19,57 +19,83 @@
  "category": "marketing",
  "commercial": {
   "api_access": "paid_only",
-  "billed_party": "connected_account",
+  "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "API keys are issued from the business organisation portal and act on the organisation's artwork, templates, contact lists, orders, users and credits.",
+  "data_scope_why": "The API key is issued from a Cardly for Business organisation portal and acts on the organisation's credit balance, artwork, templates and orders.",
   "free_tier": null,
-  "price_note": "From $4.00 AUD per card for 1-49 cards, falling to $3.05 AUD per card at 2000+, plus postage by recipient region; no subscription needed, pay as you use.",
+  "price_note": "Per-card pricing plus postage, from $4.00 AUD per card for 1-49 cards down to $3.05 AUD at 2000+ (handwriting page); the pages show no API-specific plan or fee. Test-mode keys make no real orders.",
   "pricing_model": "per_unit",
-  "pricing_url": "https://www.cardly.net/business/signup"
+  "pricing_url": "https://www.cardly.net/business/features-benefits/handwriting-and-signatures-at-scale"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "cardly.net",
    "card.ly"
   ],
   "found_by": "home page",
-  "privacy_url": "https://www.cardly.net:443/privacy-policy",
-  "terms_url": "https://www.cardly.net:443/terms-conditions"
+  "privacy_url": "https://www.cardly.net/privacy-policy",
+  "terms_url": "https://www.cardly.net/terms-conditions"
  },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "send personalised physical greeting cards",
+ "description": "send physical greeting cards, orders, artwork",
  "docs_url": "https://api.card.ly/v2/docs",
- "drift": [],
+ "drift": [
+  "source changed https://api.card.ly/v2/docs",
+  "source changed https://api.card.ly"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.card.ly"
+   ],
+   "api_key": {
+    "env_names": [
+     "CARDLY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.cardly.net/business/signup (then business portal Settings > API Keys)",
+    "key_prefix": "live_",
+    "param_name": "API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "cardly",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Cardly",
- "notes": "Two keys per account: test_ prefix (validates but does not mutate, responses include testMode: true) and live_ prefix. Docs mention an Echo endpoint for checking auth but its exact URL is not given, so test_endpoint is null. Base URL https://api.card.ly/v2. POST bodies are JSON.",
+ "notes": "Each key set gives a test_ key (validates but never mutates, responses carry testMode:true) and a live_ key. Docs list an Echo endpoint for checking auth, but its exact path is not given on the fetched pages, so test_endpoint is null. POST bodies must be JSON. Base URL https://api.card.ly/v2. Live-key calls can place billable orders.",
  "oauth": null,
  "problems": [],
- "rate_limits": "429 returned on too many requests; no numeric limits stated",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth; business account users generate API keys under Settings > API Keys in the business portal",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; business account holders generate API keys in the business portal (Settings > API Keys).",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://api.card.ly/v2/docs",
    "https://api.card.ly",
-   "https://openconnector.dev/docs/tools/cardly",
-   "https://www.agenticfabriq.com/integrations/cardly",
-   "https://docs.fastn.ai/connectors/catalog/marketing/cardly",
-   "https://portable.io/connectors/cardly/postgresql",
    "https://www.cardly.net/business/automations-and-integrations/direct-api-integration",
-   "https://platform.cardlytics.com/advertisers/reference/post_api-v1-idp-oauth2-token",
-   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers"
+   "https://api.card.ly/v2/docs",
+   "https://www.verslay.com/connection-guides/cardly",
+   "https://nango.mintlify.app/docs/api-integrations/cardly/connect",
+   "https://www.youtube.com/watch?v=RGncWiBsIU4",
+   "https://platform.cardlytics.com/advertisers/docs/api-access-authorization",
+   "https://apis.io/security/cardlytics/cardlytics-authentication",
+   "https://www.nudgesecurity.com/security-profile/card-ly",
+   "https://platform.cardlytics.com/advertisers/docs/api-get-started"
   ],
   "pipeline": "research.py",
-  "tokens": 11079
+  "tokens": 22287
  },
  "slug": "cardly",
  "sources": [
@@ -80,7 +106,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "cardly.net"
 }

@@ -30,14 +30,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Censys indexes internet-wide hosts, certificates and web properties; any account's key gets the same global scan data, not an account's own data.",
-  "free_tier": "Free users can call host, web property and certificate lookup endpoints; every registered user gets \"five free searches every day\" that don't draw down credits.",
-  "price_note": "Starter is $79/month for 500 credits (one action, one credit); Starter Pro is $599/month for 4,000 credits.",
+  "data_scope_why": "Censys searches internet-wide scan data on hosts, certificates and web properties; any account's key sees the same global dataset (collections are a minor org-level layer).",
+  "free_tier": "Every Censys Free user receives 100 credits per month at no cost; unused credits expire at the end of each month. Free and Starter users also get five free Platform API or UI actions per day.",
+  "price_note": "Starter is $79/month for 500 credits; Starter Pro is $599/month for 4,000 credits. Core and Search are sales-priced.",
   "pricing_model": "credits",
   "pricing_url": "https://censys.com/blog/introducing-censys-starter-subscriptions"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "censys.com",
    "censys.io"
@@ -51,33 +51,65 @@
  "decision": "api_key",
  "description": "internet hosts, certificates, web properties search",
  "docs_url": "https://docs.censys.com/reference/get-started",
- "drift": [],
+ "drift": [
+  "source changed https://docs.censys.com/docs/platform-sentinelone-integration"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.platform.censys.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "CENSYS_API_TOKEN"
+    ],
+    "extra_fields": [
+     {
+      "key": "CENSYS_ORGANIZATION_ID",
+      "label": "Organization ID (optional, sent as X-Organization-ID)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://accounts.censys.io/settings/personal-access-tokens",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "censys",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Censys",
- "notes": "Platform API v3 is at api.platform.censys.io and uses PATs as Bearer tokens. The legacy v2 API at search.censys.io used API ID and secret with basic auth. Service accounts use client_credentials at https://oauth2.censys.io/oauth2/token with scope censys.api and audience https://api.platform.censys.io. Many endpoints take an organization_id query parameter or X-Organization-ID header. Free users have only lookup endpoints.",
+ "notes": "Service accounts use client_credentials at https://oauth2.censys.io/oauth2/token with scope censys.api and audience https://api.platform.censys.io. Organization ID can be sent as the X-Organization-ID header or the organization_id query parameter. Without an org ID, requests run with Free account permissions. Endpoint access depends on plan, and the API Access role is needed on paid plans.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Shown per account on the Personal Access Tokens page; API calls consume credits.",
- "registration": "none",
- "registration_note": "Personal access tokens are created in the Platform console under API Access. Connected apps (OAuth) are used by Censys's own CLI and MCP servers, and no third-party app registration is documented. Service accounts need Search or Core plan.",
- "researched_at": "2026-12-04",
+ "rate_limits": "shown per user on the Personal Access Tokens page; API calls consume credits",
+ "registration": "self_serve",
+ "registration_note": "PATs are created by any user at accounts.censys.io; service accounts need a Platform Admin on Search/Core plans; connected-app OAuth is only documented for Censys's own clients (cencli, MCP), with no public app registration found.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://public-api.org/api/1089/censys",
-   "https://dlthub.com/context/source/censys-platform-host-dataset",
    "https://docs.censys.com/reference/get-started",
-   "https://explained.tines.com/en/articles/8462797-censys-authentication-guide",
-   "https://docs.axonius.com/docs/censys",
    "https://docs.censys.com/docs/platform-service-accounts",
    "https://docs.censys.com/docs/platform-sentinelone-integration",
    "https://github.com/censys/cencli/blob/main/docs/commands/AUTH.md",
-   "https://docs.censys.com/docs/platform-connected-applications"
+   "https://docs.censys.com/docs/platform-connected-applications",
+   "https://docs.censys.com/docs/platform-palo-alto-cortex-xsoar-integration",
+   "https://docs.brinqa.com/docs/connectors/censys",
+   "https://dlthub.com/context/source/censys-platform-host-dataset",
+   "https://docs.censys.com/reference",
+   "https://www.token.security/integrations/censys",
+   "https://xsoar.pan.dev/docs/reference/integrations/censys-v2"
   ],
   "pipeline": "research.py",
-  "tokens": 19793
+  "tokens": 20286
  },
  "slug": "censys",
  "sources": [
@@ -90,7 +122,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "censys.com"
 }

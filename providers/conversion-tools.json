@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "The API converts files the caller submits and holds no account-specific business data; any key gets the same conversion service.",
-  "free_tier": "Free Forever plan: 100 API conversions per month (max 10 per day), 20 MB file limit, unlimited sandbox mode, 100 AI credits per month",
-  "price_note": "Paid API plans: $6/month (50 MB / 1,000 calls), $18/month (100 MB / 2,000), $45/month (500 MB / 5,000); extra AI credits from $5 for 500",
-  "pricing_model": "tiered subscription",
+  "data_scope_why": "File conversion works only on the files the caller submits; it reads no account's own data and any key gets the same conversion service.",
+  "free_tier": "Free Forever plan for registered users: 20 MB file limit, 10 API calls per day (max 100 API calls per month), unlimited sandbox testing, 100 AI credits per month",
+  "price_note": "Paid API plans: 50 MB / 1,000 calls $6/month; 100 MB / 2,000 $18/month; 500 MB / 5,000 $45/month; extra AI credits from 1\u00a2 each",
+  "pricing_model": "subscription",
   "pricing_url": "https://conversiontools.io/api-pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "conversiontools.io"
   ],
@@ -37,12 +37,36 @@
   "privacy_url": "https://conversiontools.io/privacy-policy",
   "terms_url": "https://conversiontools.io/terms-of-use"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "file format conversion tasks and downloads",
+ "description": "file format conversion tasks",
  "docs_url": "https://conversiontools.io/api-documentation",
- "drift": [],
+ "drift": [
+  "source changed https://conversiontools.io/api-documentation"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.conversiontools.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "CONVERSION_TOOLS_API_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://conversiontools.io/profile",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "conversion-tools",
  "leave_out_reason": null,
  "mcp": {
@@ -51,29 +75,29 @@
   "url": "https://conversiontools.io/docs/mcp"
  },
  "name": "Conversion Tools",
- "notes": "Page URL for the MCP server is given but the page was not fetched, so its auth type is unconfirmed (assumed token). Sandbox mode via \"sandbox\": true in task options does not count against quota. OpenAPI spec at https://api.conversiontools.io/openapi.yaml. Other fetched pages (Convert.com, Kit, Lofty, Fern, Swagger) belong to different vendors and were ignored.",
+ "notes": "OpenAPI spec at https://api.conversiontools.io/openapi.yaml. Sandbox mode via options sandbox:true does not count against quota. GET /v1/conversions needs no token. The MCP url is a docs page, not confirmed as endpoint. Pricing: free 100 calls/month, paid from $6/month.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Plan quotas: free 100 API calls/month; paid tiers up to 5,000 calls; poll task status no more than once per 5-10 seconds",
+ "rate_limits": "Poll task status no more than once every 5-10 seconds; monthly call quota per plan",
  "registration": "none",
- "registration_note": "No OAuth app; API token is generated automatically with the account and shown on the Profile page.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API token is generated automatically with the account and shown on the profile page.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://api.convert.com",
-   "https://developers.kit.com/api-reference/authentication",
    "https://conversiontools.io/api-documentation",
-   "https://buildwithfern.com/post/api-authentication-integration-tools-oauth-claude",
-   "https://mindcloud.co/docs/universal/rest/conversion-tools/0.0.8/introduction/requests",
-   "https://swagger.io/docs/specification/v3_0/authentication/oauth2",
-   "https://developer.lofty.com/authentication/oauth2",
-   "https://blog.usebruno.com/what-is-oauth-2.0-oauth-2-explained-for-developers",
-   "https://www.1password.dev/users-api/authorization",
-   "https://developer.sumup.com/tools/authorization/oauth#authorization-scopes"
+   "https://docs.conversion.ai/api-reference/authentication",
+   "https://docs.developers.convert.com/reference/client-authentication",
+   "https://docs.conversion.ai/product-docs/workspace-settings/ai/platform-guides/iterable",
+   "https://api.convert.com",
+   "https://www.unipile.com/google-oauth-playground-guide",
+   "https://support.convert.com/hc/en-us/articles/how-to-authenticate-with-the-convert-api-using-oauth",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://devcommunity.x.com/t/conversion-api-for-web-while-ads-api-does-work/283606",
+   "https://auth0.com/blog/anatomy-of-an-oauth2-authorization-request"
   ],
   "pipeline": "research.py",
-  "tokens": 21593
+  "tokens": 23784
  },
  "slug": "conversion-tools",
  "sources": [
@@ -85,7 +109,7 @@
   "method": "GET",
   "url": "https://api.conversiontools.io/v1/"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "conversiontools.io"
 }

@@ -10,19 +10,31 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "leave_out",
- "description": "museum collections, search, media, sparql",
+ "description": "museum collections, objects, cenotaph records",
  "docs_url": "https://api.aucklandmuseum.com",
+ "history": [
+  {
+   "api_hosts": [
+    "api.aucklandmuseum.com"
+   ],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-28"
+  }
+ ],
  "key": "aucklandmuseum",
- "leave_out_reason": "No authentication: the v2 API is open (Linked Open Data) and the docs say API keys are no longer needed, so there is no credential to bind.",
+ "leave_out_reason": "No authentication: the API is open (Linked Open Data), the old API keys are obsolete, so there is no credential to store.",
  "mcp": null,
  "name": "Auckland Museum API",
- "notes": "Elasticsearch-style /search, /id, /id/media and /sparql endpoints. Old API keys are obsolete. Terms limit use to non-commercial metadata with attribution.",
+ "notes": "Elasticsearch-style /search, /id, /id/media and /sparql endpoints; JSON, JSON-LD or HTML via Accept header. Terms cover non-commercial metadata use with attribution and a 1000 calls/day limit.",
  "oauth": null,
  "problems": [],
- "rate_limits": "/search, /id, /id/media: 10 req/s, 1000/day; /sparql: 5 req/s, 100/day",
+ "rate_limits": "/search, /id and /id/media: 10 req/s, 1000/day; /sparql: 5 req/s, 100/day",
  "registration": "none",
- "registration_note": "No registration or key; usage governed by API terms (non-commercial metadata, 1,000 calls/day).",
- "researched_at": "2026-12-28",
+ "registration_note": "No registration or key needed; terms permit non-commercial use only.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -34,12 +46,12 @@
    "http://api.aucklandmuseum.com",
    "https://api.aucklandmuseum.com/id/humanhistory/object/12146/acquisition/1",
    "https://livecontext.ai/integrations/auckland-museum-api",
-   "https://shuffler.io/apps/Auckland_Museum_API/integrations/Compute_Admin_Client",
+   "https://aucklandmuseum-com.docs.specway.com",
    "https://api.apis.guru/v2/specs/aucklandmuseum.com/2.0.0/swagger.json",
    "https://api.apis.guru/v2/specs/aucklandmuseum.com/2.0.0/swagger.json"
   ],
   "pipeline": "research.py",
-  "tokens": 19638
+  "tokens": 19019
  },
  "slug": "auckland-museum",
  "sources": [

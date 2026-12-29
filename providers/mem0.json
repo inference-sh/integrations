@@ -20,16 +20,16 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "medium",
-  "data_scope": "public",
-  "data_scope_why": "The API stores and searches memories under the developer's own API key and project; there is no sign-in as an end user, and the data belongs to the key owner's app, not a person's personal account.",
-  "free_tier": "Free plan: unlimited end users; first 30 days 10,000 adds and 1,000 retrievals a month with model calls on Mem0; with your own LLM key 50,000 adds and 10,000 retrievals a month; usage-based billing past limits with a monthly cap you set.",
-  "price_note": "Free plan, then Custom (talk to us) with limits and price set per agreement; older Starter/Growth/Pro plans are no longer offered to new users and no public price is listed.",
-  "pricing_model": "per_request",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "Memories are stored under an API key within an organization/project; the org owner manages keys, BYOK and billing, and the data is the developer's app data rather than one person's personal account.",
+  "free_tier": "Free plan: first 30 days 10,000 adds and 1,000 retrievals a month with model calls on Mem0; with your own LLM key, 50,000 adds and 10,000 retrievals a month at no charge from Mem0.",
+  "price_note": "Usage-based billing for adds and retrievals above free limits, with a monthly cap you set; rate shown in dashboard when enabled. Custom plans via sales; Starter/Growth/Pro no longer sold to new accounts.",
+  "pricing_model": "per_unit",
   "pricing_url": "https://mem0.ai/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-29",
   "domains": [
    "mem0.ai"
   ],
@@ -42,47 +42,71 @@
  "decision": "api_key",
  "description": "agent memory storage and semantic search",
  "docs_url": "https://docs.mem0.ai/api-reference",
- "drift": [],
+ "drift": [
+  "source changed https://docs.mem0.ai/api-reference/entities/get-users"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.mem0.ai"
+   ],
+   "api_key": {
+    "env_names": [
+     "MEM0_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.mem0.ai/dashboard/api-keys",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": "Token "
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "mem0",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Mem0",
- "notes": "Platform API uses 'Authorization: Token <key>' on api.mem0.ai with /v1/ paths. Self-hosted OSS server is separate (X-API-Key m0sk_... per-user keys, no /v1 prefix, host is user-defined) and is not covered by api_hosts. An MCP URL (mcp.mem0.ai/mcp) was only pointed to, not verified, so mcp is null.",
+ "notes": "Platform API uses 'Authorization: Token <key>' against https://api.mem0.ai. The open-source self-hosted server is separate (X-API-Key header, m0sk_ keys, user-run URL) and is not covered by this record.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; API key created in the Mem0 dashboard (app.mem0.ai/dashboard/api-keys).",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app; create an API key in the Mem0 dashboard.",
+ "researched_at": "2026-12-29",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://docs.mem0.ai/open-source/features/rest-api",
    "https://docs.mem0.ai/api-reference",
-   "https://github.com/mem0ai/mem0/issues/3926",
-   "https://github.com/mem0ai/mem0/issues/3846",
-   "https://workos.com/docs/pipes/relay",
-   "https://mcptest.io/servers/mem0",
+   "https://docs.mem0.ai/open-source/features/rest-api",
    "https://docs.mem0.ai/api-reference/entities/get-users",
-   "https://www.p-0.io/docs",
-   "https://mcp.mem0.ai/mcp"
+   "https://docs.mem0.ai/open-source/rest-api",
+   "https://docs.mem0.ai/api-reference/memory/get-memory.md",
+   "https://mindcloud.co/docs/universal/rest/mem0/0.0.3/introduction/authentication",
+   "https://apis.io/scopes/mem/mem-scopes",
+   "https://github.com/AndrewMoryakov/AgentMemory",
+   "https://www.agenticfabriq.com/integrations/mem0",
+   "https://www.sentra.app/articles/best-mcp-memory-servers",
+   "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp"
   ],
   "pipeline": "research.py",
-  "tokens": 21026
+  "tokens": 24117
  },
  "slug": "mem0",
  "sources": [
   "https://docs.mem0.ai/api-reference",
-  "https://docs.mem0.ai/open-source/features/rest-api",
-  "https://docs.mem0.ai/api-reference/entities/get-users"
+  "https://docs.mem0.ai/api-reference/entities/get-users",
+  "https://docs.mem0.ai/api-reference/memory/get-memory.md",
+  "https://docs.mem0.ai/open-source/features/rest-api"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://api.mem0.ai/v1/entities/"
- },
- "tier": 2,
+ "test_endpoint": null,
+ "tier": null,
  "unverified": [],
  "website": "mem0.ai"
 }
