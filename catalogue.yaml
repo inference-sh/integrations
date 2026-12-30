@@ -3867,6 +3867,20 @@ freshdesk:
     website: freshdesk.com
   display_name: Freshdesk
   docs_url: https://developers.freshdesk.com/api
+fsome:
+  secrets:
+  - FSOME_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - fsome.com
+  provider:
+    name: FSOME
+    website: fsome.com
+    tos_uri: https://fsome.com/terms
+    policy_uri: https://fsome.com/privacy
+  display_name: FSOME
+  docs_url: https://fsome.com/api-docs
 fullenrich:
   secrets:
   - FULLENRICH_API_KEY

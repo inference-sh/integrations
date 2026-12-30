@@ -1,0 +1,78 @@
+{
+ "api_hosts": [
+  "fsome.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "FSOME_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://fsome.com/my-account#api-keys",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "bearer",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "oauth_user"
+ ],
+ "category": "sales",
+ "commercial": {
+  "api_access": "plan_gated",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "The API answers from FSOME's own database of business contacts, companies, funding rounds and acquisitions; the key doesn't reach a customer's own mailbox or records.",
+  "free_tier": null,
+  "price_note": "API access comes with a plan; records use the plan's credits. A 7-day trial is available.",
+  "pricing_model": "credits",
+  "pricing_url": "https://fsome.com/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-30",
+  "domains": [
+   "fsome.com"
+  ],
+  "found_by": "vendor",
+  "privacy_url": "https://fsome.com/privacy",
+  "terms_url": "https://fsome.com/terms"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "b2b contacts, companies, funding signals",
+ "docs_url": "https://fsome.com/api-docs",
+ "drift": [],
+ "key": "fsome",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://fsome.com/mcp"
+ },
+ "name": "FSOME",
+ "notes": "The API lives on the main host under /api/v2. The MCP server takes the same key as a bearer token, or OAuth 2.0 with dynamic client registration and PKCE; OAuth tokens work on /mcp only, not on /api/v2.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Per key; a 429 answer carries Retry-After.",
+ "registration": "none",
+ "registration_note": "The customer creates an API key in the FSOME account page.",
+ "researched_at": "2026-12-30",
+ "slug": "fsome",
+ "sources": [
+  "https://fsome.com/api-docs",
+  "https://fsome.com/api/v2/openapi.json",
+  "https://fsome.com/platform/mcp",
+  "https://fsome.com/pricing"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://fsome.com/api/v2/usage"
+ },
+ "tier": 1,
+ "unverified": [],
+ "website": "fsome.com"
+}
