@@ -7,7 +7,7 @@
    "EAGLE_DOC_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://www.eagle-doc.com/en/documentation/business-api/authentication",
+  "issued_at": "https://docai.eagle-doc.com/#/auth/signup",
   "key_prefix": "API-",
   "param_name": "api-key",
   "placement": "header",
@@ -21,15 +21,15 @@
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
-  "data_scope": "public",
-  "data_scope_why": "The API extracts data from whatever documents the caller uploads; it reads no account's stored data, and the same key gives the same service to anyone.",
-  "free_tier": "Free tier with 20 pages per month, no credit card required",
-  "price_note": "Pay only for pages used, same price regardless of number of fields. Plan tiers include 20, 166 and 1,966 pages per month, but the pages give no prices. Enterprise plans are available on request.",
+  "data_scope": "organization",
+  "data_scope_why": "The API processes documents the customer uploads (invoices, receipts, bank statements) under the customer's own account and API key; it does not read any third-party or public dataset.",
+  "free_tier": "Free plan with 20 pages per month, no credit card required; API key included. Hard limit at 20 pages.",
+  "price_note": "Paid plans are fixed monthly page packages (Starter, Advanced); additional pages beyond the package are billed at \u20ac0.03 per page. Package prices are not shown in the provided pages.",
   "pricing_model": "per_unit",
-  "pricing_url": "https://www.eagle-doc.com/en/products/document-ai"
+  "pricing_url": "https://www.eagle-doc.com/en/faq"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "eagle-doc.com"
   ],
@@ -37,40 +37,70 @@
   "privacy_url": "https://www.eagle-doc.com/en/dataprivacy-web/",
   "terms_url": null
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "receipt, invoice and document data extraction",
+ "description": "extract structured data from documents",
  "docs_url": "https://www.eagle-doc.com/en/documentation/business-api/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://www.eagle-doc.com/en/documentation/business-api/authentication",
+  "source changed https://www.eagle-doc.com/en/documentation/business-api/clients",
+  "source changed https://www.eagle-doc.com/en/documentation/tools",
+  "source changed https://www.eagle-doc.com/en/documentation",
+  "source changed https://www.eagle-doc.com/en/products/eagle-doc-apis"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "de.eagle-doc.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "EAGLE_DOC_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.eagle-doc.com/en/documentation/business-api/authentication",
+    "key_prefix": "API-",
+    "param_name": "api-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "eagle-doc",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Eagle Doc",
- "notes": "Same api-key header takes a personal API- key or a business APIB- key (APIB-<24hex>-...). Business keys are rejected on /api/business/** management endpoints. Endpoints seen: /api/receipt/v3/processing, /api/invoice/v1/processing, /api/finance/v1/processing, all on de.eagle-doc.com. Other regional hosts are not documented in the pages provided. Test endpoint not stated, so left null.",
+ "notes": "Personal keys start with API-, business keys with APIB- (billed to a business subscription; optional x-sub-business-ref or x-sub-business-id header attributes calls to a client). Both go in the api-key header. A bad key returns 403 with messageCode 3009. Keys are issued in the dashboard at docai.eagle-doc.com; there is no key-check endpoint in the pages read.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth. Personal API- key is self-serve after registering; business APIB- keys are created by a business OWNER/ADMIN under Business > Settings > API keys.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API key created in the dashboard under For Developer, API key (free account, 20 pages per month).",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.eagle-doc.com/en/documentation/business-api/authentication",
-   "https://www.eagle-doc.com/en/documentation/business-api/clients",
    "https://www.eagle-doc.com/en/documentation/tools",
-   "https://www.eagle-doc.com/en/products/eagle-doc-apis",
    "https://www.eagle-doc.com/en/documentation",
-   "https://www.eagle-doc.com/en/faq",
-   "https://www.eagle-doc.com/de/documentation",
-   "https://mindcloud.co/docs/universal/rest/eagle-doc/latest",
-   "https://developer.contracteagle.com/api-overview",
-   "https://api.eaglesoftware.com.au",
-   "https://developer.eagle.cool/web-api"
+   "https://www.eagle-doc.com/en/products/eagle-doc-apis",
+   "https://www.eagle-doc.com/en/documentation/business-api/clients",
+   "https://www.eagle-doc.com/en/documentation/business-api/authentication",
+   "https://nango.mintlify.app/docs/api-integrations/eagle-doc/connect",
+   "https://docs.eagle.io/en/latest/api/overview/index.html",
+   "https://www.eagle-doc.com/en/documentation/usage",
+   "https://developer.eagleeyenetworks.com/docs/login-confidential-client",
+   "https://developer.eagleeyenetworks.com/reference/using-the-api",
+   "https://developer.eagleeyenetworks.com/docs/reseller-account-switching",
+   "https://apidocs.brivo.com/prompts/video.html",
+   "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
   ],
   "pipeline": "research.py",
-  "tokens": 21109
+  "tokens": 24095
  },
  "slug": "eagle-doc",
  "sources": [
@@ -83,7 +113,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "eagle-doc.com"
 }

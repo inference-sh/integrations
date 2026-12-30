@@ -1,0 +1,94 @@
+{
+ "api_hosts": [
+  "api.balldontlie.io"
+ ],
+ "api_key": {
+  "env_names": [
+   "BALLDONTLIE_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.balldontlie.io",
+  "key_prefix": null,
+  "param_name": "Authorization",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "Sports stats, matches, players and odds are public data; any key on the same tier gets the same answers, not tied to a person's or organization's own account data.",
+  "free_tier": "Free tier at $0/mo with 5 requests/minute (free accounts get access to basic endpoints such as Teams and Players); signup starts with free-tier access to NBA, NFL, MLB, and EPL.",
+  "price_note": "ALL-STAR/paid $9.99/mo (60 req/min), GOAT/paid_plus $39.99/mo (600 req/min) per league; ALL-ACCESS $299.99/mo; StoryStats $30/mo ($75 soccer).",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.balldontlie.io/account"
+ },
+ "company": {
+  "checked_at": "2026-12-30",
+  "domains": [
+   "balldontlie.io"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www.balldontlie.io/privacy.html",
+  "terms_url": "https://www.balldontlie.io/terms.html"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "sports stats, matches, players, odds",
+ "docs_url": "https://epl.balldontlie.io",
+ "key": "balldontlie",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "balldontlie",
+ "notes": "Key sent raw in Authorization header (no Bearer). One API across leagues via path prefixes (/epl/v2, /laliga/v1, /bundesliga/v1, /ligue1/v1, f1). Paid tiers are per league; ALL-ACCESS covers all. Tier-restricted endpoints return 401. OpenAPI specs at balldontlie.io/openapi/{league}.yml.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "free 5 req/min; ALL-STAR 60 req/min; GOAT 600 req/min",
+ "registration": "self_serve",
+ "registration_note": "create a free account at app.balldontlie.io to get an API key; no OAuth",
+ "researched_at": "2026-12-30",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://bundesliga.balldontlie.io",
+   "https://f1.balldontlie.io",
+   "https://laliga.balldontlie.io",
+   "https://ligue1.balldontlie.io",
+   "https://epl.balldontlie.io",
+   "https://atp.balldontlie.io",
+   "https://docs.balldontlie.io",
+   "https://ucl.balldontlie.io",
+   "https://cbb.balldontlie.io",
+   "https://eplv1.balldontlie.io",
+   "https://dota2.balldontlie.io",
+   "https://dlthub.com/context/source/balldontlie",
+   "https://cs.balldontlie.io",
+   "https://mls.balldontlie.io"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22965
+ },
+ "slug": "balldontlie",
+ "sources": [
+  "https://bundesliga.balldontlie.io",
+  "https://f1.balldontlie.io",
+  "https://laliga.balldontlie.io",
+  "https://ligue1.balldontlie.io",
+  "https://epl.balldontlie.io"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.balldontlie.io/epl/v2/teams"
+ },
+ "tier": null,
+ "unverified": [],
+ "website": "balldontlie.io"
+}

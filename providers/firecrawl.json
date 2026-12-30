@@ -24,14 +24,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Scrapes, searches and crawls the public web; no user account's data is read, and any key gets the same answers for the same URL or query.",
-  "free_tier": "1,000 credits every month, refreshed monthly, no credit card required (Free plan: 500 searches or 1,000 pages scraped). Keyless use of Search, Scrape and Interact is also free, capped per IP per day.",
-  "price_note": "Hobby is $19/month billed monthly ($16/month billed annually) for 5,000 credits; 1 credit = 1 page scraped, Search is 2 credits per 10 results.",
+  "data_scope_why": "Firecrawl scrapes, crawls and searches public web pages; no user's personal or organization account data is read, and any key gets the same results for the same URL.",
+  "free_tier": "Free plan: 1,000 credits per month, no card required; also keyless free tier for Scrape, Search and Interact, capped per IP address per day.",
+  "price_note": "Pay-as-you-go at 2 USD per 1,000 credits; paid plans from Hobby $19/month billed monthly ($16/month annually). 1 credit per basic scrape or crawl page, Search 2 credits per 10 results.",
   "pricing_model": "credits",
   "pricing_url": "https://www.firecrawl.dev/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "firecrawl.dev"
   ],
@@ -47,7 +47,59 @@
   "oauth metadata matches"
  ],
  "docs_url": "https://docs.firecrawl.dev/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://docs.firecrawl.dev/oauth"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.firecrawl.dev"
+   ],
+   "api_key": {
+    "env_names": [
+     "FIRECRAWL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.firecrawl.dev/app/api-keys",
+    "key_prefix": "fc-",
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://www.firecrawl.dev/api/oauth/authorize",
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "body",
+    "default_scopes": [
+     "firecrawl:global",
+     "offline_access"
+    ],
+    "extra_authorize_params": {
+     "resource": "https://api.firecrawl.dev/"
+    },
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": true,
+    "refresh": "Access tokens (fco_) expire after one hour. Refresh tokens (fcr_) rotate and are single-use; reuse revokes the whole connection. offline_access scope shown on consent screen.",
+    "required_scopes": [],
+    "revocation_endpoint": "https://www.firecrawl.dev/api/oauth/revoke",
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://www.firecrawl.dev/api/oauth/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "firecrawl",
  "leave_out_reason": null,
  "mcp": {
@@ -56,7 +108,7 @@
   "url": "https://mcp.firecrawl.dev/v2/mcp"
  },
  "name": "Firecrawl",
- "notes": "OAuth for apps issues fco_ access tokens usable on the REST API in place of a key, with resource=https://api.firecrawl.dev/. Scope firecrawl:global grants full access. No userinfo endpoint documented; token response returns user_id and team_id. Separate MCP OAuth at https://mcp.firecrawl.dev/v2/mcp-oauth, whose tokens work only on MCP. Some endpoints (scrape, search, parse) work keyless with limits. Public clients register with token_endpoint_auth_method none, so no client secret is needed.",
+ "notes": "OAuth is public-client PKCE only (no client secret), and the token response carries user_id and team_id; no userinfo endpoint. firecrawl:global grants full access, so it can't be read-only. Token exchange returns the team that is billed. Some v2 endpoints (scrape, search, parse) work keyless with limits. MCP OAuth tokens (/v2/mcp-oauth) work only on the MCP server, not the REST API.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://www.firecrawl.dev/api/oauth/authorize",
@@ -76,7 +128,7 @@
   "name_template": null,
   "per_tenant": null,
   "pkce": true,
-  "refresh": "Access tokens (fco_) expire after one hour. Refresh tokens (fcr_) rotate and are single-use; reuse revokes the whole connection. offline_access scope shown on consent screen.",
+  "refresh": "Access tokens (fco_) last 1 hour. Refresh tokens (fcr_) last 90 days, rotate and are single-use; reuse revokes the whole connection. offline_access scope shown on consent screen.",
   "required_scopes": [],
   "revocation_endpoint": "https://www.firecrawl.dev/api/oauth/revoke",
   "scope_param_omitted": false,
@@ -87,38 +139,37 @@
   "write_capabilities": []
  },
  "problems": [],
- "rate_limits": "Per team, per plan; free 10 scrape/min, 2 crawl/min, 2 concurrent browsers; 429 on exceed",
+ "rate_limits": "Per-plan rate and concurrency limits; 429 when exceeded",
  "registration": "self_serve",
- "registration_note": "Dynamic Client Registration at https://www.firecrawl.dev/api/oauth/register or Client ID Metadata Document; no Firecrawl approval needed.",
- "researched_at": "2026-12-04",
+ "registration_note": "OAuth client_id via dynamic client registration (RFC 7591) or client ID metadata document; no Firecrawl approval needed. Public PKCE clients only, no client secret.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://github.com/firecrawl/firecrawl-docs/blob/main/oauth.mdx",
-   "https://toolkit-sdk.dev/docs/tools/firecrawl",
    "https://docs.firecrawl.dev/oauth",
    "https://docs.firecrawl.dev/api-reference/v2-introduction",
    "https://docs.firecrawl.dev/authentication",
-   "https://paywithlocus.com/guides/firecrawl-api",
-   "https://docs.firecrawl.dev/api-reference/endpoint/developer-search",
-   "https://zackproser.com/blog/firecrawl-api-guide-2026",
-   "https://docs.firecrawl.dev/api-reference/endpoint/scrape-browser-delete",
-   "https://mcp.firecrawl.dev/mcp"
+   "https://docs.firecrawl.dev/oauth.md",
+   "https://firecrawl-docs-mcp-docs-competitive-fixes.mintlify.app/authentication",
+   "https://github.com/firecrawl/firecrawl-docs/blob/main/api-reference/v2-introduction.mdx",
+   "https://github.com/fisallllll280-code/firecrawl-docs/blob/main/oauth.mdx",
+   "https://paywithlocus.com/guides/firecrawl-api"
   ],
   "pipeline": "research.py",
-  "tokens": 21705
+  "tokens": 23678
  },
  "slug": "firecrawl",
  "sources": [
-  "https://github.com/firecrawl/firecrawl-docs/blob/main/oauth.mdx",
   "https://docs.firecrawl.dev/oauth",
+  "https://docs.firecrawl.dev/authentication",
   "https://docs.firecrawl.dev/api-reference/v2-introduction",
-  "https://docs.firecrawl.dev/authentication"
+  "https://github.com/firecrawl/firecrawl-docs/blob/main/oauth.mdx"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "firecrawl.dev"
 }

@@ -1,15 +1,13 @@
 {
  "api_hosts": [],
  "api_key": null,
- "auth_options": [
-  "none"
- ],
+ "auth_options": [],
  "category": "devtools",
  "confidence": "medium",
  "covered_by": null,
  "decision": "not_a_vendor",
- "description": "directory of public openapi specifications",
- "docs_url": "https://apis.guru",
+ "description": "directory of public openapi specs",
+ "docs_url": "https://apis.guru/apis/bunq.com",
  "history": [
   {
    "api_hosts": [],
@@ -26,47 +24,56 @@
    "decision": "not_a_vendor",
    "oauth": null,
    "researched_at": "2026-12-28"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2026-12-29"
   }
  ],
  "key": "apis",
- "leave_out_reason": null,
+ "leave_out_reason": "APIs.guru is a directory of third-party OpenAPI specs (bunq, Loket, Rebilly, Trakt), not a single vendor API with its own connection or credentials. The pages fetched describe those other vendors, not APIs.guru auth.",
  "mcp": null,
  "name": "APIs.guru",
- "notes": "APIs.guru is an open catalogue of third-party OpenAPI definitions rather than a single vendor API with its own credentials. The pages shown are listings of other vendors' APIs. Each listed vendor (Zapier NLA, bunq, Trakt, Adyen) would be a separate item. The pages do not state whether the directory API needs any auth, so none is recorded.",
+ "notes": "APIs.guru is an OpenAPI directory. Pages are mirrored docs of other vendors (bunq OAuth, Loket OAuth, Rebilly API key, Trakt OAuth); evaluate those separately.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "The pages fetched describe a directory of other vendors' OpenAPI specs (Zapier NLA, bunq, Trakt, Adyen); they do not document an auth flow for APIs.guru itself.",
- "researched_at": "2026-12-29",
+ "registration_note": "No credential of its own; each listed API has separate auth.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.guru/apis/zapier.com/nla",
    "https://apis.guru/apis/bunq.com",
+   "https://apis.guru/apis/loket.nl",
+   "https://apis.guru/apis/rebilly.com",
    "https://apis.guru/apis/trakt.tv",
    "https://api.apis.guru/docs/trakt.tv/1.0.0.html",
-   "https://old.apis.guru",
    "https://api.apis.guru/docs/npr.org/authorization/2.html",
    "https://apis.guru/apis/drchrono.com",
    "https://apis.guru/apis/enode.io",
-   "https://api.apis.guru/docs/googleapis.com/healthcare/v1.html",
-   "https://apis.guru/apis/googleapis.com/oauth2",
+   "https://apis.guru/apis/zuora.com",
+   "https://apis.guru/apis/jumpseller.com",
    "https://apis.io/providers/apis-guru",
-   "https://apis.io/apis/guru/guru-groups-api",
-   "https://apis.guru/apis/core.ac.uk",
+   "https://apis.io/apis/guru/guru-user-api",
    "https://developer.getguru.com/reference/authentication",
-   "https://apis-guru.github.io"
+   "https://apis-guru.github.io",
+   "https://developer.getguru.com/docs/getting-started"
   ],
   "pipeline": "research.py",
-  "tokens": 21272
+  "tokens": 20486
  },
  "slug": "apis-guru",
  "sources": [
   "https://apis.guru/apis/bunq.com",
+  "https://apis.guru/apis/loket.nl",
+  "https://apis.guru/apis/rebilly.com",
   "https://apis.guru/apis/trakt.tv",
-  "https://api.apis.guru/docs/trakt.tv/1.0.0.html",
-  "https://old.apis.guru"
+  "https://api.apis.guru/docs/trakt.tv/1.0.0.html"
  ],
  "sources_dropped": [],
  "status": "excluded",

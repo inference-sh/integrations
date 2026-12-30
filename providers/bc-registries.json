@@ -1,0 +1,75 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "BCREGISTRY_API_KEY",
+   "BCREGISTRY_ACCOUNT_ID"
+  ],
+  "extra_fields": [
+   {
+    "key": "BCREGISTRY_ACCOUNT_ID",
+    "label": "Account ID (sent as Account-Id header)",
+    "sensitive": false
+   }
+  ],
+  "issued_at": "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+  "key_prefix": null,
+  "param_name": "x-apikey",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "business registry filings, payments, accounts",
+ "docs_url": "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+ "key": "bc",
+ "leave_out_reason": "API keys are issued only after a signed API Terms of Use agreement and an emailed access request to BC Registries; each call needs both an API key and an Account-Id. Premium subscribers only, with a per-transaction fee. No self-serve key and no documented public API host in the pages.",
+ "mcp": null,
+ "name": "BC Registries (Service BC Connect API)",
+ "notes": "The item name is ambiguous (bcdc, the BC Data Catalogue). The pages describe the BC Registries / Service BC Connect APIs, so this record covers those. The API host is not stated in the pages, so it is left empty. Production fee is $1.50 per transaction under the API agreement. The separate PharmaNet API uses OAuth2 client credentials, but only for vendors with a signed VPA.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Email bcregistries@gov.bc.ca with a signed API Terms of Use PDF and a BC Registries account number; keys appear in the account dashboard. The sandbox key comes first, then production on request.",
+ "researched_at": "2026-12-30",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/connect/overview",
+   "https://digital.gov.bc.ca/technology/api/portal",
+   "https://developer.connect.gov.bc.ca/shared/api-terms-of-use.pdf",
+   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/pay/overview",
+   "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/software-development-guidelines/conformance-standards/vol-5c-transport-api-gateway.pdf",
+   "https://dev03.myeducation.gov.bc.ca/aspen/help/Content/System_Administration/OAuth_Access.htm?TocPath=Take+a+survey%7CManage+locker+information%7COAuth+Access%7C_____0",
+   "https://id.gov.bc.ca/oauth2/privacy-zones",
+   "https://sdt.myeducation.gov.bc.ca/aspen/help/Content/System_Administration/OAuth_Access.htm?TocPath=System+Administration%7CManaging+Aspen%7CUnderstanding+User+Security+in+Aspen%7C_____5",
+   "https://apis.io/security/british-columbia-data-catalogue/british-columbia-data-catalogue-authentication",
+   "https://bcgov.github.io/bcdata",
+   "https://apimcp.kr/catalog/api-govbcca-bcdc",
+   "https://github.com/bcgov/gwa/wiki/Developer-Guide",
+   "https://bcgov.github.io/data-publication/pages/dps_bcdc_api_w_common_calls.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19675
+ },
+ "slug": "bc-registries",
+ "sources": [
+  "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+  "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/connect/overview",
+  "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/pay/overview",
+  "https://developer.connect.gov.bc.ca/shared/api-terms-of-use.pdf"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "gov.bc.ca"
+}

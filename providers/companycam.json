@@ -19,18 +19,18 @@
  ],
  "category": "productivity",
  "commercial": {
-  "api_access": "unknown",
+  "api_access": "plan_gated",
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and writes a company's CompanyCam projects, photos, checklists and users; limits and MCP caps apply per company.",
+  "data_scope_why": "The API reads and writes a company's CompanyCam workspace (projects, photos, documents, checklists, users, groups); rate limits and MCP caps are applied per company.",
   "free_tier": null,
-  "price_note": "Core $63/mo billed annually ($79 monthly) for 1-2 users, Crew $119/mo annually, Scale $249/mo annually; additional users $29/mo each billed annually. The pages state no separate API charge.",
+  "price_note": "Plans are priced per company: Core $79/mo monthly ($63/mo billed annually) for 1-2 users, Crew $149/mo, Scale $299/mo, with extra users at $34/mo monthly or $29/mo billed annually. The pages show no separate API fee.",
   "pricing_model": "seat",
   "pricing_url": "https://help.companycam.com/en/articles/14477655-companycam-plans-explained"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "companycam.com"
   ],
@@ -41,12 +41,91 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "projects, photos, checklists, job-site documentation",
+ "description": "projects, photos, documents, checklists",
  "detected": [
   "oauth metadata matches"
  ],
  "docs_url": "https://developers.companycam.com/oauth",
- "drift": [],
+ "drift": [
+  "source changed https://help.companycam.com/en/articles/14724612-creating-access-tokens-and-application-keys"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.companycam.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "COMPANYCAM_ACCESS_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://help.companycam.com/en/articles/14724612-creating-access-tokens-and-application-keys (Integrations > Access Tokens in the web app)",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://app.companycam.com/oauth/authorize",
+    "callback_params": [],
+    "client_auth": "body",
+    "default_scopes": [
+     "read"
+    ],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": true,
+    "refresh": "Refresh token issued; a new refresh token is returned on every refresh (rotating). Access token expires_in 7200s.",
+    "required_scopes": [],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://app.companycam.com/oauth/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": [
+     {
+      "description": "create and update projects, photos and other data",
+      "key": "companycam.write",
+      "name": "Write",
+      "scopes": [
+       "write"
+      ]
+     },
+     {
+      "description": "delete projects, photos and other data",
+      "key": "companycam.destroy",
+      "name": "Delete",
+      "scopes": [
+       "destroy"
+      ]
+     },
+     {
+      "description": "create and update projects",
+      "key": "companycam.projects",
+      "name": "Projects write",
+      "scopes": [
+       "projects:write"
+      ]
+     },
+     {
+      "description": "upload and update project documents",
+      "key": "companycam.documents",
+      "name": "Documents write",
+      "scopes": [
+       "documents:write"
+      ]
+     }
+    ]
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "companycam",
  "leave_out_reason": null,
  "mcp": {
@@ -55,21 +134,27 @@
   "url": "https://api.companycam.com/public_api/mcp"
  },
  "name": "CompanyCam",
- "notes": "New API base is https://api.companycam.com/public_api/v1; /v2 and the legacy docs.companycam.com API are supported until Sept 2027. Token and authorize endpoints come from the legacy OAuth page and the APIs.io scope index, so verify they are unchanged for the new API. PKCE comes from a third-party profile. No userinfo endpoint was confirmed, so identifier fields are null. MCP auth type is unconfirmed (a Personal Access Token is also documented for MCP). Personal Access Tokens and Application Keys expire (7/30/60/90 days or never).",
+ "notes": "Base URL https://api.companycam.com/public_api/v1 (v2 legacy until Sept 2027). Personal Access Tokens and Application Keys expire (7-90 days or never). Scope granularity is {resource}:{action}; legacy read/write/destroy still accepted. Test endpoint not stated in pages, so left null. The authorize page does not state PKCE, so pkce is false.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://app.companycam.com/oauth/authorize",
   "callback_params": [],
   "client_auth": "body",
   "default_scopes": [
-   "read"
+   "projects:read",
+   "photos:read",
+   "customers:read",
+   "users:read",
+   "companies:read",
+   "documents:read",
+   "checklists:read"
   ],
   "extra_authorize_params": {},
   "identifier": null,
   "name_template": null,
   "per_tenant": null,
-  "pkce": true,
-  "refresh": "Refresh token issued; a new refresh token is returned on every refresh (rotating). Access token expires_in 7200s.",
+  "pkce": false,
+  "refresh": "Refresh token issued; a new refresh token is returned on every refresh (rotating). Access token lifetime is 7200s on the older docs and 86400s on the newer portal.",
   "required_scopes": [],
   "revocation_endpoint": null,
   "scope_param_omitted": false,
@@ -79,27 +164,19 @@
   "userinfo_url": null,
   "write_capabilities": [
    {
-    "description": "create and update projects, photos and other data",
-    "key": "companycam.write",
-    "name": "Write",
-    "scopes": [
-     "write"
-    ]
-   },
-   {
-    "description": "delete projects, photos and other data",
-    "key": "companycam.destroy",
-    "name": "Delete",
-    "scopes": [
-     "destroy"
-    ]
-   },
-   {
     "description": "create and update projects",
     "key": "companycam.projects",
     "name": "Projects write",
     "scopes": [
      "projects:write"
+    ]
+   },
+   {
+    "description": "upload and update photos",
+    "key": "companycam.photos",
+    "name": "Photos write",
+    "scopes": [
+     "photos:write"
     ]
    },
    {
@@ -109,43 +186,56 @@
     "scopes": [
      "documents:write"
     ]
+   },
+   {
+    "description": "delete data across all resources",
+    "key": "companycam.destroy",
+    "name": "Delete",
+    "scopes": [
+     "destroy"
+    ]
    }
   ]
  },
  "oauth_pending_identity": true,
  "problems": [],
- "rate_limits": "documented at developers.companycam.com/rate-limits (per-method); not fetched",
+ "rate_limits": null,
  "registration": "self_serve",
- "registration_note": "Register an Application at app.companycam.com/access-keys/applications (Admin/Manager on a paid plan); no review stated for own use, marketplace publishing goes through the partner program.",
- "researched_at": "2026-12-04",
+ "registration_note": "Create an Application under Access Keys at app.companycam.com/access-keys/applications; requires a paid or trial account, Admin/Manager role.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://help.companycam.com/en/articles/15949273-building-custom-integrations-with-companycam-s-api",
    "https://help.companycam.com/en/articles/6828353-using-companycam-s-legacy-api",
-   "https://github.com/api-evangelist/companycam",
-   "https://www.bolderapps.com/integrations/companycam",
    "https://help.companycam.com/en/articles/14724612-creating-access-tokens-and-application-keys",
-   "https://apis.io/scopes/companycam/companycam-scopes",
-   "https://docs.companycam.com/docs/oauth",
    "https://developers.companycam.com/llms.txt",
-   "https://supergood.ai/api-report-card/companycam"
+   "https://developers.companycam.com/oauth",
+   "https://docs.companycam.com/docs/oauth",
+   "https://docs.companycam.com/docs/getting-started",
+   "https://mindcloud.co/docs/universal/rest/companycam/latest/introduction/authentication",
+   "https://librecam.com/companycam-api",
+   "https://companycam.readme.io/docs/oauth",
+   "https://apis.io/scopes/companycam/companycam-scopes",
+   "https://companycam.readme.io/docs/oauth.md",
+   "https://apis.io/providers/companycam",
+   "https://gist.github.com/chadwilken/3f25bfc8a1184078a762191b2ece9943"
   ],
   "pipeline": "research.py",
-  "tokens": 19186
+  "tokens": 24149
  },
  "slug": "companycam",
  "sources": [
   "https://help.companycam.com/en/articles/15949273-building-custom-integrations-with-companycam-s-api",
-  "https://help.companycam.com/en/articles/6828353-using-companycam-s-legacy-api",
   "https://help.companycam.com/en/articles/14724612-creating-access-tokens-and-application-keys",
-  "https://docs.companycam.com/docs/oauth",
-  "https://developers.companycam.com/llms.txt"
+  "https://developers.companycam.com/llms.txt",
+  "https://developers.companycam.com/oauth",
+  "https://docs.companycam.com/docs/oauth"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "companycam.com"
 }

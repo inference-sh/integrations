@@ -941,6 +941,7 @@ atlassian-rovo:
   provider:
     name: Atlassian Rovo
     website: atlassian.com
+    tos_uri: https://www.atlassian.com/legal/archives/product-specific-terms/product-terms-082024
   display_name: Atlassian Rovo
   docs_url: https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token
 auth0:
@@ -1064,6 +1065,20 @@ azure-devops:
     tos_uri: https://visualstudio.microsoft.com/license-terms/
   display_name: Azure DevOps
   docs_url: https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops
+balldontlie:
+  secrets:
+  - BALLDONTLIE_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.balldontlie.io
+  provider:
+    name: balldontlie
+    website: balldontlie.io
+    tos_uri: https://www.balldontlie.io/terms.html
+    policy_uri: https://www.balldontlie.io/privacy.html
+  display_name: balldontlie
+  docs_url: https://epl.balldontlie.io
 bannerbear:
   secrets:
   - BANNERBEAR_API_KEY
@@ -1570,6 +1585,7 @@ brightdata:
     kind: api_key
     hosts:
     - api.brightdata.com
+    - ub.api.brightdata.com
   provider:
     name: Bright Data
     website: brightdata.com
@@ -2433,7 +2449,7 @@ connecteam:
   provider:
     name: Connecteam
     website: connecteam.com
-    tos_uri: https://connecteam.com/ai-terms/
+    tos_uri: https://connecteam.com/terms-conditions/
     policy_uri: https://connecteam.com/privacy/
   display_name: Connecteam
   docs_url: https://developer.connecteam.com/docs/authentication-1
@@ -3407,7 +3423,7 @@ eodhd:
   provider:
     name: EODHD
     website: eodhd.com
-    tos_uri: https://eodhd.com/financial-apis/terms-conditions
+    tos_uri: https://eodhd.com/affiliate-terms
     policy_uri: https://eodhd.com/financial-apis/privacy-policy
   display_name: EODHD
   docs_url: https://eodhd.com/financial-apis/quick-start-with-our-financial-data-apis
@@ -3880,7 +3896,7 @@ fullenrich:
     tos_uri: https://fullenrich.com/tos
     policy_uri: https://fullenrich.com/privacy-policy
   display_name: FullEnrich
-  docs_url: https://docs.fullenrich.com/api/v2/general/introduction
+  docs_url: https://docs.fullenrich.com/api/v2/general/authentication
 gamma:
   secrets:
   - GAMMA_API_KEY

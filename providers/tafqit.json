@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Converts a submitted number to Arabic or English words; no account data involved, any key gets the same answers for the same input.",
-  "free_tier": "BASIC plan: free, 100 requests per month (hard limit; requests stop until next month)",
-  "price_note": "PRO $8.99/mo for 5,000 requests (then $0.01 per extra); ULTRA $24.99/mo for 30,000 requests (then $0.005 per extra)",
+  "data_scope_why": "Converts submitted numbers to Arabic or English words; no account data is involved and any key gets the same answers.",
+  "free_tier": "BASIC plan: free, 100 requests/month (hard limit); requests stop until the start of next month",
+  "price_note": "PRO $8.99/mo for 5,000 requests, then $0.01 per extra; ULTRA $24.99/mo for 30,000 requests, then $0.005 per extra",
   "pricing_model": "subscription",
-  "pricing_url": "https://rapidapi.com/postscripter/api/tafqit/pricing"
+  "pricing_url": "https://tafqit.com/api"
  },
  "company": {
-  "checked_at": "2026-12-29",
+  "checked_at": "2026-12-30",
   "domains": [
    "tafqit.com",
    "rapidapi.com"
@@ -41,7 +41,7 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "arabic number to words conversion",
+ "description": "numbers to arabic words",
  "docs_url": "https://tafqit.com/api",
  "drift": [],
  "history": [
@@ -94,27 +94,47 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-28"
+  },
+  {
+   "api_hosts": [
+    "tafqit.p.rapidapi.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "TAFQIT_RAPIDAPI_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://rapidapi.com/postscripter/api/tafqit",
+    "key_prefix": null,
+    "param_name": "X-RapidAPI-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-29"
   }
  ],
  "key": "herokuapp",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Tafqit",
- "notes": "Key is a RapidAPI key; calls also need an X-RapidAPI-Host: tafqit.p.rapidapi.com header. POST /convert and /convert_multiple. OpenAPI at tafqit.com/openapi.json. The batch key 'herokuapp' is a hosting hint; the vendor is Tafqit. A separate Noqta direct API is early access only.",
+ "notes": "The request also needs an X-RapidAPI-Host: tafqit.p.rapidapi.com header (fixed value). The key is a RapidAPI key, sent to the RapidAPI host. The herokuapp key hints at an old host tafqit.herokuapp.com that is not confirmed by the pages. OpenAPI spec is at tafqit.com/openapi.json. The noqta.tn page describes a separate, not-yet-launched direct API.",
  "oauth": null,
  "problems": [],
- "rate_limits": "BASIC 100 ops/month; PRO 5,000; ULTRA 30,000",
+ "rate_limits": "BASIC 100 ops/month free; PRO 5,000; ULTRA 30,000; overage charged per op",
  "registration": "self_serve",
- "registration_note": "no OAuth; subscribe on the RapidAPI listing to get a key",
- "researched_at": "2026-12-29",
+ "registration_note": "Subscribe on the RapidAPI listing to get a key; no OAuth. A direct Noqta API is announced as early access, not yet live.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://tafqit.com/api",
-   "https://shuffle.security/apps/tafqit",
    "https://noqta.tn/en/tafqit-api",
-   "https://zylalabs.com/api-marketplace/tag/arabic+tafqeet",
+   "https://jentic.com/apis/tafqit.herokuapp.com/tafqit-herokuapp",
    "https://www.npmjs.com/package/tafqit",
+   "https://github.com/MohsenAlyafei/tafqit",
    "https://automotion-mcp-production-6f08e98a6e4b.herokuapp.com/mcp",
    "https://api.apis.guru/v2/specs/cnab-online.herokuapp.com/1.0.0/swagger.json",
    "https://api.apis.guru/v2/specs/exude-api.herokuapp.com/1.0.0/openapi.json",
@@ -123,13 +143,15 @@
    "https://api.apis.guru/v2/specs/tafqit.herokuapp.com/v1/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 19604
+  "tokens": 21486
  },
  "slug": "tafqit",
  "sources": [
   "https://tafqit.com/api"
  ],
- "sources_dropped": [],
+ "sources_dropped": [
+  "https://noqta.tn/en/tafqit-api"
+ ],
  "status": "ready",
  "test_endpoint": null,
  "tier": null,

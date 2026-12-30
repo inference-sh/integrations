@@ -3,12 +3,14 @@
   "airport-web.appspot.com"
  ],
  "api_key": null,
- "auth_options": [],
+ "auth_options": [
+  "none"
+ ],
  "category": "data",
  "confidence": "low",
  "covered_by": null,
  "decision": "leave_out",
- "description": "airport name and website by icao code",
+ "description": "airport name and website by ICAO code",
  "docs_url": "https://airport-web.appspot.com/api/docs",
  "history": [
   {
@@ -30,35 +32,45 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-28"
+  },
+  {
+   "api_hosts": [
+    "airport-web.appspot.com"
+   ],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-29"
   }
  ],
  "key": "appspot",
- "leave_out_reason": "batch key 'appspot' is Google App Engine's shared hosting domain, not a vendor. The only product found is a tiny hobby airportsapi (one endpoint, airport name/URL by ICAO code, mostly German airports). Its auth is unclear: the vendor docs page states none, and a third-party skill listing says OAuth2 without any endpoints. No documented key or OAuth flow exists to build a record from.",
+ "leave_out_reason": "Tiny legacy Google App Engine endpoints demo (one GET airport lookup by ICAO, mostly German airports). The vendor page documents no auth or registration, and the only auth claim (OAuth2) comes from a third-party skill listing. There is no key or OAuth app to configure.",
  "mcp": null,
  "name": "airportsapi",
- "notes": "Key 'appspot' is a generic hosting domain. Pages fetched for the other airport APIs (apiverve, Lumo, SITA) are different vendors and were not used. The base URL https://airport-web.appspot.com/_ah/api appears only on a third-party skill listing, so it was not used as a source.",
+ "notes": "The batch key 'appspot' is a hosting domain, not a vendor. The API is GET /airportsapi/v1/airports/{icao_code}. The base URL https://airport-web.appspot.com/_ah/api comes from a third-party skill listing, not a vendor page. The other airport APIs on the fetched pages (airportsapi.com, API Ninjas, FlightStats, the Heroku AirportAPI) are different products.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "no registration or auth documented on the vendor docs page",
- "researched_at": "2026-12-29",
+ "registration_note": "No registration documented on the vendor page.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://airport-web.appspot.com/api/docs",
    "https://www.skillsdirectory.com/skills/lap-platform-api-aa096640",
-   "https://apiverve.com/marketplace/airports",
-   "https://airport-developer-docs.thinklumo.com",
-   "https://freeapihub.cc/api/airportsapi-transportation",
-   "https://www.developer.aero/api-catalog/airport-api-overview",
+   "https://airportsapi.com",
+   "https://api-ninjas.com/api/airports",
+   "https://github.com/juhahinkula/AirportAPI",
+   "https://developer.flightstats.com/api-docs/airports/v1",
    "https://api.apis.guru/v2/specs/6-dot-authentiqio.appspot.com/6/openapi.json",
    "https://api.apis.guru/v2/specs/airport-web.appspot.com/v1/swagger.json",
    "https://api.apis.guru/v2/specs/6-dot-authentiqio.appspot.com/6/openapi.json",
    "https://api.apis.guru/v2/specs/airport-web.appspot.com/v1/swagger.json"
   ],
   "pipeline": "research.py",
-  "tokens": 18888
+  "tokens": 14436
  },
  "slug": "airportsapi",
  "sources": [
