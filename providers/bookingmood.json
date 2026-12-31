@@ -7,52 +7,30 @@
    "BOOKINGMOOD_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "Admin dashboard, organization settings page (bottom)",
+  "issued_at": "https://www.bookingmood.com/admin (Settings > API keys)",
   "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
   "value_prefix": null
  },
  "auth_options": [
-  "api_key"
+  "api_key",
+  "oauth_user"
  ],
  "category": "commerce",
  "commercial": {
   "api_access": "unknown",
-  "api_access_quote": "",
-  "api_access_url": null,
   "billed_party": "connected_account",
-  "billed_party_quote": "Organization: your workspace, with its own team, settings and subscription.",
-  "billed_party_url": "https://www.bookingmood.com/en-US/docs",
-  "changed": [
-   "api_access: plan_gated -> unknown because no page says the API requires a paid plan or lists API access per plan; the API docs only say a key is needed and are silent on cost, and plan_gated needs no API access without a paid plan",
-   "billed_party: connected_account -> connected_account (kept) because API calls carry no separate charge on the pages and the cost rides the organization's subscription, but the quote is indirect so confidence is limited"
-  ],
-  "confidence": "low",
+  "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "14-day free trial with access to all premium features; no free API tier stated",
-  "judged": "The quote is empty, so it shows nothing about whether a free plan includes API access.",
-  "price_note": "Availability \u20b91.1K/month, Booking \u20b92.1K/month on the pricing page; priced per unit on top of a small base price. The pages do not mention API pricing or which plans include API access.",
+  "data_scope_why": "The API key scopes all data to its organization (products, bookings, calendar events, sites).",
+  "free_tier": null,
+  "price_note": "Availability plan and Booking plan, priced per unit on top of a small base price; 14-day free trial. The page shows localized prices (e.g. R$66.13/month Availability, R$132.25/month Booking). The pages don't say whether API access is limited to certain plans.",
   "pricing_model": "subscription",
-  "pricing_url": "https://www.bookingmood.com/en-US/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.bookingmood.com/en-US/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "Every API request is authenticated with an API key that scopes all data to its organization (bookings, products, contacts).",
-   "free_tier": "14-day free trial with access to all premium features; no permanent free tier stated.",
-   "price_note": "Availability plan \u20b91.1K/month, Booking plan \u20b92.1K/month on the pricing page; the pricing page does not mention API pricing, and the plan depends on the number of rental units.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://www.bookingmood.com/en-US/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "bookingmood.com"
   ],
@@ -60,41 +38,108 @@
   "privacy_url": "https://www.bookingmood.com/en-US/privacy",
   "terms_url": null
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "vacation rental bookings, products, contacts",
+ "description": "vacation rental bookings, products, availability",
  "docs_url": "https://www.bookingmood.com/en-US/api-reference/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://www.bookingmood.com/en-GB/api-reference/authentication"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.bookingmood.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "BOOKINGMOOD_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "Admin dashboard, organization settings page (bottom)",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "bookingmood",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Bookingmood",
- "notes": "API is PostgREST-based; OpenAPI 3.0 spec at https://api.bookingmood.com/v1/openapi.json. Key scopes all data to its organization. Higher limit can be requested from key settings.",
- "oauth": null,
+ "notes": "PostgREST-based API with OpenAPI spec at https://api.bookingmood.com/v1/openapi.json. OAuth 2.1 server metadata at https://www.bookingmood.com/.well-known/oauth-authorization-server (endpoints not stated on fetched pages, so left null). API key is the simpler path; keys can be scoped per area. Token response lists the organizations reached.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": null,
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [
+   "bookings:read",
+   "products:read"
+  ],
+  "extra_authorize_params": {},
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Add offline_access for a refresh token. Access tokens last 1 hour; refresh tokens last 30 days and rotate on each use (single use, 30s grace).",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": false,
+  "scope_separator": " ",
+  "token_endpoint": null,
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": [
+   {
+    "description": "create and change bookings and calendar events",
+    "key": "bookingmood.bookings",
+    "name": "Bookings",
+    "scopes": [
+     "bookings:write"
+    ]
+   },
+   {
+    "description": "create and change products",
+    "key": "bookingmood.products",
+    "name": "Products",
+    "scopes": [
+     "products:write"
+    ]
+   }
+  ]
+ },
  "problems": [],
- "rate_limits": "120 requests per minute per API key, sliding 60s window; 429 with Retry-After",
- "registration": "none",
- "registration_note": "No OAuth app; API keys are created at the bottom of the organization settings page in the admin dashboard.",
- "researched_at": "2026-12-04",
+ "rate_limits": "120 requests per minute per API key (sliding 60s window)",
+ "registration": "self_serve",
+ "registration_note": "OAuth clients register via Dynamic Client Registration at /oauth/register (public clients); confidential clients with a secret require contacting Bookingmood. API keys are created in the admin dashboard.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.bookingmood.com/be-BY/api-reference/authentication",
-   "https://openconnector.dev/docs/tools/bookingmood",
-   "https://www.bookingmood.com/en-GB/api-reference/authentication",
-   "https://www.bookingmood.com/en-US/dpa",
    "https://www.bookingmood.com/en-US/api-reference",
-   "https://www.pabbly.com/connect/integrations/amazon-seller-central-legacy/bookingmood",
-   "https://www.scalekit.com/connectors/bookingmood"
+   "https://www.bookingmood.com/en-GB/api-reference/authentication",
+   "https://www.bookingmood.com/en-US/api-reference/authentication",
+   "https://www.bookingmood.com/be-BY/api-reference/authentication",
+   "https://nango.mintlify.app/docs/api-integrations/bookingmood/connect",
+   "https://mindcloud.co/docs/universal/rest/bookingmood/latest",
+   "https://www.bookingmood.com/en-US/dpa",
+   "https://www.bookingmood.com/en-GB/docs/developers/booking-api",
+   "https://mcpservers.org/servers/usefulapi-io-bookingmood"
   ],
   "pipeline": "research.py",
-  "tokens": 14677
+  "tokens": 20272
  },
  "slug": "bookingmood",
  "sources": [
-  "https://www.bookingmood.com/en-GB/api-reference/authentication",
-  "https://www.bookingmood.com/en-US/api-reference"
+  "https://www.bookingmood.com/en-US/api-reference",
+  "https://www.bookingmood.com/en-US/api-reference/authentication",
+  "https://www.bookingmood.com/en-GB/docs/developers/booking-api"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -102,7 +147,7 @@
   "method": "GET",
   "url": "https://api.bookingmood.com/v1/products"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "bookingmood.com"
 }

@@ -6,7 +6,7 @@
  "confidence": "low",
  "covered_by": null,
  "decision": "leave_out",
- "description": "domain whois lookups and availability",
+ "description": "domain whois, availability, batch checks",
  "docs_url": null,
  "history": [
   {
@@ -34,32 +34,40 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-29"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-30"
   }
  ],
  "key": "apispot",
- "leave_out_reason": "The only page about apispot.io is a third-party listing (xscanhub) that states the auth method is unknown. It gives no vendor docs, endpoints or hosts. The other pages are for different products (bulk-whois-api.com, whoisjson.com, whoisjsonapi.com), not apispot.io.",
+ "leave_out_reason": "The only page about apispot.io is a third-party listing (xscanhub) that says the auth method and endpoints are unknown. The other pages describe different vendors (whoisjson.com, bulk-whois-api.com, whoisfreaks.com), not apispot.io. No vendor-owned docs for apispot.io were provided.",
  "mcp": null,
  "name": "Bulk WHOIS API",
- "notes": "The listing looks like a RapidAPI-hosted API (WHOIS, domain check, batch). It is unrelated to bulk-whois-api.com, which uses a Key/Sign/Time HMAC-SHA512 scheme with two credentials. Auth and endpoints could not be confirmed.",
+ "notes": "The apispot.io WHOIS API appears to be a RapidAPI-hosted listing. Its auth and hosts are undocumented in the supplied pages, so none are guessed. The bulk-whois-api.com page is a different product that signs requests with HMAC (key plus secret), and it is not apispot.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No vendor page for apispot.io was available, so registration is unknown.",
- "researched_at": "2026-12-30",
+ "registration_note": "No vendor documentation was available for apispot.io.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://www.xscanhub.com/apis/apispot-io-whois",
    "https://whoisjson.com/whois-api",
    "https://bulk-whois-api.com/documentation",
-   "https://whoisjsonapi.com/bulk-whois-lookup",
+   "https://whoisfreaks.com/documentation/bulk-whois-api",
    "https://docs.cloud.google.com/chronicle/docs/soar/marketplace-integrations/bulkwhois",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 18085
+  "tokens": 18390
  },
  "slug": "bulk-whois",
  "sources": [],

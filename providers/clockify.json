@@ -1,6 +1,7 @@
 {
  "api_hosts": [
   "api.clockify.me",
+  "reports.api.clockify.me",
   "euc1.clockify.me",
   "use2.clockify.me",
   "euw2.clockify.me",
@@ -24,56 +25,83 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "connected_account",
-  "confidence": "medium",
+  "confidence": "high",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and writes a workspace's time entries, projects, clients and users, which belong to the organization's workspace; access follows the user's role permissions.",
-  "free_tier": "Free plan workspaces can use the API, limited to 30 API requests per hour for the whole workspace and 3 webhooks; paid plans get 50 requests per second.",
-  "price_note": "Paid plans range from $3.99 (Basic) to $11.99 (Enterprise) per seat/month billed annually; the API rides the workspace's plan.",
+  "data_scope_why": "The API reads and writes a workspace's time entries, projects, clients and reports, which belong to the team or company workspace, authenticated with a user's API key.",
+  "free_tier": "Free plan: $0 for up to 5 active users, owner included, with API access limited to 30 requests per hour and 3 webhooks per workspace.",
+  "price_note": "Paid plans per seat per month billed annually: Basic $3.99, Standard $5.49, Pro $7.99, Enterprise $11.99. Monthly billing costs more. Paid plans allow 20 requests per second (50 on Enterprise).",
   "pricing_model": "seat",
-  "pricing_url": "https://clockify.me/help/getting-started/webhook-and-api-limitations"
+  "pricing_url": "https://clockify.me/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "clockify.me"
   ],
-  "found_by": "home page",
+  "found_by": "home page + search",
   "privacy_url": null,
   "terms_url": null
  },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "time entries, projects, clients, workspaces",
+ "description": "time entries, projects, clients, reports",
  "docs_url": "https://docs.clockify.me",
- "drift": [],
+ "drift": [
+  "source changed https://docs.clockify.me"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.clockify.me",
+    "euc1.clockify.me",
+    "use2.clockify.me",
+    "euw2.clockify.me",
+    "apse2.clockify.me"
+   ],
+   "api_key": {
+    "env_names": [
+     "CLOCKIFY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.clockify.me/user/preferences#advanced",
+    "key_prefix": null,
+    "param_name": "X-Api-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "clockify",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Clockify",
- "notes": "Workspaces on a custom subdomain need a key generated on that subdomain. Regional workspaces use a regional host prefix (euc1, use2, euw2, apse2) with /api/v1. Add-on auth via X-Addon-Token also exists. The issued_at URL is inferred from the Profile settings path and is not stated on a fetched page. Page claims about the rate limit conflict (10 req/s per key vs plan-dependent), so the plan-dependent wording is used.",
+ "notes": "Workspaces on a custom subdomain (Enterprise) need a separate key generated there and use {subdomain}.clockify.me hosts. Regional workspaces must use the regional host prefix (euc1, use2, euw2, apse2). Reports use reports.api.clockify.me globally or /report/v1 paths on regional hosts. Keys are shown only once at generation.",
  "oauth": null,
  "problems": [],
- "rate_limits": "X-Api-Key limit depends on workspace plan, counted per workspace; 50 req/s per addon with X-Addon-Token",
+ "rate_limits": "Per workspace: Free 30/hour; Basic/Standard/Pro/Trial 20/s; Enterprise 50/s; add-on token 50/s",
  "registration": "none",
- "registration_note": "No OAuth app registration for the API; users generate an API key in Profile settings (Preferences > Advanced > Manage API keys).",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app; user generates an API key in profile settings (Advanced). Add-ons use X-Addon-Token via CAKE.com Marketplace.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.stitchflow.com/user-management/clockify/api",
    "https://docs.clockify.me",
-   "https://support.ipaas.com/en/articles/18317584-clockify-connections-and-settings",
-   "https://apis.io/apis/clockify/rest-api",
    "https://clockify.me/help/getting-started/single-sign-on-sso",
-   "https://termo.ai/skills/clockify",
-   "https://clockify.me/help/troubleshooting/troubleshooting-sso",
-   "https://lobehub.com/skills/openclaw-skills-clockify",
-   "https://lobehub.com/ja/skills/openclaw-skills-clockify",
-   "https://publicapi.dev/clockify-api"
+   "https://public-api.org/api/413/clockify",
+   "https://www.stitchflow.com/user-management/clockify/api",
+   "https://dlthub.com/context/pipeline/clockify-to-duckdb",
+   "https://support.ipaas.com/en/articles/18317584-clockify-connections-and-settings",
+   "https://dev-docs.marketplace.cake.com/clockify/build/authentication-and-authorization.html",
+   "https://dev-docs.marketplace.cake.com/clockify/learn/quick-start",
+   "https://portable.io/connectors/clockify/snowflake"
   ],
   "pipeline": "research.py",
-  "tokens": 24067
+  "tokens": 22570
  },
  "slug": "clockify",
  "sources": [
@@ -86,7 +114,7 @@
   "method": "GET",
   "url": "https://api.clockify.me/api/v1/user"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "clockify.me"
 }

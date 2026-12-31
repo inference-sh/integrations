@@ -431,15 +431,16 @@ algodocs:
 algolia:
   secrets:
   - ALGOLIA_API_KEY
-  - ALGOLIA_APP_ID
+  - ALGOLIA_APPLICATION_ID
   auth:
     kind: api_key
     fields:
-    - key: ALGOLIA_APP_ID
+    - key: ALGOLIA_APPLICATION_ID
       label: Application ID
       plain: true
     hosts:
     - .algolia.net
+    - .dsn.algolia.net
     - data.us.algolia.com
     in: header
     param_name: x-algolia-api-key
@@ -654,7 +655,7 @@ api-video:
     tos_uri: https://api.video/terms-and-conditions/
     policy_uri: https://api.video/privacy-policy/
   display_name: api.video
-  docs_url: https://docs.api.video/reference/authentication-guide
+  docs_url: https://docs.api.video/reference/basic-authentication
 api2pdf:
   secrets:
   - API2PDF_API_KEY
@@ -1343,7 +1344,7 @@ bitwarden:
     - api.organization
     required_scopes:
     - api.organization
-    token_endpoint: https://identity.bitwarden.com/connect/token
+    token_endpoint: https://identity.{{region}}/connect/token
     client_auth: body
     app_keys:
     - name: region
@@ -1364,6 +1365,9 @@ bland-ai:
     kind: api_key
     hosts:
     - api.bland.ai
+    - eu.api.bland.ai
+    - ca.api.bland.ai
+    - asia.api.bland.ai
   provider:
     name: Bland AI
     website: bland.ai
@@ -1561,7 +1565,7 @@ breezy-hr:
     tos_uri: https://breezy.hr/policies/terms
     policy_uri: https://breezy.hr/privacy
   display_name: Breezy HR
-  docs_url: https://help.breezy.hr/en/articles/15948850-can-i-generate-a-breezy-api-access-token
+  docs_url: https://developer.breezy.hr/reference/authorization
 brevo:
   secrets:
   - BREVO_API_KEY
@@ -2177,6 +2181,7 @@ clockify:
     kind: api_key
     hosts:
     - api.clockify.me
+    - reports.api.clockify.me
     - euc1.clockify.me
     - use2.clockify.me
     - euw2.clockify.me
@@ -2205,20 +2210,6 @@ cloudconvert:
     policy_uri: https://cloudconvert.com/privacy
   display_name: CloudConvert
   docs_url: https://cloudconvert.com/docs/getting-started/introduction
-cloudflare:
-  secrets:
-  - CLOUDFLARE_API_TOKEN
-  auth:
-    kind: api_key
-    hosts:
-    - api.cloudflare.com
-  provider:
-    name: Cloudflare
-    website: cloudflare.com
-    tos_uri: https://www.cloudflare.com/website-terms/
-    policy_uri: https://www.cloudflare.com/privacypolicy/
-  display_name: Cloudflare
-  docs_url: https://developers.cloudflare.com/fundamentals/api/get-started/create-token
 cloudinary:
   secrets:
   - CLOUDINARY_API_KEY

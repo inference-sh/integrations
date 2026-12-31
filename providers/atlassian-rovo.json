@@ -33,14 +33,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The Rovo MCP reads and acts on an organization's Jira, Confluence and Bitbucket workspace data, and allowances pool at the org level.",
-  "free_tier": "No free tier of Rovo. Rovo allowances come with paid Jira/Confluence/etc. plans, e.g. 25 Rovo credits per user per month on Standard, 70 on Premium and 150 on Enterprise (per the Jira pricing page). Embedded AI like summaries stays free.",
-  "price_note": "Pay-as-you-go above the allowance is $0.01 per Rovo credit (7,000 credits = $70); enriched Teamwork Graph/MCP calls mostly cost 1-10 credits each.",
+  "data_scope_why": "The Rovo MCP server reads and acts on an organization's Jira, Confluence and Bitbucket workspace data, which belongs to the org's Atlassian site.",
+  "free_tier": "Each paid plan includes a monthly Rovo credit allowance pooled at org level, for example 25 credits per user on Jira Standard, 70 on Premium and 150 on Enterprise. The Rovo support page says there is no free tier of Rovo, and the Jira Free plan does not include Rovo.",
+  "price_note": "Pay-as-you-go beyond the allowance is $0.01 per Rovo credit (7,000 credits = $70). Basic AI interactions use 10 credits; enriched Teamwork Graph API and MCP tool calls mostly use 1-10 credits each.",
   "pricing_model": "credits",
   "pricing_url": "https://www.atlassian.com/licensing/rovo"
  },
  "company": {
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "domains": [
    "atlassian.com"
   ],

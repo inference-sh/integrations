@@ -12,25 +12,25 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Safe Place returned safety ratings for cities and neighborhoods by coordinates or id; any developer's key gets the same answers and no personal or organization account data is involved.",
-  "free_tier": "Free quota of 1,000 calls per month in the testing environment; in production the 1,000 free calls per month are kept.",
-  "price_note": "\u20ac0.025 per additional call beyond the 1,000 monthly free quota (Safe Place launch post, 2020). The API has since been decommissioned.",
+  "data_scope_why": "Flight, hotel, and destination data is travel inventory and reference data; any developer's key gets the same answers and no one's personal or organizational account data is read.",
+  "free_tier": "Free request quota per month in the test environment and kept in production; in production you pay only for additional calls beyond the free quota (e.g. 2,000 Flight Offers Search, 10,000 Flight Create Orders in test).",
+  "price_note": "Production is pay as you go for calls above the monthly free quota; the pricing page points to a transaction fees list but the per-call prices are not shown in the provided text.",
   "pricing_model": "per_request",
-  "pricing_url": "https://developers.amadeus.com/blog/announcing-safe-place-api-geosure"
+  "pricing_url": "https://admin.developers.amadeus.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "domains": [
    "amadeus.com"
   ],
   "found_by": "home page + search",
-  "privacy_url": "https://admin.developers.amadeus.com/legal/privacy-policy",
+  "privacy_url": "https://amadeus.com/en/policies/travel-builder/privacy",
   "terms_url": "https://amadeus.com/en/policies/terms-of-use"
  },
  "confidence": "medium",
  "covered_by": null,
  "decision": "client_credentials",
- "description": "travel data: flights, hotels, destinations",
+ "description": "flights, hotels, travel data, safety scores",
  "docs_url": "https://developers.amadeus.com/self-service/apis-docs/guides/developer-guides/API-Keys/authorization",
  "drift": [
   "host test.api.amadeus.com unreachable"
@@ -95,48 +95,55 @@
    "decision": "client_credentials",
    "oauth": null,
    "researched_at": "2026-12-29"
+  },
+  {
+   "api_hosts": [
+    "test.api.amadeus.com"
+   ],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "client_credentials",
+   "oauth": null,
+   "researched_at": "2026-12-30"
   }
  ],
  "key": "amadeus",
  "leave_out_reason": null,
  "mcp": null,
- "name": "Amadeus Self-Service APIs (Safe Place)",
- "notes": "The batch item 'Safe Place' (GeoSure partnership) was decommissioned; the record covers the Amadeus Self-Service platform. Token: POST https://test.api.amadeus.com/v1/security/oauth2/token with form grant_type=client_credentials, client_id (API Key), client_secret (API Secret); token expires_in ~1799s; use as Bearer. Production host not stated in the fetched pages, so only the test host is listed. A 2026 Amadeus engineering post says a newer gateway uses a single X-API-Key header (for the Travel Builder plugin beta), which differs from the client-credentials flow.",
+ "name": "Amadeus Self-Service APIs",
+ "notes": "Item named Safe Place is an Amadeus Self-Service API (from GeoSure), not a separate vendor; it uses the shared Amadeus client-credentials flow. Token URL: https://test.api.amadeus.com/v1/security/oauth2/token (form body grant_type, client_id, client_secret; token expires in about 1799s; Bearer). Production host is not stated in the fetched pages, so only the test host is listed. A newer Amadeus Travel Builder plugin uses a gateway with an X-API-Key header, a separate beta product.",
  "oauth": null,
  "problems": [
   "client_credentials without https token endpoint"
  ],
  "rate_limits": null,
  "registration": "self_serve",
- "registration_note": "Register at developers.amadeus.com, create a Self-Service app in My Self-Service Workspace to get API Key and Secret; test environment needs no payment info.",
- "researched_at": "2026-12-30",
+ "registration_note": "Register at developers.amadeus.com, then create an app in My Self-Service Workspace to get an API key and secret; test environment needs no payment info.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://developers.amadeus.com/blog/announcing-safe-place-api-geosure",
+   "https://developers.amadeus.com/blog/neighborhood-safety-map-python",
    "https://developers.amadeus.com/self-service/apis-docs/guides/developer-guides/API-Keys/authorization",
    "https://admin.developers.amadeus.com/blog/making-rest-api-calls-with-ruby-on-rails",
    "https://admin.developers.amadeus.com/blog/building-a-c-rest-api-client",
    "https://amadeus.com/en/engineering-blog/articles/amadeus-travel-builder-plugin-claude-code",
-   "https://developers.amadeus.com/blog/neighborhood-safety-map-python",
-   "https://virgin-voyages-contextsearch.saas.amadeus.com",
-   "https://developers.amadeus.com",
+   "https://developers.amadeus.com/blog/announcing-safe-place-api-geosure",
+   "https://developers.amadeus.com/enterprise/category/hotel",
    "https://www.npmjs.com/package/@aiyan/safeplaces-auth",
-   "https://docs.safe.security/safe-4/docs/accessing-safe-apis",
+   "https://docs.safe.security/docs/accessing-safe-apis",
+   "https://developers.google.com/maps/documentation/places/web-service/get-api-key",
    "https://docs.safe.security/docs/api-credentials",
-   "https://www.avaza.com/avaza-api-authentication-with-personal-access-tokens",
-   "https://developers.google.com/maps/documentation/places/web-service/get-api-key"
+   "https://docs.safe.global/core-api/api-authentication"
   ],
   "pipeline": "research.py",
-  "tokens": 20344
+  "tokens": 20161
  },
  "slug": "amadeus-safe-place",
  "sources": [
-  "https://developers.amadeus.com/blog/announcing-safe-place-api-geosure",
   "https://developers.amadeus.com/self-service/apis-docs/guides/developer-guides/API-Keys/authorization",
-  "https://admin.developers.amadeus.com/blog/making-rest-api-calls-with-ruby-on-rails",
-  "https://admin.developers.amadeus.com/blog/building-a-c-rest-api-client",
-  "https://amadeus.com/en/engineering-blog/articles/amadeus-travel-builder-plugin-claude-code"
+  "https://developers.amadeus.com/blog/neighborhood-safety-map-python",
+  "https://admin.developers.amadeus.com/blog/building-a-c-rest-api-client"
  ],
  "sources_dropped": [],
  "status": "hold",

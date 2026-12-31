@@ -21,23 +21,24 @@
   "value_prefix": null
  },
  "auth_options": [
+  "api_key",
   "basic",
   "oauth_user"
  ],
  "category": "data",
  "commercial": {
-  "api_access": "unknown",
+  "api_access": "free_tier",
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The Cloud API manages an organization's services, API keys, members and backups; keys are scoped to the ClickHouse Cloud organization.",
-  "free_tier": "ClickHouse Cloud starts with $300 in credits over 30 days, no credit card required (a trial for the Cloud product, not stated as an API-specific free tier).",
-  "price_note": "No separate API charge is stated. Cloud usage is billed per compute-unit-hour and per TB-month of storage, e.g. GCP us-central1 Basic at $0.18289/unit/hr and $22.00/TB/mo.",
-  "pricing_model": "unknown",
-  "pricing_url": "https://clickhouse.com/pricing.md"
+  "data_scope_why": "The Cloud API manages an organization's services, API keys and members; API keys are scoped to the organization.",
+  "free_tier": "Start free with $300 in credits for 30 days; the trial ends after 30 days or once the credits are used, then the organization moves to pay-as-you-go.",
+  "price_note": "Usage-based with no monthly minimum: compute per compute-unit-hour (8 GiB RAM, 2 vCPU), storage per TB-month, plus backups, ClickPipes and data egress; compute and storage from $0.056 per unit/hr. Public internet egress from $0.1152/GB.",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://clickhouse.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "clickhouse.com",
    "clickhouse.cloud"
@@ -46,12 +47,44 @@
   "privacy_url": "https://clickhouse.com/legal/privacy-policy",
   "terms_url": "https://clickhouse.com/legal/clickhouse-general-terms-and-conditions"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "cloud services, api keys, backups, queries",
+ "description": "cloud services, api keys, queries",
  "docs_url": "https://clickhouse.com/docs/cloud/manage/openapi",
- "drift": [],
+ "drift": [
+  "source changed https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/authentication.md",
+  "source changed https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/query-api.md"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.clickhouse.cloud"
+   ],
+   "api_key": {
+    "env_names": [
+     "CLICKHOUSE_CLOUD_API_KEY",
+     "CLICKHOUSE_CLOUD_API_SECRET"
+    ],
+    "extra_fields": [
+     {
+      "key": "CLICKHOUSE_CLOUD_API_SECRET",
+      "label": "API key secret",
+      "sensitive": true
+     }
+    ],
+    "issued_at": "ClickHouse Cloud console -> API Keys -> New API Key",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "clickhouse",
  "leave_out_reason": null,
  "mcp": {
@@ -60,33 +93,35 @@
   "url": "https://mcp.clickhouse.cloud/mcp"
  },
  "name": "ClickHouse Cloud",
- "notes": "Cloud API uses HTTP Basic with key ID as username and key secret as password, so two credentials are sent per call. The key ID goes in the user field and the secret in the password, which fits basic auth but is awkward for a single-key entry. The developer role is read-only and the admin role has write access. The remote MCP server is OAuth only (PKCE, dynamic client registration) and read-only. The database HTTP interface (ports 8123/8443) is per-service and uses the database user and password, on a per-service host that the pages don't give.",
+ "notes": "HTTP Basic auth: Key ID as username, Key secret as password; base URL https://api.clickhouse.cloud/v1. Two credentials per call (ID and secret). Keys have developer (read-only) or admin roles, optional expiry and IP allowlist. Secret shown only once at creation. Separate database HTTP interface runs on per-service hosts.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "Cloud API uses key ID and secret from the console; the remote MCP server uses OAuth with dynamic client registration, so no customer-created OAuth app is documented for the REST API.",
- "researched_at": "2026-12-04",
+ "registration_note": "API keys created in ClickHouse Cloud console under API Keys; the Cloud API itself has no documented OAuth app registration (OAuth exists only for the MCP server and CLI).",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.io/security/clickhouse/clickhouse-authentication",
-   "https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/authentication.md",
-   "https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/query-api.md",
-   "https://www.scalekit.com/blog/clickhouse-mcp-vs-api",
-   "https://apis.io/providers/clickhouse",
    "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/jwt-authentication-entra-id",
+   "https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/query-api.md",
+   "https://clickhouse.com/docs/cloud/manage/openapi",
+   "https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/authentication.md",
+   "https://apis.io/security/clickhouse/clickhouse-authentication",
+   "https://github.com/ClickHouse/ClickHouse/blob/master/docs/en/interfaces/cli.md",
+   "https://clickhouse.com/docs/products/cloud/features/ai-ml/remote-mcp",
+   "https://tyler@clickhouse.com/docs/zh/clickstack/observability/mcp",
    "https://apis.io/scopes/clickhouse/clickhouse-scopes",
+   "https://help.sigmacomputing.com/docs/connect-to-clickhouse-oauth.md",
    "https://github.com/Altinity/altinity-mcp/blob/main/docs/oauth_authorization.md",
-   "https://hoop.dev/blog/oauth-2-in-action",
-   "https://clickhouse.com/docs/concepts/features/security/external-authenticators/jwt"
+   "https://clickhouse.com/docs/ar/concepts/features/security/external-authenticators/jwt"
   ],
   "pipeline": "research.py",
-  "tokens": 22393
+  "tokens": 24459
  },
  "slug": "clickhouse",
  "sources": [
-  "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/jwt-authentication-entra-id",
+  "https://clickhouse.com/docs/cloud/manage/openapi",
   "https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/authentication.md",
   "https://github.com/ClickHouse/clickhousectl/blob/main/docs/reference/query-api.md"
  ],
@@ -96,7 +131,7 @@
   "method": "GET",
   "url": "https://api.clickhouse.cloud/v1/organizations"
  },
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "clickhouse.com"
 }

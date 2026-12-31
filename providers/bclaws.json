@@ -1,0 +1,82 @@
+{
+ "api_hosts": [
+  "www.bclaws.gov.bc.ca",
+  "www.bclaws.ca"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "none"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "none",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Serves published BC statutes, regulations and bylaws; no account data, and anyone gets the same answers.",
+  "free_tier": "CiviX Server is described as \"an electronic library providing free public access to law and bylaw content of British Columbia\"; the API is released under the King's Printer Licence, which allows commercial and non-commercial use.",
+  "price_note": null,
+  "pricing_model": "free",
+  "pricing_url": "https://www.bclaws.gov.bc.ca/civix/template/complete/api/index.html"
+ },
+ "company": {
+  "checked_at": "2026-12-31",
+  "domains": [
+   "bclaws.ca",
+   "bc.ca"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://www2.gov.bc.ca/gov/content/home/privacy",
+  "terms_url": "https://www.bclaws.gov.bc.ca/civix/content/tos/tos/"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "british columbia statutes, regulations, bylaws",
+ "docs_url": "http://www.bclaws.ca/civix/template/complete/api/index.html",
+ "key": "bclaws",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BC Laws",
+ "notes": "CiviX Server RESTful API returns raw XML or formatted HTML for laws, bylaws and related collections. The pages describe no authentication, so it appears open and keyless. Under the schema, auth_options is [\"none\"] with no key block, but the decision enum has no 'none' value, so 'api_key' is a poor fit here and likely should be reclassified. Endpoint paths are visible only as site URLs of the form /civix/content/... and /civix/document/id/...; the API_content, API_document and API_search pages were not fetched. Content is licensed under the King's Printer Licence; some local bylaw content (e.g. Abbotsford) falls under a Local Government Bylaw Licence.",
+ "oauth": null,
+ "problems": [
+  "api_key without env_names"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No app or key registration documented; the pages only offer a mailing list for API change notices.",
+ "researched_at": "2026-12-31",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "http://www.bclaws.ca/bclawsapi.html",
+   "http://www.bclaws.ca/civix/template/complete/api/index.html",
+   "https://www.bclaws.ca",
+   "https://www.bclaws.ca/civix/content/oic?xsl=%2Ftemplates%2Fbrowse.xsl&bcgovtm=20200506_GCPE_AM_COVID_9_NOTIFICATION_BCGOV_BCGOV_EN_BC__NOTIFICATION",
+   "https://www.bclaws.ca/civix/content/complete?xsl=%2Ftemplates%2Fbrowse.xsl",
+   "http://www.bclaws.ca/civix/document/LOC/lc/statreg/--%20L%20--/Local%20Government%20Bylaw%20Notice%20Enforcement%20Act%20%5BSBC%202003%5D%20c.%2060/link",
+   "http://www.bclaws.ca/civix/document/id/complete/statreg/13_229_2002a",
+   "http://bclaws.ca/gov/content/environment",
+   "https://www.bclaws.gov.bc.ca/bclawsapi.html",
+   "https://www.scrums.com/cloud-hub/bc-laws",
+   "https://github.com/bcgov/bc-laws-api",
+   "https://www.facts.dev/api/bc-laws-api",
+   "https://bcgov.github.io/common-service-showcase/onboarding/aps.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22923
+ },
+ "slug": "bclaws",
+ "sources": [
+  "http://www.bclaws.ca/bclawsapi.html",
+  "http://www.bclaws.ca/civix/template/complete/api/index.html",
+  "https://www.bclaws.ca"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "bclaws.ca"
+}

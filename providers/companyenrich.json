@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Company and people enrichment and search over CompanyEnrich's own database of 33M+ companies; any key gets the same answers and no customer account data is read.",
-  "free_tier": "Free trial with 500 credits; Autocomplete Companies, Preview API (Scale plan) and Logo API cost 0 credits; counting matches and checking your account are free.",
-  "price_note": "Starter $49/month for 5,000 credits ($0.0098 per credit); Pro $149/month for 50,000 credits; Scale $549/month for 500,000 credits.",
+  "data_scope_why": "Company and people enrichment/search over CompanyEnrich's own dataset of 33M+ companies and 204M+ profiles; any key gets the same answers and no customer account data is involved.",
+  "free_tier": "A free trial with 500 credits; Autocomplete Companies, Preview API and Logo API are free (Preview API is listed under the Scale plan features).",
+  "price_note": "Starter 5,000 credits at $0.0098/credit (about $49/mo per the vendor's blog); Pro $0.0030/credit; Scale $0.0011/credit. Company Enrichment is 1 credit, People Search 2 credits/profile, Find Email 10, Find Mobile 30.",
   "pricing_model": "credits",
   "pricing_url": "https://companyenrich.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "companyenrich.com"
   ],
@@ -42,7 +42,36 @@
  "decision": "api_key",
  "description": "company and people enrichment, search",
  "docs_url": "https://docs.companyenrich.com/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://docs.companyenrich.com/quickstart",
+  "source changed https://docs.companyenrich.com/authentication",
+  "source changed https://docs.companyenrich.com/docs/getting-started",
+  "source changed https://docs.companyenrich.com/docs/mcp-server",
+  "source changed https://docs.companyenrich.com/api-reference/v2/overview",
+  "source changed https://docs.companyenrich.com/docs/company-enrichment-api-examples"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.companyenrich.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "COMPANYENRICH_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.companyenrich.com/access-keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "companyenrich",
  "leave_out_reason": null,
  "mcp": {
@@ -51,31 +80,31 @@
   "url": "https://mcp.companyenrich.com/mcp"
  },
  "name": "CompanyEnrich",
- "notes": "Bearer API key in Authorization header. /v2/me is free and returns credit balance. Hosted MCP also accepts an API key via Authorization Bearer header. V1 API only for accounts created before Dec 1, 2026.",
+ "notes": "Hosted MCP supports sign-in login or an Authorization Bearer API key. A free demo mode exists at api.companyenrich.com/demo/v2. Calls consume credits; GET /v2/me is free.",
  "oauth": null,
  "problems": [],
- "rate_limits": "documented at docs.companyenrich.com/docs/rate-limit (not fetched)",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth app registration; users create an API key at app.companyenrich.com/access-keys",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app registration; keys are created in the dashboard at app.companyenrich.com/access-keys.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.companyenrich.com/quickstart",
-   "https://companyenrich.com/product/company-enrichment-api",
    "https://docs.companyenrich.com/docs/getting-started",
-   "https://docs.companyenrich.com/docs/company-enrichment-api-examples",
    "https://docs.companyenrich.com/docs/mcp-server",
-   "https://docs.companyenrich.com/authentication",
    "https://docs.companyenrich.com/api-reference/v2/overview",
-   "https://docs.companyenrich.com/api-reference/v1/overview",
-   "https://apis.apievangelist.com/store/companyenrich-company-enrichment-api",
-   "https://github.com/CompanyEnrich",
-   "https://apis.apievangelist.com/store/companyenrich-user-api",
-   "https://publicapi.dev/company-enrich-api"
+   "https://docs.companyenrich.com/authentication",
+   "https://docs.companyenrich.com/docs/company-enrichment-api-examples",
+   "https://public-api.org/api/1457/companyenrich",
+   "https://docs.companyenrich.com/docs/similar-companies-api-examples",
+   "https://nango.mintlify.app/docs/api-integrations/companyenrich/connect",
+   "https://companyenrich.com/.well-known/oauth-protected-resource",
+   "https://apis.io/scopes/fullenrich/fullenrich-scopes",
+   "https://github.com/CompanyEnrich"
   ],
   "pipeline": "research.py",
-  "tokens": 24305
+  "tokens": 23569
  },
  "slug": "companyenrich",
  "sources": [
@@ -92,7 +121,7 @@
   "method": "GET",
   "url": "https://api.companyenrich.com/v2/me"
  },
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "companyenrich.com"
 }
