@@ -1,0 +1,53 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "none"
+ ],
+ "category": "data",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "syriac lexicon words, roots, entries",
+ "docs_url": "https://sedra.bethmardutho.org/pages/api-docs.html",
+ "key": "bethmardutho",
+ "leave_out_reason": "Public read-only API with no credential or sign-in documented; the pages show no key or OAuth. The API is a legacy Sedra IV compatibility layer that stops answering 12 months after Sedra V launched.",
+ "mcp": null,
+ "name": "SEDRA IV API",
+ "notes": "Base URL not shown in the fetched page text. Data is CC BY-NC 4.0. The API page holds an OpenAPI reference but it was not fetched. The support.sedna.com page is about a different vendor (Sedna) and was ignored.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Rate-limited (limits not stated); bulk downloads recommended for the whole dataset",
+ "registration": "none",
+ "registration_note": "No registration documented for the public API; rate-limited.",
+ "researched_at": "2027-01-01",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://sedra.bethmardutho.org/pages/api-docs.html",
+   "https://sedra.bethmardutho.org/pages/tutorials.html",
+   "https://sedra.bethmardutho.org/pages/faq.html",
+   "https://sedra.bethmardutho.org/pages/lexeme.html?id=38146",
+   "https://sedra.bethmardutho.org/pages/login.html",
+   "https://sedra.bethmardutho.org/about/sedra",
+   "https://apis.guru/apis/bethmardutho.org",
+   "https://support.sedna.com/hc/en-us/articles/27328194160151-API-Credential-Management-OAuth-Authentication",
+   "https://api.apis.guru/v2/specs/bethmardutho.org/1.0.0/swagger.json",
+   "https://api.apis.guru/v2/specs/bethmardutho.org/1.0.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 14601
+ },
+ "slug": "sedra",
+ "sources": [
+  "https://sedra.bethmardutho.org/pages/api-docs.html",
+  "https://sedra.bethmardutho.org/pages/faq.html",
+  "https://sedra.bethmardutho.org/about/sedra"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "sedra.bethmardutho.org"
+}

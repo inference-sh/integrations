@@ -19,36 +19,17 @@
  "category": "productivity",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "Cognito Forms API integrations are available with a Pro, Team, or Enterprise plan. See pricing details.",
-  "api_access_url": "https://www.cognitoforms.com/support/1146/faq/which-plan-levels-include-access-to-the-cognito-forms-api",
   "billed_party": "connected_account",
-  "billed_party_quote": "These charges (if applicable) will appear on your organization's monthly invoice. If you exceed the number of included monthly requests, you'll be charged $20 per bucket of 100,000 requests.",
-  "billed_party_url": "https://www.cognitoforms.com/support/477/faq/how-am-i-billed-for-integration-usage",
-  "changed": [],
-  "confidence": "high",
+  "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "Free Individual plan (100 entries/mo, 1 user) has no API access; API requests are included only from Pro upward (2,000/mo on Pro).",
-  "price_note": "Pro $24/mo (2,000 API requests/mo), Team $49/mo (10,000), Enterprise $174/mo (100,000); overage $20 per 100,000 requests. Annual billing is cheaper.",
+  "data_scope_why": "The API reads and writes an organization's forms, entries and documents, and the org's plan and usage govern it.",
+  "free_tier": "Individual plan is FREE with 100 entries / mo., 1 user, 100 MB of storage. The API request allowances listed are for Pro, Team and Enterprise only.",
+  "price_note": "API requests are included per plan (Pro 2,000/mo, Team 10,000/mo, Enterprise 100,000/mo); overage is $20 per 100,000 requests. Paid plans start at $24/mo (Pro, monthly billing).",
   "pricing_model": "subscription",
-  "pricing_url": "https://www.cognitoforms.com/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.cognitoforms.com/support/478/data-integration/managing-integrations"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and writes an organization's forms, entries and documents, and usage and billing are tracked per organization.",
-   "free_tier": "Individual plan is FREE with 100 entries/mo, 1 user and 100 MB storage. The pages list API request allowances only for Pro, Team and Enterprise, not for Individual.",
-   "price_note": "Pro $24/mo (2,000 API requests/mo), Team $49/mo (10,000), Enterprise $174/mo (100,000); overage $20 per 100,000 requests.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://www.cognitoforms.com/support/478/data-integration/managing-integrations"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-01",
   "domains": [
    "cognitoforms.com"
   ],
@@ -61,33 +42,59 @@
  "decision": "api_key",
  "description": "forms, entries, documents",
  "docs_url": "https://www.cognitoforms.com/support/475/data-integration/cognito-forms-api",
- "drift": [],
+ "drift": [
+  "source changed https://www.cognitoforms.com/support/475/data-integration/cognito-forms-api"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "www.cognitoforms.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "COGNITO_FORMS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.cognitoforms.com/support/475/data-integration/cognito-forms-api",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "cognito-forms",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Cognito Forms",
- "notes": "Key sent as Authorization: Bearer or ?access_token= URL param. Keys have scopes (forms/entries read/write/delete), optional expiry, up to five per integration. Third-party API catalogs (not vendor) suggest an oauth2 scheme, but vendor pages document only API keys. API base https://www.cognitoforms.com/api seen in example URL. The AWS Cognito pages are unrelated (Amazon Cognito, a different product) and were ignored.",
+ "notes": "Key is sent as Authorization: Bearer, or as ?access_token= URL param. Keys have scopes (forms and entries read/write/delete), optional expiry, up to five per integration. Key is shown only once. Host www.cognitoforms.com is from the docs example URL (https://www.cognitoforms.com/api/forms/__/entries). Third-party aggregator listings mention an OAuth authorizationCode flow, but the vendor pages fetched do not document it, so it is not used.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "API keys created by org owners/admins in Organization Settings > Integrations > New API Key; no OAuth app registration documented on vendor pages",
- "researched_at": "2026-12-04",
+ "registration_note": "API keys are created by org owners/admins in Organization Settings > Integrations > New API Key; plan-gated (Pro, Team, Enterprise)",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://www.cognitoforms.com/integrations/89/cognito-forms-api",
    "https://www.cognitoforms.com/support/475/data-integration/cognito-forms-api",
-   "https://github.com/api-evangelist/cognito-forms",
+   "https://mindcloud.co/docs/universal/rest/cognito-forms/latest/introduction/authentication",
+   "https://unifyapps.com/docs/unify-integrations/cognito-forms",
    "https://apis.io/security/cognito-forms/cognito-forms-authentication",
    "https://apis.apievangelist.com/store/cognito-forms-forms-api",
    "https://apis.io/scopes/cognito-forms/cognito-forms-scopes",
    "https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html",
-   "https://repost.aws/fr/questions/QUnhrxb08MRJaH7hIRtUnCKA/oauth-password-grant-type-with-cognito",
-   "https://github.com/aws-samples/sample-cognito-oauth2-token-exchange/blob/main/docs/IMPLEMENTATION_GUIDE.md"
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html",
+   "https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.html",
+   "https://docs.cyberark.com/identity/latest/en/content/applications/certified-apps/cognitoforms-oidc.htm"
   ],
   "pipeline": "research.py",
-  "tokens": 18258
+  "tokens": 22929
  },
  "slug": "cognito-forms",
  "sources": [
@@ -97,7 +104,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "cognitoforms.com"
 }

@@ -8,7 +8,7 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "leave_out",
- "description": "song similarity search by lyrics",
+ "description": "song lyrics similarity search",
  "docs_url": "https://asuarez.dev/searchly",
  "history": [
   {
@@ -34,19 +34,27 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-31"
   }
  ],
  "key": "asuarez",
- "leave_out_reason": "Hobby project by an individual developer; the maintainer's page states the API is no longer deployed publicly (run your own deployment). The API has no authentication and no hosted service to connect to. The similarly named Searchly products (trysearchly.com, searchly.pro) are different vendors.",
+ "leave_out_reason": "Personal hobby project by Albert Suarez; the page states the API is no longer deployed for public use and must be self-hosted. No auth scheme documented. Other 'Searchly' products in the pages (trysearchly.com, searchly.pro, search1api) are different vendors.",
  "mcp": null,
  "name": "SearchLy API v1",
- "notes": "Docs referenced searchly.asuarez.dev/api/v1 with endpoints /similarity/by_song, /similarity/by_content, /song/search, but the page says it is no longer publicly deployed. Not to be confused with Searchly AI-visibility (trysearchly.com, Bearer API key, app.trysearchly.com/api/v1) or Searchly Pro WordPress search (searchly.pro, X-API-Key), which are separate vendors.",
+ "notes": "The page says the API is not deployed publicly anymore. The project is MIT-licensed and self-hostable via docker-compose. The former public host searchly.asuarez.dev was linked but is not confirmed live. The batch name is ambiguous with other Searchly products, which are different companies.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No auth or app registration; the public instance is discontinued, self-hosted only (MIT open source).",
- "researched_at": "2026-12-31",
+ "registration_note": "No public deployment; no OAuth app or key issuance.",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -55,23 +63,21 @@
    "https://asuarez.dev/covid19-bot",
    "https://asuarez.dev",
    "https://docs.trysearchly.com/api/introduction",
-   "https://prowl.world/service/searchly-api-v1",
-   "https://jentic.com/apis/asuarez.dev/searchly",
-   "https://www.trysearchly.com/blog/how-to-connect-ai-search-data-with-mcp-and-rest-api",
+   "https://docs.trysearchly.com/mcp/api-key",
    "https://searchly.pro/documentation",
+   "https://github.com/swetank09gupta/searchly/blob/master/SETUP.md",
+   "https://www.search1api.com/docs/essentials/authentication",
    "https://api.apis.guru/v2/specs/asuarez.dev/searchly/1.0/openapi.json",
    "https://api.apis.guru/v2/specs/asuarez.dev/searchly/1.0/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 22887
+  "tokens": 22327
  },
  "slug": "searchly-lyrics",
  "sources": [
   "https://asuarez.dev/searchly"
  ],
- "sources_dropped": [
-  "https://jentic.com/apis/asuarez.dev/searchly"
- ],
+ "sources_dropped": [],
  "status": "excluded",
  "test_endpoint": null,
  "tier": null,

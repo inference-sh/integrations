@@ -25,14 +25,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "An api.video API key reads and manages the account holder's own hosted videos, live streams and analytics in their project; it is not one person's private account and not public data.",
-  "free_tier": "Video encoding is free; the pricing page also says 'No commitments or credit card required' to start. No free allowance of hosting or delivery is stated.",
-  "price_note": "Pay-as-you-go: hosting $0.00285 and delivery $0.0017 (per minute, per the terms' per-minute billing); encoding free. Custom domain add-on 60\u20ac/month.",
+  "data_scope_why": "An API key accesses the subscriber's own project workspace (videos, live streams, analytics) on a professional/business-only service; it is the account holder's content, not a public dataset.",
+  "free_tier": "Encoding is free of charge; the pricing page also says 'No commitments or credit card required' to start, but no free hosting or delivery quota is stated.",
+  "price_note": "Pay-as-you-go: video hosting $0.00285 and delivery $0.0017 (per minute, per the terms); encoding free; custom domain add-on 60\u20ac/month.",
   "pricing_model": "per_unit",
   "pricing_url": "https://api.video/pricing"
  },
  "company": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "domains": [
    "api.video"
   ],
@@ -43,8 +43,8 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "video hosting, uploads, live streams, analytics",
- "docs_url": "https://docs.api.video/reference/basic-authentication",
+ "description": "video hosting, uploads, live streams",
+ "docs_url": "https://docs.api.video/reference/authentication-guide",
  "drift": [],
  "history": [
   {
@@ -88,44 +88,66 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [
+    "ws.api.video",
+    "sandbox.api.video"
+   ],
+   "api_key": {
+    "env_names": [
+     "API_VIDEO_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://dashboard.api.video/overview",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-31"
   }
  ],
  "key": "api",
  "leave_out_reason": null,
  "mcp": null,
  "name": "api.video",
- "notes": "Basic auth uses the API key as the username with an empty password (keep the trailing colon). The documented alternative is to POST the key to /auth/api-key for a bearer token that lasts 3600s, refreshed via /auth/refresh. Production (ws.api.video) and sandbox (sandbox.api.video) keys are not interchangeable. The production key requires a plan and card.",
+ "notes": "Basic auth with the API key as username (empty password, keep the trailing colon) is documented and works directly. Separate sandbox and production keys and hosts: production keys on ws.api.video, sandbox keys on sandbox.api.video. Optional disposable bearer token via POST /auth/api-key (1 hour, refresh via /auth/refresh) is not required. Delegated upload tokens exist for client-side uploads.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app; API keys are created in the dashboard at dashboard.api.video (separate sandbox and production keys).",
- "researched_at": "2026-12-31",
+ "registration_note": "No OAuth; API keys are created in the dashboard (sandbox key always available, production key needs a plan).",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.api.video/reference/authentication-guide",
    "https://docs.api.video/reference/api/Advanced-authentication",
-   "https://docs.api.video/reference/basic-authentication",
    "https://api.video/blog/video-trends/token-based-authentication",
+   "https://docs.api.video/reference/basic-authentication",
    "https://api.video/blog/tutorials/upload-a-big-video-file-using-python",
    "https://docs.api.video/reference/disposable-bearer-token-authentication",
-   "https://docs.api.video/reference/authentication-invalid-access-token",
-   "https://apis.io/security/api-video/api-video-authentication",
-   "https://www.unifyapps.com/docs/unify-integrations/api-video",
+   "https://docs.api.video/vod/delegated-upload-tokens",
    "https://docs.api.video/sdks/api-clients/apivideo-nodejs-client",
+   "https://api.video/blog/tutorials/authentication-tutorial",
+   "https://api.video/features",
    "https://marketplace-mcp.us-east-1.api.aws/mcp",
    "https://api.apis.guru/v2/specs/api.video/1/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 20821
+  "tokens": 23954
  },
  "slug": "api-video",
  "sources": [
   "https://docs.api.video/reference/authentication-guide",
+  "https://docs.api.video/reference/api/Advanced-authentication",
   "https://docs.api.video/reference/basic-authentication",
   "https://docs.api.video/reference/disposable-bearer-token-authentication",
-  "https://docs.api.video/reference/api/Advanced-authentication"
+  "https://docs.api.video/vod/delegated-upload-tokens"
  ],
  "sources_dropped": [],
  "status": "ready",

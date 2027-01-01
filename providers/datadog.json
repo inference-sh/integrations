@@ -17,50 +17,28 @@
   ],
   "issued_at": "https://docs.datadoghq.com/account_management/personal-access-tokens",
   "key_prefix": null,
-  "param_name": "dd-application-key",
+  "param_name": "DD-API-KEY",
   "placement": "header",
   "value_prefix": null
  },
  "auth_options": [
-  "oauth_user",
-  "api_key"
+  "api_key",
+  "oauth_user"
  ],
  "category": "devtools",
  "commercial": {
   "api_access": "unknown",
-  "api_access_quote": "",
-  "api_access_url": null,
-  "billed_party": "unknown",
-  "billed_party_quote": "",
-  "billed_party_url": null,
-  "changed": [
-   "api_access: plan_gated -> unknown because no page says API access needs a paid plan or is free, so no quote decides it",
-   "billed_party: connected_account -> unknown because no page states who pays for API calls, so no quote decides it"
-  ],
-  "confidence": "low",
+  "billed_party": "connected_account",
+  "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": null,
-  "price_note": "Pricing is per product unit (e.g. Datadog Apps $20 per active user per month billed annually; Synthetic API Tests $5 per 10K runs per month; Log ingest $0.10 per GB on-demand). The pages do not say the API itself is charged or gated.",
+  "data_scope_why": "Datadog API keys and application keys belong to an organization's account, and the API reads and writes that org's monitors, metrics, logs and dashboards.",
+  "free_tier": "Free tier of the product: up to five Basic hosts with 1-day metric retention, at no cost. The pages do not say whether API use itself is free or charged.",
+  "price_note": "Infrastructure Pro is $15 per infra host per month billed annually ($18 month-to-month), from the list price page.",
   "pricing_model": "per_unit",
-  "pricing_url": "https://www.datadoghq.com/pricing/list",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.datadoghq.com/pricing/list"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "Datadog API and application keys belong to an organization's account and read or write that org's metrics, logs, monitors, dashboards and incidents.",
-   "free_tier": null,
-   "price_note": "Pricing is per product unit, e.g. Infrastructure Pro $15 per infra host per month billed annually, Custom Metrics $5 per 100 per month. The pages do not say the API itself is charged separately.",
-   "pricing_model": "per_unit",
-   "pricing_url": "https://www.datadoghq.com/pricing/list"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-01",
   "domains": [
    "datadoghq.com",
    "datadoghq.eu"
@@ -72,16 +50,82 @@
  "confidence": "low",
  "covered_by": null,
  "decision": "api_key",
- "description": "metrics, logs, monitors, dashboards, incidents",
+ "description": "monitors, metrics, logs, dashboards",
  "docs_url": "https://docs.datadoghq.com/account_management/personal-access-tokens",
  "drift": [
-  "host api.{site} unreachable"
+  "source changed https://docs.datadoghq.com/extend/authorization/oauth2_endpoints",
+  "source changed https://docs.datadoghq.com/extend/authorization/oauth2_in_datadog",
+  "source changed https://docs.datadoghq.com/extend/integrations/api_integration",
+  "source changed https://www.datadoghq.com/blog/datadog-api-authentication",
+  "source changed https://docs.datadoghq.com/account_management/personal-access-tokens"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.datadoghq.com",
+    "api.datadoghq.eu"
+   ],
+   "api_key": {
+    "env_names": [
+     "DD_API_KEY",
+     "DD_APP_KEY"
+    ],
+    "extra_fields": [
+     {
+      "key": "DD_SITE",
+      "label": "Datadog site (e.g. datadoghq.com)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://docs.datadoghq.com/account_management/personal-access-tokens",
+    "key_prefix": null,
+    "param_name": "dd-application-key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "low",
+   "decision": "api_key",
+   "oauth": {
+    "account_id": null,
+    "authorization_endpoint": "https://app.datadoghq.com/oauth2/v1/authorize",
+    "callback_params": [
+     "domain",
+     "code"
+    ],
+    "client_auth": "body",
+    "default_scopes": [],
+    "extra_authorize_params": {},
+    "identifier": null,
+    "name_template": null,
+    "per_tenant": null,
+    "pkce": true,
+    "refresh": "access token TTL 1 hour; marketplace refresh tokens do not expire unless revoked",
+    "required_scopes": [],
+    "revocation_endpoint": "https://api.datadoghq.com/oauth2/v1/revoke",
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://api.datadoghq.com/api/v2/oauth2/token",
+    "token_request": "form",
+    "userinfo_url": null,
+    "write_capabilities": [
+     {
+      "description": "create an intake API key on behalf of the user",
+      "key": "datadog.api_keys",
+      "name": "Create API key",
+      "scopes": [
+       "api_keys_write"
+      ]
+     }
+    ]
+   },
+   "researched_at": "2026-12-04"
+  }
  ],
  "key": "datadog",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Datadog",
- "notes": "OAuth is only for published marketplace partner clients. A Personal Access Token can be sent as Bearer or in the dd-application-key header; PATs are the documented credential for users and service account tokens (SAT) for automation. Intake endpoints use an API key (dd-api-key). Sites are regional (datadoghq.com, datadoghq.eu, ap1.datadoghq.com), so the host depends on the customer's site. Exact PAT/SAT creation paths and key prefixes were not in the fetched pages.",
+ "notes": "Classic auth is two headers: DD-API-KEY (org) plus DD-APPLICATION-KEY (read/manage calls), per the third-party reference; the vendor blog says application keys become legacy after Q3 2026 in favour of Personal Access Tokens (user) and Service Access Tokens (ddsat_ prefix), which need no API key. Sites are regional (US1, US3, US5, EU, AP1, AP2, US1-FED); the host depends on the customer's site. The token endpoint shown in the docs is /api/v2/oauth2/token, while another page says /oauth2/v1/token. Exact PAT header and format were not on the fetched page.",
  "oauth": {
   "account_id": null,
   "authorization_endpoint": "https://app.datadoghq.com/oauth2/v1/authorize",
@@ -118,8 +162,8 @@
  "problems": [],
  "rate_limits": null,
  "registration": "partner",
- "registration_note": "OAuth clients are created in the Datadog Developer Platform via a partner developer organization; unpublished clients only work in that partner org.",
- "researched_at": "2026-12-04",
+ "registration_note": "OAuth clients are created in the Datadog Developer Platform by partners; until published they only authorize in the partner sandbox org. Custom OAuth clients are in Preview by request.",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -128,16 +172,15 @@
    "https://docs.datadoghq.com/extend/integrations/api_integration",
    "https://www.datadoghq.com/blog/datadog-api-authentication",
    "https://docs.datadoghq.com/account_management/personal-access-tokens",
-   "https://docs.datadoghq.com/api/latest/scopes",
-   "https://docs.datadoghq.com/api/latest/oauth2-client-public/register-an-oauth2-client",
-   "https://docs.datadoghq.com/api/latest/oauth2-client-public",
-   "https://docs.datadoghq.com/api/latest/authentication",
-   "https://registry.terraform.io/providers/DataDog/datadog/latest/docs",
-   "https://datadoghq.dev/datadog-api-client-python/datadog_api_client.v1.api.html",
-   "https://www.scalekit.com/blog/datadog-mcp-vs-api"
+   "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations",
+   "https://apilibrary.dev/apis/datadog/authentication",
+   "https://prismatic.io/docs/components/datadog",
+   "https://apis.io/scopes/datadog/datadog-scopes",
+   "https://docs.datadoghq.com/extend/authorization/oauth2_endpoints.md",
+   "https://ptc-arena.github.io/arena-dev-help/arena-connect/connectors/datadog"
   ],
   "pipeline": "research.py",
-  "tokens": 20305
+  "tokens": 23537
  },
  "slug": "datadog",
  "sources": [
@@ -145,12 +188,17 @@
   "https://docs.datadoghq.com/extend/authorization/oauth2_in_datadog",
   "https://docs.datadoghq.com/extend/integrations/api_integration",
   "https://www.datadoghq.com/blog/datadog-api-authentication",
-  "https://docs.datadoghq.com/account_management/personal-access-tokens"
+  "https://docs.datadoghq.com/account_management/personal-access-tokens",
+  "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 1,
- "unverified": [],
+ "tier": null,
+ "unverified": [
+  "host=api.us3.datadoghq.com",
+  "host=api.us5.datadoghq.com",
+  "host=api.ap1.datadoghq.com"
+ ],
  "website": "datadoghq.com"
 }

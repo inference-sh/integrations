@@ -1,0 +1,97 @@
+{
+ "api_hosts": [
+  "api-bdc.net",
+  "api.bigdatacloud.net"
+ ],
+ "api_key": {
+  "env_names": [
+   "BIGDATACLOUD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://www.bigdatacloud.com/signup (dashboard: Account \u2192 Credentials)",
+  "key_prefix": null,
+  "param_name": "x-bdc-key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free_tier",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
+  "data_scope": "public",
+  "data_scope_why": "IP geolocation, reverse geocoding, phone/email validation and network data return the same answers for any key; no personal or org account data is read.",
+  "free_tier": "Free forever: up to 10k\u201350k calls/month depending on API package, no credit card; reverse geocoding includes 50,000 free requests a month; client-side free APIs need no key.",
+  "price_note": "Paid plans Bronze 100k/mo, Silver 1M/mo, Gold 10M/mo with optional pay-as-you-go overage from US$2.995 per 10k (Bronze), US$2.49 (Silver), US$1.999 (Gold); the homepage lists Bronze from US$9.95.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.bigdatacloud.com/pricing"
+ },
+ "company": {
+  "checked_at": "2027-01-01",
+  "domains": [
+   "bigdatacloud.com",
+   "api-bdc.net",
+   "bigdatacloud.net"
+  ],
+  "found_by": "home page + search",
+  "privacy_url": "https://www.bigdatacloud.com/privacy-and-cookie-policy",
+  "terms_url": "https://www.bigdatacloud.com/terms-and-conditions"
+ },
+ "confidence": "high",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "ip geolocation, reverse geocoding, phone validation",
+ "docs_url": "https://www.bigdatacloud.com/docs/authentication",
+ "key": "bigdatacloud",
+ "leave_out_reason": null,
+ "mcp": {
+  "auth": "api_key",
+  "official": true,
+  "url": null
+ },
+ "name": "BigDataCloud",
+ "notes": "Key may also be sent as the query parameter key=. api-bdc.net serves keyed packages; api.bigdatacloud.net serves free client-side endpoints, which need no key and must not be called from a server. An official MCP server is available as the npm package @bigdatacloudapi/mcp-server (stdio, run via npx) and has no hosted URL. GraphQL is at https://api-bdc.net/graphql/{package-name}.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "No per-second limits; monthly volume quota per plan, HTTP 403 when exceeded",
+ "registration": "none",
+ "registration_note": "No OAuth; API key is created automatically at signup (free, no credit card).",
+ "researched_at": "2027-01-01",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://www.bigdatacloud.com/docs/authentication",
+   "https://www.bigdatacloud.com/docs/getting-started",
+   "https://www.bigdatacloud.com/docs/sdks",
+   "https://www.bigdatacloud.com/docs",
+   "https://www.bigdatacloud.com/docs/article/getting-started",
+   "https://www.bigdatacloud.com/docs/endpoints",
+   "https://www.bigdatacloud.com/docs/api-domains",
+   "https://packagist.org/packages/bigdatacloudapi/php-api-client",
+   "https://www.bigdatacloud.com/docs/graphql",
+   "https://api.apis.guru/v2/specs/bigdatacloud.net/1.0.0/openapi.json",
+   "https://api-bdc.net/graphql/{package-name}",
+   "https://api.apis.guru/v2/specs/bigdatacloud.net/1.0.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21956
+ },
+ "slug": "bigdatacloud",
+ "sources": [
+  "https://www.bigdatacloud.com/docs/authentication",
+  "https://www.bigdatacloud.com/docs/getting-started",
+  "https://www.bigdatacloud.com/docs/sdks",
+  "https://www.bigdatacloud.com/docs/endpoints",
+  "https://www.bigdatacloud.com/docs/api-domains",
+  "https://www.bigdatacloud.com/docs/graphql"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "bigdatacloud.com"
+}

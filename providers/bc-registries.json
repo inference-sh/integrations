@@ -8,7 +8,7 @@
   "extra_fields": [
    {
     "key": "BC_REGISTRIES_ACCOUNT_ID",
-    "label": "Account ID (sent as Account-Id header)",
+    "label": "Account-Id header",
     "sensitive": false
    }
   ],
@@ -22,10 +22,10 @@
   "api_key"
  ],
  "category": "other",
- "confidence": "medium",
+ "confidence": "low",
  "covered_by": null,
  "decision": "leave_out",
- "description": "business registry filings, payments, account data",
+ "description": "bc business registry, pay, account lookups",
  "docs_url": "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
  "history": [
   {
@@ -52,47 +52,71 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [],
+   "api_key": {
+    "env_names": [
+     "BC_REGISTRIES_API_KEY",
+     "BC_REGISTRIES_ACCOUNT_ID"
+    ],
+    "extra_fields": [
+     {
+      "key": "BC_REGISTRIES_ACCOUNT_ID",
+      "label": "Account ID (sent as Account-Id header)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://www.bcregistry.gov.bc.ca/",
+    "key_prefix": null,
+    "param_name": "x-apikey",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-31"
   }
  ],
  "key": "bc",
- "leave_out_reason": "Access is gated: API key issued only after emailing BC Registries with a signed API Terms of Use agreement and a Premium Subscriber account; requests also need an Account-Id header (two credentials per call). Vendor-linking OAuth-like flow is 'coming soon' and issues a linking key, not a token. API hosts are not stated on the fetched pages.",
+ "leave_out_reason": "Keys are issued by email request after a signed API Terms of Use and a Premium account with pre-authorized debit. Calls also need an Account-Id header as a second credential, and some require a user bearer token. The batch item 'gov.bc.ca \u2013 news' is a generic government site name, not a single API product.",
  "mcp": null,
- "name": "BC Registries (Service BC Connect)",
- "notes": "Production uses account.bcregistry.gov.bc.ca; sandbox uses sandbox.account.bcregistry.gov.bc.ca (account sites, not confirmed as API hosts). $1.50 per transaction fee per Terms of Use. Separate PharmaNet API (Ministry of Health) uses OAuth2 client credentials via the APS portal but requires a signed Vendor Participation Agreement; endpoints not given. Name 'bcdc' (BC Data Catalogue) is not what these pages cover.",
+ "name": "BC Registries (Service BC Connect APIs)",
+ "notes": "The x-apikey header and Account-Id header are documented. API hosts are not stated on the fetched pages, so they are left empty. The PharmaNet gateway is a separate OAuth2 system that needs a signed Vendor Participation Agreement. The API Services Portal (api.gov.bc.ca) is a separate gateway for government teams.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
- "registration": "review",
- "registration_note": "Email bcregistries@gov.bc.ca with signed API Terms of Use and BC Registries account number; sandbox key first, then production key, shown in the account dashboard.",
- "researched_at": "2026-12-31",
+ "registration": "partner",
+ "registration_note": "Email bcregistries@gov.bc.ca with signed API Terms of Use and account number; the sandbox key comes first, then the production key. Keys are visible to Account Administrators under Account Information - Developer Tools.",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://developer.connect.gov.bc.ca/en-CA/products/get-started/about",
+   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/about",
    "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
-   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/connect/overview",
-   "https://developer.connect.gov.bc.ca/shared/api-terms-of-use.pdf",
    "https://digital.gov.bc.ca/technology/api/portal",
-   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/pay/overview",
+   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/connect/overview",
    "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/software-development-guidelines/conformance-standards/vol-5c-transport-api-gateway.pdf",
-   "https://dev03.myeducation.gov.bc.ca/aspen/help/Content/System_Administration/OAuth_Access.htm?TocPath=Take+a+survey%7CManage+locker+information%7COAuth+Access%7C_____0",
+   "https://www2.gov.bc.ca/assets/gov/government/services-for-government-and-broader-public-sector/information-technology-services/standards-files/614_application_specs.pdf",
    "https://sdt.myeducation.gov.bc.ca/aspen/help/Content/System_Administration/OAuth_Access.htm?TocPath=System+Administration%7CManaging+Aspen%7CUnderstanding+User+Security+in+Aspen%7C_____5",
-   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/apis-summary",
+   "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/technical-bulletins/traffic-and-electrical/tb-2022/te-2022-01-moti-its-hosting-software.pdf",
    "https://id.gov.bc.ca/oauth2/privacy-zones",
-   "https://apis.io/security/british-columbia-data-catalogue/british-columbia-data-catalogue-authentication",
-   "https://bcgov.github.io/bcdata",
-   "https://apimcp.kr/catalog/api-govbcca-bcdc",
+   "https://swastik.codes/marketplace/gov-bc-ca/bc-gov-news-api-service-1-0",
    "https://github.com/bcgov/gwa/wiki/Developer-Guide",
-   "https://bcgov.github.io/data-publication/pages/dps_bcdc_api_w_common_calls.html"
+   "https://jentic.com/apis/gov.bc.ca/news",
+   "https://digital.gov.bc.ca/bcgov-common-components/api-program-services"
   ],
   "pipeline": "research.py",
-  "tokens": 19573
+  "tokens": 19411
  },
  "slug": "bc-registries",
  "sources": [
+  "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/about",
   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/connect/overview",
-  "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/pay/overview",
-  "https://developer.connect.gov.bc.ca/shared/api-terms-of-use.pdf"
+  "https://developer.connect.gov.bc.ca/en-CA/products/get-started/about"
  ],
  "sources_dropped": [],
  "status": "excluded",

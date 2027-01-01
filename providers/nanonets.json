@@ -1,6 +1,8 @@
 {
  "api_hosts": [
-  "app.nanonets.com"
+  "app.nanonets.com",
+  "agents.nanonets.com",
+  "extraction-api.nanonets.com"
  ],
  "api_key": {
   "env_names": [
@@ -20,17 +22,17 @@
  "category": "ai",
  "commercial": {
   "api_access": "free_tier",
-  "billed_party": "connected_account",
+  "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API runs document extraction workflows on the customer's own documents and workspace (models, workflows, shared team credits), so the data belongs to the customer's org, not to a public dataset.",
-  "free_tier": "Starter plan: \"$50 in free credits, no card required\"; API access is listed in Starter. Then \"$100/month for 100 credits.\"",
-  "price_note": "Pay per block run: $0.02 simple, $0.10 standard AI, $0.30 complex AI (data extraction, generative AI); volume discounts up to 40%.",
+  "data_scope_why": "The API runs on documents the key owner submits (invoices, contracts) inside their own Nanonets workspace or account. It reads no third-party or public dataset, and the customers are mainly businesses.",
+  "free_tier": "Docstrange pricing page: \"500 pages for free\", one-time free credits with no features gate-kept and no payment required. The free tier is for personal and non-commercial use only. The main pricing page says \"Start free with $50 in credits, no card required.\"",
+  "price_note": "Docstrange pay as you go: $1 = 100 credits, 1 credit per page. The nanonets.com workflow product offers $100/month for 100 credits, and complex AI blocks cost about $0.30 per run.",
   "pricing_model": "credits",
-  "pricing_url": "https://nanonets.com/pricing"
+  "pricing_url": "https://docstrange.nanonets.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-01",
   "domains": [
    "nanonets.com"
   ],
@@ -41,46 +43,72 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "document ocr, data extraction, workflows",
+ "description": "document ocr, data extraction, agents",
  "docs_url": "https://docs.nanonets.com/reference/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://agents.nanonets.com/docs/authentication"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "app.nanonets.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "NANONETS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.nanonets.com/#/keys",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "nanonets",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Nanonets",
- "notes": "Docs show the key sent as HTTP Basic auth username with an empty password (the page also mentions an Authorization header with the raw key). A newer agents.nanonets.com product uses workspace-scoped API keys from Settings > API Keys; its API host is not stated in the fetched pages, so only app.nanonets.com is listed. No key prefix documented.",
+ "notes": "Three products with separate keys. Classic API (app.nanonets.com/v2) uses Basic auth with the key as username and an empty password. The Agents platform (agents.nanonets.com/api/v1) uses a workspace-scoped Bearer key. Docstrange (extraction-api.nanonets.com) uses a Bearer key. The record models only the classic Basic placement. The UsefulAPI MCP server is third-party, not official.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "Docstrange: free 20 pages/min, pay as you go 300 pages/min, enterprise 100 pages/sec",
  "registration": "none",
- "registration_note": "No OAuth app registration documented; API keys are created in the Nanonets dashboard (Account Info > API Keys).",
- "researched_at": "2026-12-04",
+ "registration_note": "API keys created in the dashboard; no OAuth app registration documented",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.nanonets.com/reference/authentication",
-   "https://apis.io/security/nanonets/nanonets-authentication",
-   "https://www.npmjs.com/nanonets",
-   "https://agents.nanonets.com/docs/tools/python_code_tool",
-   "https://agents.nanonets.com/docs/authentication",
    "https://nanonets.com/integrations",
-   "https://github.com/api-evangelist/nanonets"
+   "https://agents.nanonets.com/docs/authentication",
+   "https://docstrange.nanonets.com/docs/authentication",
+   "https://docs.nanonets.com/reference/authentication.md",
+   "https://mcpservers.org/servers/usefulapi-io-nanonets",
+   "https://nanonets.readme.io/reference/authentication",
+   "https://agents.nanonets.com/docs/tools/python_code_tool",
+   "https://github.com/neondatabase/website/tree/main/content/docs/guides/oauth-integration.md",
+   "https://nanonets.com/blog/netsuite-api",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 11855
+  "tokens": 23830
  },
  "slug": "nanonets",
  "sources": [
   "https://docs.nanonets.com/reference/authentication",
   "https://agents.nanonets.com/docs/authentication",
-  "https://nanonets.com/integrations"
+  "https://docstrange.nanonets.com/docs/authentication"
  ],
- "sources_dropped": [
-  "https://www.npmjs.com/nanonets"
- ],
+ "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "nanonets.com"
 }

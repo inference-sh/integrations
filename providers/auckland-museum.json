@@ -12,14 +12,14 @@
   "billed_party": "none",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Serves the museum's public collections, objects and Online Cenotaph records as linked open data; no account-specific data, and anyone gets the same answers.",
-  "free_tier": "No API key is required; the API is free to use, limited to 1,000 calls per day (SPARQL 100 per day) under non-commercial terms.",
-  "price_note": "No charges stated; the museum says it is committed to sharing free of charge. Higher rate limits are available by contacting the museum.",
+  "data_scope_why": "Museum collections, Cenotaph records and media are open linked data; no account is involved and every caller gets the same answers.",
+  "free_tier": "No key required in Version 2 of the API; rate limits of 1,000 requests per day for /search, /id and /id/media, and 100 per day for /sparql. Terms limit use to non-commercial purposes.",
+  "price_note": "No pricing listed; the terms cap use at 1,000 API calls per day and invite contact about higher limits.",
   "pricing_model": "free",
   "pricing_url": "https://www.aucklandmuseum.com/legal/api-terms-and-conditions"
  },
  "company": {
-  "checked_at": "2026-12-30",
+  "checked_at": "2027-01-01",
   "domains": [
    "aucklandmuseum.com"
   ],
@@ -27,12 +27,11 @@
   "privacy_url": "https://www.aucklandmuseum.com/legal/privacy-statement",
   "terms_url": "https://www.aucklandmuseum.com/legal/website-terms-of-use"
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
- "decision": "leave_out",
- "description": "museum collections, objects, images, cenotaph records",
+ "decision": "api_key",
+ "description": "museum collections, cenotaph records, media",
  "docs_url": "http://api.aucklandmuseum.com",
- "drift": [],
  "history": [
   {
    "api_hosts": [
@@ -63,47 +62,59 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [
+    "api.aucklandmuseum.com"
+   ],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-31"
   }
  ],
  "key": "aucklandmuseum",
- "leave_out_reason": "Public open API (Linked Open Data) that no longer requires an API key or any credential; nothing to bind to a connection.",
+ "leave_out_reason": null,
  "mcp": null,
  "name": "Auckland Museum API",
- "notes": "Elasticsearch-style /search, /id subject lookup, /id/media and /sparql endpoints. Responses are HTML, JSON or JSON-LD depending on the Accept header. Non-commercial use terms apply.",
+ "notes": "Open linked-data API with no authentication. Decision labelled api_key only because no 'none' decision exists; the auth option is none, so no credential is stored. Search mirrors the Elasticsearch API; SPARQL queries are limited to 10 seconds. Terms limit use to non-commercial and 1,000 calls per day.",
  "oauth": null,
- "problems": [],
+ "problems": [
+  "api_key without env_names"
+ ],
  "rate_limits": "/search, /id and /id/media: 10 req/s, 1000/day; /sparql: 5 req/s, 100/day",
  "registration": "none",
- "registration_note": "No registration or key needed; previously issued keys are obsolete. Terms limit use to non-commercial and 1,000 calls/day.",
- "researched_at": "2026-12-31",
+ "registration_note": "No key or registration needed; API key requirement was removed in version 2, old keys are obsolete. Terms of use apply (non-commercial metadata).",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "http://api.aucklandmuseum.com",
+   "https://api.aucklandmuseum.com/apidoc",
+   "https://www.aucklandmuseum.com/legal/api-terms-and-conditions",
    "https://www.aucklandmuseum.com/discover/collections/our-data",
    "https://www.aucklandmuseum.com/discover/collections/Our-Data",
-   "https://www.aucklandmuseum.com/legal/api-terms-and-conditions",
+   "https://www.aucklandmuseum.com/discover/collections/our-data/retired_data",
    "https://api.aucklandmuseum.com/id/humanhistory/object/10048/identifier",
-   "https://api.aucklandmuseum.com/apidoc",
-   "http://api.aucklandmuseum.com/id/humanhistory/object/695090/acquisition/1",
    "https://api.aucklandmuseum.com",
    "https://livecontext.ai/integrations/auckland-museum-api",
-   "https://aucklandmuseum-com.docs.specway.com",
+   "https://jentic.com/apis/aucklandmuseum.com/aucklandmuseum",
    "https://api.apis.guru/v2/specs/aucklandmuseum.com/2.0.0/swagger.json",
    "https://api.apis.guru/v2/specs/aucklandmuseum.com/2.0.0/swagger.json"
   ],
   "pipeline": "research.py",
-  "tokens": 19519
+  "tokens": 19032
  },
  "slug": "auckland-museum",
  "sources": [
   "http://api.aucklandmuseum.com",
-  "https://www.aucklandmuseum.com/discover/collections/our-data",
+  "https://api.aucklandmuseum.com/apidoc",
   "https://www.aucklandmuseum.com/legal/api-terms-and-conditions",
-  "https://api.aucklandmuseum.com/apidoc"
+  "https://www.aucklandmuseum.com/discover/collections/our-data"
  ],
  "sources_dropped": [],
- "status": "excluded",
+ "status": "hold",
  "test_endpoint": {
   "method": "GET",
   "url": "https://api.aucklandmuseum.com/search/collectionsonline/_search?q=ice%20axe"

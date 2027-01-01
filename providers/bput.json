@@ -6,17 +6,9 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "not_a_vendor",
- "description": "university student services and exam portal",
+ "description": "university exam results and student services",
  "docs_url": null,
  "history": [
-  {
-   "api_hosts": [],
-   "api_key": null,
-   "confidence": "high",
-   "decision": "not_a_vendor",
-   "oauth": null,
-   "researched_at": "2026-12-26"
-  },
   {
    "api_hosts": [],
    "api_key": null,
@@ -48,43 +40,52 @@
    "decision": "not_a_vendor",
    "oauth": null,
    "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2026-12-31"
   }
  ],
  "key": "ac",
- "leave_out_reason": "bput.ac.in is the site of an Odisha state university, not a SaaS/API vendor. The pages show only student portals (certificates, exam login, results) and no developer docs, API, OAuth or API keys. The other pages fetched (a GitHub project, a Scribd study note, Qiniu and dLocal docs) are unrelated to this vendor.",
+ "leave_out_reason": "bput.ac.in is a university in Odisha (Biju Patnaik University of Technology), not an API product. The pages show only web portals with username/password sign-in (exam, student services) and no developer docs, API, or OAuth. The Qiniu 'bput' pages fetched are an unrelated chunk-upload endpoint name.",
  "mcp": null,
  "name": "BPUT (Biju Patnaik University of Technology)",
- "notes": "University website; student login is for human portal use only.",
+ "notes": "Name collision: 'bput' is also an upload API in Qiniu Kodo, which is unrelated to this item.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No public developer API or app registration documented.",
- "researched_at": "2026-12-31",
+ "registration_note": "no developer registration or public API documented",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://exam.bput.ac.in",
+   "https://hackathon.bput.ac.in/api/files/notices/office%20order-For%20PrincipalsDirectors%20%26%20Hackathon%20Coordinators_1790079521651_e73482.pdf",
    "https://studentservices.bput.ac.in",
-   "https://www.bput.ac.in/contact-bput.html",
-   "https://hackathon.bput.ac.in/guidelines",
+   "https://www.bput.ac.in/page.php?purl=quicklink",
+   "https://hackathon.bput.ac.in/api/files/notices/Annexure_1_Venue_Partner_EoI_Guidelines_1789631050155_295847.pdf",
    "https://www.bput.ac.in",
-   "https://www.bput.ac.in/organisation-structure.html",
-   "https://github.com/Debi-Prasad-Panda/BPUT/blob/main/TECHNICAL.md",
-   "https://www.scribd.com/document/1103025692/BPUT-PCAC4002-Module-2-Microservices-API-Gateway-Serverless-CI-CD-pdf",
+   "https://www.bput.ac.in/contact-bput.html",
+   "https://www.bput.ac.in/colleges-under-bput.html",
    "http://78re52.com0.z0.glb.qiniucdn.com/docs/v6/api/reference/up/bput.html",
-   "https://docs.dlocal.com/docs/generate-signature",
-   "https://api.apis.guru/v2/specs/core.ac.uk/2.0/swagger.json",
-   "https://api.apis.guru/v2/specs/ebi.ac.uk/1.0/swagger.json"
+   "https://www.bput.ac.in/old-site/circular-notices.php",
+   "https://developer-doc.qiniu.com/products/kodo/3939-overview-of-the-api",
+   "https://api.apis.guru/v2/specs/core.ac.uk/2.0/swagger.json"
   ],
   "pipeline": "research.py",
-  "tokens": 31762
+  "tokens": 26842
  },
  "slug": "bput",
  "sources": [
-  "https://www.bput.ac.in/contact-bput.html",
+  "https://www.bput.ac.in",
   "https://studentservices.bput.ac.in",
-  "https://exam.bput.ac.in"
+  "https://exam.bput.ac.in",
+  "https://www.bput.ac.in/contact-bput.html"
  ],
  "sources_dropped": [],
  "status": "excluded",

@@ -7,7 +7,7 @@
    "FIREBERRY_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "Fireberry settings gear > Integration > API Forms > My Token",
+  "issued_at": "Profile picture > Profile > Account Security > API Access Token",
   "key_prefix": null,
   "param_name": "tokenid",
   "placement": "header",
@@ -29,7 +29,7 @@
   "pricing_url": "https://www.fireberry.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-01",
   "domains": [
    "fireberry.com"
   ],
@@ -37,51 +37,76 @@
   "privacy_url": "https://www.fireberry.com/legal/privacy-policy",
   "terms_url": "https://www.fireberry.com/legal/terms-of-service"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "accounts, tickets, tasks, custom records",
- "docs_url": "https://www.fireberry.com/articles/getting-started-with-rest-api",
- "drift": [],
+ "description": "crm records, accounts, tickets, tasks",
+ "docs_url": "https://developers.fireberry.com/docs/authentication",
+ "drift": [
+  "host api.fireberry.com unreachable"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.fireberry.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "FIREBERRY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "Fireberry settings gear > Integration > API Forms > My Token",
+    "key_prefix": null,
+    "param_name": "tokenid",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "fireberry",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Fireberry",
- "notes": "Vendor page says to put the TokenID in request headers but the screenshot is not readable, so the header name 'tokenid' is an assumption and should be verified. Token is per-system and acts as a personal credential.",
+ "notes": "Header is tokenid, not Authorization. Token acts as the user and is bound to that user's permissions; deactivated user's token fails. Formerly called Powerlink. Older docs point to Settings gear > Integration > API Forms > My Token.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "100 requests per minute per company by default; plan-based daily limit",
  "registration": "none",
- "registration_note": "No OAuth app documented on vendor pages; user copies system TokenID from Settings > Integration > API Forms.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app; each user copies a personal API access token (TokenID) from their profile.",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://truto.one/integrations/detail/fireberry",
-   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
-   "https://www.skillsdirectory.com/skills/membranedev-fireberry",
    "https://www.fireberry.com/articles/getting-started-with-rest-api",
-   "https://mindcloud.co/docs/universal/rest/fireberry/latest/introduction/requests",
-   "https://shogo.ai/integrations/composio-fireberry",
-   "https://www.fireberry.com/legal/security-and-trust-overview",
-   "https://corsair.dev/integrations/fireberry",
-   "https://tessl.io/registry/skills/github/membranedev/application-skills/fireberry",
-   "https://www.agenticfabriq.com/integrations/fireberry"
+   "https://developers.fireberry.com/docs/quick-start",
+   "https://mindcloud.co/docs/universal/rest/fireberry/0.0.8/introduction/authentication",
+   "https://fireberry.readme.io/docs/authentication",
+   "https://addtocrm.com/how-to-find-api-key/fireberry",
+   "https://nango.mintlify.app/docs/api-integrations/fireberry/connect",
+   "https://www.activepieces.com/mcp/fireberry",
+   "https://developers.fireberry.com/docs/create-and-deploy",
+   "https://www.fireberry.com/legal/security-and-trust-overview"
   ],
   "pipeline": "research.py",
-  "tokens": 9409
+  "tokens": 20729
  },
  "slug": "fireberry",
  "sources": [
-  "https://www.fireberry.com/articles/getting-started-with-rest-api"
+  "https://www.fireberry.com/articles/getting-started-with-rest-api",
+  "https://developers.fireberry.com/docs/quick-start",
+  "https://fireberry.readme.io/docs/authentication"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://api.fireberry.com/metadata/records"
+  "url": "https://api.fireberry.com/api/record/account"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "fireberry.com"
 }

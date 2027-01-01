@@ -22,14 +22,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Converts submitted numbers to Arabic or English words; no account data is read, and any key gets the same answer for the same input.",
-  "free_tier": "BASIC plan: free, 100 requests / month (hard limit; requests stop until the next month)",
-  "price_note": "PRO $8.99/mo for 5,000 requests, then $0.01 per extra; ULTRA $24.99/mo for 30,000 requests, then $0.005 per extra",
+  "data_scope_why": "Converts a submitted number into Arabic or English words; no account data is read, and any key gets the same answer.",
+  "free_tier": "Basic plan: free, 100 requests per month (hard limit; requests stop until the start of next month)",
+  "price_note": "Pro $8.99/mo for 5,000 requests, then $0.01 per extra; Ultra $24.99/mo for 30,000 requests, then $0.005 per extra",
   "pricing_model": "subscription",
   "pricing_url": "https://tafqit.com/api"
  },
  "company": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "domains": [
    "tafqit.com",
    "rapidapi.com"
@@ -136,6 +136,7 @@
    "researched_at": "2026-12-30"
   }
  ],
+ "kept": "2027-01-01: research found 1 vendor pages, this record stands on 2",
  "key": "herokuapp",
  "leave_out_reason": null,
  "mcp": null,
@@ -146,7 +147,7 @@
  "rate_limits": "BASIC 100 operations/month free; PRO 5,000; ULTRA 30,000; overage billed per operation",
  "registration": "self_serve",
  "registration_note": "No OAuth. The key is issued by subscribing to the Tafqit service on RapidAPI (free BASIC plan available).",
- "researched_at": "2026-12-31",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
