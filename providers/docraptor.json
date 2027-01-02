@@ -7,7 +7,7 @@
    "DOCRAPTOR_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "https://app.docraptor.com",
+  "issued_at": "https://docraptor.com/account",
   "key_prefix": null,
   "param_name": null,
   "placement": "basic_user",
@@ -21,16 +21,16 @@
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
-  "confidence": "high",
+  "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "DocRaptor converts HTML or URLs the caller supplies into PDF/Excel; it reads no personal or organizational account data, and any API key gets the same conversion service.",
-  "free_tier": "Free plan with 5 document conversions per month, plus unlimited free watermarked test documents on every plan; no overage allowed on the Free plan.",
-  "price_note": "Paid plans start at $15/mo (Basic, 125 documents); overage is a per-document price by plan, ranging from 12\u00a2 down to 2.5\u00a2 per document.",
+  "data_scope_why": "DocRaptor converts HTML the caller submits into PDF/Excel files; it reads no account's own data, and any API key gets the same conversion service.",
+  "free_tier": "Free plan limited to 5 document conversions per month; unlimited test (watermarked) documents are included in every plan, including free.",
+  "price_note": "Paid plans start at $15/month; per-document pricing ranges from 2.5\u00a2 to 12\u00a2, with metered overage beyond plan limits.",
   "pricing_model": "per_unit",
-  "pricing_url": "https://docraptor.com/signup"
+  "pricing_url": "https://docraptor.com/document-hosting"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "docraptor.com"
   ],
@@ -41,45 +41,74 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "convert html to pdf and excel",
+ "description": "html to pdf and excel documents",
  "docs_url": "https://docraptor.com/documentation/api/making_documents",
- "drift": [],
+ "drift": [
+  "source changed https://docraptor.com/documentation/api/making_documents",
+  "source changed https://docraptor.com/documentation/article/4322985-making-pdf-documents-with-zapier",
+  "source changed https://docraptor.com/about"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.docraptor.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "DOCRAPTOR_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.docraptor.com",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "basic_user",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "docraptor",
  "leave_out_reason": null,
  "mcp": null,
  "name": "DocRaptor",
- "notes": "HTTP Basic with API key as username and blank password (preferred); alternatively query parameter user_credentials. Synchronous creation has a 60 second limit. A test endpoint is not documented on the fetched pages. Zapier guide uses docraptor.com/docs, but the API overview says POST to api.docraptor.com/docs. DocRaptor joined Artifex in Oct 2025.",
+ "notes": "HTTP Basic with API key as username and blank password (preferred); alternative is the user_credentials query parameter. Base URL https://api.docraptor.com; POST /docs for sync, /async_docs for async. Joined Artifex Software in Oct 2025. The only MCP server found is a third-party one (UsefulAPI), so none is recorded.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "too many simultaneous document generation requests return 403",
  "registration": "none",
- "registration_note": "no OAuth; API key found on the account dashboard after signup",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API key is shown on the account dashboard after signup.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docraptor.com/documentation/api/making_documents",
-   "https://apis.io/security/docraptor/docraptor-authentication",
-   "https://help.keragon.com/hc/en-us/articles/22872457911442-How-to-find-your-API-key-in-DocRaptor",
    "https://docraptor.com/documentation/article/4322985-making-pdf-documents-with-zapier",
-   "https://stackshare.io/stackups/docraptor-vs-docspring",
-   "https://docspring.com/comparisons/docraptor",
-   "https://developer.lofty.com/authentication/oauth2",
-   "https://docraptor.com/about"
+   "https://docraptor.com/about",
+   "https://help.docraptor.com/en/articles/1070669-making-documents-with-the-rest-api",
+   "https://dlthub.com/context/source/docraptor",
+   "https://mindcloud.co/docs/universal/rest/docraptor/latest/introduction/authentication",
+   "https://mcpservers.org/servers/usefulapi-io-docraptor",
+   "https://apis.io/providers/docraptor",
+   "https://vercel.com/connect/docraptor",
+   "https://github.com/DocRaptor/docraptor-java/tags",
+   "https://faun.dev/toolbox/docraptor-vs-pdfco"
   ],
   "pipeline": "research.py",
-  "tokens": 13109
+  "tokens": 23738
  },
  "slug": "docraptor",
  "sources": [
   "https://docraptor.com/documentation/api/making_documents",
-  "https://docraptor.com/documentation/article/4322985-making-pdf-documents-with-zapier",
+  "https://help.docraptor.com/en/articles/1070669-making-documents-with-the-rest-api",
   "https://docraptor.com/about"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "docraptor.com"
 }

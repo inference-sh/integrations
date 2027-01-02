@@ -1,8 +1,5 @@
 {
- "api_hosts": [
-  "demo.biapi.pro",
-  "budgea.biapi.pro"
- ],
+ "api_hosts": [],
  "api_key": null,
  "auth_options": [
   "key_exchange"
@@ -11,19 +8,32 @@
  "confidence": "low",
  "covered_by": null,
  "decision": "leave_out",
- "description": "open banking accounts, transactions, payments",
+ "description": "bank accounts, transactions, categories, payments",
  "docs_url": "https://apis.guru/apis/biapi.pro",
+ "history": [
+  {
+   "api_hosts": [
+    "demo.biapi.pro",
+    "budgea.biapi.pro"
+   ],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2027-01-01"
+  }
+ ],
  "key": "biapi",
- "leave_out_reason": "Per-customer domain; the manage token is minted from client credentials via /admin/jwt, then a per-user JWT via /auth/jwt or /auth/token. That is a two-token exchange, not a single fixed key. Aggregator pages describe the flow, but the vendor's own auth docs were not available, so the exact request shapes are unconfirmed.",
+ "leave_out_reason": "Tenant-specific API domain with JWT tokens minted per user and per manage scope. The docs describe a manage token issued at setup plus per-user tokens from /auth/jwt or /auth/token. That is two token types, not one fixed key. Docs are also dated 2021 and the host is per-customer, so the host is unconfirmed.",
  "mcp": null,
  "name": "Budgea API (Powens)",
- "notes": "Now Powens (formerly Budget Insight). The API base is https://{domain}.biapi.pro/2.0, with demo.biapi.pro used in the docs examples. The Bearer header carries either the manage token or a user token. The vendor's own docs were not fetched, only the apis.guru listing and a third-party SDK repo. Host names and endpoint paths come from those pages.",
+ "notes": "Budgea is now Powens (formerly Budget Insight). Docs examples use demo.biapi.pro/2.0 and each customer has its own domain. Bearer auth with a manage token or a user token. Manage and user tokens are minted via /admin/jwt, /auth/jwt and /auth/token.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
- "registration": "per_customer",
- "registration_note": "Each customer gets its own API domain and a manage token at setup; access is tied to the DSP2 agent or partner status.",
- "researched_at": "2027-01-01",
+ "registration": "partner",
+ "registration_note": "Manage token is generated at account setup; agent or partner status under PSD2 is required for direct API access.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -36,7 +46,7 @@
    "https://api.apis.guru/v2/specs/biapi.pro/2.0/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 18746
+  "tokens": 18690
  },
  "slug": "budgea",
  "sources": [
@@ -46,10 +56,7 @@
   "https://apis.guru/apis/biapi.pro"
  ],
  "status": "excluded",
- "test_endpoint": {
-  "method": "GET",
-  "url": "https://demo.biapi.pro/2.0/banks"
- },
+ "test_endpoint": null,
  "tier": null,
  "unverified": [],
  "website": "biapi.pro"

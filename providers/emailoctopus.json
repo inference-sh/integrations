@@ -22,14 +22,14 @@
   "billed_party": "connected_account",
   "confidence": "high",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and acts on the account owner's lists, contacts, campaigns and automations, which is the sender's business marketing data rather than one person's private data or public data.",
-  "free_tier": "API v2 is included on every plan, the free one too. The free Starter plan covers up to 2,500 subscribers and 10,000 emails a month, with no time limit.",
-  "price_note": "Pro from $9 a month billed yearly (500 subscribers), $40 a month at 10,000 subscribers; paying monthly costs about 10% more.",
+  "data_scope_why": "The API reads and writes the account owner's lists, contacts, tags, fields and campaign reports, which is the sender's marketing workspace data.",
+  "free_tier": "Starter (free): up to 2,500 subscribers and 10,000 emails a month, no card needed, doesn't expire. The API is included on every plan, the free one too.",
+  "price_note": "Pro from $9 a month billed yearly (up to 500 subscribers); $40 a month at 10,000 subscribers billed yearly.",
   "pricing_model": "subscription",
   "pricing_url": "https://emailoctopus.com/the-facts"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "emailoctopus.com"
   ],
@@ -40,9 +40,33 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "lists, contacts, campaigns, tags, automations",
+ "description": "lists, contacts, campaigns, tags",
  "docs_url": "https://emailoctopus.com/api-documentation/v2",
- "drift": [],
+ "drift": [
+  "source changed https://help.emailoctopus.com/article/479-how-to-connect-the-emailoctopus-mcp-with-your-ai-tools"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.emailoctopus.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "EMAILOCTOPUS_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://api.emailoctopus.com/developer/api-keys/create",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "emailoctopus",
  "leave_out_reason": null,
  "mcp": {
@@ -51,32 +75,34 @@
   "url": "https://mcp.emailoctopus.com/mcp"
  },
  "name": "EmailOctopus",
- "notes": "The API key is a Bearer token and is account-wide, with no scopes. Keys created before 2024-10-07 are legacy and fail on v2 with 401. The official MCP server is in beta, read-only, and uses OAuth, but no public OAuth endpoints are documented. Only one fetched page is vendor-owned (the help center MCP article); the API key details come from third-party pages (apis.io, which quotes the vendor's OpenAPI spec, and Ninja Forms), so they are not confirmed on vendor pages. Claims of OAuth 2.0 for apps on other third-party pages are unverified.",
+ "notes": "Keys created before 2024-10-07 are labelled legacy and fail on v2 (401); create a new key. The key is account-wide with no scopes. The MCP server is in beta and requires an account admin. The MCP URL comes from the earlier record; the help page text does not show the address itself. The test endpoint and the API host were taken from third-party pages (apis.io, Nexla), not from the vendor's own pages.",
  "oauth": null,
  "problems": [],
- "rate_limits": "MCP: 100 requests per minute per connection. API: 10 requests/second sustained, burst 100 (from a third-party catalogue, not vendor-confirmed).",
+ "rate_limits": "API: token bucket, 10 requests/second with burst of 100. MCP: 100 requests/minute per connection.",
  "registration": "none",
- "registration_note": "No public OAuth app registration documented; API keys are created in the account dashboard under Integrations & API. The MCP server uses OAuth but is beta.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app registration for the API; keys are created in the dashboard under Integrations & API. The MCP server uses OAuth login, but no app registration is documented.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.io/security/emailoctopus/emailoctopus-authentication",
-   "https://www.youtube.com/watch?v=6tWE6SrRXmU",
-   "https://ninjaforms.com/docs/emailoctopus",
-   "https://www.skillsdirectory.com/skills/membranedev-emailoctopus",
+   "https://emailoctopus.com/api-documentation/v2",
    "https://help.emailoctopus.com/article/479-how-to-connect-the-emailoctopus-mcp-with-your-ai-tools",
-   "https://advancedformintegration.com/fluentcart-to-emailoctopus",
-   "https://advancedformintegration.com/registrationmagic-to-emailoctopus",
-   "https://advancedformintegration.com/wp-user-registration-to-emailoctopus",
-   "https://faun.dev/toolbox/emailoctopus-vs-kit",
-   "https://apis.io/providers/emailoctopus"
+   "https://apis.io/security/emailoctopus/emailoctopus-authentication",
+   "https://docs.nexla.com/user-guides/connectors/email_octopus_api",
+   "https://www.unifyapps.com/docs/unify-integrations/emailoctopus",
+   "https://nango.mintlify.app/docs/api-integrations/emailoctopus/connect",
+   "https://apis.io/providers/emailoctopus",
+   "https://www.activepieces.com/mcp/emailoctopus",
+   "https://portable.io/connectors/emailoctopus/mysql",
+   "https://www.npmjs.com/package/emailoctopus-sdk",
+   "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners"
   ],
   "pipeline": "research.py",
-  "tokens": 15030
+  "tokens": 21610
  },
  "slug": "emailoctopus",
  "sources": [
+  "https://emailoctopus.com/api-documentation/v2",
   "https://help.emailoctopus.com/article/479-how-to-connect-the-emailoctopus-mcp-with-your-ai-tools"
  ],
  "sources_dropped": [],
@@ -85,7 +111,7 @@
   "method": "GET",
   "url": "https://api.emailoctopus.com/lists"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "emailoctopus.com"
 }

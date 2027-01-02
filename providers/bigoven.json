@@ -1,0 +1,90 @@
+{
+ "api_hosts": [
+  "api2.bigoven.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BIGOVEN_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://api2.bigoven.com/web/console",
+  "key_prefix": null,
+  "param_name": "X-BigOven-API-Key",
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "paid_only",
+  "billed_party": "key_or_app_owner",
+  "confidence": "medium",
+  "data_scope": "mixed",
+  "data_scope_why": "The API serves a shared library of 1,000,000+ recipes (public content) and also grocery lists and saved recipes, which belong to an individual user's BigOven account.",
+  "free_tier": "Vendor says \"Not at this time\" to a free tier; the legacy Basic plan has a 30-day free first month, and a credit card is required for API access.",
+  "price_note": "Basic $99/mo (500 requests/hr); Bronze $199, Silver $399, Gold $699, Platinum contact us.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://api2.bigoven.com/web/documentation/fee-structure"
+ },
+ "company": {
+  "checked_at": "2027-01-02",
+  "domains": [
+   "bigoven.com"
+  ],
+  "found_by": "search",
+  "privacy_url": null,
+  "terms_url": "https://api.bigoven.com/documentation/termsofuse"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "recipes, search, grocery lists",
+ "docs_url": "https://api2.bigoven.com/swagger/ui/index",
+ "key": "bigoven",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BigOven",
+ "notes": "The API key goes in the X-BigOven-API-Key header on every call. User-specific calls, such as the grocery list, also need the user's Basic auth in the header. The legacy v1 host is api.bigoven.com. The fee-structure page is on the legacy host and may be out of date. The api2 home page mentions a free key, while the fee page says there is no free tier. The v2 base path is not confirmed on the pages provided, so test_endpoint is null.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Basic 500 requests/hr, Bronze 1000, Silver 5000, Gold 10000, Platinum unlimited",
+ "registration": "self_serve",
+ "registration_note": "Get a developer key from the BigOven console; the fee page says a credit card is required and there is no free tier.",
+ "researched_at": "2027-01-02",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://api2.bigoven.com/swagger/ui/index",
+   "https://api.bigoven.com/documentation/recipe-search-results",
+   "https://api.bigoven.com",
+   "https://api.bigoven.com/documentation/feestructure",
+   "https://api2.bigoven.com/web/documentation",
+   "https://api.bigoven.com/documentation/fee-structure",
+   "https://api2.bigoven.com",
+   "https://api.bigoven.com/documentation/index",
+   "https://api.bigoven.com/documentation/grocery-list",
+   "https://yoco20z2ok.apidog.io/api-3527878",
+   "https://apiclaw.cloud/catalog/1-000-000-recipe-and-grocery-list-api-v2-1u8qqm0",
+   "https://api.apis.guru/v2/specs/bigoven.com/partner/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19080
+ },
+ "slug": "bigoven",
+ "sources": [
+  "https://api2.bigoven.com/swagger/ui/index",
+  "https://api2.bigoven.com/web/documentation",
+  "https://api2.bigoven.com",
+  "https://api.bigoven.com/documentation/fee-structure",
+  "https://api.bigoven.com/documentation/grocery-list"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "bigoven.com"
+}

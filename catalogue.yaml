@@ -511,6 +511,22 @@ alttext-ai:
     policy_uri: https://alttext.ai/privacy
   display_name: AltText.ai
   docs_url: https://alttext.ai/docs/webui/account
+amadeus-safe-place:
+  auth:
+    kind: oauth2
+    flow: client_credentials
+    hosts:
+    - test.api.amadeus.com
+    omit_scope_param: true
+    token_endpoint: https://test.api.amadeus.com/v1/security/oauth2/token
+    client_auth: body
+  provider:
+    name: Amadeus Self-Service APIs
+    website: amadeus.com
+    tos_uri: https://amadeus.com/en/policies/terms-of-use
+    policy_uri: https://amadeus.com/en/policies/travel-builder/privacy
+  display_name: Amadeus Self-Service APIs
+  docs_url: https://developers.amadeus.com/self-service/apis-docs/guides/developer-guides/API-Keys/authorization
 amara:
   secrets:
   - AMARA_API_KEY
@@ -1311,6 +1327,35 @@ bigml:
     policy_uri: https://bigml.com/privacy/
   display_name: BigML
   docs_url: https://bigml.com/api
+bigoven:
+  secrets:
+  - BIGOVEN_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api2.bigoven.com
+    in: header
+    param_name: X-BigOven-API-Key
+  provider:
+    name: BigOven
+    website: bigoven.com
+    tos_uri: https://api.bigoven.com/documentation/termsofuse
+  display_name: BigOven
+  docs_url: https://api2.bigoven.com/swagger/ui/index
+bigredcloud:
+  secrets:
+  - BIGREDCLOUD_API_KEY
+  auth:
+    kind: api_key
+    hosts:
+    - api.bigredcloud.com
+  provider:
+    name: Big Red Cloud
+    website: bigredcloud.com
+    tos_uri: https://bigredcloud.com/terms-and-conditions/
+    policy_uri: https://bigredcloud.com/privacy-policy/
+  display_name: Big Red Cloud
+  docs_url: https://bigredcloud.com/documents/api-information
 bird:
   secrets:
   - BIRD_API_KEY
@@ -1805,6 +1850,7 @@ callingly:
     kind: api_key
     hosts:
     - api.callingly.com
+    - api.salesmancarl.com
   provider:
     name: Callingly
     website: callingly.com
@@ -2272,7 +2318,6 @@ coda:
   provider:
     name: Coda
     website: coda.io
-    tos_uri: https://coda.io/trust/defaulteula
   display_name: Coda
   docs_url: https://coda.io/account
 codacy:
@@ -2383,8 +2428,7 @@ coinranking:
   provider:
     name: Coinranking
     website: coinranking.com
-    tos_uri: https://support.coinranking.com/article/98-terms-conditions
-    policy_uri: https://support.coinranking.com/article/78-privacy-policy
+    policy_uri: https://coinranking.com/coins/privacy
   display_name: Coinranking
   docs_url: https://coinranking.com/api/documentation
 collegefootballdata:
@@ -2472,7 +2516,7 @@ contactout:
     name: ContactOut
     website: contactout.com
     tos_uri: https://contactout.com/terms
-    policy_uri: https://contactout.com/privacy
+    policy_uri: https://contactout.com/privacy_policy
   display_name: ContactOut
   docs_url: https://api.contactout.com
 contentful:
@@ -2989,6 +3033,27 @@ dixa:
     website: dixa.io
   display_name: Dixa
   docs_url: https://docs.dixa.io/docs/tutorial-create-an-api-token
+docmosis:
+  secrets:
+  - DOCMOSIS_ACCESS_KEY
+  - DOCMOSIS_BASE_URL
+  auth:
+    kind: api_key
+    fields:
+    - key: DOCMOSIS_BASE_URL
+      label: Base URL for processing location (US, EU or AU)
+      plain: true
+    hosts:
+    - us1.dws4.docmosis.com
+    - eu1.dws4.docmosis.com
+    - au1.dws4.docmosis.com
+    in_body: true
+  provider:
+    name: Docmosis
+    website: docmosis.com
+    policy_uri: https://www.docmosis.com/company/legal-privacy-policy/
+  display_name: Docmosis
+  docs_url: https://resources.docmosis.com/getting-started/cloud-api
 docparser:
   secrets:
   - DOCPARSER_API_KEY
@@ -3342,7 +3407,7 @@ elasticsearch:
     tos_uri: https://www.elastic.co/legal/terms-of-use
     policy_uri: https://www.elastic.co/trust/privacy
   display_name: Elasticsearch
-  docs_url: https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/token-based-authentication-services
+  docs_url: https://www.elastic.co/docs/api/elasticsearch/authentication
 elorus:
   secrets:
   - ELORUS_API_KEY

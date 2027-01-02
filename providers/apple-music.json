@@ -11,18 +11,8 @@
  "covered_by": null,
  "decision": "leave_out",
  "description": "music catalog, library, playlists",
- "docs_url": "https://docs.developer.apple.com/tutorials/data/documentation/applemusicapi/generating-developer-tokens.md",
+ "docs_url": "https://developer.apple.com/documentation/applemusicapi/generating-developer-tokens",
  "history": [
-  {
-   "api_hosts": [
-    "api.music.apple.com"
-   ],
-   "api_key": null,
-   "confidence": "medium",
-   "decision": "leave_out",
-   "oauth": null,
-   "researched_at": "2026-12-27"
-  },
   {
    "api_hosts": [
     "api.music.apple.com"
@@ -62,48 +52,61 @@
    "decision": "leave_out",
    "oauth": null,
    "researched_at": "2026-12-31"
+  },
+  {
+   "api_hosts": [
+    "api.music.apple.com"
+   ],
+   "api_key": null,
+   "confidence": "high",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2027-01-01"
   }
  ],
  "key": "apple",
- "leave_out_reason": "Every call needs an ES256-signed JWT developer token that the caller must generate from a MusicKit private key (signed_jwt, at most 6 months validity). User data also needs a Music User Token obtained through MusicKit on a device. It has no public OAuth authorization-code flow and no fixed API key, so it does not fit the oauth or api_key shapes.",
+ "leave_out_reason": "Requires a developer token (ES256 JWT signed with a MusicKit private key, max 6 month expiry) that the developer must generate and sign themselves, plus a separate Music User Token obtained via MusicKit client SDKs for user data. No public OAuth authorization-code flow and two credentials per call (Authorization Bearer + Music-User-Token header).",
  "mcp": null,
  "name": "Apple Music",
- "notes": "Developer token is sent as Authorization: Bearer. Personalized endpoints also need a Music-User-Token header. That token expires after about 6 months and has no refresh mechanism. It is specific to the app and device.",
+ "notes": "Developer token JWT: header alg ES256 + kid (10-char key id), claims iss (Team ID), iat, exp (<=15777000s). User data also needs Music-User-Token header from MusicKit (Swift, JS, Android). Off-device/OAuth-style flow appears partner-only per forum posts, not documented.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Limited per developer token; exceeding it returns 429 Too Many Requests",
- "registration": "self_serve",
- "registration_note": "Enroll in the Apple Developer Program, create a MusicKit identifier and private key, then sign a JWT developer token (ES256, kid, iss=Team ID).",
- "researched_at": "2027-01-01",
+ "rate_limits": "Limited per developer token; 429 Too Many Requests when exceeded (no numbers documented)",
+ "registration": "per_customer",
+ "registration_note": "Requires Apple Developer Program membership; create a MusicKit identifier and private key in the developer account; no OAuth app registration.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.developer.apple.com/tutorials/data/documentation/applemusicapi/generating-developer-tokens.md",
    "https://developer.apple.com/documentation/applemusicapi/user_authentication_for_musickit",
-   "https://developer.apple.com/forums/tags/applemusicfeed",
    "https://docs.developer.apple.com/tutorials/data/documentation/applemusicapi/user-authentication-for-musickit.md",
    "https://developer.apple.com/videos/play/wwdc2022/10148",
-   "http://developer.apple.com/videos/play/wwdc2022/10148",
-   "https://developer.apple.com/videos/play/wwdc2022/10148?time=96",
-   "https://developer.apple.com/forums/thread/852262",
    "https://developer.apple.com/forums/forums/topics/privacy-and-security/privacy-and-security-sign-in-with-apple?page=2",
+   "https://devstreaming-cdn.apple.com/videos/wwdc/2017/502cdkomuy9vbj4222/502/502_introducing_musickit.pdf?dl=1",
+   "https://developer.apple.com/documentation/applemusicapi/getting_keys_and_creating_tokens",
+   "https://developer.apple.com/documentation/appstoreconnectapi/generating-tokens-for-api-requests",
    "https://musicapi.com/blog/apple-music-api-developers-beyond-musickit-2026",
+   "https://grokipedia.com/page/Apple_Music_API",
    "https://musicapi.com/docs/user-authentication/configuring-apple-music",
-   "https://developer.apple.com/cn/documentation/applemusicapi/user-authentication-for-musickit"
+   "https://www.youtube.com/watch?v=zM5dwyMBiac"
   ],
   "pipeline": "research.py",
-  "tokens": 21738
+  "tokens": 24118
  },
  "slug": "apple-music",
  "sources": [
   "https://docs.developer.apple.com/tutorials/data/documentation/applemusicapi/generating-developer-tokens.md",
   "https://docs.developer.apple.com/tutorials/data/documentation/applemusicapi/user-authentication-for-musickit.md",
-  "https://developer.apple.com/videos/play/wwdc2022/10148"
+  "https://developer.apple.com/documentation/applemusicapi/user_authentication_for_musickit"
  ],
  "sources_dropped": [],
  "status": "excluded",
- "test_endpoint": null,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.music.apple.com/v1/test"
+ },
  "tier": null,
  "unverified": [],
- "website": "music.apple.com"
+ "website": "apple.com"
 }

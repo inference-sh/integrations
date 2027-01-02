@@ -33,14 +33,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The Rovo MCP server reads and acts on an organization's Jira, Confluence and Bitbucket workspace data, and the credit allowance is pooled at org level.",
-  "free_tier": "Jira Free plan (10 users) is free forever, but Rovo allowances are included only with paid Standard, Premium or Enterprise plans. Rovo has no free tier of its own. Included monthly allowances: 25 (Standard), 70 (Premium), 150 (Enterprise) Rovo credits per user.",
-  "price_note": "Rovo adds no separate charge. Credits beyond the plan allowance are pay-as-you-go at $0.01 per credit, billed to the organization. Enriched Teamwork Graph and MCP calls typically use 1-10 credits each.",
+  "data_scope_why": "The Rovo MCP server reads and acts on a company's Jira, Confluence and Bitbucket workspace data, which belongs to the org's Atlassian site.",
+  "free_tier": "Jira Free plan (up to 10 users) includes 25 Rovo credits per user per month. The Rovo billing page says there is no free tier of Rovo itself; access comes through paid Cloud subscriptions.",
+  "price_note": "Each paid plan adds a monthly Rovo credit allowance to the org's shared pool. Pay-as-you-go beyond the allowance is $0.01 per credit. Enriched Teamwork Graph and MCP calls typically cost 1-10 credits each. Jira Standard is $8.48 per user per month.",
   "pricing_model": "credits",
   "pricing_url": "https://www.atlassian.com/licensing/rovo"
  },
  "company": {
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "domains": [
    "atlassian.com"
   ],
@@ -53,6 +53,7 @@
  "decision": "api_key",
  "description": "jira, confluence, bitbucket via rovo mcp",
  "docs_url": "https://developer.atlassian.com/cloud/rovo-mcp/guides/configuring-authentication-via-api-token",
+ "kept": "2027-01-02: research found 4 vendor pages, this record stands on 5",
  "key": "atlassian",
  "leave_out_reason": null,
  "mcp": {
@@ -67,7 +68,7 @@
  "rate_limits": null,
  "registration": "none",
  "registration_note": "MCP OAuth 2.1 client setup not detailed in pages; A2A requires Dynamic Client Registration only (no manual app). API tokens need org admin to enable API token auth.",
- "researched_at": "2026-12-28",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [

@@ -22,49 +22,75 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Crypto prices, coins and market data; any API key gets the same market data, with no personal or organization account data involved.",
-  "free_tier": "Free plan with 20,000 credits a month, one API key, prices refreshed every minute and one year of price history, no credit card required.",
-  "price_note": "Basic $24/month for 500,000 credits; Startup $49, Growth $99, Professional $199; 30-day free trial on paid plans.",
+  "data_scope_why": "Crypto prices, coins, markets and exchanges: market data that is the same for anyone's key, not tied to any account's data.",
+  "free_tier": "Free plan: 20,000 credits a month, 5 requests per second, 1 year of price history, one API key, WebSocket and SSE streaming included, no credit card needed (attribution required).",
+  "price_note": "Paid plans from $24/month (Basic, 500,000 credits); Startup $49 for 1M, Growth $99 for 2M, Professional $199 for 5M credits.",
   "pricing_model": "credits",
-  "pricing_url": "https://coinranking.com/api/pricing"
+  "pricing_url": "https://coinranking.com/api"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "coinranking.com"
   ],
   "found_by": "home page",
-  "privacy_url": "https://support.coinranking.com/article/78-privacy-policy",
-  "terms_url": "https://support.coinranking.com/article/98-terms-conditions"
+  "privacy_url": "https://coinranking.com/coins/privacy",
+  "terms_url": null
  },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "crypto prices, coins, market data",
+ "description": "crypto prices, coins, markets, exchanges",
  "docs_url": "https://coinranking.com/api/documentation",
- "drift": [],
+ "drift": [
+  "source changed https://coinranking.com/api"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.coinranking.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "COINRANKING_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://account.coinranking.com/dashboard/api#api-key",
+    "key_prefix": null,
+    "param_name": "x-access-token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "coinranking",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Coinranking",
- "notes": "Key also accepted as Authorization: Bearer. Streaming via SSE/WebSocket at /v2/real-time (wss also accepts x-access-token query param).",
+ "notes": "Key also accepted as Authorization: Bearer. Some endpoints are Pro-only (five preview requests per day on the free plan). Streaming via SSE/WebSocket uses the same key. The stats endpoint URL is taken from a third-party tutorial and is not confirmed on the vendor pages fetched.",
  "oauth": null,
  "problems": [],
- "rate_limits": "Free: 5 req/s, 20,000 credits/month; paid plans 1,000-6,000 req/min",
+ "rate_limits": "Free: 5 requests/second, 20,000 credits/month; paid plans 1,000-6,000 requests/minute",
  "registration": "none",
- "registration_note": "No OAuth; API key from free developer account dashboard",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; create a free developer account at account.coinranking.com to get an API key.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://coinranking.com/api/documentation",
-   "https://publicapi.dev/coin-ranking-api",
-   "https://coinranking.com/api/vibe-coding",
    "https://coinranking.com/api/documentation/coins/coin-details",
-   "https://coinranking.com/api"
+   "https://coinranking.com/api",
+   "https://docs.coinranking.com",
+   "https://dlthub.com/context/source/coinranking",
+   "https://nango.mintlify.app/docs/api-integrations/coinranking/connect",
+   "https://apipheny.io/coinranking-api"
   ],
   "pipeline": "research.py",
-  "tokens": 15900
+  "tokens": 26361
  },
  "slug": "coinranking",
  "sources": [
@@ -76,9 +102,9 @@
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://api.coinranking.com/v2/coin/Qwsogvtv82FCd"
+  "url": "https://api.coinranking.com/v2/stats"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "coinranking.com"
 }

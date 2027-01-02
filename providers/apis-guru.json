@@ -6,17 +6,9 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "not_a_vendor",
- "description": "directory of openapi specs",
+ "description": "openapi directory of public api specs",
  "docs_url": "https://apis.guru/apis/bunq.com",
  "history": [
-  {
-   "api_hosts": [],
-   "api_key": null,
-   "confidence": "medium",
-   "decision": "not_a_vendor",
-   "oauth": null,
-   "researched_at": "2026-12-27"
-  },
   {
    "api_hosts": [],
    "api_key": null,
@@ -48,48 +40,56 @@
    "decision": "not_a_vendor",
    "oauth": null,
    "researched_at": "2026-12-31"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2027-01-01"
   }
  ],
  "key": "apis",
- "leave_out_reason": "APIs.guru is a public directory of third-party OpenAPI specs (bunq, Jumpseller, Loket, Enode, Rebilly, NPR). It is not a vendor API with credentials of its own. The pages fetched describe other vendors' APIs, not an APIs.guru auth flow.",
+ "leave_out_reason": "APIs.guru is a directory of third-party OpenAPI specs (bunq, Rebilly, Trakt, Adyen and others). The pages fetched are mirrors of other vendors' docs and show no APIs.guru API or auth of its own. Each listed vendor should be researched as its own item.",
  "mcp": null,
  "name": "APIs.guru",
- "notes": "The fetched pages are APIs.guru renderings of other vendors' docs. Each of those vendors would need its own record. Not researched further here.",
+ "notes": "Aggregator directory of OpenAPI specs; the pages describe other vendors' auth, not its own. The specs are downloadable from api.apis.guru/v2/specs, but the pages give no auth details for that host.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No authentication of its own is described in the fetched pages.",
- "researched_at": "2027-01-01",
+ "registration_note": "No APIs.guru auth documented on the pages provided.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://apis.guru/apis/bunq.com",
-   "https://apis.guru/apis/jumpseller.com",
-   "https://apis.guru/apis/loket.nl",
-   "https://apis.guru/apis/enode.io",
    "https://apis.guru/apis/rebilly.com",
+   "https://api.apis.guru/docs/trakt.tv/1.0.0.html",
+   "https://old.apis.guru",
+   "https://api.apis.guru/docs/adyen.com/BinLookupService/54.html",
    "https://api.apis.guru/docs/npr.org/authorization/2.html",
-   "https://apis.guru/apis/drchrono.com",
-   "https://apis.guru/apis/zuora.com",
-   "https://apis.guru/apis/prss.org",
+   "https://apis.guru/apis/zapier.com/nla",
+   "https://apis.guru/apis/enode.io",
+   "https://api.apis.guru/docs/googleapis.com/healthcare/v1.html",
+   "https://apis.guru/apis/googleapis.com/oauth2",
    "https://apis.apievangelist.com/store/apis-guru-documents-api",
    "https://apis.io/providers/apis-guru",
-   "https://apis.io/security/apis-guru/apis-guru-authentication",
-   "https://apis.io/apis/guru/guru-user-api",
+   "https://apis.io/apis/guru/guru-groups-api",
+   "https://apis.apievangelist.com/store/guru-oauthclients-api",
    "https://developer.getguru.com/reference/authentication"
   ],
   "pipeline": "research.py",
-  "tokens": 22097
+  "tokens": 20487
  },
  "slug": "apis-guru",
  "sources": [
   "https://apis.guru/apis/bunq.com",
-  "https://apis.guru/apis/jumpseller.com",
-  "https://apis.guru/apis/loket.nl",
-  "https://apis.guru/apis/enode.io",
   "https://apis.guru/apis/rebilly.com",
-  "https://api.apis.guru/docs/npr.org/authorization/2.html"
+  "https://api.apis.guru/docs/trakt.tv/1.0.0.html",
+  "https://old.apis.guru",
+  "https://api.apis.guru/docs/adyen.com/BinLookupService/54.html"
  ],
  "sources_dropped": [],
  "status": "excluded",

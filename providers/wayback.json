@@ -9,19 +9,18 @@
  ],
  "category": "data",
  "commercial": {
-  "api_access": "free",
-  "billed_party": "none",
+  "api_access": "unknown",
+  "billed_party": "unknown",
   "confidence": "low",
   "data_scope": "public",
-  "data_scope_why": "The Wayback availability and CDX APIs return public archived web snapshots; no personal or organizational account data is involved and anyone gets the same answers.",
+  "data_scope_why": "The Wayback APIs look up archived snapshots of public web pages; any caller gets the same answers and no personal or organization account data is involved.",
   "free_tier": null,
   "price_note": null,
-  "pricing_model": "free",
-  "pricing_url": null,
-  "unverified": "api_access=free billed_party=none"
+  "pricing_model": "unknown",
+  "pricing_url": null
  },
  "company": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-02",
   "domains": [
    "archive.org"
   ],
@@ -29,12 +28,11 @@
   "privacy_url": "https://web.archive.org/web/20240530044850/https://www.occrp.org/en/aboutus/privacy-policy",
   "terms_url": "https://blog.archive.org/2014/12/30/update-to-terms-of-use/"
  },
- "confidence": "medium",
+ "confidence": "low",
  "covered_by": null,
- "decision": "leave_out",
- "description": "archived web snapshots, availability lookups, capture search",
+ "decision": "api_key",
+ "description": "web archive snapshot lookup and capture search",
  "docs_url": "https://archive.org/help/wayback_api.php",
- "drift": [],
  "history": [
   {
    "api_hosts": [
@@ -79,19 +77,32 @@
    "decision": "api_key",
    "oauth": null,
    "researched_at": "2026-12-31"
+  },
+  {
+   "api_hosts": [
+    "archive.org",
+    "web.archive.org"
+   ],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2027-01-01"
   }
  ],
  "key": "archive",
- "leave_out_reason": "The Wayback availability, Memento and CDX APIs are public and need no credential, so there is nothing to connect. The S3-like API uses an access key plus secret pair, which is two credentials per call. The pages provided do not document that key scheme.",
+ "leave_out_reason": null,
  "mcp": null,
  "name": "Wayback API",
- "notes": "The Wayback Machine APIs (availability JSON, Memento, CDX server) are unauthenticated. The Internet Archive S3-like API and the item metadata write API need account keys, but the fetched pages do not describe them. The fetched Twitter and Stack Exchange wayback captures and the Vaaya page are unrelated to this vendor and were not used.",
+ "notes": "The Wayback APIs documented on the fetched pages need no auth (availability JSON API, Memento, CDX). The decision field is set to api_key only because the allowed values have no 'none' option, and the api_key block is left null because no key is documented. The S3-like API for uploads exists in the same index, but the fetched pages do not describe its keys. The Twitter and YouTube pages in the fetch set are unrelated and were not used. Scheme is http in the documented examples; https is likely but unconfirmed in these pages.",
  "oauth": null,
- "problems": [],
+ "problems": [
+  "api_key without env_names"
+ ],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth app or registration is documented for the Wayback APIs; they are open.",
- "researched_at": "2027-01-01",
+ "registration_note": "Wayback availability, CDX and Memento APIs are public and documented without any credential or app registration.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
@@ -100,27 +111,26 @@
    "https://archive.org/services/docs/api/index-apis.html",
    "https://blog.archive.org/2018/12/13/documentation-for-public-apis-at-the-internet-archive",
    "https://archive.org/help/wayback_api.php",
-   "https://web.archive.org/web/20180314124449/http://api.stackexchange.com/docs/authentication",
+   "https://web.archive.org/web/20251026063455/https://developers.google.com/youtube/v3/live/guides/auth/server-side-web-apps",
+   "https://web.archive.org/web/20160527002938/http://oauth.net/2",
    "https://help.archive.org/help/developer-resources",
-   "https://archive.org/account/s3.php",
+   "https://mindcloud.co/docs/universal/rest/wayback-machine/latest/introduction/authentication",
    "https://apis.apievangelist.com/store/vaaya-ai-wayback-api",
    "https://importsem.com/get-cached-pages-via-python-and-wayback-machine-api",
    "https://mcpbridge.org/mcp/archive-org-wayback",
-   "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server",
-   "https://apis.io/apis/orchestor-io/orchestor-io-wayback-api"
+   "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server"
   ],
   "pipeline": "research.py",
-  "tokens": 21859
+  "tokens": 23192
  },
  "slug": "wayback",
  "sources": [
   "https://archive.org/help/wayback_api.php",
   "https://archive.org/developers/index-apis.html",
-  "https://help.archive.org/help/developer-resources",
   "https://blog.archive.org/2018/12/13/documentation-for-public-apis-at-the-internet-archive"
  ],
  "sources_dropped": [],
- "status": "excluded",
+ "status": "hold",
  "test_endpoint": {
   "method": "GET",
   "url": "http://archive.org/wayback/available?url=example.com"

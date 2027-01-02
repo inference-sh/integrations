@@ -7,7 +7,7 @@
    "CODA_API_TOKEN"
   ],
   "extra_fields": [],
-  "issued_at": "https://coda.io/account",
+  "issued_at": "https://coda.io/account/apiSettings",
   "key_prefix": null,
   "param_name": null,
   "placement": "bearer",
@@ -22,27 +22,51 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and writes docs, tables, rows and pages in a user's Coda workspace. These are shared workspace docs, although unshared personal docs also exist.",
-  "free_tier": "API rate limits are not plan-dependent and apply to Free, Pro, Team and Enterprise plans alike, so the Free plan can call the API. The Free plan itself is described as 'a healthy free tier'.",
-  "price_note": "Coda charges per Doc Maker only (Pro example: $12/Doc Maker/month); there is no separate API charge on the pages given.",
+  "data_scope_why": "The API reads and writes the docs, tables, rows and pages in the token owner's workspace; Coda is a team workspace product, though personal docs exist.",
+  "free_tier": "The Free plan is \"Free for you and your team\". API rate limits \"are not plan-dependent\" and apply to Free, Pro, Team, and Enterprise plans alike.",
+  "price_note": "Pro $10/month per Doc Maker; Team $30/month per Doc Maker; Enterprise custom; editors and viewers are free. No separate API fee is stated.",
   "pricing_model": "seat",
-  "pricing_url": "https://help.coda.io/hc/en-us/articles/39555725230989-Billing-and-pricing-basics"
+  "pricing_url": "https://coda.io/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "coda.io"
   ],
   "found_by": "home page + search",
   "privacy_url": null,
-  "terms_url": "https://coda.io/trust/defaulteula"
+  "terms_url": null
  },
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
  "description": "docs, tables, rows, pages",
  "docs_url": "https://coda.io/account",
- "drift": [],
+ "drift": [
+  "source changed https://github.com/coda/packs-sdk/blob/main/CHANGELOG.md"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "coda.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "CODA_API_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://coda.io/account",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "coda",
  "leave_out_reason": null,
  "mcp": {
@@ -51,38 +75,43 @@
   "url": "https://docs.superhuman.com/apis/mcp"
  },
  "name": "Coda",
- "notes": "REST API v1 is at https://coda.io/apis/v1 (host coda.io). It takes only a Bearer API token; the token can be restricted to read, write, or both, and to a single doc or table. There is no OAuth for the REST API. Coda was renamed Superhuman Docs in July 2026. The official MCP server supports OAuth 2 and personal tokens. A whoami endpoint exists, but its exact URL was not on the fetched pages, so test_endpoint is null. The Mindcloud, Guild, Truto and Scalekit pages are third-party; the sources list contains only vendor-owned pages, and the scalekit page is not vendor-owned so I excluded it.",
+ "notes": "REST base https://coda.io/apis/v1. Tokens are unscoped and inherit the user's permissions. Separate SCIM API at coda.io/scim/v2 (Enterprise) uses a separate token. Coda is now part of Superhuman (docs.superhuman.com). The MCP URL is carried over from the existing record and was not confirmed by the pages fetched this run.",
  "oauth": null,
  "problems": [],
- "rate_limits": "10 writes per 6 seconds; 5 doc content writes per 10 seconds",
+ "rate_limits": "10 requests/second per token; 429 with Retry-After",
  "registration": "none",
- "registration_note": "No OAuth app registration for the REST API; users generate a personal API token in Coda account settings.",
- "researched_at": "2026-12-04",
+ "registration_note": "No public OAuth app registration found in the pages; users generate an API token in account settings.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
+   "https://github.com/coda/packs-sdk/blob/main/CHANGELOG.md",
+   "https://coda.io/packs/build/latest/guides/basics/authentication/oauth2",
+   "https://docs.nexla.com/user-guides/connectors/coda_api",
+   "https://termo.ai/skills/coda-api",
    "https://mindcloud.co/docs/universal/rest/coda/latest/introduction/authentication",
-   "https://docs.guild.ai/integrations/coda-openapi",
-   "https://truto.one/integrations/detail/coda",
-   "https://mindcloud.co/docs/universal/rest/coda/latest",
-   "https://www.scalekit.com/blog/coda-mcp-vs-api",
-   "https://saastr.ai/apireport/coda",
-   "https://www.youtube.com/playlist?list=PLpmbiCztHTuIHA3QAWY4o0b48Whh-as5Y",
-   "https://github.com/coda/packs-sdk/blob/main/CHANGELOG.md"
+   "https://www.stitchflow.com/user-management/coda/api",
+   "https://apis.io/scopes/coda-project/coda-project-scopes",
+   "https://coda.io/packs/build/latest/connectors/features/authentication/oauth2",
+   "https://github.com/coda/packs-sdk/blob/main/docs/guides/basics/authentication/oauth2.md"
   ],
   "pipeline": "research.py",
-  "tokens": 18662
+  "tokens": 24004
  },
  "slug": "coda",
  "sources": [
   "https://github.com/coda/packs-sdk/blob/main/CHANGELOG.md"
  ],
  "sources_dropped": [
-  "https://www.scalekit.com/blog/coda-mcp-vs-api"
+  "https://docs.nexla.com/user-guides/connectors/coda_api",
+  "https://www.stitchflow.com/user-management/coda/api"
  ],
  "status": "ready",
- "test_endpoint": null,
- "tier": 1,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://coda.io/apis/v1/whoami"
+ },
+ "tier": null,
  "unverified": [],
  "website": "coda.io"
 }
