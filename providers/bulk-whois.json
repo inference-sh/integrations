@@ -6,9 +6,41 @@
  "confidence": "low",
  "covered_by": null,
  "decision": "leave_out",
- "description": "bulk whois and domain availability lookups",
- "docs_url": null,
+ "description": "domain whois, availability, batch checks",
+ "docs_url": "https://www.xscanhub.com/apis/apispot-io-whois",
  "history": [
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-28"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-29"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-31"
+  },
   {
    "api_hosts": [
     "api.bulk-whois-api.com"
@@ -17,41 +49,33 @@
    "confidence": "medium",
    "decision": "leave_out",
    "oauth": null,
-   "researched_at": "2026-12-27"
-  },
-  {
-   "api_hosts": [],
-   "api_key": null,
-   "confidence": "low",
-   "decision": "leave_out",
-   "oauth": null,
-   "researched_at": "2026-12-28"
+   "researched_at": "2027-01-01"
   }
  ],
  "key": "apispot",
- "leave_out_reason": "The only page about apispot.io is a third-party listing that says its auth method is unknown. It gives no endpoints, key placement or hosts, so none can be stated without guessing. The other pages (whoisxmlapi.com, whoisjson.com, whoisfreaks.com, bulk-whois-api.com) are different vendors that share a similar name.",
+ "leave_out_reason": "The only page about the apispot.io product is a third-party directory listing (xscanhub) that says auth is unknown and gives no endpoints. The other fetched pages are for different vendors (whoisjsonapi.com, whoisfreaks.com, bulk-whois-api.com), so none of them describe apispot.io. Its RapidAPI-style listing suggests a marketplace-issued key, but no vendor page confirms this.",
  "mcp": null,
- "name": "Bulk WHOIS API",
- "notes": "The apispot.io vendor docs were not fetched. The pages provided describe other WHOIS vendors, not this one. The listing's logo points to a RapidAPI-hosted asset, so it may be a marketplace-only API, but that is unconfirmed.",
+ "name": "Bulk WHOIS API (apispot.io)",
+ "notes": "The item name 'Bulk WHOIS API' matches several unrelated vendors. The apispot.io pages were not available, so nothing about its auth or hosts could be verified.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No apispot.io vendor documentation was available to confirm how credentials are issued.",
- "researched_at": "2026-12-29",
+ "registration_note": "no vendor docs available for apispot.io",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.whoisxmlapi.com/documentation/bulk.whois.api.user.guide.pdf",
    "https://www.xscanhub.com/apis/apispot-io-whois",
-   "https://whoisjson.com/whois-api",
+   "https://whoisjsonapi.com/page/documentation",
    "https://whoisfreaks.com/documentation/bulk-whois-api",
    "https://bulk-whois-api.com/documentation",
+   "https://whoisjsonapi.com/bulk-whois-lookup",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json",
    "https://api.apis.guru/v2/specs/apispot.io/whois/1.0/openapi.json"
   ],
   "pipeline": "research.py",
-  "tokens": 19305
+  "tokens": 19710
  },
  "slug": "bulk-whois",
  "sources": [],

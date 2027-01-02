@@ -28,15 +28,15 @@
   "api_access": "free_tier",
   "billed_party": "connected_account",
   "confidence": "medium",
-  "data_scope": "organization",
-  "data_scope_why": "The API reads and acts on the user's own datasets, models and predictions in their BigML account. Accounts can be shared through BigML Organizations, so the data is the account holder's, not public.",
-  "free_tier": "FREE plan at $0/month: unlimited tasks, 16 MB max dataset size per task, 2 parallel tasks, 1 user. A 3-day free trial gives up to 60 tasks, with no credit card required.",
-  "price_note": "Free plan is $0/month. Private deployments start at $10,000/year (BigML Lite), and Bronze Enterprise is $45,000/year plus a $10,000 setup fee. The Prime subscription prices are not shown on the page text.",
+  "data_scope": "personal",
+  "data_scope_why": "The API key reads and acts on the signed-in user's own datasets, models and predictions, held in a private dashboard. Organization accounts can share projects, but the data belongs to whoever owns the account.",
+  "free_tier": "FREE plan at $0/month: unlimited total tasks and storage, 16 MB max dataset size per task, 2 parallel tasks, 1 user. New users also get a 3-day free trial with up to 60 tasks and no credit card required.",
+  "price_note": "FREE plan is $0/month; paid PRIME tiers are not priced in the page text. Private deployments: BigML Lite $10,000/year, Bronze Enterprise $45,000/year + $10,000 setup fee.",
   "pricing_model": "subscription",
   "pricing_url": "https://bigml.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "bigml.com",
    "bigml.io"
@@ -48,51 +48,83 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "machine learning models, datasets, predictions",
+ "description": "machine learning datasets, models, predictions",
  "docs_url": "https://bigml.com/api",
- "drift": [],
+ "drift": [
+  "source changed https://bigml.com/tos",
+  "source changed https://bigml.com/documentation",
+  "source changed https://bigml.com/tools/predictserver/docs/api"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "bigml.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "BIGML_API_KEY",
+     "BIGML_USERNAME"
+    ],
+    "extra_fields": [
+     {
+      "key": "BIGML_USERNAME",
+      "label": "Username",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://bigml.com/account/apikey",
+    "key_prefix": null,
+    "param_name": "api_key",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "bigml",
  "leave_out_reason": null,
  "mcp": null,
  "name": "BigML",
- "notes": "Pages state auth needs username plus API key over HTTPS to BigML.io. Query-string placement (username=...;api_key=...) is inferred from the PredictServer docs that mirror bigml.io, not from the main API page. The issued_at URL is not stated in the pages and is a guess; the pages say only the Account section. The PredictServer is customer-hosted and uses the same credentials. Dashboard login also supports Amazon, GitHub, GitLab and Google sign-in, but this is not API OAuth.",
+ "notes": "Two credentials per call: username and api_key sent together as query params (username=...&api_key=...). Private deployments use their own API domain (BIGML_DOMAIN). Organization resources may also need a project parameter. The BigML docs page shows bigml.io/andromeda/ as base path.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth app; username and API key from the Account section at bigml.com",
- "researched_at": "2026-12-04",
+ "registration_note": "no OAuth; username plus API key from account settings",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://bigml.com/tos",
-   "https://bigml.com/api",
-   "https://bigml.com/tools/predictserver/docs/api",
    "https://bigml.com/documentation",
-   "https://bigml.com/whatsnew",
-   "https://bigml.com/api/sources",
-   "https://static.bigml.com/static/html-doc/Sources/sec-cloud-storages.html",
-   "https://bigml.com/features",
-   "https://mindcloud.co/docs/universal/rest/bigml/0.0.7",
+   "https://bigml.com/tools/predictserver/docs/api",
+   "https://bigml.com/api",
+   "https://support.bigml.com/hc/en-us/articles/206616689-Where-can-I-find-my-username-and-my-API-Key",
+   "https://mindcloud.co/docs/universal/rest/bigml/latest/introduction/authentication",
+   "https://nango.mintlify.app/docs/api-integrations/bigml/connect",
    "https://bigml.readthedocs.io",
-   "https://apis.apievangelist.com/store/bigml-predictions-api",
-   "https://plans.apis.io/providers/bigml",
-   "https://www.unifyapps.com/docs/unify-integrations/bigml"
+   "https://www.flozic.ai/integrate/apps/bigml/integrations",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://developer.elabnext.com/docs/oauth2-developer-guide",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request"
   ],
   "pipeline": "research.py",
-  "tokens": 23074
+  "tokens": 22632
  },
  "slug": "bigml",
  "sources": [
-  "https://bigml.com/tos",
   "https://bigml.com/api",
+  "https://bigml.com/tos",
   "https://bigml.com/documentation",
-  "https://bigml.com/tools/predictserver/docs/api"
+  "https://support.bigml.com/hc/en-us/articles/206616689-Where-can-I-find-my-username-and-my-API-Key"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "bigml.com"
 }

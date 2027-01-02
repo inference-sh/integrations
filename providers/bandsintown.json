@@ -1,0 +1,89 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "BANDSINTOWN_APP_ID"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://artists.bandsintown.com/artist/settings/general",
+  "key_prefix": null,
+  "param_name": "app_id",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "commercial": {
+  "api_access": "unknown",
+  "billed_party": "unknown",
+  "confidence": "low",
+  "data_scope": "public",
+  "data_scope_why": "The Events API returns public artist profiles and upcoming tour events by artist name; any valid app key gets the same answers.",
+  "free_tier": null,
+  "price_note": null,
+  "pricing_model": "unknown",
+  "pricing_url": null
+ },
+ "company": {
+  "checked_at": "2026-12-30",
+  "domains": [
+   "bandsintown.com"
+  ],
+  "found_by": "search",
+  "privacy_url": "https://corp.bandsintown.com/privacy",
+  "terms_url": "https://corp.bandsintown.com/terms-artists"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "artist profiles and upcoming tour events",
+ "docs_url": "https://help.artists.bandsintown.com/en/articles/7053475-what-is-the-bandsintown-api",
+ "key": "bandsintown",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Bandsintown",
+ "notes": "The key is sent as the app_id parameter, as the docs describe it, and each key is tied to one artist. The pages do not state the API host or the key placement, so the host is left empty and placement is inferred from the app_id wording. Endpoints named on the pages are /artists/{artist} and /artists/{artist}/events. API access is read-only and covers event data only. It is not offered for personal or educational projects, and data use is restricted by the Bandsintown terms.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": "Not published; stricter limits or key suspension possible for noisy traffic such as many 404 calls.",
+ "registration": "self_serve",
+ "registration_note": "Artist teams get a key in Bandsintown for Artists under Settings > General > Get API Key; multi-artist companies must submit an access request form, reviewed by Bandsintown.",
+ "researched_at": "2026-12-30",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://manager.bandsintown.com/support/bandsintown-api",
+   "https://help.artists.bandsintown.com/en/articles/7053475-what-is-the-bandsintown-api",
+   "https://help.artists.bandsintown.com/en/articles/15370652-activecampaign-integration",
+   "https://help.artists.bandsintown.com/en/articles/9186761-api-for-fan-opt-ins",
+   "https://help.artists.bandsintown.com/en/articles/3372745-can-i-have-access-to-the-api-and-an-api-key-if-i-m-not-an-artist",
+   "https://help.artists.bandsintown.com/en/articles/13142424-optimizing-api-usage",
+   "https://help.artists.bandsintown.com/en/articles/12677536-community-integration",
+   "https://help.artists.bandsintown.com/en/articles/8364358-wordpress-integrations",
+   "https://jentic.com/apis/bandsintown.com/bandsintown",
+   "https://apis.io/providers/bandsintown",
+   "https://publicapis.dev/resource/bandsintown/4v0xhe3e",
+   "https://prod-chatgpt-app.prod.bandsintown.com/mcp"
+  ],
+  "pipeline": "research.py",
+  "tokens": 25535
+ },
+ "slug": "bandsintown",
+ "sources": [
+  "https://manager.bandsintown.com/support/bandsintown-api",
+  "https://help.artists.bandsintown.com/en/articles/7053475-what-is-the-bandsintown-api",
+  "https://help.artists.bandsintown.com/en/articles/3372745-can-i-have-access-to-the-api-and-an-api-key-if-i-m-not-an-artist",
+  "https://help.artists.bandsintown.com/en/articles/13142424-optimizing-api-usage",
+  "https://help.artists.bandsintown.com/en/articles/8364358-wordpress-integrations"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "bandsintown.com"
+}

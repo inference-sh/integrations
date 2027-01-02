@@ -1,0 +1,91 @@
+{
+ "api_hosts": [
+  "sedra.bethmardutho.org"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "none"
+ ],
+ "category": "data",
+ "commercial": {
+  "api_access": "free",
+  "billed_party": "none",
+  "confidence": "medium",
+  "data_scope": "public",
+  "data_scope_why": "Serves Syriac lexicon words, roots and entries (CC BY-NC 4.0); any caller gets the same data, not tied to an account.",
+  "free_tier": "Vendor's own pages describe no charge, only rate limits; bulk downloads are offered for the whole dataset. A third-party directory lists it as 'Free \u2014 open public API, no authentication required.'",
+  "price_note": "No price stated on the vendor's pages; requests are rate-limited and the data is licensed CC BY-NC 4.0 (non-commercial).",
+  "pricing_model": "free",
+  "pricing_url": "https://sedra.bethmardutho.org/pages/api-docs.html"
+ },
+ "company": {
+  "checked_at": "2027-01-02",
+  "domains": [
+   "bethmardutho.org"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": null
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "syriac lexicon words, roots, entries",
+ "docs_url": "https://sedra.bethmardutho.org/pages/api-docs.html",
+ "history": [
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2027-01-01"
+  }
+ ],
+ "key": "bethmardutho",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "SEDRA IV API",
+ "notes": "Public, unauthenticated API at sedra.bethmardutho.org/api (base path /api per the OpenAPI spec listing); paths end in .json, .xml or .html. Data licensed CC BY-NC 4.0. The Sedra IV API answers in its old format only until twelve months after Sedra V's launch. No auth scheme is documented, so no api_key block. The 'api_key' decision is a placeholder because no 'none' decision exists; leave_out may fit better if the platform requires a credential.",
+ "oauth": null,
+ "problems": [
+  "api_key without env_names"
+ ],
+ "rate_limits": "Rate-limited (limits not stated); bulk downloads recommended for the full dataset",
+ "registration": "none",
+ "registration_note": "No registration; public API with no credentials documented.",
+ "researched_at": "2027-01-02",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://sedra.bethmardutho.org/pages/api-docs.html",
+   "https://sedra.bethmardutho.org/pages/faq.html",
+   "https://sedra.bethmardutho.org/pages/downloads.html",
+   "https://sedra.bethmardutho.org/pages/resources.html",
+   "https://sedra.bethmardutho.org/pages/about.html",
+   "https://sedra.bethmardutho.org/pages/lexeme.html?id=35234",
+   "https://sedra.bethmardutho.org/about/sedra",
+   "https://apis.guru/apis/bethmardutho.org",
+   "https://github.com/machshev/aramaic-bible-modules",
+   "https://digitalorientalist.com/2021/04/13/ongoing-projects-in-beth-mardutho-the-syriac-digital-humanities-an-interview-with-george-a-kiraz-part-5",
+   "https://api.apis.guru/v2/specs/bethmardutho.org/1.0.0/swagger.json",
+   "https://api.apis.guru/v2/specs/bethmardutho.org/1.0.0/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22085
+ },
+ "slug": "sedra",
+ "sources": [
+  "https://sedra.bethmardutho.org/pages/api-docs.html",
+  "https://sedra.bethmardutho.org/pages/faq.html",
+  "https://sedra.bethmardutho.org/pages/downloads.html"
+ ],
+ "sources_dropped": [
+  "https://apis.guru/apis/bethmardutho.org"
+ ],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "sedra.bethmardutho.org"
+}

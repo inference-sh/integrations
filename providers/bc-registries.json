@@ -1,0 +1,134 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "business registry queries and filings",
+ "docs_url": "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+ "history": [
+  {
+   "api_hosts": [],
+   "api_key": {
+    "env_names": [
+     "BCREGISTRY_API_KEY",
+     "BCREGISTRY_ACCOUNT_ID"
+    ],
+    "extra_fields": [
+     {
+      "key": "BCREGISTRY_ACCOUNT_ID",
+      "label": "Account ID (sent as Account-Id header)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+    "key_prefix": null,
+    "param_name": "x-apikey",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [],
+   "api_key": {
+    "env_names": [
+     "BC_REGISTRIES_API_KEY",
+     "BC_REGISTRIES_ACCOUNT_ID"
+    ],
+    "extra_fields": [
+     {
+      "key": "BC_REGISTRIES_ACCOUNT_ID",
+      "label": "Account ID (sent as Account-Id header)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://www.bcregistry.gov.bc.ca/",
+    "key_prefix": null,
+    "param_name": "x-apikey",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2026-12-31"
+  },
+  {
+   "api_hosts": [],
+   "api_key": {
+    "env_names": [
+     "BC_REGISTRIES_API_KEY",
+     "BC_REGISTRIES_ACCOUNT_ID"
+    ],
+    "extra_fields": [
+     {
+      "key": "BC_REGISTRIES_ACCOUNT_ID",
+      "label": "Account-Id header",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://www.bcregistry.gov.bc.ca/",
+    "key_prefix": null,
+    "param_name": "x-apikey",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2027-01-01"
+  }
+ ],
+ "key": "bc",
+ "leave_out_reason": "The item is ambiguous (gov.bc.ca bcdc, likely the BC Data Catalogue or BC government APIs). The pages describe BC Registries API keys, which are issued by email after a signed Premium Subscriber agreement and a BC Registries account, and the pages give no API host. The other BC government API pages describe a gateway portal and a partner-only PharmaNet OAuth flow that requires a signed vendor agreement. None offers a self-serve key or OAuth app, and the docs give no hosts or endpoints.",
+ "mcp": null,
+ "name": "BC Registries (Service BC Connect APIs)",
+ "notes": "The batch name 'gov.bc.ca \u2013 bcdc' is not confirmed by any fetched page. The BC Registries API terms charge $1.50 per transaction. The API host is not stated in the fetched pages, so it is left empty. The PharmaNet API uses client credentials via an identity platform with a signed Vendor Participation Agreement, and its production token endpoint is given only on request.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Sandbox and production API keys are requested by email with a signed API Terms of Use; keys appear in the account administrator's BC Registry dashboard.",
+ "researched_at": "2027-01-02",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+   "https://digital.gov.bc.ca/technology/api/portal",
+   "https://developer.connect.gov.bc.ca/shared/api-terms-of-use.pdf",
+   "https://digital.gov.bc.ca/bcgov-common-components/api-program-services",
+   "https://classic.developer.gov.bc.ca/BC-Government-API-Guidelines",
+   "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/software-development-guidelines/conformance-standards/vol-5c-transport-api-gateway.pdf",
+   "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/technical-bulletins/traffic-and-electrical/tb-2022/te-2022-01-moti-its-hosting-software.pdf",
+   "https://dev03.myeducation.gov.bc.ca/aspen/help/Content/System_Administration/OAuth_Access.htm?TocPath=Take+a+survey%7CManage+locker+information%7COAuth+Access%7C_____0",
+   "https://id.gov.bc.ca/oauth2/privacy-zones",
+   "https://apis.io/security/british-columbia-data-catalogue/british-columbia-data-catalogue-authentication",
+   "https://bcgov.github.io/bcdata",
+   "https://apimcp.kr/catalog/api-govbcca-bcdc",
+   "https://github.com/bcgov/gwa/wiki/Developer-Guide",
+   "https://bcgov.github.io/data-publication/pages/dps_bcdc_api_w_common_calls.html"
+  ],
+  "pipeline": "research.py",
+  "tokens": 19765
+ },
+ "slug": "bc-registries",
+ "sources": [
+  "https://developer.api.bcregistry.gov.bc.ca/en-CA/products/get-started/account-setup",
+  "https://developer.connect.gov.bc.ca/shared/api-terms-of-use.pdf",
+  "https://digital.gov.bc.ca/bcgov-common-components/api-program-services"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "gov.bc.ca"
+}

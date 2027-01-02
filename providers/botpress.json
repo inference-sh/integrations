@@ -1,6 +1,7 @@
 {
  "api_hosts": [
-  "api.botpress.cloud"
+  "api.botpress.cloud",
+  "api.desk.botpress.cloud"
  ],
  "api_key": {
   "env_names": [
@@ -19,17 +20,17 @@
  "category": "ai",
  "commercial": {
   "api_access": "free_tier",
-  "billed_party": "connected_account",
+  "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API reads and acts on a workspace's bots, conversations, tables and files, which belong to the workspace (team or company) rather than one person.",
-  "free_tier": "Free plan: $0, 100 conversations, 3 seats, 3 AI agents, no top-ups or overages",
-  "price_note": "Plus $150/mo (billed annually) with 250 conversations/mo; extra packs of 100 conversations for $65 on Plus and $50 on Team; Team $750/mo with 1,500 conversations/mo",
-  "pricing_model": "per_unit",
+  "data_scope_why": "The API (bots, conversations, tables, files) reads and acts on a company's Botpress workspace, which the org's team members access.",
+  "free_tier": "Free plan: $0, 100 conversations, 3 seats, 3 AI agents, no top-ups or overages (hard-capped with no add-ons)",
+  "price_note": "Plus $150/mo billed annually (250 conversations/mo, $25 AI usage included); Team $750/mo billed annually (1,500 conversations/mo); extra conversation packs of 100 for $65 (Plus) or $50 (Team); Enterprise custom.",
+  "pricing_model": "subscription",
   "pricing_url": "https://botpress.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-01",
   "domains": [
    "botpress.com",
    "botpress.cloud"
@@ -41,47 +42,72 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "chatbots, conversations, tables, files",
+ "description": "bots, conversations, tables, files",
  "docs_url": "https://botpress.com/docs/api-reference/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://botpress.com/docs/api-reference/authentication",
+  "source changed https://botpress.com/docs/api-reference/chat-api/introduction"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.botpress.cloud"
+   ],
+   "api_key": {
+    "env_names": [
+     "BOTPRESS_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "Botpress account Profile Settings (Personal Access Token)",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "botpress",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Botpress",
- "notes": "Token types: Personal Access Token (full user access), Bot Access Key and Integration Access Key (limited to runtime/tables/files APIs). Chat API is separate (chat.botpress.cloud/{webhookId}, x-user-key header) and is per-bot, so it is not included in api_hosts. Some workspace/bot calls may also need x-bot-id or x-workspace-id headers, which the fetched pages do not state.",
+ "notes": "Three token types (PAT, Bot Access Key, Integration Access Key), all sent as Bearer to api.botpress.cloud. Admin API calls need an x-workspace-id header and Runtime/Tables calls need x-bot-id. The Desk API (api.desk.botpress.cloud) takes the same PAT in an x-botpress-token header with x-desk-id, and Authorization Bearer gets a 401 there, so the Bearer placement does not cover Desk. The Chat API (chat.botpress.cloud) uses a per-bot webhook ID in the URL and an x-user-key header (JWT), which is a separate scheme and is not listed in api_hosts. A non-vendor page says PATs start with bp_pat_, so key_prefix is left null.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No public OAuth app registration for the Cloud API; users generate a Personal Access Token in Profile Settings.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app for the Botpress API itself; users generate a Personal Access Token in Profile Settings. The OAuth page found covers building integrations for third-party services, not API access.",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://botpress.com/docs/api-reference/authentication",
-   "https://discord.botpress.com/t/13157892/i-am-trying-to-call-and-api-of-a-database-i-am-trying-to-sen",
-   "https://apis.io/providers/botpress",
    "https://botpress.com/docs/api-reference/chat-api/introduction",
-   "https://github.com/membranedev/application-skills/blob/main/skills/botpress/SKILL.md",
-   "https://botpress.com/integrations/plus-go-high-level",
-   "https://botpress.com/id/integrations/slack",
-   "https://botpress.com/tr/integrations/slack",
+   "https://docs.botpress.com/api-reference/authentication",
+   "https://botpress.com/docs/docs/api-reference/authentication.md",
+   "https://deepwiki.com/botpress/docs/4-api-reference-and-authentication",
+   "https://botpress.com/zh-cn/integrations/linear",
+   "https://nango.mintlify.app/docs/api-integrations/botpress/connect",
+   "https://docs.botpress.com/integrations/sdk/integration/enable-oauth",
    "https://botpress.com/docs/integrations/sdk/integration/enable-oauth",
-   "https://www.agenticfabriq.com/integrations/botpress",
-   "https://botgpt.botpress.sh/mcp"
+   "https://www.youtube.com/watch?v=i2PvwFnbiPU"
   ],
   "pipeline": "research.py",
-  "tokens": 14489
+  "tokens": 22504
  },
  "slug": "botpress",
  "sources": [
   "https://botpress.com/docs/api-reference/authentication",
-  "https://botpress.com/docs/api-reference/chat-api/introduction"
+  "https://botpress.com/docs/api-reference/chat-api/introduction",
+  "https://docs.botpress.com/api-reference/authentication"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "botpress.com"
 }

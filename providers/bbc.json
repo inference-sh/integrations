@@ -1,0 +1,68 @@
+{
+ "api_hosts": [
+  "information-syndication.api.bbc.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BBC_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": "api_key",
+  "placement": "query",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "other",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "licensed bbc news articles syndication feeds",
+ "docs_url": "https://information-syndication.int.api.bbc.com",
+ "key": "bbc",
+ "leave_out_reason": "The Nitro API is not documented on the pages fetched. The only public BBC API found is the Information Syndication API, whose keys are issued by an account manager to contracted syndication partners only. The BBC developer portal is limited to BBC employees. There is no self-serve key or OAuth app registration.",
+ "mcp": null,
+ "name": "BBC Information Syndication API",
+ "notes": "The item says Nitro API, but the pages describe the Information Syndication API (ISAPI), which returns RSS 2.0 and takes feed, mixins and number_of_items (1-25) parameters. Nitro itself was not documented in the pages provided. Do not call the key from client-side code. The int and stage hosts are non-production environments. The BBC CPA page describes an OAuth 2.0 device-profile protocol for media devices, which is not a public developer OAuth flow.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "API key issued by BBC account manager under a syndication contract; no self-serve signup.",
+ "researched_at": "2026-12-30",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://information-syndication.int.api.bbc.com",
+   "https://information-syndication.stage.api.bbc.com",
+   "https://www.bbc.com/rd/blog/2014-09-cross-platform-authentication",
+   "https://developer.bbc.com",
+   "https://www.bbc.com/partnersandsuppliers/bbcconnect",
+   "https://www.bbc.com/indonesia/articles/cklyy2g6ypq1o",
+   "https://www.bbc.com/mediacentre/mediapacks/meet-the-gladiators",
+   "https://www.bbc.com/developer/technology/apis.html",
+   "https://jentic.com/apis/bbc-com",
+   "https://www.bbc.co.uk/blogs/internet/entries/bc82562e-ea9d-4655-982d-e6219b2c877b",
+   "https://forums.squarepenguin.co.uk/thread-696",
+   "https://support.citrix.com/external/article/CTX691854/how-to-nitro-api-authentication-for-radi.html",
+   "https://developers.gonitro.com/docs/integrations/zapier/authentication"
+  ],
+  "pipeline": "research.py",
+  "tokens": 23088
+ },
+ "slug": "bbc",
+ "sources": [
+  "https://information-syndication.int.api.bbc.com",
+  "https://information-syndication.stage.api.bbc.com",
+  "https://developer.bbc.com"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "bbc.com"
+}

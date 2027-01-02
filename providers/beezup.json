@@ -1,0 +1,89 @@
+{
+ "api_hosts": [],
+ "api_key": {
+  "env_names": [
+   "BEEZUP_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": null,
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "header",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key"
+ ],
+ "category": "commerce",
+ "commercial": {
+  "api_access": "plan_gated",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API reads and writes a merchant's own BeezUP account data: product feeds, marketplace orders, stats and stores.",
+  "free_tier": null,
+  "price_note": "BeezUP plans on the vendor's pricing page: StepUP \u20ac224/month, GrowUP \u20ac314/month, FlyUP \u20ac494/month, billed annually, ex-VAT. API access and CMS modules are listed as plan features, and 'API import' is a paid option on the lower plan. The French homepage lists a LiteUP plan at \u20ac99/month.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://www.beezup.com/en/pricing"
+ },
+ "company": {
+  "checked_at": "2026-12-31",
+  "domains": [
+   "beezup.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": null,
+  "terms_url": "https://www.beezup.com/conditions-generales/"
+ },
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "marketplace feeds, orders, stats",
+ "docs_url": "https://api-docs.beezup.com/",
+ "key": "beezup",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "BeezUP Merchant API",
+ "notes": "Pages confirm a public REST API v2.0 (api-docs.beezup.com) covering stats, orders, marketplace publications and a GraphQL API for messages, but not the auth header, key format, or API hosts. These were left null rather than guessed. The help-center pages on Fyndiq, Pigu and Joom describe marketplace credentials entered into BeezUP, not BeezUP's own API credentials.",
+ "oauth": null,
+ "problems": [
+  "no api hosts"
+ ],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; the provided pages do not describe the credential scheme. API is documented at api-docs.beezup.com, which was not fetched.",
+ "researched_at": "2026-12-31",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://help.beezup.com/en/articles/6799406-fyndiq-products-publication",
+   "https://www.beezup.com/en/blog/beezup-apis-use",
+   "https://www.beezup.com/en/integrations",
+   "https://help.beezup.com/en/articles/10022355-pigu-products-publication",
+   "https://www.beezup.com/en/gtc",
+   "https://help.beezup.com/en/articles/7227009-joom-products-publication",
+   "https://www.beezup.com/en/features",
+   "https://www.beezup.com/en",
+   "https://jentic.com/apis/beezup.com/beezup",
+   "https://apis.guru/apis/beezup.com",
+   "https://apifold.dev/marketplace/beezup-api",
+   "https://central.ballerina.io/ballerinax/beezup.merchant/latest",
+   "https://mockoon.com/mock-samples/beezupcom"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22039
+ },
+ "slug": "beezup",
+ "sources": [
+  "https://www.beezup.com/en/blog/beezup-apis-use",
+  "https://www.beezup.com/en/integrations",
+  "https://www.beezup.com/en/features",
+  "https://www.beezup.com/en/gtc"
+ ],
+ "sources_dropped": [],
+ "status": "hold",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "beezup.com"
+}

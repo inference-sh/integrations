@@ -1,6 +1,7 @@
 {
  "api_hosts": [
-  "api.brightdata.com"
+  "api.brightdata.com",
+  "ub.api.brightdata.com"
  ],
  "api_key": {
   "env_names": [
@@ -23,27 +24,54 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Scraping, unlocker and SERP APIs return public web data; any account's key gets the same answers and no one person's or organization's account data is read.",
-  "free_tier": "Every new account gets 5,000 free credits per month (~$7.50 value), shared across Web Unlocker API, SERP API, Web Scraper API, Scraper Studio and Browser API. No credit card required. Credits renew on the 1st and do not roll over. Proxy products are not included.",
-  "price_note": "Pre-paid wallet; Web Unlocker API and SERP API from $1/1K requests, Scraper APIs from $0.75/1K records, Browser API from $5/GB (5 credits per MB on free tier).",
-  "pricing_model": "credits",
-  "pricing_url": "https://docs.brightdata.com/general/account/billing-and-pricing/free-tier"
+  "data_scope_why": "Scrapes public web pages and search results; the API key holder gets the same public data regardless of whose account it is, not tied to a person's or org's private data.",
+  "free_tier": "5,000 free credits per month, no credit card, renewed on the 1st; shared across Web Unlocker API, SERP API, Web Scraper API, Scraper Studio and Browser API. Unused credits do not roll over.",
+  "price_note": "SERP API pay-as-you-go $1.5/1K requests; Scale plan $499/month with 380K requests included, then $1.3/1K additional requests.",
+  "pricing_model": "per_request",
+  "pricing_url": "https://brightdata.com/pricing/serp"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "brightdata.com"
   ],
-  "found_by": "home page + search",
+  "found_by": "home page",
   "privacy_url": "https://brightdata.com/privacy",
   "terms_url": null
  },
- "confidence": "high",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "web scraping, unlocker, serp, proxies",
+ "description": "web scraping, serp, unlocker, datasets",
  "docs_url": "https://docs.brightdata.com/api-reference/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://docs.brightdata.com/api-reference/scrapers/synchronous-requests",
+  "source changed https://docs.brightdata.com/products/web-unlocker/send-your-first-request",
+  "source changed https://docs.brightdata.com/products/serp-api/send-your-first-request",
+  "source changed https://docs.brightdata.com/products/mcp-server/remote/oauth"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.brightdata.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "BRIGHTDATA_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://brightdata.com/cp/setting/users",
+    "key_prefix": null,
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "brightdata",
  "leave_out_reason": null,
  "mcp": {
@@ -52,28 +80,31 @@
   "url": "https://mcp.brightdata.com/mcp"
  },
  "name": "Bright Data",
- "notes": "API key sent as Authorization: Bearer. Keys have permission levels (admin, finance, ops, limit, user) and optional expiry; only admins can create them. Native proxy access (brd.superproxy.io:44445, user brd-customer-ID-zone-NAME) is a separate basic credential that is not covered by api_hosts. MCP server also accepts ?token= query param.",
+ "notes": "API key sent as Bearer token. Web Unlocker and SERP calls go to ub.api.brightdata.com/request and need a zone name in the body. Scraper API sync calls time out at 1 minute and then return a 202 with a snapshot_id. Native proxy access (brd.superproxy.io:44445 with username/password) is an alternative. The MCP server also accepts ?token=API_TOKEN. The MCP OAuth endpoints are for MCP clients only, not the REST API. No test endpoint is documented in the fetched pages.",
  "oauth": null,
  "problems": [],
- "rate_limits": "per-account concurrency limits per collector for Scraper Studio; sync scrape has 1 minute timeout",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "OAuth 2.1 with open dynamic client registration exists only for the remote MCP server (scope mcp); the REST API uses account API keys.",
- "researched_at": "2026-12-04",
+ "registration_note": "OAuth 2.1 exists only for the MCP server (dynamic client registration, PKCE S256); the REST API uses account API keys.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://docs.brightdata.com/api-reference/authentication",
    "https://docs.brightdata.com/api-reference/scrapers/synchronous-requests",
-   "https://docs.brightdata.com/products/web-unlocker/send-your-first-request",
    "https://docs.brightdata.com/products/serp-api/send-your-first-request",
    "https://docs.brightdata.com/products/scraper-studio/quickstart",
+   "https://docs.brightdata.com/api-reference/authentication",
    "https://docs.brightdata.com/products/mcp-server/remote/oauth",
-   "https://brightdata.com/blog/ai/digitalocean-mcp-with-bright-data",
-   "https://docs.brightdata.com/general/authentication/How_to_set_up_SSO_with_Google_Workspace_in_Bright_Data",
-   "https://brightdata.com/blog/ai/bright-data-cli"
+   "https://docs.brightdata.com/products/web-unlocker/send-your-first-request",
+   "https://docs.brightdata.com/api-reference/account-management-api/Get_account_status",
+   "https://docs.brightdata.com/api-reference/scrapers/management-apis/resume-snapshot",
+   "https://brightdata.mintlify.app/api-reference/authentication",
+   "https://brightdata.com/blog/ai/agentic-registration",
+   "https://docs.brightdata.com/api-reference/account-management-api/Get_Zone_permissions",
+   "https://docs.brightdata.com/general/authentication/How_to_set_up_SSO_with_Google_Workspace_in_Bright_Data"
   ],
   "pipeline": "research.py",
-  "tokens": 21210
+  "tokens": 23684
  },
  "slug": "brightdata",
  "sources": [
@@ -87,7 +118,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "brightdata.com"
 }

@@ -19,22 +19,14 @@
  "category": "devtools",
  "commercial": {
   "api_access": "free_tier",
-  "api_access_quote": "New users receive $100 in free credits to get started.",
-  "api_access_url": "https://docs.e2b.dev/billing#plans",
   "billed_party": "key_or_app_owner",
-  "billed_party_quote": "You pay per second for compute resources while your sandbox is running.",
-  "billed_party_url": "https://docs.e2b.dev/billing#plans",
-  "changed": [
-   "data_scope: organization -> public because the sandbox runs arbitrary code and reads no account's data; any key gets the same sandbox service. The workspace/project is only a billing container."
-  ],
-  "confidence": "medium",
-  "data_scope": "public",
-  "free_tier": "Hobby plan: $0/month base with $100 one-time usage credit, sessions up to 1 hour, 10 concurrent sandboxes, default sandbox CPU and RAM. Disk is free (10 GiB Hobby, 20 GiB Pro).",
-  "price_note": "Pro is $150/month plus usage. Usage is billed per second: $0.000014/s per vCPU and $0.0000045/s per GiB of RAM (1 GiB). Disk is free.",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API creates and manages sandboxes, templates, volumes and secrets inside the customer's own E2B workspace/project, not public data or a single person's personal account.",
+  "free_tier": "Hobby plan: $0/month with $100 one-time usage credit, no credit card required to start (some accounts asked for a one-time $5 verification payment added as credits)",
+  "price_note": "Pro is $150/month plus usage; compute billed per second: $0.000014 per vCPU-second and $0.0000045 per GiB-second RAM, disk free.",
   "pricing_model": "per_unit",
-  "pricing_url": "https://e2b.dev/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://e2b.dev/pricing.md"
  },
  "commercial_history": [
   {
@@ -50,12 +42,12 @@
   }
  ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "e2b.dev",
    "e2b.app"
   ],
-  "found_by": "home page + search",
+  "found_by": "home page",
   "privacy_url": "https://e2b.dev/privacy",
   "terms_url": "https://e2b.dev/terms"
  },
@@ -65,6 +57,7 @@
  "description": "run code in isolated sandboxes",
  "docs_url": "https://docs.e2b.dev/api-reference/sandboxes/list-sandboxes",
  "drift": [],
+ "kept": "2027-01-02: research found 4 vendor pages, this record stands on 5",
  "key": "e2b",
  "leave_out_reason": null,
  "mcp": null,
@@ -75,7 +68,7 @@
  "rate_limits": null,
  "registration": "none",
  "registration_note": "API keys are created in the E2B console per project; no OAuth app.",
- "researched_at": "2026-12-04",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [

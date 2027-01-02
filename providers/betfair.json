@@ -1,0 +1,60 @@
+{
+ "api_hosts": [
+  "stream-api.betfair.com"
+ ],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange",
+  "oauth_user"
+ ],
+ "category": "data",
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "live exchange market prices and orders",
+ "docs_url": "https://betfair-developer-docs.atlassian.net/wiki/spaces/1smk3cen4v3lu3yomq5qye0ni/pages/2687396/Exchange+Stream+API",
+ "key": "betfair",
+ "leave_out_reason": "The Stream API is a raw TLS socket (stream-api.betfair.com:443) with CRLF JSON, not HTTP. Each call needs two credentials: an app key plus a session token obtained by a username/password login (key exchange). OAuth exists only in the licensed Vendor Web API program.",
+ "mcp": null,
+ "name": "Betfair Exchange Stream API",
+ "notes": "The session token comes from identitysso.betfair.com login or certlogin. Vendor web app keys must send 'Bearer <access_token>' as the session. The auth message must be sent within 15 seconds of connecting.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": "Connection limits and TOO_MANY_REQUESTS errors apply; delayed key data is conflated to one message every 3 minutes.",
+ "registration": "partner",
+ "registration_note": "App keys are created via the Accounts API demo tool (delayed key free, live key \u00a3499 fee plus KYC). OAuth2 is limited to licensed software vendors.",
+ "researched_at": "2026-12-31",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://support.developer.betfair.com/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCAgJstFTADoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCEQJstFTADoLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSJZL2hjL2VuLXVzL2FydGljbGVzLzM2MDAwMDM5MTQzMi1TdHJlYW0tQVBJLUJlYXJlci1Ub2tlbi1NdXN0LUJlLVVzZWQtZm9yLVdlYi1BcHAtS2V5BjsIVDoJcmFua2kG--059a5e96cfb06fcf237495ea39656a749b8c7c12",
+   "https://support.developer.betfair.com/hc/en-us/articles/360000391432-Stream-API-Bearer-Token-Must-Be-Used-for-Web-App-Key",
+   "https://support.developer.betfair.com/hc/en-us/articles/115003887871-How-do-I-get-access-to-the-Stream-API",
+   "https://forum.developer.betfair.com/forum/sports-exchange-api/exchange-api/34843-authenticate-on-stream-api",
+   "https://support.developer.betfair.com/hc/en-us/articles/115003864651-How-do-I-get-started",
+   "https://developer.betfair.com/vendor-program/web-apps",
+   "https://forum.developer.betfair.com/forum/sports-exchange-api/net/3368-updated-c-betfair-api-ng-library-to-support-exchange-streaming",
+   "https://betfair-developer-docs.atlassian.net/wiki/spaces/1smk3cen4v3lu3yomq5qye0ni/pages/2687396/Exchange+Stream+API",
+   "https://betfair-odds.com/blog/betfair-exchange-stream-api-explained",
+   "https://www.trinitylogic.co.uk/blog/betfair-streaming-api-subscriptions-java",
+   "https://forum.developer.betfair.com/forum/sports-exchange-api/exchange-api/27212-nodejs-streaming-api",
+   "https://api.apis.guru/v2/specs/betfair.com/1.0.1423/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 28154
+ },
+ "slug": "betfair",
+ "sources": [
+  "https://support.developer.betfair.com/hc/en-us/articles/115003887871-How-do-I-get-access-to-the-Stream-API",
+  "https://support.developer.betfair.com/hc/en-us/articles/115003864651-How-do-I-get-started",
+  "https://support.developer.betfair.com/hc/en-us/articles/360000391432-Stream-API-Bearer-Token-Must-Be-Used-for-Web-App-Key",
+  "https://developer.betfair.com/vendor-program/web-apps",
+  "https://betfair-developer-docs.atlassian.net/wiki/spaces/1smk3cen4v3lu3yomq5qye0ni/pages/2687396/Exchange+Stream+API"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "betfair.com"
+}

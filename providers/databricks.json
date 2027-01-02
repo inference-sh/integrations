@@ -30,14 +30,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API acts on a Databricks workspace or account (jobs, SQL, clusters, Unity Catalog), which belongs to the customer's organization. Client credentials authenticate a service principal in that workspace.",
-  "free_tier": "Free Edition and trials exist, with daily compute quotas and trial credits, but the pages describe these as limited accounts and not as a free API tier. The pages do not state that the workspace REST API is free.",
-  "price_note": "Pay-as-you-go with no up-front costs, billed per second on consumption (DBUs) for the products used. The page gives no unit price.",
+  "data_scope_why": "The API reaches a Databricks workspace's jobs, SQL, clusters and Unity Catalog, which belong to the customer organization, and service principals authenticate via client credentials.",
+  "free_tier": "Free Edition and trial workspaces exist, but the pricing page only says some trials include credits. Free Edition is limited and may not be used for commercial purposes.",
+  "price_note": "Pay as you go with no up-front costs, billed per second on DBU consumption; committed-use contracts are available. No flat price is stated on the page.",
   "pricing_model": "per_unit",
   "pricing_url": "https://www.databricks.com/product/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-01",
   "domains": [
    "databricks.com"
   ],

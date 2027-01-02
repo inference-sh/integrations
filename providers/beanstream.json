@@ -1,0 +1,52 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [],
+ "category": "payments",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "card payments, hosted checkout",
+ "docs_url": null,
+ "key": "beanstream",
+ "leave_out_reason": "The fetched vendor pages show no API authentication docs. beanstream.com now redirects to Shift4 marketing pages, and the Bambora verification page says Bambora took over the brand. The only API mention is a third-party Mockoon sample (not vendor-owned) listing a base URL https://www.beanstream.com/api/v1, and its auth text is Adyen's. Auth cannot be confirmed from vendor pages.",
+ "mcp": null,
+ "name": "Beanstream Payments",
+ "notes": "Beanstream was rebranded as Bambora, and beanstream.com now shows Shift4 pages. The real API (Bambora/Worldline) uses a merchant ID plus a passcode sent via Passcode auth, but the fetched pages do not state this, so it is not recorded. Needs a fresh read of the vendor's developer docs.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No developer registration documented on the fetched pages.",
+ "researched_at": "2026-12-31",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "http://www.beanstream.com/home",
+   "https://www.beanstream.com/scripts/payment/payment.asp?merchant_id=117583525&hashValue=65ace58dc307ef019e8f166b21cc3e83&trnLanguage=eng",
+   "https://www.beanstream.com",
+   "https://www.beanstream.com/scripts/payment/payment.asp?merchant_id=117586446&hashValue=a84ea9fbd367cb531d85fb5bb695662d",
+   "http://www.beanstream.com/site/ca/index.html",
+   "https://www.beanstream.com/scripts/valid_merchant.asp?merchantId=163360000",
+   "https://mockoon.com/mock-samples/beanstreamcom",
+   "https://packagist.org/packages/beanstream/beanstream",
+   "https://pkg.go.dev/github.com/beanstream/beanstream-go",
+   "https://www.npmjs.com/package/beanstream-node",
+   "https://support.rezdy.com/hc/en-us/articles/19867742909084-Set-Up-Payment-Gateway-Beanstream-Now-Bambora",
+   "https://api.apis.guru/v2/specs/beanstream.com/1.0.1/swagger.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 22458
+ },
+ "slug": "beanstream",
+ "sources": [
+  "https://www.beanstream.com",
+  "https://www.beanstream.com/scripts/valid_merchant.asp?merchantId=163360000"
+ ],
+ "sources_dropped": [],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "beanstream.com"
+}

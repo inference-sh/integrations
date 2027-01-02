@@ -8,7 +8,7 @@
    "BIRD_API_KEY"
   ],
   "extra_fields": [],
-  "issued_at": "Bird dashboard > Platform tools > API keys",
+  "issued_at": "https://bird.com/dashboard/w/api-keys",
   "key_prefix": "bk_us1_",
   "param_name": null,
   "placement": "bearer",
@@ -23,14 +23,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "Billing, plans, wallet and workspace API keys belong to the organization; the API sends messages and manages resources on the org's account.",
-  "free_tier": "Email Free plan: 1,000 emails per month, capped at 50 per day, no card required, no overage. Free Realtime plan at $0/month.",
-  "price_note": "Pay as you go: email starts at $1.50 per 1,000; WhatsApp from $0.005 per msg plus passthrough; paid Email plans (e.g. Startup) add a monthly deposit to the wallet, with usage charged per 1,000 emails.",
-  "pricing_model": "per_unit",
+  "data_scope_why": "Billing, plans, wallet and workspace API keys belong to the organization; the API sends messages and manages resources in the customer's own Bird org.",
+  "free_tier": "Email Free plan: 1,000 emails per month, capped at 50 per day, no card required. Realtime Free plan: $0/month, 200,000 messages per day and 100 concurrent connections.",
+  "price_note": "Realtime paid plans start at $50/month (Startup); paid Email, SMS, Voice and WhatsApp usage is charged per use from a prepaid wallet, with funding plans adding a monthly deposit.",
+  "pricing_model": "credits",
   "pricing_url": "https://bird.com/docs/knowledge-base/billing/plans-and-pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "bird.com"
   ],
@@ -38,48 +38,80 @@
   "privacy_url": "https://bird.com/legal/privacy",
   "terms_url": "https://bird.com/legal/website-terms-of-use"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
  "description": "email, sms, whatsapp, voice messaging",
  "docs_url": "https://bird.com/docs/guides/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://bird.com/docs/cli/reference/api-keys"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "us1.platform.bird.com",
+    "eu1.platform.bird.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "BIRD_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "Bird dashboard > Platform tools > API keys",
+    "key_prefix": "bk_us1_",
+    "param_name": null,
+    "placement": "bearer",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "bird",
  "leave_out_reason": null,
- "mcp": null,
+ "mcp": {
+  "auth": "oauth",
+  "official": true,
+  "url": "https://mcp.bird.com"
+ },
  "name": "Bird",
- "notes": "Formerly MessageBird. Keys are region-prefixed (bk_us1_, bk_eu1_) and must be sent to the matching regional host, otherwise the API returns 421. The full key is shown once. Scopes are per-key {scope, level} pairs. The legacy MessageBird API (rest.messagebird.com) is mentioned elsewhere but not confirmed on the fetched vendor pages. The eBird and BirdSend pages in the fetch set are different vendors and were ignored.",
+ "notes": "Key prefix indicates region: bk_us1_ keys go to us1.platform.bird.com, bk_eu1_ keys to eu1.platform.bird.com; wrong host returns 421 (misdirected_error). Keys carry per-product read/write scopes, are shown once, and can have an expiry. Legacy MessageBird API at rest.messagebird.com uses separate accounts and access keys. MCP server is hosted at mcp.bird.com with browser sign-in; exact URL path not stated.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "Workspace API keys are created in the dashboard under Platform tools > API keys; the pages describe delegated CLI/MCP grants but give no OAuth endpoints for custom apps.",
- "researched_at": "2026-12-04",
+ "registration_note": "Workspace API keys are created in the dashboard under Platform tools > Developer tools > API keys; no OAuth app registration documented on these pages.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://bird.com/docs/guides/authentication",
-   "https://apis.io/providers/bird",
    "https://bird.com/docs/cli/reference/api-keys",
-   "https://www.birds.cornell.edu/home/ebird-api-terms-of-use",
-   "https://documenter.getpostman.com/view/664302/S1ENwy59",
-   "https://developer.birdsend.co/api-documentation.html",
-   "https://github.com/brettdavies/bird/blob/main/docs/CLI_DESIGN.md",
-   "https://packagist.org/packages/coderjerk/bird-elephant",
-   "https://developer.parkwhiz.com/v4"
+   "https://bird.com/en-fr/docs/guides/authentication",
+   "https://bird.com/id-id/dokumentasi/guides/authentication",
+   "https://bird.com/docs/api",
+   "https://bird.com/docs/knowledge-base/account-security/api-keys",
+   "https://bird.com/docs/api/reference/create-webhook-o-auth-profile",
+   "https://bird.com/auth.md",
+   "https://bird.com/docs/guides/webhooks",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 20249
+  "tokens": 21836
  },
  "slug": "bird",
  "sources": [
   "https://bird.com/docs/guides/authentication",
-  "https://bird.com/docs/cli/reference/api-keys"
+  "https://bird.com/docs/cli/reference/api-keys",
+  "https://bird.com/docs/api",
+  "https://bird.com/docs/knowledge-base/account-security/api-keys"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "bird.com"
 }

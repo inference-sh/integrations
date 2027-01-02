@@ -19,18 +19,18 @@
  ],
  "category": "productivity",
  "commercial": {
-  "api_access": "free_tier",
+  "api_access": "plan_gated",
   "billed_party": "connected_account",
-  "confidence": "medium",
+  "confidence": "low",
   "data_scope": "organization",
-  "data_scope_why": "The API key belongs to a user in a team workspace and reads the organization's projects, tasks, time entries and reports.",
-  "free_tier": "Free plan: \"Absolutely free for up to 5 seats\" with time tracking, projects and tasks, reports and export. The pages do not say whether the API is available on the Free plan.",
-  "price_note": "Team plan is $8.50/seat/month billed yearly ($10/user/month billed monthly), minimum 5 seats. Custom plan starts at 50 seats.",
+  "data_scope_why": "Everhour's API reads and writes a team's workspace data (projects, tasks, time entries, timesheets, billing) under the account's API key.",
+  "free_tier": "Free plan: \"Absolutely free for up to 5 seats\" with time tracking, projects and tasks, reports and export; native integrations are not included. A 14-day trial includes all features.",
+  "price_note": "Team plan $8.50/seat/month billed yearly ($10/user/month billed monthly), minimum 5 seats; Custom plan is quote-based with a 50-seat minimum.",
   "pricing_model": "seat",
   "pricing_url": "https://everhour.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "everhour.com"
   ],
@@ -38,12 +38,37 @@
   "privacy_url": null,
   "terms_url": "https://everhour.com/terms"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "time tracking, projects, tasks, timesheets",
+ "description": "time tracking, tasks, projects, timesheets",
  "docs_url": "https://developers.everhour.com/authentication",
- "drift": [],
+ "drift": [
+  "source changed https://developers.everhour.com/authentication",
+  "source changed https://developers.everhour.com/mcp-overview"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.everhour.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "EVERHOUR_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.everhour.com/#/account/profile",
+    "key_prefix": null,
+    "param_name": "X-Api-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "everhour",
  "leave_out_reason": null,
  "mcp": {
@@ -52,38 +77,64 @@
   "url": "https://api.everhour.com/mcp"
  },
  "name": "Everhour",
- "notes": "Key can also be passed as api_key query param, but the header is recommended. Each key is tied to one user and inherits that user's permissions. The MCP server accepts OAuth 2.1 or an X-Api-Key header. The API host api.everhour.com comes from the MCP endpoint URL; the REST base URL was not shown on the fetched pages.",
- "oauth": null,
+ "notes": "OAuth has no scopes; access follows the user's role. Clients are public and self-register via DCR, so there is no per-customer app to store, and the API key is the simpler fit for a platform connection. Everhour has no revocation endpoint. An api_key query parameter is also accepted, but the header is recommended. The users/me test endpoint comes from a third-party guide, not a vendor page.",
+ "oauth": {
+  "account_id": null,
+  "authorization_endpoint": "https://api.everhour.com/oauth/authorize",
+  "callback_params": [],
+  "client_auth": "body",
+  "default_scopes": [],
+  "extra_authorize_params": {
+   "resource": "https://api.everhour.com"
+  },
+  "identifier": null,
+  "name_template": null,
+  "per_tenant": null,
+  "pkce": true,
+  "refresh": "Access token JWT ~1 hour; refresh token rotates on each use, ~1 month lifetime. No offline param.",
+  "required_scopes": [],
+  "revocation_endpoint": null,
+  "scope_param_omitted": true,
+  "scope_separator": " ",
+  "token_endpoint": "https://api.everhour.com/oauth/token",
+  "token_request": "form",
+  "userinfo_url": null,
+  "write_capabilities": []
+ },
  "problems": [],
  "rate_limits": null,
- "registration": "none",
- "registration_note": "API key is per user from profile page. OAuth 2.1 exists for apps acting on behalf of users, but its endpoints are not on the fetched pages.",
- "researched_at": "2026-12-04",
+ "registration": "self_serve",
+ "registration_note": "OAuth 2.1 uses Dynamic Client Registration at POST /oauth/register; no dashboard app, public clients only, no secret. API key is per user on the profile page.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developers.everhour.com/authentication",
-   "https://mindcloud.co/docs/universal/rest/everhour/0.0.6",
-   "https://mindcloud.co/docs/universal/rest/everhour/latest",
-   "https://tray.ai/documentation/connectors/service/everhour",
-   "https://developers.linkapi.solutions/docs/everhour",
    "https://developers.everhour.com/mcp-overview",
-   "https://github.com/refactco/refact-everhour-time-off-script",
-   "https://help.withpersona.com/articles/h87hqtGsP2J0BcO5kQ7ixH",
-   "https://docs.cyberark.com/manage/latest/en/identity/applications/certified-apps/everhour"
+   "https://developers.everhour.com/oauth",
+   "https://developers.everhour.com/mcp-connect",
+   "https://www.rapidevelopers.com/bolt-ai-integrations/everhour",
+   "https://developers.everhour.com/oauth-reference",
+   "https://www.activepieces.com/mcp/everhour"
   ],
   "pipeline": "research.py",
-  "tokens": 12002
+  "tokens": 20530
  },
  "slug": "everhour",
  "sources": [
   "https://developers.everhour.com/authentication",
-  "https://developers.everhour.com/mcp-overview"
+  "https://developers.everhour.com/mcp-overview",
+  "https://developers.everhour.com/oauth",
+  "https://developers.everhour.com/oauth-reference",
+  "https://developers.everhour.com/mcp-connect"
  ],
  "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
- "tier": 2,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.everhour.com/users/me"
+ },
+ "tier": null,
  "unverified": [],
  "website": "everhour.com"
 }

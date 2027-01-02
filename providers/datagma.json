@@ -16,20 +16,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "sales",
+ "category": "data",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "B2B enrichment lookups on people and companies by profile URL, email, phone or domain; the data is not tied to the key owner's own account, so any key gets the same answers.",
-  "free_tier": "Free plan at $0: 90 emails and 3 phones per year; the pages also say \"3 phones or 100 emails free/month\", no credit card required.",
-  "price_note": "Paid plans from Regular $39/mo billed annually ($49/mo monthly); 1 credit = 1 verified email, 30 credits = 1 mobile phone; no match = no charge.",
+  "data_scope_why": "Datagma enriches contacts and companies from publicly accessible sources in real time; any key gets the same answers for a given lookup, and it reads no customer account's data.",
+  "free_tier": "Free plan: 3 phones + 90 emails per month, no credit card, no time limit (the API page also says '3 phones or 100 emails free/month')",
+  "price_note": "Regular $49/mo ($39/mo billed annually), Popular $99/mo, Expert $261/mo; 1 credit = 1 verified email, 30 credits = 1 mobile phone; pay per match only, and API access is included on all plans.",
   "pricing_model": "credits",
-  "pricing_url": "https://datagma.com/en/api"
+  "pricing_url": "https://www.datagma.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "datagma.com",
    "datagma.net"
@@ -41,40 +41,66 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "b2b contact and company enrichment",
+ "description": "contact and company enrichment, emails, phones",
  "docs_url": "https://datagmaapi.readme.io/reference/getting-started-with-your-api",
- "drift": [],
+ "drift": [
+  "source changed https://datagma.com/en/api"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "gateway.datagma.net"
+   ],
+   "api_key": {
+    "env_names": [
+     "DATAGMA_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.datagma.com/user-api",
+    "key_prefix": null,
+    "param_name": "apiId",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "datagma",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Datagma",
- "notes": "All endpoints are GET with the key in the apiId query parameter. Base URL https://gateway.datagma.net/api/ingress/. The getCredit endpoint returns the remaining credit balance. The free plan includes 90 emails and 3 phones per year.",
+ "notes": "All endpoints are GET under https://gateway.datagma.net/api/ingress/ with the key in the apiId query parameter. getCredit returns the remaining credit balance, so it works as a test call. The key is sent in the URL query string.",
  "oauth": null,
  "problems": [],
- "rate_limits": "not published in API docs",
+ "rate_limits": "Credit-based; free plan 90 emails and 3 phones per year; no match, no charge.",
  "registration": "none",
- "registration_note": "no OAuth app; API key from app.datagma.com/user-api",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API key from app.datagma.com (API > Key & Doc), free plan includes API access.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
    "https://datagma.com/en/api",
    "https://datagmaapi.readme.io/reference/getting-started-with-your-api",
-   "https://mindcloud.co/docs/universal/rest/datagma/latest",
+   "https://mindcloud.co/docs/universal/rest/datagma/latest/introduction/authentication",
+   "https://nango.mintlify.app/docs/api-integrations/datagma/connect",
+   "https://www.datagma.com/api",
    "https://datamind.com/connectors/datagma",
-   "https://shogo.ai/integrations/composio-datagma",
-   "https://sistava.com/en/integrations/datagma",
-   "https://operator.io/integrations/datagma",
-   "https://leadocean.io/blog/datagma-alternatives"
+   "https://university.clay.com/docs/datagma-integration-overview",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://tech-docs-library.zoominfo.com/connectors-guide.pdf",
+   "https://developer.1password.com/docs/users-api/authorization#example-token-request"
   ],
   "pipeline": "research.py",
-  "tokens": 13395
+  "tokens": 22871
  },
  "slug": "datagma",
  "sources": [
   "https://datagma.com/en/api",
-  "https://datagmaapi.readme.io/reference/getting-started-with-your-api"
+  "https://datagmaapi.readme.io/reference/getting-started-with-your-api",
+  "https://www.datagma.com/api"
  ],
  "sources_dropped": [],
  "status": "ready",
@@ -82,7 +108,7 @@
   "method": "GET",
   "url": "https://gateway.datagma.net/api/ingress/v1/getCredit"
  },
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "datagma.com"
 }

@@ -8,7 +8,7 @@
   ],
   "extra_fields": [],
   "issued_at": "https://help.breezy.hr/en/articles/15948850-can-i-generate-a-breezy-api-access-token",
-  "key_prefix": "breezypat",
+  "key_prefix": "breezy_pat",
   "param_name": "Authorization",
   "placement": "header",
   "value_prefix": null
@@ -20,36 +20,17 @@
  "category": "recruiting",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "Includes everything in our Business Plan, plus a dedicated Account Manager and the option to add advanced features like API Access, Advanced Reporting, and data export/import.",
-  "api_access_url": "https://breezy.hr/pricing",
   "billed_party": "connected_account",
-  "billed_party_quote": "Breezy doesn't have a free plan, but you can try every feature free for 14 days with no credit card.",
-  "billed_party_url": "https://breezy.hr/pricing",
-  "changed": [],
   "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "No free plan; 14-day free trial of every feature with no credit card, including 100,000 Breezy Intelligence credits that never expire.",
-  "price_note": "Startup $157/mo billed annually ($189 monthly); Growth $273/mo; Business $439/mo; Custom Pro by quote and the plan where API Access is an optional add-on. Breezy Intelligence credits from $30/100,000.",
+  "data_scope_why": "The API reads and acts on a company's own positions, candidates, pipelines and hiring stages in its Breezy account.",
+  "free_tier": "No free plan; a 14-day free trial with every feature and no credit card, including 100,000 Breezy Intelligence credits.",
+  "price_note": "Paid plans start at $157/mo billed annually ($189 monthly); API Access is listed as an optional advanced feature on the Custom Pro plan, which is priced by quote.",
   "pricing_model": "subscription",
-  "pricing_url": "https://breezy.hr/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://breezy.hr/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "low",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and acts on a company's own recruiting workspace: candidates, positions, pipelines and company data.",
-   "free_tier": null,
-   "price_note": "No free plan; 14-day free trial with no credit card. Paid plans start at $157/mo billed annually ($189 monthly), with unlimited users and positions. Breezy Intelligence AI credits are an add-on from $30 per 100,000.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://breezy.hr/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "breezy.hr"
   ],
@@ -57,45 +38,70 @@
   "privacy_url": "https://breezy.hr/privacy",
   "terms_url": "https://breezy.hr/policies/terms"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "candidates, positions, pipelines, company data",
- "docs_url": "https://help.breezy.hr/en/articles/15948850-can-i-generate-a-breezy-api-access-token",
- "drift": [],
+ "description": "positions, candidates, pipelines, hiring stages",
+ "docs_url": "https://developer.breezy.hr/reference/authorization",
+ "drift": [
+  "source changed https://help.breezy.hr/en/articles/15948850-can-i-generate-a-breezy-api-access-token"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.breezy.hr"
+   ],
+   "api_key": {
+    "env_names": [
+     "BREEZY_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://help.breezy.hr/en/articles/15948850-can-i-generate-a-breezy-api-access-token",
+    "key_prefix": "breezypat",
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "breezy-hr",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Breezy HR",
- "notes": "Authorization header carries the raw token (docs show 'Authorization: {your_api_token}', no Bearer prefix). PAT is shown once and has a chosen expiry. A signin endpoint also exists, which exchanges credentials for a session token. The breezypat prefix comes from a third-party page (dlthub), not the vendor, so treat it as less certain. Webhooks are available on Pro plans only.",
+ "notes": "The key is sent raw in the Authorization header with no Bearer prefix. PATs act as the creating user, are shown once and have a chosen expiry. The docs write the prefix as breezy_pat in the examples but also as breezypat. A session token from POST /v3/signin (email and password) is an alternative. Most endpoints are scoped by company id, which can be listed from /v3/companies. The API needs the Developer API plan feature, otherwise it returns 403.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth documented; admins create Personal Access Tokens in My Settings > API Keys. Requires a plan with Developer API enabled.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth documented. Users create a Personal Access Token under My Settings > API Keys; the company plan needs the Developer API feature.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://help.breezy.hr/en/articles/15948850-can-i-generate-a-breezy-api-access-token",
-   "https://developer.breezy.hr/reference/customer-guide",
    "https://developer.breezy.hr/reference/getcompany",
-   "https://breezy.hr/integrations",
-   "https://help.breezy.hr/en/articles/5575052-saml-integration",
-   "https://help.breezy.hr/en/articles/5575478-namely-integration",
-   "https://help.breezy.hr/en/articles/10682909-migrating-from-greenhouse",
-   "https://getknit.dev/blog/breezy-api-directory-7vgl6y",
+   "https://developer.breezy.hr/reference/customer-guide",
+   "https://developer.breezy.hr/reference/authorization.md",
+   "https://docs.nexla.com/user-guides/connectors/breezy_hr_api",
+   "https://www.getknit.dev/blog/breezy-api-directory-7VGL6y",
    "https://dlthub.com/context/source/breezy-hr",
+   "https://developer.breezy.hr/reference/authorization",
    "https://100hires.com/breezy-hr-api.html",
-   "https://apis.io/security/breezy-hr/breezy-hr-authentication",
-   "https://supergood.ai/api-report-card/breezy-hr"
+   "https://developer.breezy.hr/reference/signin-1.md",
+   "https://oauth.breezy.hr/.well-known/oauth-authorization-server",
+   "https://vercel.com/connect/breezy-hr"
   ],
   "pipeline": "research.py",
-  "tokens": 22612
+  "tokens": 21845
  },
  "slug": "breezy-hr",
  "sources": [
   "https://help.breezy.hr/en/articles/15948850-can-i-generate-a-breezy-api-access-token",
+  "https://developer.breezy.hr/reference/authorization",
   "https://developer.breezy.hr/reference/customer-guide",
   "https://developer.breezy.hr/reference/getcompany"
  ],
@@ -105,7 +111,7 @@
   "method": "GET",
   "url": "https://api.breezy.hr/v3/companies"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "breezy.hr"
 }

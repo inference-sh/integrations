@@ -1,0 +1,63 @@
+{
+ "api_hosts": [],
+ "api_key": null,
+ "auth_options": [
+  "key_exchange"
+ ],
+ "category": "finance",
+ "confidence": "low",
+ "covered_by": null,
+ "decision": "leave_out",
+ "description": "bank accounts, transactions, categories, payments",
+ "docs_url": "https://apis.guru/apis/biapi.pro",
+ "history": [
+  {
+   "api_hosts": [
+    "demo.biapi.pro",
+    "budgea.biapi.pro"
+   ],
+   "api_key": null,
+   "confidence": "low",
+   "decision": "leave_out",
+   "oauth": null,
+   "researched_at": "2027-01-01"
+  }
+ ],
+ "key": "biapi",
+ "leave_out_reason": "Tenant-specific API domain with JWT tokens minted per user and per manage scope. The docs describe a manage token issued at setup plus per-user tokens from /auth/jwt or /auth/token. That is two token types, not one fixed key. Docs are also dated 2021 and the host is per-customer, so the host is unconfirmed.",
+ "mcp": null,
+ "name": "Budgea API (Powens)",
+ "notes": "Budgea is now Powens (formerly Budget Insight). Docs examples use demo.biapi.pro/2.0 and each customer has its own domain. Bearer auth with a manage token or a user token. Manage and user tokens are minted via /admin/jwt, /auth/jwt and /auth/token.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "partner",
+ "registration_note": "Manage token is generated at account setup; agent or partner status under PSD2 is required for direct API access.",
+ "researched_at": "2027-01-02",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://jentic.com/apis/biapi.pro/biapi",
+   "https://apis.guru/apis/biapi.pro",
+   "http://www.apishub.dev/apis/budgea-api-documentation",
+   "https://github.com/cashbee-team/budgea_client",
+   "https://developers.buddee.nl",
+   "https://api.apis.guru/v2/specs/biapi.pro/2.0/openapi.json",
+   "https://api.apis.guru/v2/specs/biapi.pro/2.0/openapi.json"
+  ],
+  "pipeline": "research.py",
+  "tokens": 18690
+ },
+ "slug": "budgea",
+ "sources": [
+  "https://github.com/cashbee-team/budgea_client"
+ ],
+ "sources_dropped": [
+  "https://apis.guru/apis/biapi.pro"
+ ],
+ "status": "excluded",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "biapi.pro"
+}

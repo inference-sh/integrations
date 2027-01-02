@@ -1,24 +1,14 @@
 {
  "api_hosts": [],
  "api_key": null,
- "auth_options": [
-  "none"
- ],
+ "auth_options": [],
  "category": "devtools",
  "confidence": "medium",
  "covered_by": null,
  "decision": "not_a_vendor",
- "description": "directory of public openapi specifications",
- "docs_url": "https://apis.guru",
+ "description": "openapi directory of public api specs",
+ "docs_url": "https://apis.guru/apis/bunq.com",
  "history": [
-  {
-   "api_hosts": [],
-   "api_key": null,
-   "confidence": "medium",
-   "decision": "not_a_vendor",
-   "oauth": null,
-   "researched_at": "2026-12-27"
-  },
   {
    "api_hosts": [],
    "api_key": null,
@@ -26,47 +16,80 @@
    "decision": "not_a_vendor",
    "oauth": null,
    "researched_at": "2026-12-28"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2026-12-29"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2026-12-30"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2026-12-31"
+  },
+  {
+   "api_hosts": [],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "not_a_vendor",
+   "oauth": null,
+   "researched_at": "2027-01-01"
   }
  ],
  "key": "apis",
- "leave_out_reason": null,
+ "leave_out_reason": "APIs.guru is a directory of third-party OpenAPI specs (bunq, Rebilly, Trakt, Adyen and others). The pages fetched are mirrors of other vendors' docs and show no APIs.guru API or auth of its own. Each listed vendor should be researched as its own item.",
  "mcp": null,
  "name": "APIs.guru",
- "notes": "APIs.guru is an open catalogue of third-party OpenAPI definitions rather than a single vendor API with its own credentials. The pages shown are listings of other vendors' APIs. Each listed vendor (Zapier NLA, bunq, Trakt, Adyen) would be a separate item. The pages do not state whether the directory API needs any auth, so none is recorded.",
+ "notes": "Aggregator directory of OpenAPI specs; the pages describe other vendors' auth, not its own. The specs are downloadable from api.apis.guru/v2/specs, but the pages give no auth details for that host.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "The pages fetched describe a directory of other vendors' OpenAPI specs (Zapier NLA, bunq, Trakt, Adyen); they do not document an auth flow for APIs.guru itself.",
- "researched_at": "2026-12-29",
+ "registration_note": "No APIs.guru auth documented on the pages provided.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://apis.guru/apis/zapier.com/nla",
    "https://apis.guru/apis/bunq.com",
-   "https://apis.guru/apis/trakt.tv",
+   "https://apis.guru/apis/rebilly.com",
    "https://api.apis.guru/docs/trakt.tv/1.0.0.html",
    "https://old.apis.guru",
+   "https://api.apis.guru/docs/adyen.com/BinLookupService/54.html",
    "https://api.apis.guru/docs/npr.org/authorization/2.html",
-   "https://apis.guru/apis/drchrono.com",
+   "https://apis.guru/apis/zapier.com/nla",
    "https://apis.guru/apis/enode.io",
    "https://api.apis.guru/docs/googleapis.com/healthcare/v1.html",
    "https://apis.guru/apis/googleapis.com/oauth2",
+   "https://apis.apievangelist.com/store/apis-guru-documents-api",
    "https://apis.io/providers/apis-guru",
    "https://apis.io/apis/guru/guru-groups-api",
-   "https://apis.guru/apis/core.ac.uk",
-   "https://developer.getguru.com/reference/authentication",
-   "https://apis-guru.github.io"
+   "https://apis.apievangelist.com/store/guru-oauthclients-api",
+   "https://developer.getguru.com/reference/authentication"
   ],
   "pipeline": "research.py",
-  "tokens": 21272
+  "tokens": 20487
  },
  "slug": "apis-guru",
  "sources": [
   "https://apis.guru/apis/bunq.com",
-  "https://apis.guru/apis/trakt.tv",
+  "https://apis.guru/apis/rebilly.com",
   "https://api.apis.guru/docs/trakt.tv/1.0.0.html",
-  "https://old.apis.guru"
+  "https://old.apis.guru",
+  "https://api.apis.guru/docs/adyen.com/BinLookupService/54.html"
  ],
  "sources_dropped": [],
  "status": "excluded",

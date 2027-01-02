@@ -12,6 +12,7 @@
   "key_prefix": null,
   "param_name": "X-Auth-Token",
   "placement": "header",
+  "self_hosted": false,
   "value_prefix": null
  },
  "auth_options": [
@@ -20,17 +21,17 @@
  "category": "productivity",
  "commercial": {
   "api_access": "free_tier",
-  "billed_party": "connected_account",
-  "confidence": "medium",
+  "billed_party": "key_or_app_owner",
+  "confidence": "high",
   "data_scope": "organization",
-  "data_scope_why": "The API key belongs to a DocuSeal account (a company's workspace) and acts on that account's templates, submissions and signers.",
-  "free_tier": "Sandbox: \"Free unlimited API and Embedding for testing\"; production API requires a Pro plan.",
-  "price_note": "Pro seat $20/user/month (required for API keys) plus $0.20 per document signed via API or Embedding.",
+  "data_scope_why": "The API acts on the account's own document templates, submissions and signed documents, which belong to the company workspace (with tenant admin accounts for clients).",
+  "free_tier": "Sandbox: \"Free unlimited API and Embedding for testing\"",
+  "price_note": "Production API requires a Pro seat ($20/user/month) plus $0.20 per document signed via API or Embedding.",
   "pricing_model": "per_unit",
   "pricing_url": "https://www.docuseal.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "docuseal.com",
    "docuseal.eu"
@@ -39,54 +40,88 @@
   "privacy_url": "https://www.docuseal.com/privacy",
   "terms_url": "https://www.docuseal.com/terms"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "e-signature submissions, templates, signers",
+ "description": "document templates, submissions, e-signatures",
  "docs_url": "https://www.docuseal.com/docs/api",
- "drift": [],
+ "drift": [
+  "source changed https://www.docuseal.com/developers",
+  "source changed https://www.docuseal.com/signing-api",
+  "source changed https://www.docuseal.com/guides/sign-pdf-with-typescript",
+  "source changed https://www.docuseal.com/guides/sign-pdf-with-c-sharp"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.docuseal.com",
+    "api.docuseal.eu"
+   ],
+   "api_key": {
+    "env_names": [
+     "DOCUSEAL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://console.docuseal.com/api",
+    "key_prefix": null,
+    "param_name": "X-Auth-Token",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "docuseal",
  "leave_out_reason": null,
  "mcp": null,
  "name": "DocuSeal",
- "notes": "Header name X-Auth-Token comes from a third-party page (emergent.sh), not a vendor page, so it is unconfirmed by vendor sources. Global cloud host api.docuseal.com (from the vendor guide), EU cloud api.docuseal.eu (from the npm README). On-premises installs use their own host at /api, so add the customer host if needed. Keys are full-access with no scopes.",
+ "notes": "EU region uses api.docuseal.eu (listed in a connector doc, not the vendor's own pages). Self-hosted instances also exist with their own URL. API access requires a Pro seat ($20/month) plus $0.20 per API-signed document; sandbox is free.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth documented; API key from console.docuseal.com/api (requires Pro plan for production, free sandbox)",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app; API key generated in the DocuSeal console (Pro plan required for production, free sandbox).",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://www.npmjs.com/package/@docuseal/api",
-   "https://emergent.sh/integrations/docuseal",
-   "https://posthog.com/docs/data-pipelines/sources/docuseal",
    "https://www.docuseal.com/developers",
    "https://www.docuseal.com/signing-api",
    "https://www.docuseal.com/guides/sign-pdf-with-typescript",
    "https://www.docuseal.com/guides/sign-pdf-with-c-sharp",
-   "https://www.docuseal.com/guides/sign-pdf-with-java",
-   "https://www.docuseal.com/guides/sign-pdf-with-go",
-   "https://www.docuseal.com/guides/sign-pdf-with-ruby-on-rails",
-   "https://docuseal.com/mcp"
+   "https://www.docuseal.com/docs/api",
+   "https://docs.nexla.com/user-guides/connectors/docuseal_api",
+   "https://dlthub.com/context/pipeline/docuseal-to-duckdb",
+   "https://nango.mintlify.app/docs/api-integrations/docuseal/connect",
+   "https://www.unifyapps.com/docs/unify-integrations/docuseal",
+   "https://www.npmjs.com/package/@docuseal/api",
+   "https://trustline.app/blog/best-esignature-mcp-servers",
+   "https://posthog.com/docs/data-pipelines/sources/docuseal",
+   "https://signb.ee/blog/best-digital-signature-api-developers-2026",
+   "https://deepwiki.com/docusealco/docuseal/8-api-and-integration",
+   "https://www.docuseal.com"
   ],
   "pipeline": "research.py",
-  "tokens": 19277
+  "tokens": 20562
  },
  "slug": "docuseal",
  "sources": [
   "https://www.docuseal.com/developers",
   "https://www.docuseal.com/signing-api",
   "https://www.docuseal.com/guides/sign-pdf-with-typescript",
-  "https://www.docuseal.com/guides/sign-pdf-with-c-sharp"
+  "https://www.docuseal.com/guides/sign-pdf-with-c-sharp",
+  "https://www.docuseal.com/docs/api"
  ],
- "sources_dropped": [
-  "https://www.npmjs.com/package/@docuseal/api"
- ],
+ "sources_dropped": [],
  "status": "ready",
- "test_endpoint": null,
- "tier": 1,
+ "test_endpoint": {
+  "method": "GET",
+  "url": "https://api.docuseal.com/submissions"
+ },
+ "tier": null,
  "unverified": [],
  "website": "docuseal.com"
 }

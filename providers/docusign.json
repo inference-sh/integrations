@@ -14,14 +14,14 @@
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "Envelopes, templates and users belong to the DocuSign account (often a company's), and the API acts on that account's data.",
-  "free_tier": "\"Build and test for free in a demo environment that has most enterprise features turned on and never expires.\" Envelopes sent from a developer account aren't legally valid; a paid plan with API access is needed to go live.",
-  "price_note": "Developer API production plans start at $50/month billed annually ($600/year), Starter, 40 envelopes/month; Intermediate $300/month, Advanced $480/month (annual billing).",
+  "data_scope_why": "The API acts on a DocuSign account's envelopes, documents and templates, which belong to the signed-in account (typically a company's), not on public data.",
+  "free_tier": "Free developer account: \"Build and test for free in a demo environment that has most enterprise features turned on and never expires.\" Envelopes sent from it aren't legally valid, and a paid plan with API access is needed to go live.",
+  "price_note": "Starter developer plan $50/month billed annually ($600/year) or $75/month, starting at 40 envelopes/month; Intermediate $300/month billed annually.",
   "pricing_model": "subscription",
   "pricing_url": "https://www.docusign.com/blog/docusign-plans-and-pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "docusign.com",
    "docusign.net"
@@ -33,14 +33,57 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "oauth",
- "description": "envelopes, templates, signing, users",
+ "description": "envelopes, documents, signing, templates",
  "docs_url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
- "drift": [],
+ "drift": [
+  "source changed https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
+  "source changed https://developers.docusign.com/docs/esign-rest-api/go-live"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "account.docusign.com",
+    ".docusign.net"
+   ],
+   "api_key": null,
+   "confidence": "medium",
+   "decision": "oauth",
+   "oauth": {
+    "account_id": "{{user.sub}}",
+    "authorization_endpoint": "https://account.docusign.com/oauth/auth",
+    "callback_params": [
+     "code",
+     "state"
+    ],
+    "client_auth": "basic",
+    "default_scopes": [
+     "signature"
+    ],
+    "extra_authorize_params": {},
+    "identifier": "{{user.email}}",
+    "name_template": "{{user.name}}",
+    "per_tenant": null,
+    "pkce": false,
+    "refresh": "Refresh token exchanged at the token endpoint for a new access token and a new refresh token.",
+    "required_scopes": [
+     "signature"
+    ],
+    "revocation_endpoint": null,
+    "scope_param_omitted": false,
+    "scope_separator": " ",
+    "token_endpoint": "https://account.docusign.com/oauth/token",
+    "token_request": "form",
+    "userinfo_url": "https://account.docusign.com/oauth/userinfo",
+    "write_capabilities": []
+   },
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "docusign",
  "leave_out_reason": null,
  "mcp": null,
  "name": "DocuSign",
- "notes": "Sandbox/developer environment. Production uses account.docusign.com and per-account base_uri hosts (e.g. na3.docusign.net, eu.docusign.net) returned by userinfo. Token endpoint inferred from the documented base path plus /oauth/token. Client auth style (basic) is not confirmed by the fetched pages. The sandbox eSignature API host demo.docusign.net is not stated on the fetched pages and is carried over from the previous attempt. The impersonation scope was dropped because it belongs to the JWT grant. Production endpoints (account.docusign.com); the developer sandbox is account-d.docusign.com, on the same page.",
+ "notes": "Developer environment uses account-d.docusign.com and demo.docusign.net. Production API base is per-account: userinfo returns base_uri (e.g. https://na2.docusign.net) plus account_id; the path is {base_uri}/restapi/v2.1/accounts/{accountId}. Auth code valid for 2 minutes. Optional PKCE supported. The signature scope is assumed from the eSignature docs; the quickstart also uses impersonation for JWT.",
  "oauth": {
   "account_id": "{{user.sub}}",
   "authorization_endpoint": "https://account.docusign.com/oauth/auth",
@@ -57,7 +100,7 @@
   "name_template": "{{user.name}}",
   "per_tenant": null,
   "pkce": false,
-  "refresh": "Refresh token exchanged at the token endpoint for a new access token and a new refresh token.",
+  "refresh": "Refresh token (about 30 days) returns a new access token and a new refresh token; the extended scope renews full lifetime on each refresh.",
   "required_scopes": [
    "signature"
   ],
@@ -70,38 +113,30 @@
   "write_capabilities": []
  },
  "problems": [],
- "rate_limits": "Hourly limits on userinfo requests per user ID and per integration key.",
+ "rate_limits": "Hourly limits on /oauth/userinfo per user ID and per integration key.",
  "registration": "self_serve",
- "registration_note": "Create an integration key and secret in the developer account Apps and Keys page; production use needs Go-Live promotion (automatic or review).",
- "researched_at": "2026-12-04",
+ "registration_note": "Create an integration key in Apps and Keys of a free developer account (account-d); promote to production via Go-Live, which may need Docusign review.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developers.docusign.com/platform/auth/reference/user-info",
-   "https://developers.docusign.com/docs/esign-rest-api/reference/users/users/get",
-   "https://community.docusign.com/developer-tools-175/unable-to-get-expected-response-for-getuser-createuser-25381",
-   "https://developers.docusign.com/docs/esign-rest-api/go-live",
-   "https://developers.docusign.com/docs/esign-rest-api/esign101/new-v21",
-   "https://developers.docusign.com/platform/auth/reference/obtain-access-token",
    "https://developers.docusign.com/platform/auth/reference",
    "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
-   "https://developers.docusign.com/docs/clm-api/clm.cm/clm101/authentication/oauth2-web-server-flow",
-   "https://community.docusign.com/esignature-api-63/index9.html",
+   "https://developers.docusign.com/platform/auth/reference/obtain-access-token",
+   "https://developers.docusign.com/docs/esign-rest-api/go-live",
+   "https://developers.docusign.com/docs/esign-rest-api/quickstart.md",
    "https://developers.docusign.com/docs/esign-rest-api/quickstart",
-   "https://developers.docusign.com/platform/build-integration",
-   "https://developers.docusign.com/docs/clm-api/clm.cm/clm101/authentication",
-   "https://developers.docusign.com/docs/orgadmin-api/orgadmin101/auth",
-   "https://developers.docusign.com/platform/auth",
+   "https://developers.docusign.com/docs/esign-rest-api/esign101/auth",
+   "https://www.activepieces.com/blog/how-to-get-a-docusign-api-key-and-handle-limits",
+   "https://toptechalternative.com/docusign-api-guide",
    "https://developers.docusign.com/platform/auth/reference/scopes",
-   "https://developers.docusign.com/platform/webhooks/connect/validation-and-security/oauth-connect",
-   "https://developers.docusign.com/docs/agreement-manager-api/auth",
-   "https://developers.docusign.com/docs/admin-api/admin101/auth",
-   "https://stackoverflow.com/questions/76961536/how-to-create-and-authenticate-docusign-users-with-api-integration",
-   "https://signeasy.com/blog/business/docusign-api-pricing",
-   "https://www.youtube.com/watch?v=_Mc4W0-UWgM"
+   "https://apis.io/scopes/docusign/docusign-scopes",
+   "https://developers.docusign.com/platform/auth",
+   "https://docusign.hexdocs.pm/readme.html"
   ],
   "pipeline": "research.py",
-  "tokens": 22322
+  "tokens": 25180
  },
  "slug": "docusign",
  "sources": [
@@ -109,15 +144,16 @@
   "https://developers.docusign.com/platform/auth/reference",
   "https://developers.docusign.com/platform/auth/reference/obtain-access-token",
   "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
-  "https://developers.docusign.com/docs/esign-rest-api/go-live"
+  "https://developers.docusign.com/docs/esign-rest-api/go-live",
+  "https://developers.docusign.com/docs/esign-rest-api/quickstart.md"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
-  "url": "https://account-d.docusign.com/oauth/userinfo"
+  "url": "https://account.docusign.com/oauth/userinfo"
  },
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "docusign.com"
 }

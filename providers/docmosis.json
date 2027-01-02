@@ -1,5 +1,9 @@
 {
- "api_hosts": [],
+ "api_hosts": [
+  "us1.dws4.docmosis.com",
+  "eu1.dws4.docmosis.com",
+  "au1.dws4.docmosis.com"
+ ],
  "api_key": {
   "env_names": [
    "DOCMOSIS_ACCESS_KEY"
@@ -22,18 +26,18 @@
  ],
  "category": "productivity",
  "commercial": {
-  "api_access": "free_tier",
+  "api_access": "paid_only",
   "billed_party": "key_or_app_owner",
-  "confidence": "medium",
-  "data_scope": "public",
-  "data_scope_why": "Docmosis renders documents from templates and JSON/XML data the caller sends; it reads no personal or organizational account data, and any key gets the same engine.",
-  "free_tier": "30-day free trial, no credit card required; no permanent free plan is stated.",
-  "price_note": "Cloud subscription priced by pages per month, from $49/mo for 4,000 pages; no overage charges and no blocking at quota.",
-  "pricing_model": "per_unit",
+  "confidence": "high",
+  "data_scope": "organization",
+  "data_scope_why": "The API renders documents from the customer's own templates and data within their Docmosis Cloud account; it reads no individual's personal account and is not a public-data service.",
+  "free_tier": "No free tier. There is a 30-day free trial with no credit card, no watermarks and full API access, with up to 3 users and 2 environments.",
+  "price_note": "Cloud starts from $49/month, based on a monthly page quota, with no overage charges. Self-hosted perpetual licenses start at $3,795 (T-100).",
+  "pricing_model": "subscription",
   "pricing_url": "https://www.docmosis.com/pricing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "docmosis.com"
   ],
@@ -41,59 +45,83 @@
   "privacy_url": "https://www.docmosis.com/company/legal-privacy-policy/",
   "terms_url": null
  },
- "confidence": "low",
+ "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
  "description": "generate documents from templates",
  "docs_url": "https://resources.docmosis.com/getting-started/cloud-api",
- "drift": [],
+ "drift": [
+  "source changed https://resources.docmosis.com/api-sdk/cloud-dws4-api",
+  "source changed https://resources.docmosis.com/getting-started/cloud-api"
+ ],
+ "history": [
+  {
+   "api_hosts": [],
+   "api_key": {
+    "env_names": [
+     "DOCMOSIS_ACCESS_KEY"
+    ],
+    "extra_fields": [
+     {
+      "key": "DOCMOSIS_BASE_URL",
+      "label": "Base URL for processing location (US, EU or AU)",
+      "sensitive": false
+     }
+    ],
+    "issued_at": "https://resources.docmosis.com/faq/cloud-api-urls-and-access-keys",
+    "key_prefix": null,
+    "param_name": "accessKey",
+    "placement": "body",
+    "value_prefix": null
+   },
+   "confidence": "low",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "docmosis",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Docmosis",
- "notes": "The accessKey can be sent as a request parameter or in an HTTP header (the header name is not stated in the fetched pages). The pages do not give the location hostnames (US, EU, AU), so api_hosts is left empty and the base URL is collected from the user instead. Every call is an HTTPS POST. Access keys apply across all regions. The Tornado self-hosted product is separate and is not covered by this record.",
+ "notes": "All calls are HTTPS POST with accessKey in the body or header. Base URLs are per processing location (e.g. https://us1.dws4.docmosis.com/api, taken from a non-vendor page). Access keys are environment-specific, 62 characters. The vendor docs name POST /environment/ready as a key check, but only via a non-vendor page, so test_endpoint is left null.",
  "oauth": null,
- "problems": [
-  "no api hosts"
- ],
- "rate_limits": null,
- "registration": "self_serve",
- "registration_note": "Access key is copied from the Docmosis Cloud console account; a 30-day trial needs no credit card.",
- "researched_at": "2026-12-04",
+ "problems": [],
+ "rate_limits": "quota counted in pages rendered; 429 documented",
+ "registration": "none",
+ "registration_note": "no OAuth; access keys created in Cloud console under API > Access Keys",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://resources.docmosis.com/Documentation/Cloud/DWS3/Cloud-Web-Services-Guide-DWS3.pdf",
-   "https://www.docmosis.com/how-it-works/pdf-generation-api",
-   "https://www.docmosis.com/how-it-works",
-   "https://resources.docmosis.com/Documentation/Tornado/2.7.3/Tornado-Release-Notes2.7.3_8366.pdf",
-   "https://resources.docmosis.com/api-sdk/cloud-dws4-api",
    "https://resources.docmosis.com/getting-started/cloud-api",
-   "https://resources.docmosis.com/code-samples/cloud-list-templates-using-curl-via-api",
+   "https://www.docmosis.com/how-it-works/pdf-generation-api",
+   "https://resources.docmosis.com/api-sdk/cloud-dws4-api",
+   "https://www.verslay.com/connection-guides/docmosis",
    "https://resources.docmosis.com/faq/cloud-api-urls-and-access-keys",
-   "https://resources.docmosis.com/code-samples/cloud-create-a-pdf-using-curl-via-api",
-   "https://www.docmosis.com/company/news/docmosis-2024-product-improvements-security-and-cloud-evolution",
-   "https://resources.docmosis.com/Documentation/Tornado/2.11.2/Tornado-Release-Notes-2.11.2.pdf",
+   "https://nango.mintlify.app/docs/api-integrations/docmosis/connect",
+   "https://mindcloud.co/docs/universal/rest/docmosis/latest",
+   "https://www.agenticfabriq.com/docs/tools-docmosis",
    "https://resources.docmosis.com/api-sdk",
-   "https://resources.docmosis.com",
    "https://resources.docmosis.com/getting-started",
-   "https://www.youtube.com/watch?v=DOAqDT_7uHs",
-   "https://developer-api.foxit.com/developer-blogs/api-guides-tutorials/docmosis-alternatives"
+   "https://resources.docmosis.com"
   ],
   "pipeline": "research.py",
-  "tokens": 19946
+  "tokens": 19383
  },
  "slug": "docmosis",
  "sources": [
   "https://resources.docmosis.com/Documentation/Cloud/DWS3/Cloud-Web-Services-Guide-DWS3.pdf",
   "https://resources.docmosis.com/api-sdk/cloud-dws4-api",
   "https://resources.docmosis.com/getting-started/cloud-api",
-  "https://www.docmosis.com/how-it-works/pdf-generation-api"
+  "https://www.docmosis.com/how-it-works/pdf-generation-api",
+  "https://resources.docmosis.com/faq/cloud-api-urls-and-access-keys"
  ],
  "sources_dropped": [],
- "status": "hold",
+ "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "docmosis.com"
 }

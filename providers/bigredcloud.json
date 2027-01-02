@@ -1,0 +1,89 @@
+{
+ "api_hosts": [
+  "api.bigredcloud.com"
+ ],
+ "api_key": {
+  "env_names": [
+   "BIGREDCLOUD_API_KEY"
+  ],
+  "extra_fields": [],
+  "issued_at": "https://app.bigredcloud.com (Administration > API > Add)",
+  "key_prefix": null,
+  "param_name": null,
+  "placement": "basic_user",
+  "value_prefix": null
+ },
+ "auth_options": [
+  "api_key",
+  "basic"
+ ],
+ "category": "finance",
+ "commercial": {
+  "api_access": "plan_gated",
+  "billed_party": "connected_account",
+  "confidence": "medium",
+  "data_scope": "organization",
+  "data_scope_why": "The API key is tied to a company in a Big Red Cloud account and reads and writes that company's accounting data (customers, sales entries, products).",
+  "free_tier": "30 days free trial, no credit card required (the API docs say a free trial or commercial account can be used to create an API key)",
+  "price_note": "\u20ac30/month for the first 12 months, then \u20ac60/month; one plan with all features and unlimited users. API calls are limited to 1,000 per hour per API key.",
+  "pricing_model": "subscription",
+  "pricing_url": "https://bigredcloud.com"
+ },
+ "company": {
+  "checked_at": "2027-01-02",
+  "domains": [
+   "bigredcloud.com"
+  ],
+  "found_by": "home page",
+  "privacy_url": "https://bigredcloud.com/privacy-policy/",
+  "terms_url": "https://bigredcloud.com/terms-and-conditions/"
+ },
+ "confidence": "medium",
+ "covered_by": null,
+ "decision": "api_key",
+ "description": "accounting customers, sales entries, products",
+ "docs_url": "https://bigredcloud.com/documents/api-information",
+ "key": "bigredcloud",
+ "leave_out_reason": null,
+ "mcp": null,
+ "name": "Big Red Cloud",
+ "notes": "HTTP Basic auth: API key is the username, password is any string. API key is tied to one company. Only a trial tenant serves as sandbox. Responses paginated at 100 items. Base URL https://api.bigredcloud.com/v1/ inferred from the Location header example (version segment shown there). The OAuth page only covers email sending via Google/Microsoft, not the API.",
+ "oauth": null,
+ "problems": [],
+ "rate_limits": null,
+ "registration": "none",
+ "registration_note": "No OAuth app; company administrator creates an API key in Administration > API inside the Big Red Cloud app.",
+ "researched_at": "2027-01-02",
+ "researched_by": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "pages": [
+   "https://bigredcloud.com/docs/api-information",
+   "https://bigredcloud.com/documents/connecting-to-the-big-red-cloud-app-via-api-key",
+   "https://bigredcloud.com/support/big-red-cloud-excel-office-add-in",
+   "https://bigredcloud.com/support/big-red-cloud-power-accounting-guide",
+   "https://bigredcloud.com/support__trashed-4/big-red-cloud-excel-office-add-in",
+   "https://bigredcloud.com/documents/o-auth",
+   "https://bigredcloud.com/documents/api-information",
+   "https://bigredcloud.com/en/big-red-cloud-api",
+   "https://bigredcloud.com/en/support/new-release-information",
+   "https://bigredcloud.com/publications/xero-alternative-ireland",
+   "https://apis.guru/apis/bigredcloud.com",
+   "https://mockoon.com/mock-samples/bigredcloudcom",
+   "https://turboinventory.freshdesk.com/support/solutions/articles/157000080733-how-to-create-a-big-red-cloud-api-key",
+   "https://www.youtube.com/watch?v=zx68yfxXje4"
+  ],
+  "pipeline": "research.py",
+  "tokens": 21692
+ },
+ "slug": "bigredcloud",
+ "sources": [
+  "https://bigredcloud.com/documents/api-information",
+  "https://bigredcloud.com/documents/connecting-to-the-big-red-cloud-app-via-api-key"
+ ],
+ "sources_dropped": [],
+ "status": "ready",
+ "test_endpoint": null,
+ "tier": null,
+ "unverified": [],
+ "website": "bigredcloud.com"
+}

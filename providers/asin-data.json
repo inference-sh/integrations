@@ -16,20 +16,20 @@
  "auth_options": [
   "api_key"
  ],
- "category": "data",
+ "category": "commerce",
  "commercial": {
   "api_access": "free_tier",
   "billed_party": "key_or_app_owner",
   "confidence": "medium",
   "data_scope": "public",
-  "data_scope_why": "Returns public Amazon product, offer and search data; any API key gets the same answers and no account's private data is read.",
-  "free_tier": "Sign up for free to get an API key (\"sign up for free to get an API key\"); the pages give no free allowance size. Collections API calls are free of charge and do not use the monthly request quota.",
-  "price_note": "Plans have a monthly request quota; each Product Data API request costs 1 credit (2 for include_summarization_attributes or skip_gtin_cache). No plan prices are stated on the pages.",
+  "data_scope_why": "Returns publicly available Amazon product, offer and search data scraped from Amazon pages; any API key gets the same answers and no customer account data is read.",
+  "free_tier": "\"No credit card required\" / \"Try Amazon Web Scraping with ASIN Data API for Free\" (the size of the free trial is not stated); Collections API calls themselves are free of charge and do not use the request quota.",
+  "price_note": "Plans on the ASIN Data page: 25,000 requests $40/month, 200,000 requests $240/month, 1,000,000 requests $1,000/month (billed annually). Each product request costs 1 credit (2 with skip_gtin_cache or include_summarization_attributes).",
   "pricing_model": "credits",
-  "pricing_url": "https://docs.trajectdata.com/asindataapi/collections-api/overview"
+  "pricing_url": "https://trajectdata.com/ecommerce/asin-data-api"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-01",
   "domains": [
    "trajectdata.com",
    "asindataapi.com"
@@ -41,37 +41,61 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "amazon products, offers, search results",
+ "description": "amazon product, offers, search data",
  "docs_url": "https://docs.trajectdata.com/asindataapi/product-data-api/overview",
- "drift": [],
+ "drift": [
+  "source changed https://docs.trajectdata.com/asindataapi/product-data-api/overview"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.asindataapi.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "ASIN_DATA_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.asindataapi.com/signup",
+    "key_prefix": null,
+    "param_name": "api_key",
+    "placement": "query",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "asin-data",
  "leave_out_reason": null,
  "mcp": null,
  "name": "ASIN Data API",
- "notes": "api_key is sent as a query parameter on GET https://api.asindataapi.com/request. Docs mention an Account API for quota checks, but its URL was not shown, so test_endpoint is null. Vendor is Traject Data (now part of ScraperAPI). Zylalabs marketplace listing is a different reseller product and was not used.",
+ "notes": "Key sent as api_key query param on GET /request. Requests cost credits (1 per request, 2 for some options). Traject Data product. The docs pages fetched here do not state the /account endpoint, so test_endpoint is left null.",
  "oauth": null,
  "problems": [],
- "rate_limits": "credit-based monthly quota; typical response 1-6 seconds; collections queue up to 15,000 requests",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "no OAuth; sign up at app.asindataapi.com to get an API key",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; sign up at app.asindataapi.com/signup for a free API key.",
+ "researched_at": "2027-01-01",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://docs.trajectdata.com/asindataapi/product-data-api/overview",
    "https://docs.trajectdata.com/asindataapi",
-   "https://docs.trajectdata.com/asindataapi/destinations-api/overview",
-   "https://trajectdata.com/ecommerce/rainforest-api",
    "https://docs.trajectdata.com/asindataapi/product-data-api/parameters/product",
-   "https://docs.trajectdata.com/asindataapi/destinations-api",
+   "https://docs.trajectdata.com/asindataapi/destinations-api/overview",
+   "https://toolkit-sdk.dev/docs/tools/asin-data-api",
+   "https://catalog.executor.sh/apps/asindataapi.json",
+   "https://nango.mintlify.app/docs/api-integrations/asin-data-api/connect",
    "https://zylalabs.com/api-marketplace/commerce+%26+ecommerce/amazon+asin+data+api/4619",
-   "https://openconnector.dev/docs/tools/asin-data-api",
-   "https://www.nexscope.ai/blog/how-to-use-amazon-asin-api-data-in-research-workflows",
-   "https://decodo.com/scraping/ecommerce/amazon/asin",
-   "https://www.pangolinfo.com/amazon-product-details-api-by-asin"
+   "https://api.asi.swiss/doc/getting_started.html",
+   "https://developers.asana.com/docs/oauth",
+   "https://synterai.com/amazon-partner"
   ],
   "pipeline": "research.py",
-  "tokens": 24771
+  "tokens": 28677
  },
  "slug": "asin-data",
  "sources": [
@@ -83,7 +107,7 @@
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "trajectdata.com"
 }

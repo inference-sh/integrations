@@ -23,14 +23,14 @@
   "billed_party": "key_or_app_owner",
   "confidence": "high",
   "data_scope": "public",
-  "data_scope_why": "Translation and text improvement of whatever text is sent; no account's own data is read, so any key gets the same service.",
-  "free_tier": "DeepL API Developer: translate up to 1,000,000 characters in total (does not reset). The legacy API Free plan allowed up to 500,000 characters per month but can no longer be purchased.",
-  "price_note": "API Growth: fixed monthly or yearly price with included characters (1M characters and 10 hours speech to text on monthly term); usage above that is billed pay-as-you-go. The pages do not state the price amount.",
-  "pricing_model": "subscription",
-  "pricing_url": "https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans"
+  "data_scope_why": "Translation and writing improvement of text the caller sends; no account's stored data is read, and any key gets the same kind of service.",
+  "free_tier": "DeepL API Free: 500,000 character limit / month, up to 2 API keys, 1 glossary",
+  "price_note": "DeepL API Pro $5.49/month base plus pay as you go ($25.00 per 1,000,000 characters); API Growth and Enterprise also exist",
+  "pricing_model": "per_unit",
+  "pricing_url": "https://www.deepl.com/en/pro-api"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2027-01-02",
   "domains": [
    "deepl.com"
   ],
@@ -41,9 +41,35 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "translate text, documents, rephrase writing",
+ "description": "translate text and documents, improve writing",
  "docs_url": "https://developers.deepl.com/docs/getting-started/auth",
- "drift": [],
+ "drift": [
+  "source changed https://developers.deepl.com/docs/getting-started/auth",
+  "source changed https://developers.deepl.com/docs/admin/permission-scopes"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.deepl.com",
+    "api-free.deepl.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "DEEPL_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://www.deepl.com/your-account/keys",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": "DeepL-Auth-Key "
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "deepl",
  "leave_out_reason": null,
  "mcp": {
@@ -52,44 +78,43 @@
   "url": "https://developers.deepl.com/mcp"
  },
  "name": "DeepL",
- "notes": "Keys ending in :fx use api-free.deepl.com; others use api.deepl.com. The mcp url is the docs MCP server (no auth). A separate hosted DeepL MCP server uses OAuth 2.1 for DeepL users, but its URL isn't on the fetched pages. Keys can be scoped (e.g. translate:text, usage:read). Legacy auth_key query/body auth is deprecated. Regional endpoints exist but their hosts are not listed in the fetched pages.",
+ "notes": "Free keys end in ':fx' and must use api-free.deepl.com; Pro keys use api.deepl.com. Keys can be scoped to endpoints (e.g. translate:text, usage:read) on paid plans; out-of-scope calls return 403. The docs MCP server serves documentation only, not API calls. The test endpoint /v2/usage is taken from the dlthub page (a third party), not a vendor page, and needs the usage:read scope on scoped keys.",
  "oauth": null,
  "problems": [],
- "rate_limits": "No fixed published limits; 429 on excess, 456 when quota exhausted.",
+ "rate_limits": null,
  "registration": "none",
- "registration_note": "No OAuth for the REST API; keys are created in the API Keys tab of the DeepL account.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; keys are created in the account's API Keys tab.",
+ "researched_at": "2027-01-02",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developers.deepl.com/docs/getting-started/auth",
-   "https://www.scalekit.com/blog/deepl-mcp-vs-api",
-   "https://docs.appmixer.com/connector-configuration/deepl",
-   "https://apis.io/providers/deepl",
-   "https://www.facebook.com/fb-answers/deepl-for-developers-api-documentation",
    "https://developers.deepl.com/docs/admin/permission-scopes",
    "https://developers.deepl.com/llms.txt",
-   "https://support.deepl.com/hc/en-us/articles/28905967124252-Connect-DeepL-to-Microsoft-Copilot",
-   "https://charlessieg.com/articles/oidc-oauth-2-architecture-deep-dive.html"
+   "https://developers.deepl.com/docs/getting-started/test-your-api-requests-with-postman.md",
+   "https://developers.deepl.com",
+   "https://dlthub.com/context/source/deepl",
+   "https://developers.deepl.com/docs/resources/roadmap-and-release-notes",
+   "https://developers.deepl.com/docs/admin/managing-api-keys",
+   "https://developers.deepl.com/docs/mcp"
   ],
   "pipeline": "research.py",
-  "tokens": 20548
+  "tokens": 21204
  },
  "slug": "deepl",
  "sources": [
   "https://developers.deepl.com/docs/getting-started/auth",
   "https://developers.deepl.com/docs/admin/permission-scopes",
-  "https://developers.deepl.com/llms.txt"
+  "https://developers.deepl.com/llms.txt",
+  "https://developers.deepl.com"
  ],
- "sources_dropped": [
-  "https://docs.appmixer.com/connector-configuration/deepl"
- ],
+ "sources_dropped": [],
  "status": "ready",
  "test_endpoint": {
   "method": "GET",
   "url": "https://api.deepl.com/v2/usage"
  },
- "tier": 1,
+ "tier": null,
  "unverified": [],
  "website": "deepl.com"
 }

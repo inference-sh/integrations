@@ -7,7 +7,7 @@
    "BUGBUG_API_TOKEN"
   ],
   "extra_fields": [],
-  "issued_at": "https://docs.bugbug.io/integrations/cli",
+  "issued_at": "https://docs.bugbug.io/integrations/public-api",
   "key_prefix": null,
   "param_name": "Authorization",
   "placement": "header",
@@ -19,36 +19,17 @@
  "category": "devtools",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "Business adds the things larger orgs need on top: REST API access, Jira, project access management, advanced reports, dedicated onboarding, a Slack support channel, and 3-month history.",
-  "api_access_url": "https://bugbug.io/pricing",
   "billed_party": "connected_account",
-  "billed_party_quote": "The subscription belongs to your organization, not to a single user. All projects in the organization share the same plan.",
-  "billed_party_url": "https://docs.bugbug.io/your-account/subscriptions-bugbug-versions",
-  "changed": [],
   "confidence": "high",
   "data_scope": "organization",
-  "free_tier": "Free plan at $0 per month (1 user, 1 project, 15 tests, local runs only); it does not include REST API access. Any paid plan can be tried free for 14 days without a credit card.",
-  "price_note": "REST API access is only on Business, priced as \"Let's chat\" (contact sales). Core is $99/month and Pro is $189/month, billed yearly, and neither includes REST API access.",
+  "data_scope_why": "The API token belongs to one BugBug project and lets you run and manage that team's tests, suites and runs, which is the organization's QA workspace data.",
+  "free_tier": "The Free plan covers local testing only (1 user, 1 project, 4 suites, 15 tests) and does not include REST API access. There is also a 14-day free trial with no credit card.",
+  "price_note": "REST API access is listed only under the Business plan (contact sales). The vendor's comparison pages cite paid plans from $189/month, but the pricing page shows no price figures.",
   "pricing_model": "subscription",
-  "pricing_url": "https://bugbug.io/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://bugbug.io/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "high",
-   "data_scope": "organization",
-   "data_scope_why": "The API token belongs to one BugBug project in the customer's workspace and reads and runs that team's tests, suites and reports.",
-   "free_tier": "Free plan at $0/month: local runs only, 1 user, 1 project, 4 suites, 15 tests, no cloud runs. REST API access is not on it; the pricing page lists it under Business only. A 14-day trial of any paid plan needs no credit card.",
-   "price_note": "REST API access is listed under the Business plan, priced as \"Let's chat\" via contact sales. Core is $99/month and Pro is $189/month (billed yearly), and neither lists REST API access. The API docs say a 402 noApiAccess is returned when the plan lacks API access.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://bugbug.io/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-31",
   "domains": [
    "bugbug.io"
   ],
@@ -59,9 +40,35 @@
  "confidence": "medium",
  "covered_by": null,
  "decision": "api_key",
- "description": "test automation: tests, suites, runs, reports",
+ "description": "run and manage end-to-end tests",
  "docs_url": "https://docs.bugbug.io/integrations/public-api",
- "drift": [],
+ "drift": [
+  "source changed https://docs.bugbug.io/integrations/public-api",
+  "source changed https://docs.bugbug.io/ai-testing/mcp",
+  "source changed https://docs.bugbug.io/integrations/cli"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.bugbug.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "BUGBUG_API_TOKEN"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://docs.bugbug.io/integrations/cli",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": "Token "
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "bugbug",
  "leave_out_reason": null,
  "mcp": {
@@ -70,41 +77,41 @@
   "url": "https://mcp.bugbug.io/mcp"
  },
  "name": "BugBug",
- "notes": "Base URL https://api.bugbug.io/v2/ (v1 deprecated). Token is per project, sent as 'Authorization: Token <token>'. MCP also accepts 'Bearer <project token>'. Token cannot be rotated in-app; contact support. No OAuth endpoints documented for direct API use.",
+ "notes": "Token is per project and cannot be rotated in the app (contact support). API v2 is current, v1 is deprecated. Base URL is not shown on the fetched page text, so api.bugbug.io is carried over from the existing record. Endpoint paths end with a slash, e.g. /v2/testruns/. MCP also accepts the project token as a Bearer header.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "5 requests per second per token; 429 when exceeded",
  "registration": "none",
- "registration_note": "Project API token from Integrations \u2192 API Token in the app; Public API requires Business plan. MCP OAuth exists but no public OAuth app registration is documented.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth app registration; project API token from Integrations \u2192 API Token. MCP endpoint uses OAuth with dynamic client registration.",
+ "researched_at": "2026-12-31",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
-   "https://docs.bugbug.io/integrations/github",
-   "https://docs.bugbug.io/ai-testing/mcp",
-   "https://docs.bugbug.io/integrations/bitbucket",
    "https://docs.bugbug.io/integrations/public-api",
-   "https://docs.bugbug.io/integrations/gitlab",
-   "https://bugbug.io/blog/software-testing/playwright-mcp-vs-bugbug-mcp",
-   "https://docs.bugbug.io/ai-testing/plugin",
    "https://docs.bugbug.io/integrations/cli",
+   "https://docs.bugbug.io/ai-testing/mcp",
+   "https://nango.mintlify.app/docs/api-integrations/bugbug/connect",
    "https://apis.io/providers/bugbug-io",
-   "https://bugbug.io/blog/software-testing/mcp-vs-api",
-   "https://docs.bugbug.io/running-tests/running-via-api"
+   "https://workos.com/docs/pipes/providers",
+   "https://docs.bugbug.io/public-api-reference/variables",
+   "https://docs.bugsplat.com/introduction/development/web-services/oauth2",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get",
+   "https://apis.io/scopes/bugsnag/bugsnag-scopes",
+   "https://docs.bugbug.io/integrations/public-api.md"
   ],
   "pipeline": "research.py",
-  "tokens": 22525
+  "tokens": 22630
  },
  "slug": "bugbug",
  "sources": [
   "https://docs.bugbug.io/integrations/public-api",
-  "https://docs.bugbug.io/ai-testing/mcp",
-  "https://docs.bugbug.io/integrations/cli"
+  "https://docs.bugbug.io/integrations/cli",
+  "https://docs.bugbug.io/ai-testing/mcp"
  ],
  "sources_dropped": [],
  "status": "ready",
  "test_endpoint": null,
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "bugbug.io"
 }

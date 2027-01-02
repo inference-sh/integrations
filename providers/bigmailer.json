@@ -18,18 +18,18 @@
  ],
  "category": "marketing",
  "commercial": {
-  "api_access": "free_tier",
+  "api_access": "unknown",
   "billed_party": "connected_account",
   "confidence": "medium",
   "data_scope": "organization",
-  "data_scope_why": "The API key belongs to a BigMailer account and brand workspace, so it reads and acts on the organization's own lists, contacts, campaigns and templates.",
-  "free_tier": "All accounts start on a (free) Startup plan, which doesn't require adding a credit card; under 1000 contacts costs $0 (BigMailer logo in emails, Amazon SES connection required).",
-  "price_note": "Paid plans are priced by contacts stored: $30/month for up to 20,000 contacts when sending via your own Amazon SES (Business Basic), or $60/month with BigMailer sending (Business Pro, $0.75 per 1000 emails over the limit). The pages give no separate API pricing.",
-  "pricing_model": "per_unit",
+  "data_scope_why": "The API key belongs to a BigMailer account and acts on that account's brands, contact lists, campaigns and transactional sends, which are the customer's business data.",
+  "free_tier": "All accounts start on a free Startup plan with no credit card required (up to 1,000 contacts, BigMailer logo in emails, Amazon SES connection required).",
+  "price_note": "Business Lite starts at $30/month for up to 20,000 contacts (own Amazon SES, plus $0.1 per 1,000 emails to Amazon). Business Pro starts at $60/month for up to 20,000 contacts. Overage is $0.75 per 1,000 emails.",
+  "pricing_model": "tiered subscription by contact count",
   "pricing_url": "https://docs.bigmailer.io/docs/5-plans-pricing-and-billing"
  },
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "bigmailer.io"
   ],
@@ -40,43 +40,61 @@
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "email lists, contacts, campaigns, transactional emails",
+ "description": "email campaigns, contacts, transactional sends",
  "docs_url": "https://docs.bigmailer.io/docs/getting-started-api",
- "drift": [],
+ "drift": [
+  "source changed https://www.bigmailer.io/transactional-email-api-templates-examples",
+  "source changed https://www.bigmailer.io/blog/bigmailer-transactional-email-support"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.bigmailer.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "BIGMAILER_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.bigmailer.io/console/accounts/api",
+    "key_prefix": null,
+    "param_name": "X-API-Key",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "bigmailer",
  "leave_out_reason": null,
  "mcp": null,
  "name": "BigMailer",
- "notes": "Base URL https://api.bigmailer.io/v1. Key is sent in the X-API-Key header on every call.",
+ "notes": "Base URL https://api.bigmailer.io/v1. Header X-API-Key is documented by the vendor; a third-party page claiming Bearer is wrong. Most endpoints are scoped by brand ID. The vendor blog mentions a read-only MCP, but no URL was given.",
  "oauth": null,
  "problems": [],
- "rate_limits": "10 requests per second and 4 concurrent calls per account; 429 when exceeded",
+ "rate_limits": "10 requests/second and 4 concurrent per account; 429 when exceeded",
  "registration": "none",
- "registration_note": "No OAuth; create an API key on the API key management page in the BigMailer console.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; create an API key in the BigMailer console (account admin or manager).",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://www.bigmailer.io/transactional-email-api-templates-examples",
-   "https://www.bigmailer.io/whats-new-and-product-roadmap",
-   "https://www.bigmailer.io/platform-demo-tour",
-   "https://www.bigmailer.io/help",
-   "https://docs.bigmailer.io/reference/getlist",
    "https://docs.bigmailer.io/docs/getting-started-api",
-   "https://docs.bigmailer.io/reference/updatetransactionalcampaign",
-   "https://docs.bigmailer.io/reference/listcontacts",
-   "https://docs.bigmailer.io/reference/createfield",
    "https://www.bigmailer.io/blog/bigmailer-transactional-email-support",
-   "https://www.bigmailer.io?p=133107",
-   "https://www.bigmailer.io/privacy-policy",
-   "https://doc.ibexa.co/projects/connect/en/latest/apps/bigmailer",
-   "https://mindcloud.co/docs/universal/rest/bigmailer/latest",
-   "https://newsletterglue.com/integrations/esp/big-mailer-integration",
-   "https://posthog.com/docs/cdp/sources/bigmailer",
-   "https://docs.airbyte.com/integrations/sources/bigmailer"
+   "https://dlthub.com/context/source/big-mailer",
+   "https://docs.nexla.com/user-guides/connectors/big_mailer_api",
+   "https://nango.mintlify.app/docs/api-integrations/bigmailer/connect",
+   "https://docs.axelor.com/connect-help-center/docs/HTML/en/apps/marketing/bigmailer.html",
+   "https://mcp.ai/bigmailer",
+   "https://docs.bigmailer.io/docs/transactional-api",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 19335
+  "tokens": 21481
  },
  "slug": "bigmailer",
  "sources": [
@@ -90,7 +108,7 @@
   "method": "GET",
   "url": "https://api.bigmailer.io/v1/me"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "bigmailer.io"
 }

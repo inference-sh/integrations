@@ -18,40 +18,18 @@
  ],
  "category": "communication",
  "commercial": {
-  "api_access": "unknown",
-  "api_access_quote": "Alternative \u2013 CallPage API: free and unlimited, giving you full control over your calls.",
-  "api_access_url": "https://knowledge.callpage.io/en/articles/12918379-how-to-set-up-ai-voice-agent-calls-using-zapier",
+  "api_access": "plan_gated",
   "billed_party": "connected_account",
-  "billed_party_quote": "CallPage offers two subscription plans: Essentials and Pro. The Essential Plan starts at 39 USD per month and includes a limit of 50 successful calls.",
-  "billed_party_url": "https://www.callpage.io/faq",
-  "changed": [
-   "api_access: plan_gated -> free because the vendor's help article says the CallPage API is free and unlimited, and no page requires a paid plan for API access. The subscription covers the product, not API calls."
-  ],
   "confidence": "low",
   "data_scope": "organization",
-  "free_tier": "The CallPage API is described as \"free and unlimited\". The product has a 14-day free trial, no credit card required, limited to 50 successful calls, and the Basic freemium plan was discontinued for new users.",
-  "judged": "The quote calls the CallPage API 'free and unlimited' but doesn't mention a free plan. It could mean the API carries no extra charge on paid plans, so it doesn't show a free plan includes API access.",
-  "price_note": "Product subscription (not API): the pricing page toggle shows Starter $31/mo and Pro $79/mo, while the comparison table, FAQ and blog show Essentials $39/mo and Pro $99/mo. Add-ons are extra, e.g. $10/user/month and $30 per 50 extra calls.",
+  "data_scope_why": "The API reads a company's CallPage account: call history, widgets, managers and SMS follow-ups for its website leads.",
+  "free_tier": "Only a 14-day free trial with no credit card required (limited to 50 successful calls). The pages say the freemium Basic plan was discontinued for new users.",
+  "price_note": "Essentials $31/month (50 successful calls, 1 user); Pro $79/month; Enterprise is custom. Add-ons are extra, e.g. $10 per extra user per month. The FAQ and blog still cite $39 for Essentials, which conflicts with the pricing page.",
   "pricing_model": "subscription",
-  "pricing_url": "https://www.callpage.io/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://www.callpage.io/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "low",
-   "data_scope": "organization",
-   "data_scope_why": "The API key belongs to a company's CallPage account and acts on its widgets, calls, leads and operators.",
-   "free_tier": "14-day free trial, no credit card required, limited to 50 successful calls. The Basic free plan has been discontinued for new users (\"No freemium\").",
-   "price_note": "Pages show conflicting entry prices: the pricing page lists Starter at $31/month and Pro at $79/month on a toggle, while its comparison table and the FAQ say Essentials is $39/month and Pro is $99/month. Add-ons are extra, e.g. $10/user/month and $30 per 50 extra calls.",
-   "pricing_model": "subscription",
-   "pricing_url": "https://www.callpage.io/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "callpage.io"
   ],
@@ -59,38 +37,62 @@
   "privacy_url": "https://www.callpage.io/privacy-policy",
   "terms_url": "https://www.callpage.io/terms-of-service"
  },
- "confidence": "medium",
+ "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "calls, managers, sms, widgets",
+ "description": "call history, widgets, managers, sms",
  "docs_url": "https://callpage.github.io/documentation-rest",
- "drift": [],
+ "drift": [
+  "source changed https://knowledge.callpage.io/en/articles/3158869-how-to-set-up-callpage-integration-with-zapier"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "core.callpage.io"
+   ],
+   "api_key": {
+    "env_names": [
+     "CALLPAGE_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://app.callpage.io/settings/api",
+    "key_prefix": null,
+    "param_name": "Authorization",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "medium",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "callpage",
  "leave_out_reason": null,
  "mcp": null,
  "name": "CallPage",
- "notes": "Raw key in Authorization header with no Bearer prefix. Docs list token scopes (calls.view, managers.edit, sms.edit, widgets.call, etc.). Call history endpoint is under /api/v3/external on the same host. Docs mention developers.callpage.io; the REST docs are on callpage.github.io.",
+ "notes": "Key sent raw in Authorization header (no Bearer prefix). Responses carry a hasError flag in the body. Docs also mention token scopes (calls.view, widgets.edit, etc.). Zapier article says the key should be generated from the owner's account. Base path https://core.callpage.io/api/v1/external; call history endpoint is under /api/v3/external.",
  "oauth": null,
  "problems": [],
  "rate_limits": null,
  "registration": "none",
- "registration_note": "API key generated in CallPage dashboard settings (API page); owner account should generate it.",
- "researched_at": "2026-12-04",
+ "registration_note": "No OAuth; API key created in the CallPage app under Settings > API.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://callpage.github.io/documentation-rest",
-   "https://docs.digitalocean.com/products/managed-agents/action-gateway/reference/providers",
-   "https://tessl.io/registry/skills/github/membranedev/application-skills/callpage",
-   "https://mindcloud.co/docs/universal/rest/callpage/0.0.8",
    "https://knowledge.callpage.io/en/articles/3158869-how-to-set-up-callpage-integration-with-zapier",
-   "https://mcp.ai/callpage/zh",
-   "https://portable.io/connectors/callpage/bigquery",
-   "https://mindcloud.co/apps/callpage/integrations/hubspot",
-   "https://www.pabbly.com/connect/integrations/cognito-forms/callpage"
+   "https://www.verslay.com/connection-guides/callpage",
+   "https://nango.mintlify.app/docs/api-integrations/callpage/connect",
+   "https://www.agenticfabriq.com/integrations/callpage",
+   "https://skillhub.360.com/skills/callpage",
+   "https://developers.asana.com/docs/oauth",
+   "https://www.scalekit.com/connectors/callpage",
+   "https://developers.bynder.com/apis/o-auth-20-1/versions/09a25bc1-038b-40be-a677-10c314a6ec04/paths/v6-authentication-oauth2-auth/get"
   ],
   "pipeline": "research.py",
-  "tokens": 16424
+  "tokens": 23771
  },
  "slug": "callpage",
  "sources": [
@@ -103,7 +105,7 @@
   "method": "GET",
   "url": "https://core.callpage.io/api/v1/external"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "callpage.io"
 }

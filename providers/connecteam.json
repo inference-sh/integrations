@@ -21,73 +21,83 @@
  "category": "hr",
  "commercial": {
   "api_access": "plan_gated",
-  "api_access_quote": "API access is available on the Expert plan or higher. Your API key grants access only to hubs on eligible plans.",
-  "api_access_url": "https://developer.connecteam.com/docs/api-access",
   "billed_party": "connected_account",
-  "billed_party_quote": "API access in Connecteam is determined by your subscription plan and the hubs you've purchased.",
-  "billed_party_url": "https://developer.connecteam.com/docs/api-access",
-  "changed": [],
-  "confidence": "high",
+  "confidence": "medium",
   "data_scope": "organization",
-  "free_tier": "Small Business Plan: all hubs and all features, free for up to 10 users (but API access is listed only on Expert plans; whether the free plan includes API is not stated).",
-  "price_note": "API access is listed on the Expert plan of each hub: $99/mo for the first 30 users billed annually ($119/mo shown as the alternative), then per-user fees after 30 (Operations $4.2, Communications and HR & Skills $3).",
+  "data_scope_why": "Connecteam's API reads and acts on a company's workspace data (users, shifts, time clock, forms), which belongs to the employer account.",
+  "free_tier": "Small Business plan: free for life for up to 10 users, all hubs and features (the pages do not say whether API access is included on it). API access is listed starting at the Expert plan.",
+  "price_note": "API access starts on the Expert plan: $99/mo for the first 30 users, then $4.20 per additional user per month (Operations Hub, billed annually). Enterprise adds higher API rate limits.",
   "pricing_model": "subscription",
-  "pricing_url": "https://connecteam.com/pricing",
-  "rechecked": "2026-12-05",
-  "voided": []
+  "pricing_url": "https://connecteam.com/pricing"
  },
- "commercial_history": [
-  {
-   "api_access": "plan_gated",
-   "billed_party": "connected_account",
-   "confidence": "medium",
-   "data_scope": "organization",
-   "data_scope_why": "The API reads and acts on a company's workspace data (employees, schedules, time clock, forms), so it is org data even though employees sign in.",
-   "free_tier": "Small Business Plan: all hubs and features free for life for up to 10 users, though the API rate limits table lists SBP at 5 per minute and 100 per day. The pricing page lists API access starting at the Expert tier.",
-   "price_note": "API access is listed on the Expert plan of each hub, from $99/mo for the first 30 users (annual billing price; $119/mo shown as the alternative), plus per-user fees after 30 (Operations $4.2, Communications and HR $3).",
-   "pricing_model": "subscription",
-   "pricing_url": "https://connecteam.com/pricing"
-  }
- ],
  "company": {
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-30",
   "domains": [
    "connecteam.com"
   ],
-  "found_by": "home page + search",
+  "found_by": "home page",
   "privacy_url": "https://connecteam.com/privacy/",
-  "terms_url": "https://connecteam.com/ai-terms/"
+  "terms_url": "https://connecteam.com/terms-conditions/"
  },
  "confidence": "high",
  "covered_by": null,
  "decision": "api_key",
- "description": "employees, schedules, time clock, forms",
+ "description": "users, shifts, time clock, forms",
  "docs_url": "https://developer.connecteam.com/docs/authentication-1",
- "drift": [],
+ "drift": [
+  "source changed https://developer.connecteam.com/docs/authentication-1",
+  "source changed https://developer.connecteam.com/docs/oauth-20"
+ ],
+ "history": [
+  {
+   "api_hosts": [
+    "api.connecteam.com",
+    "api-au.connecteam.com"
+   ],
+   "api_key": {
+    "env_names": [
+     "CONNECTEAM_API_KEY"
+    ],
+    "extra_fields": [],
+    "issued_at": "https://help.connecteam.com/en/articles/8761307-api-documentation",
+    "key_prefix": null,
+    "param_name": "X-API-KEY",
+    "placement": "header",
+    "value_prefix": null
+   },
+   "confidence": "high",
+   "decision": "api_key",
+   "oauth": null,
+   "researched_at": "2026-12-04"
+  }
+ ],
  "key": "connecteam",
  "leave_out_reason": null,
  "mcp": null,
  "name": "Connecteam",
- "notes": "OAuth 2.0 is client credentials only (POST https://api.connecteam.com/oauth/v1/token, HTTP Basic client id/secret, grant_type=client_credentials, 24h tokens, scopes fixed at app creation); no user authorization-code flow. API requires Expert plan. Australian accounts use api-au.connecteam.com. Docs name the key location differently: Settings > API Keys (dev docs) vs Integrations > API Key tab (help center).",
+ "notes": "Also supports OAuth 2.0 client_credentials: POST https://api.connecteam.com/oauth/v1/token with HTTP Basic client id/secret, grant_type=client_credentials, 24h bearer token, scopes feature.read/write/delete. Australian accounts use api-au.connecteam.com. API available only on Expert plan or higher; only account owners can create keys.",
  "oauth": null,
  "problems": [],
- "rate_limits": null,
+ "rate_limits": "per account: Expert 100/min and 10,000/day; Enterprise 200/min and 20,000/day; SBP 5/min and 100/day",
  "registration": "self_serve",
- "registration_note": "API keys created in account Integrations settings (owner only, Expert plan); OAuth client-credentials apps created under Integration Center > OAuth 2.0.",
- "researched_at": "2026-12-04",
+ "registration_note": "API keys created by account owners in Integrations > API Key tab (Expert plan required). OAuth client-credentials apps created in Integration Center > OAuth 2.0; scopes fixed at creation.",
+ "researched_at": "2026-12-30",
  "researched_by": {
   "model": "anthropic/claude-sonnet-5-5",
   "pages": [
    "https://developer.connecteam.com/docs/authentication-1",
-   "https://apis.apievangelist.com/store/connecteam-account-api",
    "https://developer.connecteam.com/docs/oauth-20",
    "https://help.connecteam.com/en/articles/8761307-api-documentation",
-   "https://fastn.ai/integrations/connecteam",
+   "https://developer.connecteam.com/docs/authentication-1.md",
+   "https://developer.connecteam.com/me/docs/authentication-1",
+   "https://apis.apievangelist.com/store/connecteam-settings-v1-webhook-api",
    "https://apis.io/scopes/connecteam/connecteam-scopes",
-   "https://www.agenticfabriq.com/integrations/connecteam"
+   "https://apis.apievangelist.com/store/connecteam-account-api",
+   "https://www.agenticfabriq.com/integrations/connecteam",
+   "https://www.linkedin.com/posts/omer-vered_linkedin-activity-7418639864042053633-XRKi"
   ],
   "pipeline": "research.py",
-  "tokens": 11788
+  "tokens": 23006
  },
  "slug": "connecteam",
  "sources": [
@@ -101,7 +111,7 @@
   "method": "GET",
   "url": "https://api.connecteam.com/me"
  },
- "tier": 2,
+ "tier": null,
  "unverified": [],
  "website": "connecteam.com"
 }
